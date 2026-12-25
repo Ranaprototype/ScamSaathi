@@ -1,0 +1,1238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Threat Intelligence — ScamSaathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111111',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F5F5F5',
+        'on-primary-container': '#111111',
+        'primary-hover': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-sidebar': '#FFFFFF',
+        'on-surface-sidebar': '#111111',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#111111',
+        'surface-elevated': '#FAFAFA',
+        'on-surface-elevated': '#111111',
+        'surface-variant': '#FAFAFA',
+        'on-surface-variant': '#666666',
+        'outline': '#EAEAEA',
+        'outline-subtle': '#F0F0F0',
+        'success': '#111111',
+        'on-success': '#FFFFFF',
+        'success-container': '#F5F5F5',
+        'on-success-container': '#111111',
+        'warning': '#404040',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAFAFA',
+        'on-warning-container': '#111111',
+        'critical': '#111111',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#111111',
+        'on-critical-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['30px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-page-enter {
+      animation: fadeSlideIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .animate-popover {
+      animation: fadeSlideIn 140ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-page-enter, .animate-popover {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary/20 z-30 lg:hidden" hidden></div>
+
+    <!-- Persistent Left Sidebar (68px Icon-Only) -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-40 w-[68px] min-h-[1024px] bg-surface-sidebar text-on-surface-sidebar border-r border-outline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center">
+        <!-- Brand Symbol -->
+        <div class="w-full h-14 flex items-center justify-center border-b border-outline relative group">
+          <a href="../overview/Overview.html" aria-label="ScamSaathi Overview" class="w-10 h-10 flex items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+              <rect x="1" y="1" width="26" height="26" rx="6" fill="#111111"></rect>
+              <path d="M14 6.5L20 9.2V14.2C20 17.8 17.4 20.9 14 22C10.6 20.9 8 17.8 8 14.2V9.2L14 6.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+              <circle cx="14" cy="14" r="2" fill="#FFFFFF"></circle>
+            </svg>
+          </a>
+          <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+            ScamSaathi
+          </span>
+        </div>
+
+        <!-- Primary Navigation Icons -->
+        <nav class="w-full py-gutter-lg flex flex-col items-center gap-gutter-sm">
+          <!-- Overview -->
+          <div class="relative group">
+            <a href="../overview/Overview.html" aria-label="Overview" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Overview
+            </span>
+          </div>
+
+          <!-- New Investigation -->
+          <div class="relative group">
+            <a href="../new-investigation/NewInvestigation.html" aria-label="New Investigation" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="shield-plus" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              New Investigation
+            </span>
+          </div>
+
+          <!-- Threat Intelligence (Active) -->
+          <div class="relative group">
+            <a href="#threat-intelligence" aria-label="Threat Intelligence" aria-current="page" class="w-10 h-10 flex items-center justify-center rounded bg-primary-container text-on-surface border border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="shield" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Threat Intelligence
+            </span>
+          </div>
+
+          <!-- Community Reports -->
+          <div class="relative group">
+            <a href="#community-reports" aria-label="Community Reports" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Community Reports
+            </span>
+          </div>
+
+          <!-- Scam Alerts -->
+          <div class="relative group">
+            <a href="#scam-alerts" aria-label="Scam Alerts" class="relative w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bell-ring" class="w-5 h-5" aria-hidden="true"></i>
+              <span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Scam Alerts
+            </span>
+          </div>
+
+          <!-- Investigation History -->
+          <div class="relative group">
+            <a href="../investigation-history/InvestigationHistory.html" aria-label="Investigation History" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="history" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Investigation History
+            </span>
+          </div>
+
+          <!-- Analytics -->
+          <div class="relative group">
+            <a href="#analytics" aria-label="Analytics" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bar-chart-2" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Analytics
+            </span>
+          </div>
+
+          <!-- Notifications -->
+          <div class="relative group">
+            <a href="../notifications/Notifications.html" aria-label="Notifications" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Notifications
+            </span>
+          </div>
+
+          <div class="w-6 my-gutter-xs border-t border-outline-subtle"></div>
+
+          <!-- Settings -->
+          <div class="relative group">
+            <a href="#settings" aria-label="Settings" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Settings
+            </span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Privacy Status Icon -->
+      <div class="py-gutter-md border-t border-outline flex items-center justify-center relative group">
+        <button type="button" aria-label="Anonymized Sharing Active" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+          <i data-lucide="lock" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+        <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+          Anonymized Sharing
+        </span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <!-- Top Navigation Bar -->
+      <header class="h-14 px-gutter-xl bg-surface border-b border-outline flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden p-gutter-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-elevated rounded transition-colors duration-state-change">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Global Search -->
+          <div class="relative w-full max-w-md hidden sm:flex items-center">
+            <span aria-hidden="true" class="absolute left-gutter-md text-on-surface-variant pointer-events-none flex items-center">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input id="global-search" type="search" aria-label="Search indicators, case IDs, or domains" placeholder="Search domain, phone, message hash, or case ID..." class="w-full pl-9 pr-12 py-1.5 bg-surface-elevated text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+            <span class="absolute right-gutter-sm px-1.5 py-0.5 bg-surface border border-outline rounded-sm font-mono text-mono-sm text-on-surface-variant pointer-events-none">⌘K</span>
+          </div>
+        </div>
+
+        <!-- Top Right Actions -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="../new-investigation/NewInvestigation.html" class="inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md bg-primary text-on-primary rounded font-label hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-transform,colors duration-state-change ease-state-change whitespace-nowrap">
+            <i data-lucide="shield-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">New Investigation</span>
+          </a>
+
+          <!-- Notification Area -->
+          <div class="relative">
+            <button id="notifications-btn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notifications-popover" class="relative inline-flex items-center justify-center w-9 h-9 bg-surface text-on-surface-variant border border-outline rounded hover:bg-surface-elevated hover:text-on-surface active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors,transform duration-state-change ease-state-change">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-primary"></span>
+            </button>
+
+            <div id="notifications-popover" hidden class="animate-popover absolute right-0 mt-gutter-sm w-80 bg-surface border border-outline rounded-md shadow-sm z-30">
+              <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between">
+                <span class="font-title text-title-sm text-on-surface">Notifications</span>
+                <a href="../notifications/Notifications.html" class="font-label text-label-sm text-on-surface hover:underline">View all</a>
+              </div>
+              <div class="divide-y divide-outline-subtle">
+                <div class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs hover:bg-surface-elevated transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-surface">Advisory updated</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums">18m ago</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Utility disconnection phishing advisory <span class="font-mono text-mono-sm text-on-surface">ADV-2026-0412</span> updated.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Profile Area -->
+          <div class="relative pl-gutter-sm border-l border-outline">
+            <button id="profile-btn" type="button" aria-label="Workspace profile" aria-expanded="false" aria-controls="profile-dropdown" class="flex items-center gap-gutter-sm p-1 rounded hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AK</span>
+              <div class="hidden md:flex flex-col items-start text-left">
+                <span class="font-label text-label-md text-on-surface leading-tight">Ananya Kulkarni</span>
+                <span class="font-label text-label-sm text-on-surface-variant leading-tight">Personal Workspace</span>
+              </div>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-variant hidden md:block" aria-hidden="true"></i>
+            </button>
+
+            <div id="profile-dropdown" hidden class="animate-popover absolute right-0 mt-gutter-sm w-56 bg-surface border border-outline rounded-md shadow-sm z-30 py-gutter-xs">
+              <div class="px-gutter-md py-gutter-sm border-b border-outline-subtle">
+                <p class="font-label text-label-md text-on-surface">Ananya Kulkarni</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Personal Workspace</p>
+              </div>
+              <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+                <i data-lucide="settings" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                <span>Workspace Settings</span>
+              </a>
+              <a href="#privacy" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+                <i data-lucide="shield" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                <span>Privacy Controls</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main id="threat-intelligence" class="animate-page-enter flex-1 px-gutter-xl lg:px-10 pt-8 pb-24 max-w-[1280px] w-full mx-auto flex flex-col gap-8">
+
+        <!-- 2. Page Header -->
+        <div class="flex flex-col gap-4 pb-6 border-b border-outline">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant flex-wrap">
+            <a href="../overview/Overview.html" class="hover:text-on-surface transition-colors duration-state-change">Overview</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface" aria-current="page">Threat Intelligence</span>
+          </nav>
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h1 class="font-display text-display-sm text-on-surface text-balance">Threat Intelligence</h1>
+                <span class="px-2.5 py-0.5 bg-primary-container text-on-primary-container border border-outline rounded-sm font-label text-label-sm">Demonstration Data</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Explore verified security advisories, malicious indicators, and documented scam patterns.
+              </p>
+            </div>
+
+            <!-- Right Header Controls: Last Updated, Refresh, Export -->
+            <div class="flex items-center flex-wrap gap-2.5 shrink-0">
+              <span id="last-updated-label" class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface-variant tabular-nums mr-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Last updated Dec 24, 2026 · 14:30 UTC</span>
+              </span>
+              <button id="refresh-intel-btn" type="button" class="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors,transform duration-state-change whitespace-nowrap">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+                <span>Refresh</span>
+              </button>
+              <button id="export-intel-btn" type="button" class="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors,transform duration-state-change whitespace-nowrap">
+                <i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Export</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Intelligence Overview (Compact Summary Row) -->
+        <section aria-label="Intelligence overview">
+          <div class="grid grid-cols-2 lg:grid-cols-4 border border-outline rounded-md divide-y sm:divide-y-0 sm:divide-x divide-outline bg-surface">
+            <div class="p-5 flex flex-col gap-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-label text-label-sm text-on-surface-variant">Total Advisories</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Demo</span>
+              </div>
+              <span class="font-display text-display-sm text-on-surface tabular-nums">8</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Reviewed scam &amp; indicator records</span>
+            </div>
+            <div class="p-5 flex flex-col gap-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-label text-label-sm text-on-surface-variant">Active Advisories</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Verified</span>
+              </div>
+              <span class="font-display text-display-sm text-on-surface tabular-nums">5</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Corroborated &amp; currently tracked</span>
+            </div>
+            <div class="p-5 flex flex-col gap-1 border-t lg:border-t-0 border-outline min-w-0">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-label text-label-sm text-on-surface-variant">Recently Updated</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Last 24h</span>
+              </div>
+              <span class="font-display text-display-sm text-on-surface tabular-nums">3</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Refreshed within current cycle</span>
+            </div>
+            <div class="p-5 flex flex-col gap-1 border-t lg:border-t-0 border-outline min-w-0">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-label text-label-sm text-on-surface-variant">Indicators Under Review</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Pending</span>
+              </div>
+              <span class="font-display text-display-sm text-on-surface tabular-nums">2</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Awaiting analyst corroboration</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Intelligence Search and Filters -->
+        <section aria-label="Search and filter threat intelligence" class="flex flex-col gap-3">
+          <div class="border border-outline rounded-md p-4 bg-surface-elevated flex flex-col gap-3">
+            <!-- Top Row: Search Input + View State Preview -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="relative flex-1 min-w-0">
+                <span aria-hidden="true" class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none flex items-center">
+                  <i data-lucide="search" class="w-4 h-4"></i>
+                </span>
+                <input id="intel-search" type="search" aria-label="Search domains, URLs, phone numbers, IP addresses, and advisory IDs" placeholder="Search domains, URLs, phone numbers, IP addresses, or advisory IDs..." class="w-full h-9 pl-9 pr-3 bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+              </div>
+
+              <!-- View State Preview Switcher -->
+              <div class="inline-flex items-center gap-1.5 flex-wrap shrink-0" role="group" aria-label="Preview table states">
+                <span class="font-label text-label-sm text-on-surface-variant mr-0.5">View:</span>
+                <button type="button" data-intel-view="default" class="intel-view-btn h-7 px-2.5 rounded bg-primary text-on-primary border border-primary font-label text-label-sm transition-colors duration-state-change whitespace-nowrap">Default</button>
+                <button type="button" data-intel-view="loading" class="intel-view-btn h-7 px-2.5 rounded bg-surface text-on-surface-variant border border-outline hover:text-on-surface font-label text-label-sm transition-colors duration-state-change whitespace-nowrap">Loading</button>
+                <button type="button" data-intel-view="empty" class="intel-view-btn h-7 px-2.5 rounded bg-surface text-on-surface-variant border border-outline hover:text-on-surface font-label text-label-sm transition-colors duration-state-change whitespace-nowrap">Empty</button>
+                <button type="button" data-intel-view="error" class="intel-view-btn h-7 px-2.5 rounded bg-surface text-on-surface-variant border border-outline hover:text-on-surface font-label text-label-sm transition-colors duration-state-change whitespace-nowrap">Error</button>
+              </div>
+            </div>
+
+            <!-- Filter Selects Row -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+              <select id="filter-category" aria-label="Threat Category" class="h-9 px-2.5 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="all">Category: All</option>
+                <option value="Phishing">Phishing</option>
+                <option value="Financial Fraud">Financial Fraud</option>
+                <option value="Impersonation">Impersonation</option>
+                <option value="Job Scams">Job Scams</option>
+                <option value="Delivery Scams">Delivery Scams</option>
+                <option value="Credential Theft">Credential Theft</option>
+              </select>
+
+              <select id="filter-type" aria-label="Indicator Type" class="h-9 px-2.5 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="all">Indicator: All</option>
+                <option value="Domain">Domain</option>
+                <option value="URL">URL</option>
+                <option value="Phone Number">Phone Number</option>
+                <option value="Email">Email</option>
+                <option value="IP Address">IP Address</option>
+              </select>
+
+              <select id="filter-severity" aria-label="Severity" class="h-9 px-2.5 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="all">Severity: All</option>
+                <option value="High">High</option>
+                <option value="Elevated">Elevated</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Low">Low</option>
+              </select>
+
+              <select id="filter-status" aria-label="Advisory Status" class="h-9 px-2.5 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="all">Status: All</option>
+                <option value="Active">Active</option>
+                <option value="Pending Verification">Pending Verification</option>
+                <option value="Outdated">Outdated</option>
+              </select>
+
+              <select id="filter-source" aria-label="Source" class="h-9 px-2.5 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="all">Source: All</option>
+                <option value="Official Security Advisory">Official Security Advisory</option>
+                <option value="Trusted Cybersecurity Feed">Trusted Cybersecurity Feed</option>
+                <option value="Verified External Intel">Verified External Intel</option>
+                <option value="Internal Analyst Review">Internal Analyst Review</option>
+              </select>
+
+              <select id="filter-date" aria-label="Date Range" class="h-9 px-2.5 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="all">Date: All time</option>
+                <option value="7d">Last 7 days</option>
+                <option value="30d">Last 30 days</option>
+                <option value="90d">Last 90 days</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Separation Notice + Active Filter Count -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+            <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-on-surface shrink-0" aria-hidden="true"></i>
+              <span>Verified threat intelligence and reviewed advisories only. Unverified submissions remain on Community Reports.</span>
+            </p>
+            <div class="flex items-center gap-3 shrink-0">
+              <span id="results-count-label" class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 8 of 8 advisories</span>
+              <button id="clear-filters-btn" type="button" hidden class="font-label text-label-sm text-on-surface hover:underline">Clear filters</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Verified Intelligence Table -->
+        <section aria-label="Verified intelligence table" class="flex flex-col gap-4">
+          <!-- Loading State -->
+          <div id="intel-loading-state" hidden class="border border-outline rounded-md p-6 flex flex-col gap-4 animate-pulse">
+            <div class="flex items-center gap-3">
+              <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-on-surface" aria-hidden="true"></i>
+              <span class="font-label text-label-md text-on-surface">Loading verified threat intelligence records...</span>
+            </div>
+            <div class="h-10 bg-surface-elevated rounded w-full"></div>
+            <div class="h-10 bg-surface-elevated rounded w-full"></div>
+            <div class="h-10 bg-surface-elevated rounded w-3/4"></div>
+          </div>
+
+          <!-- Error State -->
+          <div id="intel-error-state" hidden class="border border-outline rounded-md py-12 px-6 text-center flex flex-col items-center gap-2.5">
+            <span class="w-10 h-10 rounded-full bg-surface-elevated border border-outline flex items-center justify-center text-on-surface">
+              <i data-lucide="alert-circle" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h2 class="font-title text-title-md text-on-surface">Unable to load intelligence records</h2>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-md">
+              The intelligence catalog could not be retrieved right now. Retry to reload verified advisories.
+            </p>
+            <button id="retry-load-btn" type="button" class="mt-1 inline-flex items-center gap-1.5 h-9 px-4 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Retry</span>
+            </button>
+          </div>
+
+          <!-- Empty State -->
+          <div id="intel-empty-state" hidden class="border border-outline rounded-md py-12 px-6 text-center flex flex-col items-center gap-2">
+            <span class="w-10 h-10 rounded-full bg-surface-elevated border border-outline flex items-center justify-center text-on-surface-variant">
+              <i data-lucide="search-x" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h2 class="font-title text-title-md text-on-surface">No matching advisories found</h2>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-md">
+              Try broadening your search query or resetting one or more intelligence filters.
+            </p>
+            <button id="empty-reset-btn" type="button" class="mt-1 inline-flex items-center gap-1.5 h-8 px-3.5 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated">
+              <span>Reset filters</span>
+            </button>
+          </div>
+
+          <!-- Data Table -->
+          <div id="intel-table-wrap" class="overflow-x-auto border border-outline rounded-md bg-surface">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface-elevated">
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Advisory ID</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Threat Name</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Category</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Indicator</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Severity</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Source</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Status</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Updated</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider text-right whitespace-nowrap">Action</th>
+                </tr>
+              </thead>
+              <tbody id="intel-table-body" class="divide-y divide-outline-subtle bg-surface">
+                <!-- Populated by script for clean filtering & inspection -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Advisory Details Panel (Opens on Inspect) -->
+        <section id="advisory-detail-panel" hidden aria-label="Advisory details" class="border border-outline rounded-md bg-surface overflow-hidden">
+          <div class="px-6 py-4 bg-surface-elevated border-b border-outline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span id="detail-advisory-id" class="px-2.5 py-0.5 bg-surface border border-outline rounded-sm font-mono text-mono-sm text-on-surface font-medium">ADV-2026-0412</span>
+              <h2 id="detail-threat-name" class="font-title text-title-md font-semibold text-on-surface">Utility Disconnection Billing Phishing</h2>
+              <span id="detail-status-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-primary/10 text-primary border border-primary/20 font-label text-label-sm">Active</span>
+            </div>
+            <button id="close-detail-btn" type="button" class="inline-flex items-center gap-1.5 h-8 px-3 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated self-start sm:self-auto">
+              <i data-lucide="x" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+              <span>Close</span>
+            </button>
+          </div>
+
+          <div class="p-6 flex flex-col gap-6">
+            <!-- Key Metadata Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-5 border-b border-outline-subtle font-body text-body-sm">
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant">Threat Category</span>
+                <p id="detail-category" class="text-on-surface font-medium mt-1">Phishing</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant">Severity</span>
+                <p id="detail-severity" class="text-on-surface font-medium mt-1">High</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant">First Observed</span>
+                <p id="detail-first-observed" class="text-on-surface mt-1 tabular-nums">Dec 18, 2026</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant">Last Verified</span>
+                <p id="detail-last-verified" class="text-on-surface mt-1 tabular-nums">Dec 24, 2026 · 14:12 UTC</p>
+              </div>
+            </div>
+
+            <!-- Threat Description & Affected Indicators -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-7 flex flex-col gap-2">
+                <h3 class="font-label text-label-md font-semibold text-on-surface">Threat Description</h3>
+                <p id="detail-description" class="font-body text-body-sm text-on-surface-variant leading-relaxed"></p>
+              </div>
+              <div class="lg:col-span-5 flex flex-col gap-2">
+                <h3 class="font-label text-label-md font-semibold text-on-surface">Affected Indicators</h3>
+                <ul id="detail-indicators-list" class="border border-outline rounded bg-surface-elevated divide-y divide-outline-subtle"></ul>
+              </div>
+            </div>
+
+            <!-- Verified Facts vs Analytical Observations -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-5 border-t border-outline-subtle">
+              <div class="border border-outline rounded p-4 bg-surface flex flex-col gap-2">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-on-surface" aria-hidden="true"></i>
+                  <h3 class="font-label text-label-md font-semibold text-on-surface">Verified Facts</h3>
+                </div>
+                <p id="detail-verified-facts" class="font-body text-body-sm text-on-surface-variant leading-relaxed"></p>
+              </div>
+              <div class="border border-outline rounded p-4 bg-surface-elevated flex flex-col gap-2">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="file-search" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                  <h3 class="font-label text-label-md font-semibold text-on-surface">Analytical Observations</h3>
+                </div>
+                <p id="detail-analytical-obs" class="font-body text-body-sm text-on-surface-variant leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Supporting Evidence, Source References & Recommended Actions -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-5 border-t border-outline-subtle">
+              <div class="lg:col-span-6 flex flex-col gap-3">
+                <div>
+                  <h3 class="font-label text-label-md font-semibold text-on-surface">Supporting Evidence</h3>
+                  <p id="detail-evidence" class="font-body text-body-sm text-on-surface-variant leading-relaxed mt-1"></p>
+                </div>
+                <div>
+                  <h3 class="font-label text-label-md font-semibold text-on-surface">Source References</h3>
+                  <p id="detail-sources" class="font-body text-body-sm text-on-surface-variant leading-relaxed mt-1"></p>
+                </div>
+              </div>
+              <div class="lg:col-span-6 flex flex-col gap-2">
+                <h3 class="font-label text-label-md font-semibold text-on-surface">Recommended Protective Actions</h3>
+                <ul id="detail-actions-list" class="flex flex-col gap-1.5 font-body text-body-sm text-on-surface"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Intelligence Sources -->
+        <section aria-label="Intelligence sources" class="pt-8 border-t border-outline-subtle flex flex-col gap-3.5">
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <div>
+              <h2 class="font-title text-title-md font-semibold tracking-tight text-on-surface">Intelligence Sources</h2>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Provenance and synchronization status for verified advisory and indicator catalogs.</p>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant">External live feeds disabled in demo mode</span>
+          </div>
+
+          <div class="border border-outline rounded-md divide-y divide-outline-subtle bg-surface">
+            <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="font-body text-body-sm font-medium text-on-surface">National Cyber Advisory Bulletin (Demo)</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-elevated border border-outline font-label text-label-sm text-on-surface-variant">Official Security Advisory</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant">Demonstration advisory dataset modeled on public consumer fraud alerts.</span>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-primary-container text-on-surface border border-outline font-label text-label-sm">Demo Snapshot</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Synced Dec 24, 2026 · 14:00 UTC</span>
+              </div>
+            </div>
+
+            <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="font-body text-body-sm font-medium text-on-surface">Anti-Phishing Domain Registry (Demo)</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-elevated border border-outline font-label text-label-sm text-on-surface-variant">Trusted Cybersecurity Feed</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant">Simulated phishing domain &amp; credential-harvesting URL reference set.</span>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-primary-container text-on-surface border border-outline font-label text-label-sm">Demo Snapshot</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Synced Dec 24, 2026 · 14:18 UTC</span>
+              </div>
+            </div>
+
+            <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="font-body text-body-sm font-medium text-on-surface">External Threat Intelligence Exchange</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-elevated border border-outline font-label text-label-sm text-on-surface-variant">Verified External Intel</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant">Third-party API connector is not configured in this workspace environment.</span>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-surface-elevated text-on-surface-variant border border-outline font-label text-label-sm">Not Connected</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Last sync: —</span>
+              </div>
+            </div>
+
+            <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="font-body text-body-sm font-medium text-on-surface">ScamSaathi Analyst Review Desk</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-elevated border border-outline font-label text-label-sm text-on-surface-variant">Internal Analyst Review</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant">Internally reviewed scam patterns and corroborated indicator advisories.</span>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-primary/10 text-primary border border-primary/20 font-label text-label-sm">Verified Internal</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Synced Dec 24, 2026 · 14:30 UTC</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="animate-popover fixed bottom-6 right-6 z-50 px-gutter-lg py-gutter-md bg-primary text-on-primary rounded-md shadow-sm font-body text-body-sm flex items-center gap-gutter-sm">
+    <i data-lucide="check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+    <span id="toast-message">Action completed.</span>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const ADVISORIES = [
+      {
+        id: 'ADV-2026-0412',
+        name: 'Utility Disconnection Billing Phishing',
+        category: 'Phishing',
+        indicator: 'pay-verify-billing[.]net',
+        indicatorType: 'Domain',
+        severity: 'High',
+        source: 'Trusted Cybersecurity Feed',
+        status: 'Active',
+        lastUpdated: '18m ago',
+        daysAgo: 1,
+        firstObserved: 'Dec 18, 2026',
+        lastVerified: 'Dec 24, 2026 · 14:12 UTC',
+        description: 'Lookalike utility billing domains paired with SMS disconnection threats requesting immediate card and PIN entry.',
+        indicators: ['pay-verify-billing[.]net', 'https://pay-verify-billing[.]net/login'],
+        verifiedFacts: 'Domain registered 4 days prior to advisory creation; HTML form captures card number, CVV, and PIN on an unverified host.',
+        analyticalObs: 'Matches recurring end-of-month utility disconnection lure templates observed across multiple regional campaigns.',
+        evidence: 'Sandbox DOM capture, registrar age check, and corroborated signature PAT-8821.',
+        sources: 'Anti-Phishing Domain Registry (Demo) · ScamSaathi Analyst Review Desk',
+        actions: [
+          'Block or avoid navigating to the lookalike billing domain.',
+          'Verify utility account balances only through official provider portals.',
+          'Do not enter card PINs or OTPs on third-party payment pages.'
+        ]
+      },
+      {
+        id: 'ADV-2026-0409',
+        name: 'Fake Courier Customs Clearance Link',
+        category: 'Delivery Scams',
+        indicator: 'https://parcel-fee-redelivery[.]com/track',
+        indicatorType: 'URL',
+        severity: 'High',
+        source: 'Official Security Advisory',
+        status: 'Active',
+        lastUpdated: '2h ago',
+        daysAgo: 1,
+        firstObserved: 'Dec 15, 2026',
+        lastVerified: 'Dec 24, 2026 · 12:30 UTC',
+        description: 'SMS notifications claiming a parcel is held pending a small customs or redelivery fee, leading to a credential-harvesting checkout page.',
+        indicators: ['https://parcel-fee-redelivery[.]com/track', 'parcel-fee-redelivery[.]com'],
+        verifiedFacts: 'URL is not affiliated with any licensed postal or courier operator; payment form collects full billing and card details.',
+        analyticalObs: 'Small fee amounts are used as a low-friction pretext to harvest payment card credentials.',
+        evidence: 'Official Security Advisory bulletin & isolated URL inspection.',
+        sources: 'National Cyber Advisory Bulletin (Demo)',
+        actions: [
+          'Check tracking numbers directly on the official courier website.',
+          'Never pay redelivery fees through unsolicited SMS links.'
+        ]
+      },
+      {
+        id: 'ADV-2026-0405',
+        name: 'Executive Wire Transfer Impersonation',
+        category: 'Impersonation',
+        indicator: 'accounts-payable-desk[@]corp-verify-mail[.]org',
+        indicatorType: 'Email',
+        severity: 'Elevated',
+        source: 'Internal Analyst Review',
+        status: 'Active',
+        lastUpdated: '5h ago',
+        daysAgo: 1,
+        firstObserved: 'Dec 11, 2026',
+        lastVerified: 'Dec 24, 2026 · 09:45 UTC',
+        description: 'Lookalike corporate finance email addresses used to request urgent vendor bank-detail updates or confidential wire transfers.',
+        indicators: ['accounts-payable-desk[@]corp-verify-mail[.]org', 'corp-verify-mail[.]org'],
+        verifiedFacts: 'Sender domain lacks SPF/DKIM alignment with the impersonated organization and was newly provisioned.',
+        analyticalObs: 'Requests emphasize confidentiality and urgency to bypass standard dual-approval finance workflows.',
+        evidence: 'Email header authentication analysis and domain registration record.',
+        sources: 'ScamSaathi Analyst Review Desk',
+        actions: [
+          'Confirm any bank-account change request via an out-of-band phone call.',
+          'Flag external lookalike domains in mail gateway rules.'
+        ]
+      },
+      {
+        id: 'ADV-2026-0398',
+        name: 'Prepaid Task & Remote Job Deposit Fraud',
+        category: 'Job Scams',
+        indicator: '+91-98200-01482',
+        indicatorType: 'Phone Number',
+        severity: 'Elevated',
+        source: 'Official Security Advisory',
+        status: 'Active',
+        lastUpdated: '1d ago',
+        daysAgo: 1,
+        firstObserved: 'Dec 04, 2026',
+        lastVerified: 'Dec 23, 2026 · 16:00 UTC',
+        description: 'Unsolicited messaging outreach offering daily payouts for simple online tasks, later requiring escalating security deposits to unlock earnings.',
+        indicators: ['+91-98200-01482'],
+        verifiedFacts: 'Number linked to multiple corroborated advance-fee employment complaints in official advisory records.',
+        analyticalObs: 'Initial small payouts are used to build false trust before larger deposit requests.',
+        evidence: 'Official consumer fraud advisory & corroborated payment-flow documentation.',
+        sources: 'National Cyber Advisory Bulletin (Demo)',
+        actions: [
+          'Legitimate employers do not require upfront deposits to release wages.',
+          'Cease contact and preserve message logs if funds were requested.'
+        ]
+      },
+      {
+        id: 'ADV-2026-0391',
+        name: 'Credential Harvesting Reverse-Proxy Host',
+        category: 'Credential Theft',
+        indicator: '198.51.100[.]42',
+        indicatorType: 'IP Address',
+        severity: 'High',
+        source: 'Trusted Cybersecurity Feed',
+        status: 'Active',
+        lastUpdated: '3d ago',
+        daysAgo: 3,
+        firstObserved: 'Nov 29, 2026',
+        lastVerified: 'Dec 21, 2026 · 11:20 UTC',
+        description: 'Hosting endpoint serving transparent reverse-proxy login pages designed to intercept session cookies and one-time passwords.',
+        indicators: ['198.51.100[.]42'],
+        verifiedFacts: 'RFC 5737 documentation IP used as demonstration placeholder for observed reverse-proxy credential relay infrastructure.',
+        analyticalObs: 'Proxy relays can bypass SMS-based MFA if a user completes sign-in on the spoofed domain.',
+        evidence: 'TLS certificate fingerprinting and HTTP relay behavior.',
+        sources: 'Anti-Phishing Domain Registry (Demo)',
+        actions: [
+          'Use phishing-resistant FIDO2/passkey authentication where supported.',
+          'Revoke active sessions immediately if credentials were entered.'
+        ]
+      },
+      {
+        id: 'ADV-2026-0384',
+        name: 'High-Yield Crypto Doubling Portal',
+        category: 'Financial Fraud',
+        indicator: 'prime-yield-vault[.]xyz',
+        indicatorType: 'Domain',
+        severity: 'Elevated',
+        source: 'Internal Analyst Review',
+        status: 'Pending Verification',
+        lastUpdated: '6d ago',
+        daysAgo: 6,
+        firstObserved: 'Dec 17, 2026',
+        lastVerified: 'Pending analyst sign-off',
+        description: 'Investment portal promising guaranteed weekly returns on digital asset deposits with fabricated withdrawal logs.',
+        indicators: ['prime-yield-vault[.]xyz'],
+        verifiedFacts: 'Domain uses privacy-protected registration and displays non-verifiable return claims.',
+        analyticalObs: 'Currently under analyst review to confirm infrastructure links to prior investment fraud clusters.',
+        evidence: 'Initial sandbox page capture; awaiting secondary corroboration.',
+        sources: 'ScamSaathi Analyst Review Desk',
+        actions: [
+          'Treat guaranteed-return investment offers as high-risk until independently verified.',
+          'Avoid connecting self-custody wallets to unverified portals.'
+        ]
+      },
+      {
+        id: 'ADV-2026-0372',
+        name: 'KYC Expiry Bank Account Suspension SMS',
+        category: 'Phishing',
+        indicator: 'https://kyc-update-alert[.]info/verify',
+        indicatorType: 'URL',
+        severity: 'Moderate',
+        source: 'Verified External Intel',
+        status: 'Pending Verification',
+        lastUpdated: '12d ago',
+        daysAgo: 12,
+        firstObserved: 'Dec 10, 2026',
+        lastVerified: 'Pending external feed re-sync',
+        description: 'SMS lure warning of imminent bank account suspension unless KYC details are re-submitted via an external web form.',
+        indicators: ['https://kyc-update-alert[.]info/verify'],
+        verifiedFacts: 'Domain is not associated with any regulated banking institution.',
+        analyticalObs: 'Awaiting external feed re-synchronization to confirm whether the endpoint remains active.',
+        evidence: 'Archived URL metadata and SMS lure pattern.',
+        sources: 'Verified External Intel (Demo Snapshot)',
+        actions: [
+          'Update KYC details only inside official banking apps or branch offices.'
+        ]
+      },
+      {
+        id: 'ADV-2026-0340',
+        name: 'Legacy Tax Refund Portal Spoof',
+        category: 'Impersonation',
+        indicator: 'tax-refund-claim-2025[.]org',
+        indicatorType: 'Domain',
+        severity: 'Low',
+        source: 'Official Security Advisory',
+        status: 'Outdated',
+        lastUpdated: '48d ago',
+        daysAgo: 48,
+        firstObserved: 'Oct 14, 2026',
+        lastVerified: 'Nov 06, 2026 · 08:15 UTC',
+        description: 'Seasonal tax refund impersonation domain that previously collected bank routing numbers and personal tax identifiers.',
+        indicators: ['tax-refund-claim-2025[.]org'],
+        verifiedFacts: 'Domain DNS records are currently sinkholed/inactive; retained for historical indicator reference.',
+        analyticalObs: 'Marked Outdated because infrastructure is no longer resolving, though similar seasonal patterns may recur.',
+        evidence: 'Historical DNS sinkhole confirmation.',
+        sources: 'National Cyber Advisory Bulletin (Demo)',
+        actions: [
+          'Reference only for historical investigation correlation.'
+        ]
+      }
+    ];
+
+    const tableBody = document.getElementById('intel-table-body');
+    const tableWrap = document.getElementById('intel-table-wrap');
+    const loadingState = document.getElementById('intel-loading-state');
+    const errorState = document.getElementById('intel-error-state');
+    const emptyState = document.getElementById('intel-empty-state');
+    const resultsCountLabel = document.getElementById('results-count-label');
+    const clearFiltersBtn = document.getElementById('clear-filters-btn');
+    const detailPanel = document.getElementById('advisory-detail-panel');
+
+    let selectedAdvisoryId = null;
+    let currentViewState = 'default';
+
+    function badgeClassForSeverity(sev) {
+      if (sev === 'High' || sev === 'Elevated') {
+        return 'bg-primary/10 text-primary border border-primary/20';
+      }
+      if (sev === 'Moderate') {
+        return 'bg-primary-container text-on-surface border border-outline';
+      }
+      return 'bg-surface-elevated text-on-surface-variant border border-outline';
+    }
+
+    function badgeClassForStatus(status) {
+      if (status === 'Active') {
+        return 'bg-primary/10 text-primary border border-primary/20';
+      }
+      if (status === 'Pending Verification') {
+        return 'bg-surface text-on-surface border border-outline border-dashed';
+      }
+      return 'bg-surface-elevated text-on-surface-variant border border-outline';
+    }
+
+    function getFilteredAdvisories() {
+      const q = document.getElementById('intel-search').value.trim().toLowerCase();
+      const cat = document.getElementById('filter-category').value;
+      const type = document.getElementById('filter-type').value;
+      const sev = document.getElementById('filter-severity').value;
+      const status = document.getElementById('filter-status').value;
+      const src = document.getElementById('filter-source').value;
+      const date = document.getElementById('filter-date').value;
+
+      return ADVISORIES.filter((item) => {
+        if (q) {
+          const hay = `${item.id} ${item.name} ${item.indicator} ${item.category} ${item.source}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (cat !== 'all' && item.category !== cat) return false;
+        if (type !== 'all' && item.indicatorType !== type) return false;
+        if (sev !== 'all' && item.severity !== sev) return false;
+        if (status !== 'all' && item.status !== status) return false;
+        if (src !== 'all' && item.source !== src) return false;
+        if (date === '7d' && item.daysAgo > 7) return false;
+        if (date === '30d' && item.daysAgo > 30) return false;
+        if (date === '90d' && item.daysAgo > 90) return false;
+        return true;
+      });
+    }
+
+    function hasActiveFilters() {
+      return (
+        document.getElementById('intel-search').value.trim() !== '' ||
+        document.getElementById('filter-category').value !== 'all' ||
+        document.getElementById('filter-type').value !== 'all' ||
+        document.getElementById('filter-severity').value !== 'all' ||
+        document.getElementById('filter-status').value !== 'all' ||
+        document.getElementById('filter-source').value !== 'all' ||
+        document.getElementById('filter-date').value !== 'all'
+      );
+    }
+
+    function renderTable() {
+      if (currentViewState !== 'default') return;
+
+      const filtered = getFilteredAdvisories();
+      clearFiltersBtn.hidden = !hasActiveFilters();
+      resultsCountLabel.textContent = `Showing ${filtered.length} of ${ADVISORIES.length} advisories`;
+
+      loadingState.hidden = true;
+      errorState.hidden = true;
+
+      if (filtered.length === 0) {
+        tableWrap.hidden = true;
+        emptyState.hidden = false;
+        return;
+      }
+
+      emptyState.hidden = true;
+      tableWrap.hidden = false;
+
+      tableBody.innerHTML = filtered.map((item) => {
+        const isSelected = selectedAdvisoryId === item.id;
+        return `
+          <tr class="${isSelected ? 'bg-surface-elevated' : 'hover:bg-surface-elevated/60'} transition-colors duration-150">
+            <td class="py-3.5 px-3 font-mono text-mono-sm font-medium text-on-surface whitespace-nowrap align-top">${item.id}</td>
+            <td class="py-3.5 px-3 font-body text-body-sm font-medium text-on-surface align-top max-w-[200px]">${item.name}</td>
+            <td class="py-3.5 px-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap align-top">${item.category}</td>
+            <td class="py-3.5 px-3 align-top max-w-[210px]">
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <span class="font-mono text-mono-sm text-on-surface truncate block" title="${item.indicator}">${item.indicator}</span>
+                <span class="font-label text-label-sm text-on-surface-variant">${item.indicatorType}</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-3 align-top">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-sm font-label text-label-sm whitespace-nowrap ${badgeClassForSeverity(item.severity)}">${item.severity}</span>
+            </td>
+            <td class="py-3.5 px-3 font-body text-body-sm text-on-surface-variant align-top max-w-[140px]">${item.source}</td>
+            <td class="py-3.5 px-3 align-top">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-sm font-label text-label-sm whitespace-nowrap ${badgeClassForStatus(item.status)}">${item.status}</span>
+            </td>
+            <td class="py-3.5 px-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap tabular-nums align-top">${item.lastUpdated}</td>
+            <td class="py-3.5 px-3 text-right align-top">
+              <button
+                type="button"
+                data-inspect-id="${item.id}"
+                class="inspect-btn inline-flex items-center gap-1 h-8 px-2.5 rounded font-label text-label-sm font-medium border transition-colors whitespace-nowrap ${isSelected ? 'bg-primary text-on-primary border-primary' : 'bg-surface text-on-surface border-outline hover:bg-surface-elevated'}"
+              >
+                <span>${isSelected ? 'Inspecting' : 'Inspect'}</span>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.inspect-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openAdvisoryDetails(btn.dataset.inspectId));
+      });
+    }
+
+    function openAdvisoryDetails(id) {
+      const item = ADVISORIES.find((a) => a.id === id);
+      if (!item) return;
+
+      selectedAdvisoryId = id;
+      renderTable();
+
+      document.getElementById('detail-advisory-id').textContent = item.id;
+      document.getElementById('detail-threat-name').textContent = item.name;
+      const statusPill = document.getElementById('detail-status-pill');
+      statusPill.textContent = item.status;
+      statusPill.className = `inline-flex items-center px-2.5 py-0.5 rounded-sm font-label text-label-sm ${badgeClassForStatus(item.status)}`;
+
+      document.getElementById('detail-category').textContent = item.category;
+      document.getElementById('detail-severity').textContent = item.severity;
+      document.getElementById('detail-first-observed').textContent = item.firstObserved;
+      document.getElementById('detail-last-verified').textContent = item.lastVerified;
+      document.getElementById('detail-description').textContent = item.description;
+      document.getElementById('detail-verified-facts').textContent = item.verifiedFacts;
+      document.getElementById('detail-analytical-obs').textContent = item.analyticalObs;
+      document.getElementById('detail-evidence').textContent = item.evidence;
+      document.getElementById('detail-sources').textContent = item.sources;
+
+      document.getElementById('detail-indicators-list').innerHTML = item.indicators.map((ind) => `
+        <li class="px-3 py-2 flex items-center justify-between gap-2">
+          <code class="font-mono text-mono-sm text-on-surface break-words [overflow-wrap:anywhere]">${ind}</code>
+          <button type="button" data-copy-ind="${ind}" class="copy-ind-btn text-on-surface-variant hover:text-on-surface font-label text-label-sm shrink-0">Copy</button>
+        </li>
+      `).join('');
+
+      document.querySelectorAll('.copy-ind-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          navigator.clipboard?.writeText(btn.dataset.copyInd).catch(() => {});
+          showToast('Indicator copied to clipboard.');
+        });
+      });
+
+      document.getElementById('detail-actions-list').innerHTML = item.actions.map((act) => `
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
+          <span>${act}</span>
+        </li>
+      `).join('');
+
+      detailPanel.hidden = false;
+      detailPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      lucide.createIcons();
+    }
+
+    document.getElementById('close-detail-btn').addEventListener('click', () => {
+      detailPanel.hidden = true;
+      selectedAdvisoryId = null;
+      renderTable();
+    });
+
+    // --- Filters & Search ---
+    ['intel-search', 'filter-category', 'filter-type', 'filter-severity', 'filter-status', 'filter-source', 'filter-date'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        if (currentViewState !== 'default') setViewState('default');
+        else renderTable();
+      });
+      document.getElementById(id).addEventListener('change', () => {
+        if (currentViewState !== 'default') setViewState('default');
+        else renderTable();
+      });
+    });
+
+    function resetFilters() {
+      document.getElementById('intel-search').value = '';
+      document.getElementById('filter-category').value = 'all';
+      document.getElementById('filter-type').value = 'all';
+      document.getElementById('filter-severity').value = 'all';
+      document.getElementById('filter-status').value = 'all';
+      document.getElementById('filter-source').value = 'all';
+      document.getElementById('filter-date').value = 'all';
+      setViewState('default');
+    }
+
+    clearFiltersBtn.addEventListener('click', resetFilters);
+    document.getElementById('empty-reset-btn').addEventListener('click', resetFilters);
+    document.getElementById('retry-load-btn').addEventListener('click', () => setViewState('default'));
+
+    // --- View State Switcher ---
+    function setViewState(state) {
+      currentViewState = state;
+      document.querySelectorAll('.intel-view-btn').forEach((btn) => {
+        const active = btn.dataset.intelView === state;
+        btn.className = active
+          ? 'intel-view-btn h-7 px-2.5 rounded bg-primary text-on-primary border border-primary font-label text-label-sm transition-colors duration-state-change whitespace-nowrap'
+          : 'intel-view-btn h-7 px-2.5 rounded bg-surface text-on-surface-variant border border-outline hover:text-on-surface font-label text-label-sm transition-colors duration-state-change whitespace-nowrap';
+      });
+
+      loadingState.hidden = state !== 'loading';
+      errorState.hidden = state !== 'error';
+      emptyState.hidden = state !== 'empty';
+      tableWrap.hidden = state !== 'default';
+
+      if (state !== 'default') {
+        detailPanel.hidden = true;
+      } else {
+        renderTable();
+      }
+    }
+
+    document.querySelectorAll('.intel-view-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setViewState(btn.dataset.intelView));
+    });
+
+    // --- Header Actions ---
+    document.getElementById('refresh-intel-btn').addEventListener('click', () => {
+      showToast('Demonstration intelligence catalog refreshed.');
+    });
+
+    document.getElementById('export-intel-btn').addEventListener('click', () => {
+      showToast('Use the canvas Export toolbar for project export.');
+    });
+
+    // --- Popovers & Mobile Sidebar ---
+    const notifBtn = document.getElementById('notifications-btn');
+    const notifPopover = document.getElementById('notifications-popover');
+    const profileBtn = document.getElementById('profile-btn');
+    const profileDropdown = document.getElementById('profile-dropdown');
+
+    notifBtn.addEventListener('click', () => {
+      const open = notifPopover.hidden;
+      profileDropdown.hidden = true;
+      notifPopover.hidden = !open;
+      notifBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    profileBtn.addEventListener('click', () => {
+      const open = profileDropdown.hidden;
+      notifPopover.hidden = true;
+      profileDropdown.hidden = !open;
+      profileBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#notifications-btn, #notifications-popover')) {
+        notifPopover.hidden = true;
+        notifBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (!e.target.closest('#profile-btn, #profile-dropdown')) {
+        profileDropdown.hidden = true;
+        profileBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.hidden = false;
+    });
+    backdrop.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.hidden = true;
+    });
+
+    // --- Toast & Keyboard Shortcuts ---
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('global-search').focus();
+      }
+      if (e.key === 'Escape') {
+        notifPopover.hidden = true;
+        profileDropdown.hidden = true;
+      }
+    });
+
+    // Initial render
+    renderTable();
+  </script>
+
+
+</body></html>

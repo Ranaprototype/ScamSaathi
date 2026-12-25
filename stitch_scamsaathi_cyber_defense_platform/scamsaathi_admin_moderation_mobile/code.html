@@ -1,0 +1,583 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Moderation — ScamSaathi (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111111',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F5F5F5',
+        'on-primary-container': '#111111',
+        'primary-hover': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-sidebar': '#FFFFFF',
+        'on-surface-sidebar': '#111111',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#111111',
+        'surface-elevated': '#FAFAFA',
+        'on-surface-elevated': '#111111',
+        'surface-variant': '#FAFAFA',
+        'on-surface-variant': '#666666',
+        'outline': '#EAEAEA',
+        'outline-subtle': '#F0F0F0',
+        'success': '#111111',
+        'on-success': '#FFFFFF',
+        'success-container': '#F5F5F5',
+        'on-success-container': '#111111',
+        'warning': '#404040',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAFAFA',
+        'on-warning-container': '#111111',
+        'critical': '#111111',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#111111',
+        'on-critical-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['30px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-page-enter {
+      animation: fadeSlideIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-page-enter { animation: none !important; }
+    }
+  </style>
+  <style id="responsive-mobile-polish">
+    @media (max-width: 639px) {
+      html, body { overflow-x: hidden; }
+      .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+      button[class*="h-9"], a[class*="h-9"], button[class*="h-10"], a[class*="h-10"] {
+        min-height: 44px;
+      }
+      input[type="text"], input[type="email"], input[type="password"], input[type="search"], select {
+        min-height: 44px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary/20 z-30 lg:hidden" hidden></div>
+
+    <!-- Persistent Left Sidebar (68px Icon-Only, Drawer on Mobile) -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-40 w-[68px] h-[884px] bg-surface-sidebar text-on-surface-sidebar border-r border-outline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="h-[884px]===h-screen">
+      <div class="flex flex-col items-center">
+        <div class="w-full h-14 flex items-center justify-center border-b border-outline">
+          <a href="../overview-mobile/OverviewMobile.html" aria-label="ScamSaathi Overview" class="w-10 h-10 flex items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+              <rect x="1" y="1" width="26" height="26" rx="6" fill="#111111"></rect>
+              <path d="M14 6.5L20 9.2V14.2C20 17.8 17.4 20.9 14 22C10.6 20.9 8 17.8 8 14.2V9.2L14 6.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+              <circle cx="14" cy="14" r="2" fill="#FFFFFF"></circle>
+            </svg>
+          </a>
+        </div>
+
+        <nav class="w-full py-gutter-lg flex flex-col items-center gap-gutter-sm">
+          <a href="../overview-mobile/OverviewMobile.html" aria-label="Overview" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface transition-colors duration-150 ease-out">
+            <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+          <a href="../new-investigation-mobile/NewInvestigationMobile.html" aria-label="New Investigation" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface transition-colors duration-150 ease-out">
+            <i data-lucide="shield-plus" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+          <a href="../threat-intelligence-mobile/ThreatIntelligenceMobile.html" aria-label="Threat Intelligence" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface transition-colors duration-150 ease-out">
+            <i data-lucide="shield" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+          <a href="../community-reports-mobile/CommunityReportsMobile.html" aria-label="Community Reports" aria-current="page" class="w-10 h-10 flex items-center justify-center rounded bg-primary-container text-on-surface border border-outline transition-colors duration-150 ease-out">
+            <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+          <a href="../scam-alerts-mobile/ScamAlertsMobile.html" aria-label="Scam Alerts" class="relative w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface transition-colors duration-150 ease-out">
+            <i data-lucide="bell-ring" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+          </a>
+          <a href="../investigation-history-mobile/InvestigationHistoryMobile.html" aria-label="Investigation History" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface transition-colors duration-150 ease-out">
+            <i data-lucide="history" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+          <a href="../analytics-mobile/AnalyticsMobile.html" aria-label="Analytics" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface transition-colors duration-150 ease-out">
+            <i data-lucide="bar-chart-2" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+          <a href="../notifications-mobile/NotificationsMobile.html" aria-label="Notifications" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface transition-colors duration-150 ease-out">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+          <div class="w-6 my-gutter-xs border-t border-outline-subtle"></div>
+          <a href="../settings-profile-mobile/SettingsProfileMobile.html" aria-label="Settings" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface transition-colors duration-150 ease-out">
+            <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+        </nav>
+      </div>
+
+      <div class="py-gutter-md border-t border-outline flex items-center justify-center">
+        <button type="button" aria-label="Internal Moderation Mode" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface transition-colors duration-150 ease-out">
+          <i data-lucide="lock" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <!-- Top Navigation Bar (Sticky) -->
+      <header class="h-14 px-4 bg-surface border-b border-outline flex items-center justify-between gap-2 sticky top-0 z-20">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-elevated rounded transition-colors duration-state-change">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="../new-investigation-mobile/NewInvestigationMobile.html" class="inline-flex items-center justify-center gap-1.5 h-9 px-3 bg-primary text-on-primary rounded font-label hover:bg-primary-hover transition-colors duration-state-change whitespace-nowrap">
+            <i data-lucide="shield-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-md">New Investigation</span>
+          </a>
+
+          <a href="../notifications-mobile/NotificationsMobile.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 bg-surface text-on-surface-variant border border-outline rounded hover:bg-surface-elevated hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </a>
+
+          <a href="../settings-profile-mobile/SettingsProfileMobile.html" aria-label="Account profile" class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">AK</a>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="animate-page-enter flex-1 w-full px-4 py-5 flex flex-col gap-5">
+
+        <!-- Page Header -->
+        <section aria-label="Moderation dashboard header" class="flex flex-col gap-3 pb-5 border-b border-outline">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant flex-wrap">
+            <a href="../overview-mobile/OverviewMobile.html" class="hover:text-on-surface">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="../community-reports-mobile/CommunityReportsMobile.html" class="hover:text-on-surface">Community Reports</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface font-medium">Admin Moderation</span>
+          </nav>
+
+          <div class="flex flex-col gap-2">
+            <h1 class="font-display text-display-sm text-on-surface tracking-tight">Admin Moderation</h1>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 bg-surface-elevated border border-outline rounded-sm font-label text-label-sm text-on-surface">Internal Review Queue</span>
+              <span class="px-2 py-0.5 bg-surface border border-outline rounded-sm font-label text-label-sm text-on-surface-variant">Demonstration Data</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Inspect submitted evidence, verify PII redaction, and record moderation decisions for community reports.
+            </p>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Last synced Dec 24, 2026 · 14:40 UTC</span>
+          </div>
+
+          <a href="../community-reports-mobile/CommunityReportsMobile.html" class="inline-flex items-center justify-center gap-1.5 h-10 px-4 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated w-full">
+            <span>Public Community Feed</span>
+          </a>
+        </section>
+
+        <!-- Summary Metrics -->
+        <section aria-label="Moderation queue summary" class="grid grid-cols-2 border border-outline rounded-md divide-x divide-y divide-outline bg-surface">
+          <div class="p-4 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Pending</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Queue</span>
+            </div>
+            <span class="font-display text-display-sm font-semibold text-on-surface tabular-nums">3</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Awaiting initial triage</span>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Under Review</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Active</span>
+            </div>
+            <span class="font-display text-display-sm font-semibold text-on-surface tabular-nums">2</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Evidence &amp; PII check</span>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Corroborated</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Demo</span>
+            </div>
+            <span class="font-display text-display-sm font-semibold text-on-surface tabular-nums">2</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Not verified intel</span>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Rejected</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Closed</span>
+            </div>
+            <span class="font-display text-display-sm font-semibold text-on-surface tabular-nums">1</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Insufficient evidence</span>
+          </div>
+        </section>
+
+        <!-- Search & Filters -->
+        <section aria-label="Filter moderation queue" class="border border-outline rounded-md p-4 bg-surface-elevated flex flex-col gap-3">
+          <div class="relative w-full">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input id="mod-search" type="search" placeholder="Search Report ID, category, indicator..." class="w-full h-11 pl-9 pr-3 bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+          <div class="grid grid-cols-1 gap-2.5">
+            <select id="filter-category" aria-label="Filter by category" class="h-11 px-3 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="all">Category: All</option>
+              <option value="Job Scams">Job Scams</option>
+              <option value="Delivery Scams">Delivery Scams</option>
+              <option value="Impersonation">Impersonation</option>
+              <option value="Financial Fraud">Financial Fraud</option>
+              <option value="Phishing">Phishing</option>
+            </select>
+            <div class="grid grid-cols-2 gap-2.5">
+              <select id="filter-evidence" aria-label="Filter by evidence status" class="h-11 px-2.5 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="all">Evidence: All</option>
+                <option value="Complete">Complete</option>
+                <option value="Partial">Partial</option>
+                <option value="Insufficient">Insufficient</option>
+              </select>
+              <select id="filter-status" aria-label="Filter by moderation status" class="h-11 px-2.5 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="all">Status: All</option>
+                <option value="Pending">Pending</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Corroborated">Corroborated</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-start gap-2 text-body-sm text-on-surface-variant">
+            <i data-lucide="shield-alert" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"></i>
+            <span>Internal moderation queue — approving a community report does not automatically promote it to verified Threat Intelligence.</span>
+          </div>
+        </section>
+
+        <!-- Reports Queue (Stacked Mobile Record Cards) -->
+        <section aria-label="Moderation reports queue" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-title text-title-md font-semibold text-on-surface">Moderation Queue</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">5 reports</span>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <!-- Card 1 -->
+            <article class="border border-outline rounded-md bg-surface-elevated/60 p-4 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm font-medium text-on-surface">CR-2026-0842</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 24, 2026</span>
+                </div>
+                <button type="button" data-report-id="CR-2026-0842" class="review-btn inline-flex items-center justify-center h-9 px-3.5 rounded bg-primary text-on-primary font-label text-label-sm font-medium shrink-0">Reviewing</button>
+              </div>
+              <p class="font-body text-body-md font-medium text-on-surface">Job Scams</p>
+              <div class="pt-2 border-t border-outline-subtle flex items-center flex-wrap gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface">Evidence: Complete</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-elevated border border-outline font-label text-label-sm text-on-surface">Under Review</span>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="border border-outline rounded-md bg-surface p-4 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm font-medium text-on-surface">CR-2026-0841</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 24, 2026</span>
+                </div>
+                <button type="button" data-report-id="CR-2026-0841" class="review-btn inline-flex items-center justify-center h-9 px-3.5 rounded bg-surface text-on-surface border border-outline hover:bg-surface-elevated font-label text-label-sm font-medium shrink-0">Review</button>
+              </div>
+              <p class="font-body text-body-md font-medium text-on-surface">Delivery Scams</p>
+              <div class="pt-2 border-t border-outline-subtle flex items-center flex-wrap gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface">Evidence: Complete</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface border border-outline border-dashed font-label text-label-sm text-on-surface-variant">Pending</span>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="border border-outline rounded-md bg-surface p-4 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm font-medium text-on-surface">CR-2026-0835</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 23, 2026</span>
+                </div>
+                <button type="button" data-report-id="CR-2026-0835" class="review-btn inline-flex items-center justify-center h-9 px-3.5 rounded bg-surface text-on-surface border border-outline hover:bg-surface-elevated font-label text-label-sm font-medium shrink-0">Review</button>
+              </div>
+              <p class="font-body text-body-md font-medium text-on-surface">Impersonation</p>
+              <div class="pt-2 border-t border-outline-subtle flex items-center flex-wrap gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface">Evidence: Complete</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-primary/10 text-primary border border-primary/20 font-label text-label-sm">Corroborated</span>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="border border-outline rounded-md bg-surface p-4 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm font-medium text-on-surface">CR-2026-0829</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 22, 2026</span>
+                </div>
+                <button type="button" data-report-id="CR-2026-0829" class="review-btn inline-flex items-center justify-center h-9 px-3.5 rounded bg-surface text-on-surface border border-outline hover:bg-surface-elevated font-label text-label-sm font-medium shrink-0">Review</button>
+              </div>
+              <p class="font-body text-body-md font-medium text-on-surface">Financial Fraud</p>
+              <div class="pt-2 border-t border-outline-subtle flex items-center flex-wrap gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface-variant">Evidence: Partial</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface border border-outline border-dashed font-label text-label-sm text-on-surface-variant">Pending</span>
+              </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="border border-outline rounded-md bg-surface p-4 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm font-medium text-on-surface">CR-2026-0791</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 12, 2026</span>
+                </div>
+                <button type="button" data-report-id="CR-2026-0791" class="review-btn inline-flex items-center justify-center h-9 px-3.5 rounded bg-surface text-on-surface border border-outline hover:bg-surface-elevated font-label text-label-sm font-medium shrink-0">Review</button>
+              </div>
+              <p class="font-body text-body-md font-medium text-on-surface">Phishing</p>
+              <div class="pt-2 border-t border-outline-subtle flex items-center flex-wrap gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface-variant">Evidence: Insufficient</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-elevated border border-outline font-label text-label-sm text-on-surface-variant">Rejected</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Report Review Panel -->
+        <section id="review-panel" aria-label="Report review panel" class="border border-outline rounded-md bg-surface overflow-hidden">
+          <div class="px-4 py-3.5 bg-surface-elevated border-b border-outline flex flex-col gap-1.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="panel-report-id" class="px-2 py-0.5 bg-surface border border-outline rounded-sm font-mono text-mono-sm text-on-surface font-medium">CR-2026-0842</span>
+              <h2 class="font-title text-title-md font-semibold text-on-surface">Report Review Panel</h2>
+              <span id="panel-status-badge" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface">Under Review</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant">Internal Moderator View · Evidence Inspection Required</span>
+          </div>
+
+          <div class="p-4 flex flex-col gap-5">
+            <!-- Evidence Inspection -->
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-sm font-semibold text-on-surface">Evidence Inspection</h3>
+                <span class="font-label text-label-sm text-on-surface-variant">Internal Review</span>
+              </div>
+              <p id="panel-evidence-summary" class="font-body text-body-sm text-on-surface leading-relaxed">
+                Submitted WhatsApp recruitment excerpt requesting an upfront $35 onboarding registration fee via careers-onboarding-desk[.]net. Screenshot attachment verified free of EXIF metadata.
+              </p>
+              <div class="flex items-start gap-2.5 pt-1">
+                <input id="evidence-inspected-chk" type="checkbox" checked class="w-4 h-4 mt-0.5 rounded border-outline text-primary focus:ring-primary shrink-0">
+                <label for="evidence-inspected-chk" class="font-label text-label-sm text-on-surface">I have inspected the submitted evidence and confirmed PII redaction before taking action</label>
+              </div>
+            </div>
+
+            <!-- PII Redaction Preview -->
+            <div class="border border-outline rounded-md bg-surface-elevated p-3.5 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-label text-label-sm font-semibold text-on-surface">PII Redaction Preview</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant">
+                  <i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Reporter identity masked</span>
+                </span>
+              </div>
+              <p id="panel-redacted-text" class="font-mono text-mono-sm text-on-surface bg-surface border border-outline rounded p-3 leading-relaxed break-words">
+                &#34;Congratulations [REDACTED_NAME], complete onboarding at https://careers-onboarding-desk[.]net/register?ref=[REDACTED_TOKEN] and remit $35 to [REDACTED_ACCOUNT].&#34;
+              </p>
+            </div>
+
+            <!-- Moderation Decision -->
+            <div class="border border-outline rounded-md p-4 bg-surface-elevated flex flex-col gap-3">
+              <h3 class="font-title text-title-sm font-semibold text-on-surface">Moderation Decision</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">
+                Approving publishes the anonymized report to the public community feed. Corroboration requires separate analyst verification and never happens automatically.
+              </p>
+
+              <div class="flex flex-col gap-2 pt-1">
+                <button type="button" data-decision="Approve for Community Feed" class="decision-trigger h-10 px-3.5 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover text-left flex items-center justify-between">
+                  <span>Approve (Publish Anonymized Report)</span>
+                  <i data-lucide="check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-decision="Request Further Review" class="decision-trigger h-10 px-3.5 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated text-left flex items-center justify-between">
+                  <span>Request Further Review</span>
+                  <i data-lucide="clock" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-decision="Reject Submission" class="decision-trigger h-10 px-3.5 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated text-left flex items-center justify-between">
+                  <span>Reject</span>
+                  <i data-lucide="x" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <!-- Confirmation Step -->
+              <div id="decision-confirm-box" hidden class="mt-2 p-3.5 bg-surface border border-primary rounded flex flex-col gap-2.5">
+                <span id="confirm-title" class="font-label text-label-sm font-semibold text-on-surface">Confirm Moderation Action</span>
+                <p id="confirm-desc" class="font-body text-body-sm text-on-surface-variant"></p>
+                <div class="flex items-center gap-2">
+                  <button id="confirm-action-btn" type="button" class="h-9 px-3.5 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover">Confirm</button>
+                  <button id="cancel-action-btn" type="button" class="h-9 px-3.5 bg-surface text-on-surface border border-outline rounded font-label text-label-sm hover:bg-surface-elevated">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Internal Moderation Notes -->
+            <div class="border border-outline rounded-md p-4 bg-surface flex flex-col gap-3">
+              <label for="mod-notes" class="font-title text-title-sm font-semibold text-on-surface">Internal Moderation Notes</label>
+              <textarea id="mod-notes" rows="3" placeholder="Record internal review observations, redaction checks, or corroboration rationale..." class="w-full p-3 bg-surface-elevated text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-on-surface-variant">Visible to moderators only</span>
+                <button id="save-note-btn" type="button" class="h-9 px-3.5 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated">Save Note</button>
+              </div>
+            </div>
+
+            <!-- Audit History -->
+            <div class="flex flex-col gap-2.5">
+              <h3 class="font-title text-title-sm font-semibold text-on-surface">Audit History</h3>
+              <ol id="panel-audit-list" class="border border-outline rounded-md p-4 bg-surface flex flex-col gap-3">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-primary mt-1 shrink-0" aria-hidden="true"></span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-sm text-on-surface">Opened for moderation review · Ananya Kulkarni</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">Dec 24, 2026 · 09:10 UTC</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-on-surface-variant mt-1 shrink-0" aria-hidden="true"></span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-sm text-on-surface">Automated PII redaction pass completed</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">Dec 24, 2026 · 08:42 UTC</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      if (openBtn && sidebar && backdrop) {
+        openBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.hidden = true;
+        });
+      }
+
+      const confirmBox = document.getElementById('decision-confirm-box');
+      const confirmDesc = document.getElementById('confirm-desc');
+      const confirmBtn = document.getElementById('confirm-action-btn');
+      const cancelBtn = document.getElementById('cancel-action-btn');
+      const inspectedChk = document.getElementById('evidence-inspected-chk');
+      const statusBadge = document.getElementById('panel-status-badge');
+      const auditList = document.getElementById('panel-audit-list');
+      let pendingDecision = null;
+
+      document.querySelectorAll('.decision-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!inspectedChk.checked) {
+            inspectedChk.focus();
+            return;
+          }
+          pendingDecision = btn.dataset.decision;
+          confirmDesc.textContent = `Apply "${pendingDecision}" to ${document.getElementById('panel-report-id').textContent}? This action is logged in the audit history and does not create verified Threat Intelligence.`;
+          confirmBox.hidden = false;
+        });
+      });
+
+      cancelBtn.addEventListener('click', () => {
+        confirmBox.hidden = true;
+        pendingDecision = null;
+      });
+
+      confirmBtn.addEventListener('click', () => {
+        if (!pendingDecision) return;
+        if (pendingDecision.includes('Approve')) statusBadge.textContent = 'Approved (Community)';
+        else if (pendingDecision.includes('Reject')) statusBadge.textContent = 'Rejected';
+        else statusBadge.textContent = 'Further Review';
+
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2.5';
+        li.innerHTML = `<span class="w-2 h-2 rounded-full bg-primary mt-1 shrink-0" aria-hidden="true"></span>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface">${pendingDecision} · Ananya Kulkarni</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">Just now (Demo)</span>
+          </div>`;
+        auditList.prepend(li);
+        confirmBox.hidden = true;
+        pendingDecision = null;
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,1879 @@
+{
+  "phase": "05",
+  "startedAt": "2026-12-25T11:41:58.308Z",
+  "checks": {
+    "unauthenticated /overview redirects to /login and does not mount the dashboard": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "hasSession": false
+      }
+    },
+    "seeded demo session renders /overview inside the application shell": {
+      "pass": true,
+      "detail": {
+        "pathname": "/overview",
+        "h1": "Overview",
+        "hasSidebar": true,
+        "title": "Overview — ScamSaathi"
+      }
+    },
+    "header: approved title, description, workspace + Demonstration Data chips, no breadcrumbs": {
+      "pass": true,
+      "detail": {
+        "h1": [
+          "Overview"
+        ],
+        "description": "Investigate suspicious messages, review verified advisories, and inspect community-reported patterns.",
+        "chips": [
+          {
+            "tag": "SPAN",
+            "text": "Personal Workspace"
+          },
+          {
+            "tag": "SPAN",
+            "text": "Demonstration Data"
+          }
+        ],
+        "breadcrumbs": 0
+      }
+    },
+    "sections: Stitch order (header → Investigate an Artifact → two-column grid → Threat Intelligence) and headings": {
+      "pass": true,
+      "detail": {
+        "topLevel": [
+          "HEADER:",
+          "SECTION:",
+          "DIV:",
+          "SECTION:"
+        ],
+        "sections": [
+          "quick-investigate-heading:Investigate an Artifact",
+          "recent-investigations-heading:Recent Investigations",
+          "recent-notifications-heading:Recent Notifications",
+          "intelligence-feed-heading:Threat Intelligence"
+        ],
+        "subHeadings": [
+          {
+            "level": "H2",
+            "text": "Investigate an Artifact"
+          },
+          {
+            "level": "H2",
+            "text": "Recent Investigations"
+          },
+          {
+            "level": "H3",
+            "text": "pay-verify-billing[.]net"
+          },
+          {
+            "level": "H3",
+            "text": "+1-800-555-0194"
+          },
+          {
+            "level": "H3",
+            "text": "support@parcel-fee-track[.]com"
+          },
+          {
+            "level": "H3",
+            "text": "accounts.legit-bank[.]in"
+          },
+          {
+            "level": "H2",
+            "text": "Recent Notifications"
+          },
+          {
+            "level": "H2",
+            "text": "Threat Intelligence"
+          },
+          {
+            "level": "H3",
+            "text": "Utility Disconnection SMS Pattern"
+          },
+          {
+            "level": "H3",
+            "text": "Marketplace QR Refund Requests"
+          }
+        ]
+      }
+    },
+    "synthetic labelling: Demonstration Data chip, Demonstration entries, Corroborated (Demo), Unverified status, and (demo) activity copy are all visible": {
+      "pass": true,
+      "detail": {
+        "demoChip": true,
+        "demoEntries": true,
+        "corroboratedDemo": true,
+        "unverifiedStatus": true,
+        "activityDemo": true
+      }
+    },
+    "Recent Investigations (desktop): four demonstration cases with correct IDs, artifacts, meta, sources, and approved risk labels": {
+      "pass": true,
+      "detail": {
+        "mismatches": [],
+        "sources": [
+          "Verified Intel",
+          "Community Report",
+          "Verified Intel",
+          "Verified Intel"
+        ],
+        "risks": [
+          "High Risk",
+          "Suspicious",
+          "High Risk",
+          "Low Evidence of Risk"
+        ],
+        "headers": [
+          "Case ID",
+          "Artifact",
+          "Source",
+          "Risk Level",
+          "Action"
+        ]
+      }
+    },
+    "Recent Investigations (desktop): standard DataTable variant (5 columns, row borders, View all link) with no table overflow": {
+      "pass": true,
+      "detail": {
+        "headers": [
+          "Case ID",
+          "Artifact",
+          "Source",
+          "Risk Level",
+          "Action"
+        ],
+        "wrapper": {
+          "display": "block",
+          "scrollWidth": 820,
+          "clientWidth": 820,
+          "overflowX": "auto"
+        },
+        "viewAll": {
+          "href": "/investigation-history",
+          "h": 18,
+          "w": 48
+        },
+        "mobileWrap": {
+          "display": "none"
+        }
+      }
+    },
+    "risk terminology: table risk column contains only approved classifications": {
+      "pass": true,
+      "detail": [
+        "High Risk",
+        "Suspicious",
+        "High Risk",
+        "Low Evidence of Risk"
+      ]
+    },
+    "QuickActions: heading, description, Input mode tablist (URL / Message / Phone Number), input, sample chips, and both actions render": {
+      "pass": true,
+      "detail": {
+        "heading": "Investigate an Artifact",
+        "tabs": [
+          {
+            "text": "URL",
+            "selected": "true",
+            "tabIndex": 0
+          },
+          {
+            "text": "Message",
+            "selected": "false",
+            "tabIndex": -1
+          },
+          {
+            "text": "Phone Number",
+            "selected": "false",
+            "tabIndex": -1
+          }
+        ],
+        "placeholder": "https://example-verify-billing.net/login",
+        "input": {
+          "placeholder": "https://example-verify-billing.net/login",
+          "value": "",
+          "ariaLabel": "Suspicious artifact",
+          "ariaInvalid": null,
+          "ariaDescribedby": null,
+          "focused": false,
+          "height": 44,
+          "fontSize": "13px",
+          "bg": "rgb(250, 250, 250)"
+        },
+        "chips": [
+          "pay-verify-billing.net",
+          "+1-800-555-0194",
+          "Utility SMS text",
+          "Report Anonymously"
+        ]
+      }
+    },
+    "QuickActions: selecting URL / Message / Phone Number tabs updates aria-selected and the input placeholder": {
+      "pass": true,
+      "detail": {
+        "message": "Paste suspicious SMS, email, or chat message text...",
+        "phone": "+1-800-555-0194 or sender ID",
+        "url": "https://example-verify-billing.net/login"
+      }
+    },
+    "QuickActions: tablist supports ArrowRight / End / Home roving keyboard navigation": {
+      "pass": true,
+      "detail": {
+        "kbMessage": {
+          "selected": "Message",
+          "focused": "Message",
+          "placeholder": "Paste suspicious SMS, email, or chat message text..."
+        },
+        "kbEnd": {
+          "selected": "Phone Number",
+          "focused": "Phone Number"
+        },
+        "kbHome": {
+          "selected": "URL",
+          "focused": "URL"
+        }
+      }
+    },
+    "QuickActions: each demonstration sample chip fills the matching mode and value, clears errors, and returns focus to the input": {
+      "pass": true,
+      "detail": [
+        {
+          "label": "pay-verify-billing.net",
+          "selected": "URL",
+          "value": "https://pay-verify-billing.net/invoice",
+          "focused": "artifact-input",
+          "error": null,
+          "ok": true
+        },
+        {
+          "label": "+1-800-555-0194",
+          "selected": "Phone Number",
+          "value": "+1-800-555-0194",
+          "focused": "artifact-input",
+          "error": null,
+          "ok": true
+        },
+        {
+          "label": "Utility SMS text",
+          "selected": "Message",
+          "value": "Urgent: Your utility connection is scheduled for disconnection tonight.",
+          "focused": "artifact-input",
+          "error": null,
+          "ok": true
+        }
+      ]
+    },
+    "QuickActions: empty submit shows an inline validation message, marks the input invalid, keeps focus in the input, and stays on /overview (no fabricated check result)": {
+      "pass": true,
+      "detail": {
+        "pathname": "/overview",
+        "error": "Enter a URL, message excerpt, or phone number to investigate.",
+        "errorVisible": true,
+        "ariaInvalid": "true",
+        "describedBy": "artifact-input-error",
+        "focused": true
+      }
+    },
+    "QuickActions: typing after a validation error clears the error state": {
+      "pass": true,
+      "detail": {
+        "error": null,
+        "ariaInvalid": null
+      }
+    },
+    "QuickActions: URL mode → /investigations/new with location.state { artifact, artifactMode: 'url', syntheticDemo: true }": {
+      "pass": true,
+      "detail": {
+        "selectedTab": "URL",
+        "pathname": "/investigations/new",
+        "state": {
+          "artifact": "https://verify-billing-portal.example/login",
+          "artifactMode": "url",
+          "syntheticDemo": true
+        }
+      }
+    },
+    "QuickActions: Message mode → /investigations/new with location.state { artifact, artifactMode: 'message', syntheticDemo: true }": {
+      "pass": true,
+      "detail": {
+        "selectedTab": "Message",
+        "pathname": "/investigations/new",
+        "state": {
+          "artifact": "Urgent: Your parcel is held. Pay the redelivery fee at http://parcel-fee.example/pay now.",
+          "artifactMode": "message",
+          "syntheticDemo": true
+        }
+      }
+    },
+    "QuickActions: Phone Number mode → /investigations/new with location.state { artifact, artifactMode: 'phone', syntheticDemo: true }": {
+      "pass": true,
+      "detail": {
+        "selectedTab": "Phone Number",
+        "pathname": "/investigations/new",
+        "state": {
+          "artifact": "+1-415-555-0132",
+          "artifactMode": "phone",
+          "syntheticDemo": true
+        }
+      }
+    },
+    "QuickActions: submission preserves the selected input mode independently for URL, Message, and Phone Number (artifactMode is never hardcoded to url)": {
+      "pass": true,
+      "detail": [
+        {
+          "label": "URL",
+          "expectedMode": "url",
+          "tab": "URL",
+          "artifact": "https://verify-billing-portal.example/login",
+          "artifactMode": "url",
+          "syntheticDemo": true,
+          "ok": true
+        },
+        {
+          "label": "Message",
+          "expectedMode": "message",
+          "tab": "Message",
+          "artifact": "Urgent: Your parcel is held. Pay the redelivery fee at http://parcel-fee.example/pay now.",
+          "artifactMode": "message",
+          "syntheticDemo": true,
+          "ok": true
+        },
+        {
+          "label": "Phone Number",
+          "expectedMode": "phone",
+          "tab": "Phone Number",
+          "artifact": "+1-415-555-0132",
+          "artifactMode": "phone",
+          "syntheticDemo": true,
+          "ok": true
+        }
+      ]
+    },
+    "QuickActions: a mode selected with the keyboard (ArrowRight → Message) is preserved in the submitted route state": {
+      "pass": true,
+      "detail": {
+        "selectedTab": "Message",
+        "pathname": "/investigations/new",
+        "state": {
+          "artifact": "Keyboard-selected SMS preview text",
+          "artifactMode": "message",
+          "syntheticDemo": true
+        }
+      }
+    },
+    "QuickActions: Report Anonymously navigates to /community-reports": {
+      "pass": true,
+      "detail": {
+        "pathname": "/community-reports",
+        "h1": "Community Reports"
+      }
+    },
+    "Recent Notifications (activity): four synthetic entries with timestamps, 3 unread + 1 read indicators, and View all link": {
+      "pass": true,
+      "detail": {
+        "mismatches": [],
+        "unreadCount": 3,
+        "readCount": 1,
+        "items": [
+          "Unread: Investigation update · INV-2026-0418 Sandbox check completed for lookalike utility domain. 12m ago",
+          "Unread: Security update · PAT-8821 Advisory added to demonstration watchlist. 25m ago",
+          "Unread: Community report update · SIG-3104 Anonymized cluster queued for analyst review. 1h ago",
+          "Read: Account activity Personal Workspace session verified on desktop. Yesterday"
+        ],
+        "viewAll": {
+          "href": "/notifications"
+        }
+      }
+    },
+    "Threat Intelligence (ScamAlertsOverview): verified advisory and unverified community claim stay separate with correct badges, statuses, and navigation actions": {
+      "pass": true,
+      "detail": {
+        "mismatches": [],
+        "cards": [
+          {
+            "badges": [
+              "Verified Intel"
+            ],
+            "id": "PAT-8821",
+            "title": "Utility Disconnection SMS Pattern",
+            "status": "Corroborated (Demo)",
+            "action": {
+              "text": "Review Advisory",
+              "href": "/threat-intelligence",
+              "tag": "A"
+            }
+          },
+          {
+            "badges": [
+              "Community Report"
+            ],
+            "id": "SIG-3104",
+            "title": "Marketplace QR Refund Requests",
+            "status": "Unverified · Awaiting review",
+            "action": {
+              "text": "View Cluster",
+              "href": "/community-reports",
+              "tag": "A"
+            }
+          }
+        ]
+      }
+    },
+    "navigation: Recent Investigations · View all → /investigation-history": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigation-history",
+        "h1": "Investigation History"
+      }
+    },
+    "navigation: Recent Notifications · View all → /notifications": {
+      "pass": true,
+      "detail": {
+        "pathname": "/notifications",
+        "h1": "Notifications"
+      }
+    },
+    "navigation: Threat Intelligence · Review Advisory → /threat-intelligence": {
+      "pass": true,
+      "detail": {
+        "pathname": "/threat-intelligence",
+        "h1": "Threat Intelligence"
+      }
+    },
+    "navigation: Threat Intelligence · View Cluster → /community-reports": {
+      "pass": true,
+      "detail": {
+        "pathname": "/community-reports",
+        "h1": "Community Reports"
+      }
+    },
+    "navigation: sidebar marks Overview as the active page on /overview": {
+      "pass": true,
+      "detail": {
+        "activeNav": [
+          "Overview"
+        ],
+        "sidebarLinks": [
+          {
+            "label": "ScamSaathi Overview",
+            "href": "/overview",
+            "h": 40,
+            "w": 40
+          },
+          {
+            "label": "Overview",
+            "href": "/overview",
+            "h": 40,
+            "w": 40
+          },
+          {
+            "label": "New Investigation",
+            "href": "/investigations/new",
+            "h": 40,
+            "w": 40
+          },
+          {
+            "label": "Threat Intelligence",
+            "href": "/threat-intelligence",
+            "h": 40,
+            "w": 40
+          },
+          {
+            "label": "Community Reports",
+            "href": "/community-reports",
+            "h": 40,
+            "w": 40
+          },
+          {
+            "label": "Scam Alerts",
+            "href": "/scam-alerts",
+            "h": 40,
+            "w": 40
+          },
+          {
+            "label": "Investigation History",
+            "href": "/investigation-history",
+            "h": 40,
+            "w": 40
+          },
+          {
+            "label": "Analytics",
+            "href": "/analytics",
+            "h": 40,
+            "w": 40
+          },
+          {
+            "label": "Notifications",
+            "href": "/notifications",
+            "h": 40,
+            "w": 40
+          },
+          {
+            "label": "Settings",
+            "href": "/settings",
+            "h": 40,
+            "w": 40
+          }
+        ]
+      }
+    },
+    "navigation: sidebar link and top bar \"New Investigation\" route to their placeholder screens": {
+      "pass": true,
+      "detail": {
+        "sidebarNav": {
+          "pathname": "/threat-intelligence",
+          "h1": "Threat Intelligence"
+        },
+        "topbarNav": {
+          "pathname": "/investigations/new",
+          "h1": "New Investigation"
+        }
+      }
+    },
+    "case modal INV-2026-0417: unverified community claim is labelled Community Report (Demo) with risk Suspicious and an explicit unverified review note": {
+      "pass": true,
+      "detail": {
+        "match": {
+          "ok": true,
+          "failed": [],
+          "checks": {
+            "hasId": true,
+            "hasArtifact": true,
+            "hasClassification": true,
+            "hasRisk": true,
+            "hasReviewNote": true,
+            "hasSyntheticNote": true,
+            "hasAllLabels": true,
+            "ariaModal": true,
+            "focusInside": true
+          },
+          "text": "Case Inspection INV-2026-0417 Submitted Artifact +1-800-555-0194 Classification Community Report (Demo) Risk Status Suspicious Demonstration record — synthetic example, not a live finding. Review status: Unverified — awaiting analyst review. Close",
+          "activeLabel": "Close dialog"
+        },
+        "dialogRisk": {
+          "forbidden": [
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    "Case Inspection modal (desktop): all four Inspect actions open a labelled dialog with submitted artifact, classification, risk status, review note, and synthetic disclaimer": {
+      "pass": true,
+      "detail": [
+        {
+          "id": "INV-2026-0418",
+          "openOk": true,
+          "failed": [],
+          "fit": true
+        },
+        {
+          "id": "INV-2026-0417",
+          "openOk": true,
+          "failed": [],
+          "fit": true
+        },
+        {
+          "id": "INV-2026-0415",
+          "openOk": true,
+          "failed": [],
+          "fit": true
+        },
+        {
+          "id": "INV-2026-0412",
+          "openOk": true,
+          "failed": [],
+          "fit": true
+        }
+      ]
+    },
+    "Case Inspection modal: footer Close, Escape, backdrop click, and header close button all dismiss the dialog and restore focus to the Inspect trigger; body scroll lock is released": {
+      "pass": true,
+      "detail": [
+        {
+          "id": "INV-2026-0418",
+          "openOk": true,
+          "failed": [],
+          "fit": true,
+          "closeMethod": "footer",
+          "closed": true,
+          "focusRestored": true,
+          "pathname": "/overview",
+          "bodyOverflow": ""
+        },
+        {
+          "id": "INV-2026-0417",
+          "openOk": true,
+          "failed": [],
+          "fit": true,
+          "closeMethod": "escape",
+          "closed": true,
+          "focusRestored": true,
+          "pathname": "/overview",
+          "bodyOverflow": ""
+        },
+        {
+          "id": "INV-2026-0415",
+          "openOk": true,
+          "failed": [],
+          "fit": true,
+          "closeMethod": "backdrop",
+          "closed": true,
+          "focusRestored": true,
+          "pathname": "/overview",
+          "bodyOverflow": ""
+        },
+        {
+          "id": "INV-2026-0412",
+          "openOk": true,
+          "failed": [],
+          "fit": true,
+          "closeMethod": "header",
+          "closed": true,
+          "focusRestored": true,
+          "pathname": "/overview",
+          "bodyOverflow": ""
+        }
+      ]
+    },
+    "logout: clears the demo session, returns to /login, and /overview is protected again": {
+      "pass": true,
+      "detail": {
+        "logout": {
+          "pathname": "/login",
+          "session": null,
+          "h2": "Welcome back"
+        },
+        "afterLogout": {
+          "pathname": "/login",
+          "h2": "Welcome back"
+        }
+      }
+    },
+    "desktop 1440×900: no page horizontal overflow and no element extends past the viewport": {
+      "pass": true,
+      "detail": {
+        "vw": 1440,
+        "vh": 900,
+        "docScrollWidth": 1440,
+        "mainScrollWidth": 1360,
+        "mainClientWidth": 1360,
+        "offenderCount": 0,
+        "offenders": [],
+        "clippedSections": [
+          {
+            "id": "quick-investigate-heading",
+            "left": 106,
+            "right": 1402,
+            "clipped": false,
+            "scrollOverflow": false
+          },
+          {
+            "id": "recent-investigations-heading",
+            "left": 106,
+            "right": 926,
+            "clipped": false,
+            "scrollOverflow": false
+          },
+          {
+            "id": "recent-notifications-heading",
+            "left": 958,
+            "right": 1402,
+            "clipped": false,
+            "scrollOverflow": false
+          },
+          {
+            "id": "intelligence-feed-heading",
+            "left": 106,
+            "right": 1402,
+            "clipped": false,
+            "scrollOverflow": false
+          }
+        ],
+        "articlesClipped": 0
+      }
+    },
+    "desktop 1440×900: risk terminology uses only approved classifications and never implies safety": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "hasApprovedTerms": [
+          "High Risk",
+          "Suspicious",
+          "Low Evidence of Risk"
+        ]
+      }
+    },
+    "desktop 1440×900: accessibility structure (single h1, labelled sections, named controls, unique ids)": {
+      "pass": true,
+      "detail": {
+        "h1": "Overview",
+        "h1Count": 1,
+        "h2s": [
+          "Investigate an Artifact",
+          "Recent Investigations",
+          "Recent Notifications",
+          "Threat Intelligence"
+        ],
+        "labelled": [
+          {
+            "id": "quick-investigate-heading",
+            "exists": true,
+            "isHeading": true
+          },
+          {
+            "id": "recent-investigations-heading",
+            "exists": true,
+            "isHeading": true
+          },
+          {
+            "id": "recent-notifications-heading",
+            "exists": true,
+            "isHeading": true
+          },
+          {
+            "id": "intelligence-feed-heading",
+            "exists": true,
+            "isHeading": true
+          }
+        ],
+        "unnamed": [],
+        "inputNames": [
+          {
+            "id": "artifact-input",
+            "ariaLabel": "Suspicious artifact",
+            "labels": []
+          }
+        ],
+        "dupIds": [],
+        "table": {
+          "ariaLabel": "Recent investigations — synthetic demonstration cases",
+          "caption": "Recent investigations. All cases, sources, and risk classifications are synthetic demonstration data.",
+          "thScopes": [
+            "col",
+            "col",
+            "col",
+            "col",
+            "col"
+          ]
+        },
+        "tablist": {
+          "label": "Input mode",
+          "count": 3,
+          "selected": [
+            "URL"
+          ],
+          "tabbable": 1,
+          "arrowSelectable": true
+        }
+      }
+    },
+    "desktop 1440×900: Recent Investigations and Recent Notifications sit side by side (≈1.85fr : 1fr) with table visible and cards hidden": {
+      "pass": true,
+      "detail": {
+        "inv": {
+          "left": 106,
+          "right": 926,
+          "top": 399,
+          "bottom": 753,
+          "width": 820,
+          "height": 354
+        },
+        "act": {
+          "left": 958,
+          "right": 1402,
+          "top": 399,
+          "bottom": 704,
+          "width": 444,
+          "height": 305
+        },
+        "ratio": 1.85,
+        "grid": "820.484px 443.516px",
+        "tableWrap": {
+          "display": "block",
+          "scrollWidth": 820,
+          "clientWidth": 820
+        },
+        "mobileWrap": {
+          "display": "none"
+        },
+        "threatCards": [
+          {
+            "left": 106,
+            "right": 742,
+            "top": 837,
+            "bottom": 1004,
+            "width": 636,
+            "height": 167
+          },
+          {
+            "left": 766,
+            "right": 1402,
+            "top": 837,
+            "bottom": 1004,
+            "width": 636,
+            "height": 167
+          }
+        ]
+      }
+    },
+    "desktop 1440×900: quick-action controls are visible and usable (buttons ≥ 40px, input ≥ 44px)": {
+      "pass": true,
+      "detail": {
+        "quickInput": {
+          "left": 131,
+          "right": 1059,
+          "top": 274,
+          "bottom": 318,
+          "width": 928,
+          "height": 44
+        },
+        "quickButtons": [
+          {
+            "text": "pay-verify-billing.net",
+            "w": 158,
+            "h": 16
+          },
+          {
+            "text": "+1-800-555-0194",
+            "w": 108,
+            "h": 16
+          },
+          {
+            "text": "Utility SMS text",
+            "w": 115,
+            "h": 16
+          },
+          {
+            "text": "Investigate",
+            "w": 118,
+            "h": 44
+          },
+          {
+            "text": "Report Anonymously",
+            "w": 180,
+            "h": 44
+          }
+        ]
+      }
+    },
+    "tablet 768×1024: no page horizontal overflow and no element extends past the viewport": {
+      "pass": true,
+      "detail": {
+        "vw": 768,
+        "vh": 1024,
+        "docScrollWidth": 768,
+        "mainScrollWidth": 768,
+        "mainClientWidth": 768,
+        "offenderCount": 0,
+        "offenders": [],
+        "clippedSections": [
+          {
+            "id": "quick-investigate-heading",
+            "left": 24,
+            "right": 744,
+            "clipped": false,
+            "scrollOverflow": false
+          },
+          {
+            "id": "recent-investigations-heading",
+            "left": 24,
+            "right": 744,
+            "clipped": false,
+            "scrollOverflow": false
+          },
+          {
+            "id": "recent-notifications-heading",
+            "left": 24,
+            "right": 744,
+            "clipped": false,
+            "scrollOverflow": false
+          },
+          {
+            "id": "intelligence-feed-heading",
+            "left": 24,
+            "right": 744,
+            "clipped": false,
+            "scrollOverflow": false
+          }
+        ],
+        "articlesClipped": 0
+      }
+    },
+    "tablet 768×1024: risk terminology uses only approved classifications and never implies safety": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "hasApprovedTerms": [
+          "High Risk",
+          "Suspicious",
+          "Low Evidence of Risk"
+        ]
+      }
+    },
+    "tablet 768×1024: accessibility structure (single h1, labelled sections, named controls, unique ids)": {
+      "pass": true,
+      "detail": {
+        "h1": "Overview",
+        "h1Count": 1,
+        "h2s": [
+          "Investigate an Artifact",
+          "Recent Investigations",
+          "Recent Notifications",
+          "Threat Intelligence"
+        ],
+        "labelled": [
+          {
+            "id": "quick-investigate-heading",
+            "exists": true,
+            "isHeading": true
+          },
+          {
+            "id": "recent-investigations-heading",
+            "exists": true,
+            "isHeading": true
+          },
+          {
+            "id": "recent-notifications-heading",
+            "exists": true,
+            "isHeading": true
+          },
+          {
+            "id": "intelligence-feed-heading",
+            "exists": true,
+            "isHeading": true
+          }
+        ],
+        "unnamed": [],
+        "inputNames": [
+          {
+            "id": "artifact-input",
+            "ariaLabel": "Suspicious artifact",
+            "labels": []
+          }
+        ],
+        "dupIds": [],
+        "table": {
+          "ariaLabel": "Recent investigations — synthetic demonstration cases",
+          "caption": "Recent investigations. All cases, sources, and risk classifications are synthetic demonstration data.",
+          "thScopes": [
+            "col",
+            "col",
+            "col",
+            "col",
+            "col"
+          ]
+        },
+        "tablist": {
+          "label": "Input mode",
+          "count": 3,
+          "selected": [
+            "URL"
+          ],
+          "tabbable": 1,
+          "arrowSelectable": true
+        }
+      }
+    },
+    "tablet 768×1024: sections stack (investigations before notifications), table stays readable and fits its container without clipping, cards remain hidden": {
+      "pass": true,
+      "detail": {
+        "inv": {
+          "left": 24,
+          "right": 744,
+          "top": 471,
+          "bottom": 897,
+          "width": 720,
+          "height": 426
+        },
+        "act": {
+          "left": 24,
+          "right": 744,
+          "top": 921,
+          "bottom": 1226,
+          "width": 720,
+          "height": 305
+        },
+        "tableWrap": {
+          "display": "block",
+          "scrollWidth": 720,
+          "clientWidth": 720,
+          "overflowX": "auto"
+        },
+        "tableRect": {
+          "left": 24,
+          "right": 744,
+          "width": 720
+        },
+        "mobileWrap": {
+          "display": "none"
+        },
+        "threatCards": [
+          {
+            "left": 24,
+            "right": 372,
+            "top": 1310,
+            "bottom": 1495,
+            "width": 348,
+            "height": 185
+          },
+          {
+            "left": 396,
+            "right": 744,
+            "top": 1310,
+            "bottom": 1495,
+            "width": 348,
+            "height": 185
+          }
+        ],
+        "mismatches": []
+      }
+    },
+    "tablet 768×1024: quick-action form, actions, and input remain on-screen and usable; sample chips wrap inside the panel without clipping": {
+      "pass": true,
+      "detail": {
+        "quickInput": {
+          "left": 49,
+          "right": 401,
+          "top": 314,
+          "bottom": 358,
+          "width": 352,
+          "height": 44
+        },
+        "quickButtons": [
+          {
+            "text": "pay-verify-billing.net",
+            "w": 158,
+            "h": 16,
+            "left": 200,
+            "right": 359
+          },
+          {
+            "text": "+1-800-555-0194",
+            "w": 108,
+            "h": 16,
+            "left": 49,
+            "right": 157
+          },
+          {
+            "text": "Utility SMS text",
+            "w": 115,
+            "h": 16,
+            "left": 178,
+            "right": 293
+          },
+          {
+            "text": "Investigate",
+            "w": 118,
+            "h": 44,
+            "left": 413,
+            "right": 531
+          },
+          {
+            "text": "Report Anonymously",
+            "w": 180,
+            "h": 44,
+            "left": 539,
+            "right": 719
+          }
+        ]
+      }
+    },
+    "tablet 768×1024: Case Inspection dialog opens with row data and fits inside the viewport": {
+      "pass": true,
+      "detail": {
+        "fit": true,
+        "rect": {
+          "left": 160,
+          "right": 608,
+          "top": 341,
+          "bottom": 684,
+          "width": 448,
+          "height": 343
+        },
+        "failed": []
+      }
+    },
+    "tablet 768×1024: off-canvas navigation drawer opens from the top bar, shows all labelled links, navigates, and closes": {
+      "pass": true,
+      "detail": {
+        "tabletMenuBefore": {
+          "display": "flex",
+          "w": 44,
+          "h": 44,
+          "drawerClosed": true
+        },
+        "tabletDrawer": {
+          "open": true,
+          "expanded": "true",
+          "bodyOverflow": "hidden",
+          "rect": {
+            "left": 0,
+            "right": 264,
+            "width": 264
+          },
+          "links": [
+            {
+              "label": "ScamSaathi Overview",
+              "href": "/overview",
+              "h": 44,
+              "w": 119,
+              "left": 16,
+              "right": 135,
+              "visible": true
+            },
+            {
+              "label": "Overview",
+              "href": "/overview",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "New Investigation",
+              "href": "/investigations/new",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Threat Intelligence",
+              "href": "/threat-intelligence",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Community Reports",
+              "href": "/community-reports",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Scam Alerts",
+              "href": "/scam-alerts",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Investigation History",
+              "href": "/investigation-history",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Analytics",
+              "href": "/analytics",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Notifications",
+              "href": "/notifications",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Settings",
+              "href": "/settings",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            }
+          ]
+        },
+        "tabletNavAfter": {
+          "pathname": "/threat-intelligence",
+          "h1": "Threat Intelligence",
+          "drawerClosed": true,
+          "bodyOverflow": ""
+        }
+      }
+    },
+    "mobile 390×844: no page horizontal overflow and no element extends past the viewport": {
+      "pass": true,
+      "detail": {
+        "vw": 390,
+        "vh": 844,
+        "docScrollWidth": 390,
+        "mainScrollWidth": 390,
+        "mainClientWidth": 390,
+        "offenderCount": 0,
+        "offenders": [],
+        "clippedSections": [
+          {
+            "id": "quick-investigate-heading",
+            "left": 24,
+            "right": 366,
+            "clipped": false,
+            "scrollOverflow": false
+          },
+          {
+            "id": "recent-investigations-heading",
+            "left": 24,
+            "right": 366,
+            "clipped": false,
+            "scrollOverflow": false
+          },
+          {
+            "id": "recent-notifications-heading",
+            "left": 24,
+            "right": 366,
+            "clipped": false,
+            "scrollOverflow": false
+          },
+          {
+            "id": "intelligence-feed-heading",
+            "left": 24,
+            "right": 366,
+            "clipped": false,
+            "scrollOverflow": false
+          }
+        ],
+        "articlesClipped": 0
+      }
+    },
+    "mobile 390×844: risk terminology uses only approved classifications and never implies safety": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "hasApprovedTerms": [
+          "High Risk",
+          "Suspicious",
+          "Low Evidence of Risk"
+        ]
+      }
+    },
+    "mobile 390×844: accessibility structure (single h1, labelled sections, named controls, unique ids)": {
+      "pass": true,
+      "detail": {
+        "h1": "Overview",
+        "h1Count": 1,
+        "h2s": [
+          "Investigate an Artifact",
+          "Recent Investigations",
+          "Recent Notifications",
+          "Threat Intelligence"
+        ],
+        "labelled": [
+          {
+            "id": "quick-investigate-heading",
+            "exists": true,
+            "isHeading": true
+          },
+          {
+            "id": "recent-investigations-heading",
+            "exists": true,
+            "isHeading": true
+          },
+          {
+            "id": "recent-notifications-heading",
+            "exists": true,
+            "isHeading": true
+          },
+          {
+            "id": "intelligence-feed-heading",
+            "exists": true,
+            "isHeading": true
+          }
+        ],
+        "unnamed": [],
+        "inputNames": [
+          {
+            "id": "artifact-input",
+            "ariaLabel": "Suspicious artifact",
+            "labels": []
+          }
+        ],
+        "dupIds": [],
+        "table": {
+          "ariaLabel": "Recent investigations — synthetic demonstration cases",
+          "caption": "Recent investigations. All cases, sources, and risk classifications are synthetic demonstration data.",
+          "thScopes": [
+            "col",
+            "col",
+            "col",
+            "col",
+            "col"
+          ]
+        },
+        "tablist": {
+          "label": "Input mode",
+          "count": 3,
+          "selected": [
+            "URL"
+          ],
+          "tabbable": 1,
+          "arrowSelectable": true
+        }
+      }
+    },
+    "mobile 390×844: table is replaced by four stacked MobileRecordCards below 640px with IDs, artifacts, meta, source/risk badges, and ≥44px Inspect buttons": {
+      "pass": true,
+      "detail": {
+        "cards": [
+          {
+            "id": "INV-2026-0418",
+            "badges": [
+              "Verified Intel",
+              "High Risk"
+            ],
+            "inspect": {
+              "label": "Inspect case INV-2026-0418",
+              "text": "Inspect",
+              "w": 71,
+              "h": 44
+            },
+            "rect": {
+              "left": 24,
+              "right": 366,
+              "width": 342,
+              "height": 169
+            }
+          },
+          {
+            "id": "INV-2026-0417",
+            "badges": [
+              "Community Report",
+              "Suspicious"
+            ],
+            "inspect": {
+              "label": "Inspect case INV-2026-0417",
+              "text": "Inspect",
+              "w": 71,
+              "h": 44
+            },
+            "rect": {
+              "left": 24,
+              "right": 366,
+              "width": 342,
+              "height": 169
+            }
+          },
+          {
+            "id": "INV-2026-0415",
+            "badges": [
+              "Verified Intel",
+              "High Risk"
+            ],
+            "inspect": {
+              "label": "Inspect case INV-2026-0415",
+              "text": "Inspect",
+              "w": 71,
+              "h": 44
+            },
+            "rect": {
+              "left": 24,
+              "right": 366,
+              "width": 342,
+              "height": 169
+            }
+          },
+          {
+            "id": "INV-2026-0412",
+            "badges": [
+              "Verified Intel",
+              "Low Evidence of Risk"
+            ],
+            "inspect": {
+              "label": "Inspect case INV-2026-0412",
+              "text": "Inspect",
+              "w": 71,
+              "h": 44
+            },
+            "rect": {
+              "left": 24,
+              "right": 366,
+              "width": 342,
+              "height": 169
+            }
+          }
+        ],
+        "tableWrap": {
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        "mobileWrap": {
+          "display": "flex"
+        },
+        "inv": {
+          "left": 24,
+          "right": 366,
+          "top": 777,
+          "bottom": 1567,
+          "width": 342,
+          "height": 790
+        },
+        "act": {
+          "left": 24,
+          "right": 366,
+          "top": 1591,
+          "bottom": 1968,
+          "width": 342,
+          "height": 377
+        },
+        "threatCards": [
+          {
+            "left": 24,
+            "right": 366,
+            "top": 2096,
+            "bottom": 2307,
+            "width": 342,
+            "height": 211
+          },
+          {
+            "left": 24,
+            "right": 366,
+            "top": 2331,
+            "bottom": 2542,
+            "width": 342,
+            "height": 211
+          }
+        ]
+      }
+    },
+    "mobile 390×844: every visible interactive control in the main column meets the 44×44px minimum touch target": {
+      "pass": true,
+      "detail": {
+        "count": 17,
+        "smallTargets": [],
+        "targets": [
+          {
+            "tag": "button",
+            "label": "URL",
+            "w": 51,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "label": "Message",
+            "w": 82,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "label": "Phone Number",
+            "w": 117,
+            "h": 44
+          },
+          {
+            "tag": "input",
+            "label": "Suspicious artifact",
+            "w": 292,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "label": "pay-verify-billing.net",
+            "w": 166,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "label": "+1-800-555-0194",
+            "w": 116,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "label": "Utility SMS text",
+            "w": 123,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "label": "Investigate",
+            "w": 292,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "label": "Report Anonymously",
+            "w": 292,
+            "h": 44
+          },
+          {
+            "tag": "a",
+            "label": "View all",
+            "w": 48,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "label": "Inspect case INV-2026-0418",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "label": "Inspect case INV-2026-0417",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "label": "Inspect case INV-2026-0415",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "label": "Inspect case INV-2026-0412",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "tag": "a",
+            "label": "View all",
+            "w": 48,
+            "h": 44
+          },
+          {
+            "tag": "a",
+            "label": "Review Advisory",
+            "w": 104,
+            "h": 44
+          },
+          {
+            "tag": "a",
+            "label": "View Cluster",
+            "w": 79,
+            "h": 44
+          }
+        ]
+      }
+    },
+    "mobile 390×844: card Inspect opens the Case Inspection dialog, fits the viewport, and footer Close restores focus to the card button": {
+      "pass": true,
+      "detail": {
+        "fit": true,
+        "rect": {
+          "left": 16,
+          "right": 374,
+          "top": 243,
+          "bottom": 602,
+          "width": 358,
+          "height": 359
+        },
+        "failed": [],
+        "after": {
+          "dialog": false,
+          "activeLabel": "Inspect case INV-2026-0418"
+        }
+      }
+    },
+    "mobile 390×844: off-canvas drawer opens with 44px-tall labelled links, fits the viewport, and closes when navigating": {
+      "pass": true,
+      "detail": {
+        "mobileDrawer": {
+          "open": true,
+          "expanded": "true",
+          "bodyOverflow": "hidden",
+          "rect": {
+            "left": 0,
+            "right": 264,
+            "width": 264
+          },
+          "links": [
+            {
+              "label": "ScamSaathi Overview",
+              "href": "/overview",
+              "h": 44,
+              "w": 119,
+              "left": 16,
+              "right": 135,
+              "visible": true
+            },
+            {
+              "label": "Overview",
+              "href": "/overview",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "New Investigation",
+              "href": "/investigations/new",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Threat Intelligence",
+              "href": "/threat-intelligence",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Community Reports",
+              "href": "/community-reports",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Scam Alerts",
+              "href": "/scam-alerts",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Investigation History",
+              "href": "/investigation-history",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Analytics",
+              "href": "/analytics",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Notifications",
+              "href": "/notifications",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Settings",
+              "href": "/settings",
+              "h": 44,
+              "w": 239,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            }
+          ]
+        },
+        "mobileDrawerAfter": {
+          "pathname": "/overview",
+          "drawerClosed": true,
+          "bodyOverflow": ""
+        }
+      }
+    },
+    "production build: unauthenticated /overview redirects to /login": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back"
+      }
+    },
+    "production build: demo login opens the built Overview with all Stitch sections, data, and no development-only state controls": {
+      "pass": true,
+      "detail": {
+        "pathname": "/overview",
+        "h1": [
+          "Overview"
+        ],
+        "sections": [
+          "Investigate an Artifact",
+          "Recent Investigations",
+          "Recent Notifications",
+          "Threat Intelligence"
+        ],
+        "risks": [
+          "High Risk",
+          "Suspicious",
+          "High Risk",
+          "Low Evidence of Risk"
+        ],
+        "mismatches": [],
+        "devState": false,
+        "risk": {
+          "forbiddenHits": [],
+          "hasApprovedTerms": [
+            "High Risk",
+            "Suspicious",
+            "Low Evidence of Risk"
+          ]
+        }
+      }
+    },
+    "production build: no horizontal overflow or clipped sections at 1440×900": {
+      "pass": true,
+      "detail": {
+        "docScrollWidth": 1440,
+        "vw": 1440,
+        "offenderCount": 0,
+        "clippedSections": [
+          {
+            "id": "quick-investigate-heading",
+            "left": 106,
+            "right": 1402,
+            "clipped": false,
+            "scrollOverflow": false
+          },
+          {
+            "id": "recent-investigations-heading",
+            "left": 106,
+            "right": 926,
+            "clipped": false,
+            "scrollOverflow": false
+          },
+          {
+            "id": "recent-notifications-heading",
+            "left": 958,
+            "right": 1402,
+            "clipped": false,
+            "scrollOverflow": false
+          },
+          {
+            "id": "intelligence-feed-heading",
+            "left": 106,
+            "right": 1402,
+            "clipped": false,
+            "scrollOverflow": false
+          }
+        ]
+      }
+    },
+    "runtime: no uncaught exceptions or console errors during verification": {
+      "pass": true,
+      "detail": []
+    }
+  },
+  "screenshots": [
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\overview-desktop-1440-sample-filled.png",
+      "name": "overview-desktop-1440-sample-filled.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\overview-desktop-1440-validation.png",
+      "name": "overview-desktop-1440-validation.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\case-modal-desktop-1440.png",
+      "name": "case-modal-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\overview-desktop-1440.png",
+      "name": "overview-desktop-1440.png",
+      "width": 1440,
+      "height": 1028
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\overview-desktop-1440-viewport.png",
+      "name": "overview-desktop-1440-viewport.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\overview-tablet-768.png",
+      "name": "overview-tablet-768.png",
+      "width": 768,
+      "height": 1519
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\overview-tablet-768-viewport.png",
+      "name": "overview-tablet-768-viewport.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\case-modal-tablet-768.png",
+      "name": "case-modal-tablet-768.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\overview-tablet-768-nav-drawer.png",
+      "name": "overview-tablet-768-nav-drawer.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\overview-mobile-390.png",
+      "name": "overview-mobile-390.png",
+      "width": 390,
+      "height": 2566
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\overview-mobile-390-viewport.png",
+      "name": "overview-mobile-390-viewport.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\case-modal-mobile-390.png",
+      "name": "case-modal-mobile-390.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\overview-mobile-390-nav-drawer.png",
+      "name": "overview-mobile-390-nav-drawer.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-05\\overview-production-desktop-1440.png",
+      "name": "overview-production-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "consoleErrors": [],
+  "finishedAt": "2026-12-25T11:42:39.787Z",
+  "summary": {
+    "total": 55,
+    "passed": 55,
+    "failed": 0
+  }
+}

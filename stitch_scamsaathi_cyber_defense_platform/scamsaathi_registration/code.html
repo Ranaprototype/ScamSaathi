@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration — ScamSaathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111111',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F5F5F5',
+        'on-primary-container': '#111111',
+        'primary-hover': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-sidebar': '#FFFFFF',
+        'on-surface-sidebar': '#111111',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#111111',
+        'surface-elevated': '#FAFAFA',
+        'on-surface-elevated': '#111111',
+        'surface-variant': '#FAFAFA',
+        'on-surface-variant': '#666666',
+        'outline': '#EAEAEA',
+        'outline-subtle': '#F0F0F0',
+        'success': '#111111',
+        'on-success': '#FFFFFF',
+        'success-container': '#F5F5F5',
+        'on-success-container': '#111111',
+        'warning': '#404040',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAFAFA',
+        'on-warning-container': '#111111',
+        'critical': '#111111',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#111111',
+        'on-critical-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['30px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-page-enter {
+      animation: fadeSlideIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-page-enter { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Brand Area -->
+    <aside aria-label="ScamSaathi platform overview" class="w-full lg:w-[44%] bg-surface-elevated border-b lg:border-b-0 lg:border-r border-outline p-8 lg:p-12 flex flex-col justify-between gap-8">
+      <div class="flex items-center gap-3">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+          <rect x="1" y="1" width="26" height="26" rx="6" fill="#111111"></rect>
+          <path d="M14 6.5L20 9.2V14.2C20 17.8 17.4 20.9 14 22C10.6 20.9 8 17.8 8 14.2V9.2L14 6.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+          <circle cx="14" cy="14" r="2" fill="#FFFFFF"></circle>
+        </svg>
+        <span class="font-title text-title-md font-semibold text-on-surface tracking-tight">ScamSaathi</span>
+      </div>
+
+      <div class="flex flex-col gap-5 max-w-md">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Detect. Investigate. Protect.</span>
+          <h1 class="font-display text-display-sm text-on-surface text-balance">Cyber Defense Workspace</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Understand suspicious messages, identify potential threats, and make informed decisions.
+          </p>
+        </div>
+
+        <ul class="flex flex-col gap-2.5 pt-2 border-t border-outline-subtle font-body text-body-sm text-on-surface-variant">
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-on-surface shrink-0" aria-hidden="true"></i>
+            <span>Dedicated investigation workspace with structured evidence trails</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="bell-ring" class="w-4 h-4 text-on-surface shrink-0" aria-hidden="true"></i>
+            <span>Separate Scam Alerts and Threat Intelligence advisories</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="lock" class="w-4 h-4 text-on-surface shrink-0" aria-hidden="true"></i>
+            <span>Personal data is never shared without your explicit consent</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-variant">
+        ScamSaathi Cyber Defense Platform · Demonstration Auth Flow
+      </p>
+    </aside>
+
+    <!-- Right Form Area -->
+    <main class="animate-page-enter flex-1 flex items-center justify-center p-6 sm:p-10 lg:p-14 bg-surface">
+      <div class="w-full max-w-[440px] flex flex-col gap-5">
+
+        <!-- State Preview Switcher -->
+        <div class="flex items-center gap-1.5 flex-wrap pb-4 border-b border-outline-subtle" role="group" aria-label="Registration state preview">
+          <span class="font-label text-label-sm text-on-surface-variant mr-1">State:</span>
+          <button type="button" data-state="default" class="state-btn px-2 py-1 rounded font-label text-label-sm bg-primary text-on-primary">Default</button>
+          <button type="button" data-state="validation" class="state-btn px-2 py-1 rounded font-label text-label-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface">Validation</button>
+          <button type="button" data-state="loading" class="state-btn px-2 py-1 rounded font-label text-label-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface">Loading</button>
+          <button type="button" data-state="success" class="state-btn px-2 py-1 rounded font-label text-label-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface">Success</button>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <h2 class="font-display text-display-sm text-on-surface">Create your ScamSaathi account</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Set up your private investigation workspace.</p>
+        </div>
+
+        <!-- Registration Success Confirmation -->
+        <div id="reg-success-banner" hidden role="status" class="p-4 border border-outline bg-surface-elevated rounded flex flex-col gap-3">
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-on-surface mt-0.5 shrink-0" aria-hidden="true"></i>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface">Account created (Demonstration Confirmation)</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Next step: verify your email address to activate your workspace.</span>
+            </div>
+          </div>
+          <a href="../auth-email-verification/EmailVerification.html" class="h-9 px-3.5 bg-primary text-on-primary rounded font-label text-label-sm font-medium inline-flex items-center justify-center gap-1.5 hover:bg-primary-hover w-fit">
+            <span>Proceed to Email Verification</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <form id="reg-form" novalidate class="flex flex-col gap-4">
+          <!-- Full Name -->
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-name" class="font-label text-label-sm text-on-surface">Full name</label>
+            <input id="reg-name" type="text" autocomplete="name" placeholder="Ananya Kulkarni" class="h-10 px-3 bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <span id="reg-name-err" hidden class="font-body text-body-sm text-on-surface flex items-center gap-1.5">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              <span>Full name is required.</span>
+            </span>
+          </div>
+
+          <!-- Email -->
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-email" class="font-label text-label-sm text-on-surface">Email address</label>
+            <input id="reg-email" type="email" autocomplete="email" placeholder="name@organization.com" class="h-10 px-3 bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <span id="reg-email-err" hidden class="font-body text-body-sm text-on-surface flex items-center gap-1.5">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              <span>Enter a valid email address.</span>
+            </span>
+          </div>
+
+          <!-- Password -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <label for="reg-pw" class="font-label text-label-sm text-on-surface">Password</label>
+              <span id="pw-strength-label" class="font-label text-label-sm text-on-surface-variant">Strength: —</span>
+            </div>
+            <div class="relative">
+              <input id="reg-pw" type="password" autocomplete="new-password" placeholder="Create a strong password" class="w-full h-10 pl-3 pr-10 bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button type="button" data-target="reg-pw" aria-label="Show password" class="toggle-pw-btn absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+                <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+            <!-- Password Requirement Checklist -->
+            <ul class="grid grid-cols-2 gap-1.5 pt-1 font-body text-body-sm text-on-surface-variant">
+              <li id="req-len" class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-outline shrink-0"></span><span>12+ characters</span></li>
+              <li id="req-upper" class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-outline shrink-0"></span><span>Uppercase letter</span></li>
+              <li id="req-num" class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-outline shrink-0"></span><span>Number (0-9)</span></li>
+              <li id="req-sym" class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-outline shrink-0"></span><span>Special character</span></li>
+            </ul>
+            <span id="reg-pw-err" hidden class="font-body text-body-sm text-on-surface flex items-center gap-1.5">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              <span>Password does not meet all security requirements.</span>
+            </span>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-pw-confirm" class="font-label text-label-sm text-on-surface">Confirm password</label>
+            <div class="relative">
+              <input id="reg-pw-confirm" type="password" autocomplete="new-password" placeholder="Re-enter your password" class="w-full h-10 pl-3 pr-10 bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button type="button" data-target="reg-pw-confirm" aria-label="Show confirm password" class="toggle-pw-btn absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+                <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+            <span id="reg-confirm-err" hidden class="font-body text-body-sm text-on-surface flex items-center gap-1.5">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              <span>Passwords do not match.</span>
+            </span>
+          </div>
+
+          <!-- Terms & Privacy -->
+          <div class="flex flex-col gap-1">
+            <label class="flex items-start gap-2.5 font-body text-body-sm text-on-surface-variant cursor-pointer">
+              <input id="reg-terms" type="checkbox" class="mt-0.5 w-4 h-4 text-primary border-outline rounded focus:ring-primary">
+              <span>I agree to the <a href="#terms" class="text-on-surface underline">Terms of Service</a> and <a href="#privacy-policy" class="text-on-surface underline">Privacy Policy (Placeholder)</a>.</span>
+            </label>
+            <span id="reg-terms-err" hidden class="font-body text-body-sm text-on-surface flex items-center gap-1.5">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              <span>You must accept the Terms of Service to create an account.</span>
+            </span>
+          </div>
+
+          <button id="reg-submit-btn" type="submit" class="mt-1 h-10 px-4 bg-primary text-on-primary rounded font-label text-label-md font-medium hover:bg-primary-hover transition-colors duration-state-change">
+            <span id="reg-btn-text">Create Account</span>
+          </button>
+        </form>
+
+        <p class="pt-4 border-t border-outline-subtle font-body text-body-sm text-on-surface-variant text-center">
+          Already have an account?
+          <a href="../auth-login/Login.html" class="font-label text-label-sm text-on-surface hover:underline ml-1">Sign In</a>
+        </p>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('reg-form');
+      const nameEl = document.getElementById('reg-name');
+      const emailEl = document.getElementById('reg-email');
+      const pwEl = document.getElementById('reg-pw');
+      const confirmEl = document.getElementById('reg-pw-confirm');
+      const termsEl = document.getElementById('reg-terms');
+      const submitBtn = document.getElementById('reg-submit-btn');
+      const btnText = document.getElementById('reg-btn-text');
+      const okBanner = document.getElementById('reg-success-banner');
+
+      document.querySelectorAll('.toggle-pw-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = document.getElementById(btn.dataset.target);
+          t.type = t.type === 'password' ? 'text' : 'password';
+        });
+      });
+
+      function updateStrength() {
+        const v = pwEl.value;
+        const checks = [
+          { id: 'req-len', ok: v.length >= 12 },
+          { id: 'req-upper', ok: /[A-Z]/.test(v) },
+          { id: 'req-num', ok: /[0-9]/.test(v) },
+          { id: 'req-sym', ok: /[^A-Za-z0-9]/.test(v) }
+        ];
+        let score = 0;
+        checks.forEach(c => {
+          const li = document.getElementById(c.id);
+          const dot = li.querySelector('span');
+          if (c.ok) {
+            score++;
+            li.classList.remove('text-on-surface-variant');
+            li.classList.add('text-on-surface');
+            dot.classList.remove('bg-outline');
+            dot.classList.add('bg-primary');
+          } else {
+            li.classList.add('text-on-surface-variant');
+            li.classList.remove('text-on-surface');
+            dot.classList.add('bg-outline');
+            dot.classList.remove('bg-primary');
+          }
+        });
+        const lbl = document.getElementById('pw-strength-label');
+        lbl.textContent = v.length === 0 ? 'Strength: —' : score === 4 ? 'Strength: Strong' : score >= 2 ? 'Strength: Moderate' : 'Strength: Weak';
+        return score === 4;
+      }
+
+      pwEl.addEventListener('input', updateStrength);
+
+      function resetErrors() {
+        ['reg-name-err', 'reg-email-err', 'reg-pw-err', 'reg-confirm-err', 'reg-terms-err'].forEach(id => {
+          document.getElementById(id).hidden = true;
+        });
+        okBanner.hidden = true;
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-70');
+        btnText.textContent = 'Create Account';
+      }
+
+      function applyState(state) {
+        resetErrors();
+        document.querySelectorAll('.state-btn').forEach(b => {
+          const active = b.dataset.state === state;
+          b.className = active
+            ? 'state-btn px-2 py-1 rounded font-label text-label-sm bg-primary text-on-primary'
+            : 'state-btn px-2 py-1 rounded font-label text-label-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface';
+        });
+        if (state === 'validation') {
+          nameEl.value = '';
+          emailEl.value = 'not-an-email';
+          pwEl.value = 'weak';
+          confirmEl.value = 'mismatch';
+          termsEl.checked = false;
+          updateStrength();
+          ['reg-name-err', 'reg-email-err', 'reg-pw-err', 'reg-confirm-err', 'reg-terms-err'].forEach(id => {
+            document.getElementById(id).hidden = false;
+          });
+        } else if (state === 'loading') {
+          nameEl.value = 'Ananya Kulkarni';
+          emailEl.value = 'ananya.kulkarni@demo-workspace.scamsaathi';
+          pwEl.value = 'StrongPass#2026';
+          confirmEl.value = 'StrongPass#2026';
+          termsEl.checked = true;
+          updateStrength();
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-70');
+          btnText.textContent = 'Creating account...';
+        } else if (state === 'success') {
+          nameEl.value = 'Ananya Kulkarni';
+          emailEl.value = 'ananya.kulkarni@demo-workspace.scamsaathi';
+          pwEl.value = 'StrongPass#2026';
+          confirmEl.value = 'StrongPass#2026';
+          termsEl.checked = true;
+          updateStrength();
+          okBanner.hidden = false;
+        }
+      }
+
+      document.querySelectorAll('.state-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyState(btn.dataset.state));
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        resetErrors();
+        let bad = false;
+        if (!nameEl.value.trim()) { document.getElementById('reg-name-err').hidden = false; bad = true; }
+        if (!emailEl.value.trim() || !emailEl.value.includes('@')) { document.getElementById('reg-email-err').hidden = false; bad = true; }
+        if (!updateStrength()) { document.getElementById('reg-pw-err').hidden = false; bad = true; }
+        if (confirmEl.value !== pwEl.value || !confirmEl.value) { document.getElementById('reg-confirm-err').hidden = false; bad = true; }
+        if (!termsEl.checked) { document.getElementById('reg-terms-err').hidden = false; bad = true; }
+        if (bad) return;
+
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-70');
+        btnText.textContent = 'Creating account...';
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-70');
+          btnText.textContent = 'Create Account';
+          okBanner.hidden = false;
+        }, 700);
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>

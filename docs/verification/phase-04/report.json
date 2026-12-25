@@ -1,0 +1,2548 @@
+{
+  "startedAt": "2026-12-25T10:10:52.009Z",
+  "checks": {
+    "unauthenticated /overview redirects to /login": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "switcher": true
+      }
+    },
+    "all 13 unauthenticated dashboard routes redirect to /login": {
+      "pass": true,
+      "detail": {
+        "checked": 13
+      }
+    },
+    "seeded demo session opens the protected AppShell at /overview": {
+      "pass": true,
+      "detail": {
+        "pathname": "/overview",
+        "heading": "Overview",
+        "sidebar": true,
+        "profile": true
+      }
+    },
+    "all 13 Phase 03 dashboard routes still render inside the AppShell when signed in": {
+      "pass": true,
+      "detail": {
+        "checked": 13
+      }
+    },
+    "signed-in visitors are redirected from /login and /register to /overview": {
+      "pass": true,
+      "detail": {
+        "signedInLogin": {
+          "pathname": "/overview",
+          "heading": "Overview"
+        },
+        "signedInRegister": {
+          "pathname": "/overview",
+          "heading": "Overview"
+        }
+      }
+    },
+    "recovery routes stay reachable while signed in": {
+      "pass": true,
+      "detail": {
+        "pathname": "/forgot-password",
+        "h2": "Reset your password"
+      }
+    },
+    "Log out clears the demo session, returns to /login, and re-protects dashboard routes": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "storedSession": null,
+        "menuGone": true,
+        "afterLogoutProtected": "/login"
+      }
+    },
+    "login desktop: 44/56 split, 420px column, centered, no overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "aside": {
+            "l": 0,
+            "r": 633.6,
+            "w": 633.6,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 633.6,
+            "r": 1440,
+            "w": 806.4,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 826.8,
+            "r": 1246.8,
+            "w": 420
+          },
+          "h1": "Cyber Defense Workspace",
+          "h2": "Welcome back"
+        },
+        "overflow": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "login desktop: approved brand panel, headings, and monochrome surfaces": {
+      "pass": true,
+      "detail": {
+        "h1": "Cyber Defense Workspace",
+        "h2": "Welcome back",
+        "eyebrow": "DETECT. INVESTIGATE. PROTECT.",
+        "bullets": 3,
+        "brandFooter": "ScamSaathi Cyber Defense Platform · Demonstration Auth Flow",
+        "asideBg": "rgb(250, 250, 250)",
+        "mainBg": "rgb(255, 255, 255)",
+        "styledOffenders": 0
+      }
+    },
+    "login desktop: reduced-motion disables page-enter animation": {
+      "pass": true,
+      "detail": {
+        "animationName": "none"
+      }
+    },
+    "login: development StateSwitcher exposes the five preview states": {
+      "pass": true,
+      "detail": {
+        "ariaLabel": "Login state preview",
+        "options": [
+          {
+            "text": "Default",
+            "pressed": "true"
+          },
+          {
+            "text": "Validation",
+            "pressed": "false"
+          },
+          {
+            "text": "Invalid Login",
+            "pressed": "false"
+          },
+          {
+            "text": "Loading",
+            "pressed": "false"
+          },
+          {
+            "text": "Success",
+            "pressed": "false"
+          }
+        ]
+      }
+    },
+    "login: approved copy, field attributes, and navigation links": {
+      "pass": true,
+      "detail": {
+        "eyebrow": "DETECT. INVESTIGATE. PROTECT.",
+        "bullets": [
+          "Evidence-first analysis for URLs, messages, and payment lures",
+          "Verified threat intelligence separated from community reports",
+          "Private workspace history with explicit sharing controls"
+        ],
+        "brandFooter": "ScamSaathi Cyber Defense Platform · Demonstration Auth Flow",
+        "description": "Understand suspicious messages, identify potential threats, and make informed decisions.",
+        "h2": "Welcome back",
+        "subcopy": "Sign in to access your ScamSaathi workspace.",
+        "styledOffenders": 0,
+        "mainAnimation": "none",
+        "email": {
+          "type": "email",
+          "placeholder": "name@organization.com",
+          "autocomplete": "email"
+        },
+        "password": {
+          "type": "password",
+          "placeholder": "Enter your password",
+          "autocomplete": "current-password"
+        },
+        "links": {
+          "forgot": "Forgot password?",
+          "register": "Create one"
+        },
+        "submitText": "Sign In",
+        "rememberLabel": "Remember me"
+      }
+    },
+    "login: password visibility toggle switches type and ARIA state": {
+      "pass": true,
+      "detail": {
+        "pwShown": {
+          "type": "text",
+          "label": "Hide password",
+          "pressed": "true"
+        },
+        "pwHidden": {
+          "type": "password",
+          "label": "Show password",
+          "pressed": "false"
+        }
+      }
+    },
+    "login preview Validation: invalid email + required password errors are wired with ARIA": {
+      "pass": true,
+      "detail": {
+        "email": {
+          "value": "invalid-email",
+          "invalid": "true",
+          "describedBy": "email-error",
+          "error": "Enter a valid email address.",
+          "errorTag": "P",
+          "visible": true
+        },
+        "password": {
+          "value": "",
+          "invalid": "true",
+          "describedBy": "password-error",
+          "error": "Password is required.",
+          "errorTag": "P",
+          "visible": true
+        },
+        "banner": false
+      }
+    },
+    "login preview Default clears preview values and errors": {
+      "pass": true,
+      "detail": {
+        "email": "",
+        "password": "",
+        "errors": 0
+      }
+    },
+    "login: empty submit shows required-field errors and focuses the first invalid field": {
+      "pass": true,
+      "detail": {
+        "emailError": "Email address is required.",
+        "passwordError": "Password is required.",
+        "emailInvalid": "true",
+        "passwordInvalid": "true",
+        "focused": "email"
+      }
+    },
+    "login: malformed email is rejected with the approved message": {
+      "pass": true,
+      "detail": {
+        "emailError": "Enter a valid email address.",
+        "passwordError": false,
+        "busy": null
+      }
+    },
+    "login: submitting shows a busy Signing in state": {
+      "pass": true,
+      "detail": {
+        "disabled": true,
+        "busy": "true",
+        "text": "Signing in...",
+        "opacity": "0.4"
+      }
+    },
+    "login: invalid credentials show the approved alert without signing in": {
+      "pass": true,
+      "detail": {
+        "banner": "Incorrect email or password\nCheck your credentials and try again, or reset your password.",
+        "pathname": "/login",
+        "stored": null,
+        "buttonText": "Sign In",
+        "buttonDisabled": false
+      }
+    },
+    "login preview Invalid Login: shows alert with demo email and deterministic reject password": {
+      "pass": true,
+      "detail": {
+        "banner": "Incorrect email or password\nCheck your credentials and try again, or reset your password.",
+        "email": "ananya.kulkarni@demo-workspace.scamsaathi",
+        "passwordLength": 14
+      }
+    },
+    "login preview Loading: button is busy, disabled, and labeled Signing in...": {
+      "pass": true,
+      "detail": {
+        "disabled": true,
+        "busy": "true",
+        "text": "Signing in...",
+        "email": "ananya.kulkarni@demo-workspace.scamsaathi",
+        "hasSpinner": true
+      }
+    },
+    "login preview Success: success banner stays visible (no auto-redirect)": {
+      "pass": true,
+      "detail": {
+        "banner": "Authentication successful (Preview)\nRedirecting to your ScamSaathi Overview workspace...\nContinue to Overview",
+        "pathname": "/login",
+        "cta": "Continue to Overview",
+        "stored": null
+      }
+    },
+    "login preview Success: Continue to Overview signs in and opens the workspace": {
+      "pass": true,
+      "detail": {
+        "pathname": "/overview",
+        "heading": "Overview",
+        "sidebar": true,
+        "stored": null
+      }
+    },
+    "demo session without Remember me lives in memory only and does not survive reload": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "stored": null
+      }
+    },
+    "login: real submit shows Loading -> Success -> navigates to /overview": {
+      "pass": true,
+      "detail": {
+        "realLoading": {
+          "disabled": true,
+          "busy": "true",
+          "text": "Signing in..."
+        },
+        "realSuccessBanner": "Authentication successful (Preview)\nRedirecting to your ScamSaathi Overview workspace...\nContinue to Overview",
+        "realLoginResult": {
+          "pathname": "/overview",
+          "heading": "Overview",
+          "sidebar": true,
+          "stored": null
+        }
+      }
+    },
+    "login: deep link to a protected route returns there after sign-in": {
+      "pass": true,
+      "detail": {
+        "deepLinkRedirect": {
+          "pathname": "/login",
+          "h2": "Welcome back"
+        },
+        "deepLinkResult": {
+          "pathname": "/scam-alerts",
+          "heading": "Scam Alerts",
+          "stored": {
+            "demo": true,
+            "name": "Ananya Kulkarni",
+            "email": "ananya.kulkarni@demo-workspace.scamsaathi",
+            "signedInAt": "2026-12-25T10:11:26.836Z"
+          }
+        }
+      }
+    },
+    "Remember me stores only the synthetic demo session profile (no password or PII from the form)": {
+      "pass": true,
+      "detail": {
+        "rememberChecked": true,
+        "stored": "{\"demo\":true,\"name\":\"Ananya Kulkarni\",\"email\":\"ananya.kulkarni@demo-workspace.scamsaathi\",\"signedInAt\":\"2026-12-25T10:11:26.836Z\"}"
+      }
+    },
+    "Remember me keeps the demo session across a reload": {
+      "pass": true,
+      "detail": {
+        "pathname": "/scam-alerts",
+        "heading": "Scam Alerts",
+        "sidebar": true
+      }
+    },
+    "login: keyboard Tab order, Space activation, focus ring, and Enter navigation work": {
+      "pass": true,
+      "detail": {
+        "tab1": "password",
+        "focusRing": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(17, 17, 17) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "tab2": "Show password",
+        "spaceToggle": {
+          "type": "text",
+          "pressed": "true"
+        },
+        "tab3": "remember-me",
+        "spaceCheckbox": true,
+        "tab4": "Forgot password?",
+        "keyboardNav": {
+          "pathname": "/forgot-password",
+          "h2": "Reset your password"
+        }
+      }
+    },
+    "forgot password desktop: 44/56 split, 420px column, no overflow, approved brand copy": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "aside": {
+            "l": 0,
+            "r": 633.6,
+            "w": 633.6,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 633.6,
+            "r": 1440,
+            "w": 806.4,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 826.8,
+            "r": 1246.8,
+            "w": 420
+          },
+          "h1": "Account Recovery",
+          "h2": "Reset your password"
+        },
+        "overflow": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "copy": {
+          "brandTitle": "Account Recovery",
+          "brandDescription": "Securely regain access to your investigation workspace.",
+          "bullets": 0,
+          "subcopy": "Enter your email address to simulate password recovery instructions.",
+          "footerText": "Back to Sign In",
+          "footerHasIcon": true,
+          "placeholder": "name@organization.com"
+        }
+      }
+    },
+    "forgot password: development StateSwitcher exposes Default, Validation, Sending, Sent": {
+      "pass": true,
+      "detail": {
+        "ariaLabel": "Password recovery state preview",
+        "options": [
+          {
+            "text": "Default",
+            "pressed": "true"
+          },
+          {
+            "text": "Validation",
+            "pressed": "false"
+          },
+          {
+            "text": "Sending",
+            "pressed": "false"
+          },
+          {
+            "text": "Sent",
+            "pressed": "false"
+          }
+        ]
+      }
+    },
+    "forgot password: empty submit shows required email error with ARIA wiring": {
+      "pass": true,
+      "detail": {
+        "error": "Email address is required.",
+        "invalid": "true",
+        "describedBy": "email-error"
+      }
+    },
+    "forgot password preview Validation: invalid email message": {
+      "pass": true,
+      "detail": {
+        "value": "invalid-email",
+        "error": "Enter a valid email address.",
+        "invalid": "true"
+      }
+    },
+    "forgot password preview Sending: busy loading button with approved label": {
+      "pass": true,
+      "detail": {
+        "disabled": true,
+        "busy": "true",
+        "text": "Sending reset link...",
+        "email": "ananya.kulkarni@demo-workspace.scamsaathi"
+      }
+    },
+    "forgot password preview Sent: honest demonstration confirmation banner": {
+      "pass": true,
+      "detail": {
+        "banner": "Reset request received\nNo email is sent in this demonstration. If an account matched that address in a live workspace, password reset instructions would be delivered there, and the response would not reveal whether the email is registered.",
+        "email": "ananya.kulkarni@demo-workspace.scamsaathi",
+        "hasIcon": true
+      }
+    },
+    "forgot password: submit shows Sending -> Sent confirmation, stays local, stores nothing": {
+      "pass": true,
+      "detail": {
+        "forgotRealLoading": {
+          "disabled": true,
+          "busy": "true",
+          "text": "Sending reset link..."
+        },
+        "forgotRealSent": {
+          "banner": "Reset request received\nNo email is sent in this demonstration. If an account matched that address in a live workspace, password reset instructions would be delivered there, and the response would not reveal whether the email is registered.",
+          "pathname": "/forgot-password",
+          "storedKeys": [],
+          "buttonText": "Send Reset Link",
+          "emailValue": "ananya.kulkarni@demo-workspace.scamsaathi"
+        }
+      }
+    },
+    "forgot password: Back to Sign In returns to /login": {
+      "pass": true
+    },
+    "set new password desktop: 44/56 split, 420px column, no overflow, approved brand copy": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "aside": {
+            "l": 0,
+            "r": 633.6,
+            "w": 633.6,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 633.6,
+            "r": 1440,
+            "w": 806.4,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 826.8,
+            "r": 1246.8,
+            "w": 420
+          },
+          "h1": "Account Recovery",
+          "h2": "Set New Password"
+        },
+        "overflow": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "brandTitle": "Account Recovery",
+        "bullets": [
+          "Recovery links expire automatically after 15 minutes",
+          "Previous workspace sessions are revoked upon reset"
+        ]
+      }
+    },
+    "set new password: default field setup, strength meter, and checklist": {
+      "pass": true,
+      "detail": {
+        "brandTitle": "Account Recovery",
+        "bullets": [
+          "Recovery links expire automatically after 15 minutes",
+          "Previous workspace sessions are revoked upon reset"
+        ],
+        "description": "Create a strong, unique password to protect your private investigation workspace.",
+        "strength": "Strength: —",
+        "meter": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "reqs": [
+          {
+            "key": "length",
+            "label": "12+ characters",
+            "met": "false"
+          },
+          {
+            "key": "uppercase",
+            "label": "Uppercase letter",
+            "met": "false"
+          },
+          {
+            "key": "number",
+            "label": "Number (0-9)",
+            "met": "false"
+          },
+          {
+            "key": "special",
+            "label": "Special character",
+            "met": "false"
+          }
+        ],
+        "reqListAria": "Password requirements",
+        "passwordPlaceholder": "Enter a strong password",
+        "confirmPlaceholder": "Re-enter your new password",
+        "submitText": "Reset Password"
+      }
+    },
+    "set new password: development StateSwitcher exposes Default, Validation, Invalid / Expired Link, Loading, Success": {
+      "pass": true,
+      "detail": {
+        "ariaLabel": "Set new password state preview",
+        "options": [
+          {
+            "text": "Default",
+            "pressed": "true"
+          },
+          {
+            "text": "Validation",
+            "pressed": "false"
+          },
+          {
+            "text": "Invalid / Expired Link",
+            "pressed": "false"
+          },
+          {
+            "text": "Loading",
+            "pressed": "false"
+          },
+          {
+            "text": "Success",
+            "pressed": "false"
+          }
+        ]
+      }
+    },
+    "set new password: empty submit shows required errors and focuses the new password field": {
+      "pass": true,
+      "detail": {
+        "passwordError": "New password is required.",
+        "confirmError": "Confirm your new password.",
+        "passwordInvalid": "true",
+        "confirmInvalid": "true",
+        "focused": "password"
+      }
+    },
+    "set new password: both password fields have working independent visibility toggles": {
+      "pass": true,
+      "detail": {
+        "toggleCount": 2,
+        "firstToggle": {
+          "password": "text",
+          "confirm": "password"
+        },
+        "secondToggle": {
+          "password": "text",
+          "confirm": "text"
+        },
+        "togglesBack": {
+          "password": "password",
+          "confirm": "password"
+        }
+      }
+    },
+    "set new password: strength label, four-bar meter, and checklist update together": {
+      "pass": true,
+      "detail": [
+        {
+          "value": "weakpass",
+          "label": "Strength: Weak",
+          "filled": 0,
+          "met": 0
+        },
+        {
+          "value": "Shortpass1",
+          "label": "Strength: Moderate",
+          "filled": 2,
+          "met": 2
+        },
+        {
+          "value": "StrongPass#2026",
+          "label": "Strength: Strong",
+          "filled": 4,
+          "met": 4
+        }
+      ]
+    },
+    "set new password preview Validation: weak + mismatched passwords show approved errors": {
+      "pass": true,
+      "detail": {
+        "password": "weakpass",
+        "confirm": "different",
+        "passwordError": "Password must satisfy all four security requirements.",
+        "confirmError": "Passwords do not match.",
+        "passwordInvalid": "true",
+        "confirmInvalid": "true",
+        "strength": "Strength: Weak",
+        "filled": 0
+      }
+    },
+    "set new password preview Invalid / Expired Link: hides form and offers a new reset link": {
+      "pass": true,
+      "detail": {
+        "formPresent": false,
+        "banner": "Invalid or expired reset link\nThis password recovery token has expired or has already been used. Request a new recovery link to continue.\nRequest New Reset Link",
+        "bannerRole": "none",
+        "cta": "Request New Reset Link",
+        "ctaHref": "/forgot-password"
+      }
+    },
+    "set new password preview Loading: form remains with busy Reset Password button": {
+      "pass": true,
+      "detail": {
+        "disabled": true,
+        "busy": "true",
+        "text": "Resetting password...",
+        "filled": 4
+      }
+    },
+    "set new password preview Success: honest demonstration banner, form hidden, no auto-redirect": {
+      "pass": true,
+      "detail": {
+        "formPresent": false,
+        "banner": "Password updated (Demonstration)\nNo real credential was changed. This demonstration simulated a successful reset; you can return to the sign-in screen.\nReturn to Login",
+        "cta": "Return to Login",
+        "ctaHref": "/login",
+        "pathname": "/reset-password"
+      }
+    },
+    "set new password: banner Return to Login returns to /login": {
+      "pass": true
+    },
+    "set new password: real submit shows Loading -> Success -> navigates to /login (no session created)": {
+      "pass": true,
+      "detail": {
+        "resetRealLoading": {
+          "disabled": true,
+          "busy": "true",
+          "text": "Resetting password..."
+        },
+        "resetRealSuccess": {
+          "banner": "Password updated (Demonstration)\nNo real credential was changed. This demonstration simulated a successful reset; you can return to the sign-in screen.\nReturn to Login",
+          "formPresent": false,
+          "stored": null
+        },
+        "resetAfterRedirect": {
+          "pathname": "/login",
+          "h2": "Welcome back",
+          "hasBanner": false,
+          "stored": null
+        }
+      }
+    },
+    "verify email desktop: 44/56 split, 440px column, no overflow, approved brand copy": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "aside": {
+            "l": 0,
+            "r": 633.6,
+            "w": 633.6,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 633.6,
+            "r": 1440,
+            "w": 806.4,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 816.8,
+            "r": 1256.8,
+            "w": 440
+          },
+          "h1": "Verify Your Email",
+          "h2": "Verify your email address"
+        },
+        "overflow": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "brandTitle": "Verify Your Email"
+      }
+    },
+    "verify email: pending view shows verification status, masked demo email, and approved actions": {
+      "pass": true,
+      "detail": {
+        "brandTitle": "Verify Your Email",
+        "brandDescription": "Confirm your email to activate your private workspace.",
+        "bullets": 0,
+        "masked": "a••••a@demo-workspace.scamsaathi",
+        "maskedFont": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          "Change email",
+          "Resend Verification Email",
+          "Confirm Verification (Preview User Action)"
+        ],
+        "backHref": "/login",
+        "backText": "Back to Sign In",
+        "pendingText": "Verification is pending. Open the verification link sent to your demonstration email address to activate your workspace.",
+        "inputCount": 0,
+        "mentionsOtp": false,
+        "iconCircle": {
+          "w": 44,
+          "h": 44
+        }
+      }
+    },
+    "verify email: approved Stitch design has no six-digit code input, so none is rendered": {
+      "pass": true,
+      "detail": {
+        "inputCount": 0,
+        "mentionsOtp": false
+      }
+    },
+    "verify email: development StateSwitcher exposes Pending, Resend Cooldown, Change Email, Invalid Link, Loading, Verified": {
+      "pass": true,
+      "detail": {
+        "ariaLabel": "Email verification state preview",
+        "options": [
+          {
+            "text": "Pending",
+            "pressed": "true"
+          },
+          {
+            "text": "Resend Cooldown",
+            "pressed": "false"
+          },
+          {
+            "text": "Change Email",
+            "pressed": "false"
+          },
+          {
+            "text": "Invalid Link",
+            "pressed": "false"
+          },
+          {
+            "text": "Loading",
+            "pressed": "false"
+          },
+          {
+            "text": "Verified",
+            "pressed": "false"
+          }
+        ]
+      }
+    },
+    "verify email: Change email form opens, cancels, and validates like other forms": {
+      "pass": true,
+      "detail": {
+        "changeOpen": {
+          "form": true,
+          "expanded": "true",
+          "placeholder": "new-email@organization.com",
+          "inputHeight": 36
+        },
+        "changeCancelled": false,
+        "changeEmpty": {
+          "error": "Email address is required.",
+          "invalid": "true"
+        },
+        "changeInvalid": {
+          "error": "Enter a valid email address.",
+          "invalid": "true"
+        }
+      }
+    },
+    "verify email: Update & Resend masks the new address, clears the raw input, and starts the cooldown": {
+      "pass": true,
+      "detail": {
+        "formOpen": false,
+        "masked": "n••••r@example.org",
+        "cooldownText": "You can request another verification email in 45s.",
+        "resendDisabled": true,
+        "bodyText": "State:\nPending\nResend Cooldown\nChange Email\nInvalid Link\nLoading\nVerified\nVerify your email address\n\nVerification is pending. Open the verification link sent to your demonstration email address to activate your workspace.\n\nn••••r@example.org\nChange email\nResend Verification Email\n\nYou can request another verification email in 45s.\n\nConfirm Verification (Preview User Action)\nBack to Sign In",
+        "stored": "[]"
+      }
+    },
+    "verify email preview Resend Cooldown: 45s notice, disabled resend, and live countdown": {
+      "pass": true,
+      "detail": {
+        "cooldownPreview": {
+          "disabled": true,
+          "notice": "You can request another verification email in 45s.",
+          "seconds": "45"
+        },
+        "cooldownTick": "44"
+      }
+    },
+    "verify email: Resend shows a busy sending state, then enters cooldown and disables resend": {
+      "pass": true,
+      "detail": {
+        "resendLoading": {
+          "disabled": true,
+          "busy": "true",
+          "text": "Sending verification email..."
+        },
+        "resendDone": {
+          "disabled": true,
+          "notice": "You can request another verification email in 45s.",
+          "busy": null
+        }
+      }
+    },
+    "verify email preview Change Email: opens the inline form": {
+      "pass": true,
+      "detail": {
+        "form": true,
+        "focused": false
+      }
+    },
+    "verify email preview Invalid Link: alert state with pending actions, recoverable by resending": {
+      "pass": true,
+      "detail": {
+        "invalidPreview": {
+          "banner": "Verification link invalid or expired\nThis demonstration verification link is no longer valid. Request a new verification email to continue.",
+          "pendingVisible": true,
+          "resendVisible": true
+        },
+        "invalidRecoverLoading": "Sending verification email...",
+        "invalidRecovered": {
+          "alert": false,
+          "cooldown": true
+        }
+      }
+    },
+    "verify email preview Loading: resend button shows busy sending state and confirm is disabled": {
+      "pass": true,
+      "detail": {
+        "disabled": true,
+        "busy": "true",
+        "text": "Sending verification email...",
+        "confirmDisabled": true,
+        "spinner": true
+      }
+    },
+    "verify email preview Verified: success view with Continue to Sign In and Back to Sign In": {
+      "pass": true,
+      "detail": {
+        "h2": "Email verified",
+        "text": "Your demonstration email address has been verified. You can now sign in to your ScamSaathi workspace.",
+        "ctaText": [
+          "Continue to Sign In",
+          "Back to Sign In"
+        ],
+        "ctaHref": "/login",
+        "icon": {
+          "w": 44,
+          "h": 44,
+          "bg": "rgb(17, 17, 17)"
+        },
+        "resendPresent": false,
+        "backVisible": true
+      }
+    },
+    "verify email: Continue to Sign In returns to /login": {
+      "pass": true
+    },
+    "verify email: Confirm Verification shows Verifying..., then the verified view; Back to Sign In returns to /login": {
+      "pass": true,
+      "detail": {
+        "confirmLoading": {
+          "disabled": true,
+          "busy": "true",
+          "text": "Verifying...",
+          "resendDisabled": true
+        },
+        "confirmDone": {
+          "h2": "Email verified",
+          "stored": null
+        }
+      }
+    },
+    "register desktop: 44/56 split, 440px column, no overflow, approved brand copy": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "aside": {
+            "l": 0,
+            "r": 633.6,
+            "w": 633.6,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 633.6,
+            "r": 1440,
+            "w": 806.4,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 816.8,
+            "r": 1256.8,
+            "w": 440
+          },
+          "h1": "Cyber Defense Workspace",
+          "h2": "Create your ScamSaathi account"
+        },
+        "overflow": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "bullets": [
+          "Dedicated investigation workspace with structured evidence trails",
+          "Separate Scam Alerts and Threat Intelligence advisories",
+          "Personal data is never shared without your explicit consent"
+        ]
+      }
+    },
+    "register: approved fields, placeholders, checklist, terms copy, and footer link": {
+      "pass": true,
+      "detail": {
+        "brandTitle": "Cyber Defense Workspace",
+        "bullets": [
+          "Dedicated investigation workspace with structured evidence trails",
+          "Separate Scam Alerts and Threat Intelligence advisories",
+          "Personal data is never shared without your explicit consent"
+        ],
+        "h2": "Create your ScamSaathi account",
+        "subcopy": "Set up your private investigation workspace.",
+        "strength": "Strength: —",
+        "checklist": [
+          "12+ characters",
+          "Uppercase letter",
+          "Number (0-9)",
+          "Special character"
+        ],
+        "meterPresent": false,
+        "termsText": "I agree to the Terms of Service and Privacy Policy (Placeholder).",
+        "termsLinks": [
+          {
+            "text": "Terms of Service",
+            "href": "#terms"
+          },
+          {
+            "text": "Privacy Policy (Placeholder)",
+            "href": "#privacy-policy"
+          }
+        ],
+        "placeholders": [
+          "Ananya Kulkarni",
+          "name@organization.com",
+          "Create a strong password",
+          "Re-enter your password"
+        ],
+        "submitText": "Create Account",
+        "footerLink": "Sign In"
+      }
+    },
+    "register: development StateSwitcher exposes Default, Validation, Loading, Success": {
+      "pass": true,
+      "detail": {
+        "ariaLabel": "Registration state preview",
+        "options": [
+          {
+            "text": "Default",
+            "pressed": "true"
+          },
+          {
+            "text": "Validation",
+            "pressed": "false"
+          },
+          {
+            "text": "Loading",
+            "pressed": "false"
+          },
+          {
+            "text": "Success",
+            "pressed": "false"
+          }
+        ]
+      }
+    },
+    "register: empty submit shows all five required errors with ARIA wiring and focuses the name field": {
+      "pass": true,
+      "detail": {
+        "fullName": {
+          "invalid": "true",
+          "describedBy": "fullName-error",
+          "error": "Full name is required."
+        },
+        "email": {
+          "invalid": "true",
+          "describedBy": "email-error",
+          "error": "Email address is required."
+        },
+        "password": {
+          "invalid": "true",
+          "describedBy": "password-error",
+          "error": "Password is required."
+        },
+        "confirmPassword": {
+          "invalid": "true",
+          "describedBy": "confirmPassword-error",
+          "error": "Confirm your password."
+        },
+        "terms": {
+          "invalid": "true",
+          "describedBy": "terms-error",
+          "error": "You must accept the Terms of Service to create an account."
+        },
+        "focused": "fullName"
+      }
+    },
+    "register preview Validation: preview values and all five approved errors render": {
+      "pass": true,
+      "detail": {
+        "fullName": {
+          "value": "",
+          "invalid": "true",
+          "error": "Full name is required."
+        },
+        "email": {
+          "value": "not-an-email",
+          "invalid": "true",
+          "error": "Enter a valid email address."
+        },
+        "password": {
+          "value": "weak",
+          "invalid": "true",
+          "error": "Password does not meet all security requirements."
+        },
+        "confirmPassword": {
+          "value": "mismatch",
+          "invalid": "true",
+          "error": "Passwords do not match."
+        },
+        "terms": {
+          "checked": false,
+          "invalid": "true",
+          "error": "You must accept the Terms of Service to create an account."
+        },
+        "strength": "Strength: Weak",
+        "met": 0
+      }
+    },
+    "register: password strength indicator and checklist update as the password is typed": {
+      "pass": true,
+      "detail": [
+        {
+          "value": "short",
+          "label": "Strength: Weak",
+          "met": 0
+        },
+        {
+          "value": "Shortpass1",
+          "label": "Strength: Moderate",
+          "met": 2
+        },
+        {
+          "value": "StrongPass#2026",
+          "label": "Strength: Strong",
+          "met": 4
+        }
+      ]
+    },
+    "register: both password fields have working visibility toggles": {
+      "pass": true,
+      "detail": {
+        "registerToggles": {
+          "password": "text",
+          "confirm": "text",
+          "hideCount": 2
+        },
+        "registerTogglesBack": {
+          "password": "password",
+          "confirm": "password"
+        }
+      }
+    },
+    "register: mismatched confirmation is rejected while other fields pass": {
+      "pass": true,
+      "detail": {
+        "confirmError": "Passwords do not match.",
+        "otherErrors": [],
+        "busy": false,
+        "pathname": "/register",
+        "termsChecked": true
+      }
+    },
+    "register preview Loading: filled demo values, strong indicator, busy Creating account button": {
+      "pass": true,
+      "detail": {
+        "disabled": true,
+        "busy": "true",
+        "text": "Creating account...",
+        "name": "Ananya Kulkarni",
+        "email": "ananya.kulkarni@demo-workspace.scamsaathi",
+        "terms": true,
+        "strength": "Strength: Strong"
+      }
+    },
+    "register preview Success: demonstration confirmation banner with Proceed to Email Verification (no auto-redirect)": {
+      "pass": true,
+      "detail": {
+        "banner": "Account created (Demonstration Confirmation)\nNext step: verify your email address to activate your workspace.\nProceed to Email Verification",
+        "cta": "Proceed to Email Verification",
+        "ctaHref": "/verify-email",
+        "pathname": "/register"
+      }
+    },
+    "register: Proceed to Email Verification opens /verify-email": {
+      "pass": true
+    },
+    "register: real submit shows Loading -> Success -> navigates to /verify-email without creating an account or storing data": {
+      "pass": true,
+      "detail": {
+        "registerRealLoading": {
+          "disabled": true,
+          "busy": "true",
+          "text": "Creating account..."
+        },
+        "registerRealSuccess": {
+          "banner": "Account created (Demonstration Confirmation)\nNext step: verify your email address to activate your workspace.\nProceed to Email Verification",
+          "pathname": "/register"
+        },
+        "registerDone": {
+          "pathname": "/verify-email",
+          "h2": "Verify your email address",
+          "masked": "a••••a@demo-workspace.scamsaathi",
+          "storedKeys": []
+        }
+      }
+    },
+    "accessibility: every auth input has an associated label or accessible name": {
+      "pass": true,
+      "detail": [
+        {
+          "screen": "login",
+          "inputs": [
+            "email:Email address",
+            "password:Password",
+            "remember-me:Remember me"
+          ]
+        },
+        {
+          "screen": "register",
+          "inputs": [
+            "fullName:Full name",
+            "email:Email address",
+            "password:Password",
+            "confirmPassword:Confirm password",
+            "terms:I agree to the Terms of Service and Privacy Policy (Placeholder)."
+          ]
+        },
+        {
+          "screen": "forgot-password",
+          "inputs": [
+            "email:Email address"
+          ]
+        },
+        {
+          "screen": "reset-password",
+          "inputs": [
+            "password:New password",
+            "confirmPassword:Confirm password"
+          ]
+        },
+        {
+          "screen": "verify-email",
+          "inputs": []
+        }
+      ]
+    },
+    "accessibility: each auth screen has one brand h1 and one screen h2": {
+      "pass": true,
+      "detail": [
+        {
+          "screen": "login",
+          "h1": 1,
+          "h2": 1
+        },
+        {
+          "screen": "register",
+          "h1": 1,
+          "h2": 1
+        },
+        {
+          "screen": "forgot-password",
+          "h1": 1,
+          "h2": 1
+        },
+        {
+          "screen": "reset-password",
+          "h1": 1,
+          "h2": 1
+        },
+        {
+          "screen": "verify-email",
+          "h1": 1,
+          "h2": 1
+        }
+      ]
+    },
+    "copy: no invented security certifications or trust claims appear on any auth screen": {
+      "pass": true,
+      "detail": [
+        {
+          "screen": "login",
+          "trustClaims": []
+        },
+        {
+          "screen": "register",
+          "trustClaims": []
+        },
+        {
+          "screen": "forgot-password",
+          "trustClaims": []
+        },
+        {
+          "screen": "reset-password",
+          "trustClaims": []
+        },
+        {
+          "screen": "verify-email",
+          "trustClaims": []
+        }
+      ]
+    },
+    "copy: success and confirmation states never claim a real email was sent or a real password changed": {
+      "pass": true,
+      "detail": [
+        {
+          "label": "login success",
+          "claims": []
+        },
+        {
+          "label": "register success",
+          "claims": []
+        },
+        {
+          "label": "forgot sent",
+          "claims": []
+        },
+        {
+          "label": "reset success",
+          "claims": []
+        },
+        {
+          "label": "verify verified",
+          "claims": []
+        }
+      ]
+    },
+    "responsive login @ 1440x900: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "aside": {
+            "l": 0,
+            "r": 633.6,
+            "w": 633.6,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 633.6,
+            "r": 1440,
+            "w": 806.4,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 826.8,
+            "r": 1246.8,
+            "w": 420
+          },
+          "h1": "Cyber Defense Workspace",
+          "h2": "Welcome back"
+        },
+        "overflow": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive register @ 1440x900: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "aside": {
+            "l": 0,
+            "r": 633.6,
+            "w": 633.6,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 633.6,
+            "r": 1440,
+            "w": 806.4,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 816.8,
+            "r": 1256.8,
+            "w": 440
+          },
+          "h1": "Cyber Defense Workspace",
+          "h2": "Create your ScamSaathi account"
+        },
+        "overflow": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive forgot-password @ 1440x900: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "aside": {
+            "l": 0,
+            "r": 633.6,
+            "w": 633.6,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 633.6,
+            "r": 1440,
+            "w": 806.4,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 826.8,
+            "r": 1246.8,
+            "w": 420
+          },
+          "h1": "Account Recovery",
+          "h2": "Reset your password"
+        },
+        "overflow": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive reset-password @ 1440x900: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "aside": {
+            "l": 0,
+            "r": 633.6,
+            "w": 633.6,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 633.6,
+            "r": 1440,
+            "w": 806.4,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 826.8,
+            "r": 1246.8,
+            "w": 420
+          },
+          "h1": "Account Recovery",
+          "h2": "Set New Password"
+        },
+        "overflow": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive verify-email @ 1440x900: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "aside": {
+            "l": 0,
+            "r": 633.6,
+            "w": 633.6,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 633.6,
+            "r": 1440,
+            "w": 806.4,
+            "h": 900,
+            "t": 0,
+            "b": 900,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 816.8,
+            "r": 1256.8,
+            "w": 440
+          },
+          "h1": "Verify Your Email",
+          "h2": "Verify your email address"
+        },
+        "overflow": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive login @ 768x1024: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 768,
+          "vh": 1024,
+          "aside": {
+            "l": 0,
+            "r": 768,
+            "w": 768,
+            "h": 386,
+            "t": 0,
+            "b": 386,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 0,
+            "r": 768,
+            "w": 768,
+            "h": 638,
+            "t": 386,
+            "b": 1024,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 174,
+            "r": 594,
+            "w": 420
+          },
+          "h1": "Cyber Defense Workspace",
+          "h2": "Welcome back"
+        },
+        "overflow": {
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive register @ 768x1024: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 768,
+          "vh": 1024,
+          "aside": {
+            "l": 0,
+            "r": 768,
+            "w": 768,
+            "h": 386,
+            "t": 0,
+            "b": 386,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 0,
+            "r": 768,
+            "w": 768,
+            "h": 752,
+            "t": 386,
+            "b": 1138,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 164,
+            "r": 604,
+            "w": 440
+          },
+          "h1": "Cyber Defense Workspace",
+          "h2": "Create your ScamSaathi account"
+        },
+        "overflow": {
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive forgot-password @ 768x1024: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 768,
+          "vh": 1024,
+          "aside": {
+            "l": 0,
+            "r": 768,
+            "w": 768,
+            "h": 263,
+            "t": 0,
+            "b": 263,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 0,
+            "r": 768,
+            "w": 768,
+            "h": 761,
+            "t": 263,
+            "b": 1024,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 174,
+            "r": 594,
+            "w": 420
+          },
+          "h1": "Account Recovery",
+          "h2": "Reset your password"
+        },
+        "overflow": {
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive reset-password @ 768x1024: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 768,
+          "vh": 1024,
+          "aside": {
+            "l": 0,
+            "r": 768,
+            "w": 768,
+            "h": 358,
+            "t": 0,
+            "b": 358,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 0,
+            "r": 768,
+            "w": 768,
+            "h": 666,
+            "t": 358,
+            "b": 1024,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 174,
+            "r": 594,
+            "w": 420
+          },
+          "h1": "Account Recovery",
+          "h2": "Set New Password"
+        },
+        "overflow": {
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive verify-email @ 768x1024: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 768,
+          "vh": 1024,
+          "aside": {
+            "l": 0,
+            "r": 768,
+            "w": 768,
+            "h": 263,
+            "t": 0,
+            "b": 263,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 0,
+            "r": 768,
+            "w": 768,
+            "h": 761,
+            "t": 263,
+            "b": 1024,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 164,
+            "r": 604,
+            "w": 440
+          },
+          "h1": "Verify Your Email",
+          "h2": "Verify your email address"
+        },
+        "overflow": {
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive login @ 390x844: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 390,
+          "vh": 844,
+          "aside": {
+            "l": 0,
+            "r": 390,
+            "w": 390,
+            "h": 496,
+            "t": 0,
+            "b": 496,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 0,
+            "r": 390,
+            "w": 390,
+            "h": 630,
+            "t": 496,
+            "b": 1126,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 24,
+            "r": 366,
+            "w": 342
+          },
+          "h1": "Cyber Defense Workspace",
+          "h2": "Welcome back"
+        },
+        "overflow": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive login @ 390x844: touch targets are at least 44px": {
+      "pass": true,
+      "detail": {
+        "count": 7,
+        "targets": [
+          {
+            "name": "email",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "password",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "Show password",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "name": "checkbox:Remember me",
+            "w": 113.5,
+            "h": 44
+          },
+          {
+            "name": "Forgot password?",
+            "w": 118.3,
+            "h": 44
+          },
+          {
+            "name": "Sign In",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "Create one",
+            "w": 67.4,
+            "h": 44
+          }
+        ],
+        "undersized": []
+      }
+    },
+    "responsive register @ 390x844: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 390,
+          "vh": 844,
+          "aside": {
+            "l": 0,
+            "r": 390,
+            "w": 390,
+            "h": 496,
+            "t": 0,
+            "b": 496,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 0,
+            "r": 390,
+            "w": 390,
+            "h": 862,
+            "t": 496,
+            "b": 1358,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 24,
+            "r": 366,
+            "w": 342
+          },
+          "h1": "Cyber Defense Workspace",
+          "h2": "Create your ScamSaathi account"
+        },
+        "overflow": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive register @ 390x844: touch targets are at least 44px": {
+      "pass": true,
+      "detail": {
+        "count": 9,
+        "targets": [
+          {
+            "name": "fullName",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "email",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "password",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "Show password",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "name": "confirmPassword",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "Show password",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "name": "checkbox:I agree to the Terms o",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "Create Account",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "Sign In",
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "undersized": []
+      }
+    },
+    "responsive forgot-password @ 390x844: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 390,
+          "vh": 844,
+          "aside": {
+            "l": 0,
+            "r": 390,
+            "w": 390,
+            "h": 301,
+            "t": 0,
+            "b": 301,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 0,
+            "r": 390,
+            "w": 390,
+            "h": 543,
+            "t": 301,
+            "b": 844,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 24,
+            "r": 366,
+            "w": 342
+          },
+          "h1": "Account Recovery",
+          "h2": "Reset your password"
+        },
+        "overflow": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive forgot-password @ 390x844: touch targets are at least 44px": {
+      "pass": true,
+      "detail": {
+        "count": 3,
+        "targets": [
+          {
+            "name": "email",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "Send Reset Link",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "Back to Sign In",
+            "w": 111.6,
+            "h": 44
+          }
+        ],
+        "undersized": []
+      }
+    },
+    "responsive reset-password @ 390x844: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 390,
+          "vh": 844,
+          "aside": {
+            "l": 0,
+            "r": 390,
+            "w": 390,
+            "h": 412,
+            "t": 0,
+            "b": 412,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 0,
+            "r": 390,
+            "w": 390,
+            "h": 644,
+            "t": 412,
+            "b": 1056,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 24,
+            "r": 366,
+            "w": 342
+          },
+          "h1": "Account Recovery",
+          "h2": "Set New Password"
+        },
+        "overflow": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive reset-password @ 390x844: touch targets are at least 44px": {
+      "pass": true,
+      "detail": {
+        "count": 6,
+        "targets": [
+          {
+            "name": "password",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "Show password",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "name": "confirmPassword",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "Show password",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "name": "Reset Password",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "Return to Login",
+            "w": 114.1,
+            "h": 44
+          }
+        ],
+        "undersized": []
+      }
+    },
+    "responsive verify-email @ 390x844: layout, headings, no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 390,
+          "vh": 844,
+          "aside": {
+            "l": 0,
+            "r": 390,
+            "w": 390,
+            "h": 301,
+            "t": 0,
+            "b": 301,
+            "bg": "rgb(250, 250, 250)"
+          },
+          "main": {
+            "l": 0,
+            "r": 390,
+            "w": 390,
+            "h": 740,
+            "t": 301,
+            "b": 1041,
+            "bg": "rgb(255, 255, 255)"
+          },
+          "col": {
+            "l": 24,
+            "r": 366,
+            "w": 342
+          },
+          "h1": "Verify Your Email",
+          "h2": "Verify your email address"
+        },
+        "overflow": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive verify-email @ 390x844: touch targets are at least 44px": {
+      "pass": true,
+      "detail": {
+        "count": 4,
+        "targets": [
+          {
+            "name": "Change email",
+            "w": 91.9,
+            "h": 44
+          },
+          {
+            "name": "Resend Verification Email",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "Confirm Verification (Preview User",
+            "w": 342,
+            "h": 44
+          },
+          {
+            "name": "Back to Sign In",
+            "w": 111.6,
+            "h": 44
+          }
+        ],
+        "undersized": []
+      }
+    },
+    "mobile 390: validation messages stay in viewport, password toggle works, and footer navigation is usable": {
+      "pass": true,
+      "detail": {
+        "mobileErrors": [
+          {
+            "id": "email-error",
+            "text": "Email address is required.",
+            "left": 24,
+            "right": 366,
+            "visible": true
+          },
+          {
+            "id": "password-error",
+            "text": "Password is required.",
+            "left": 24,
+            "right": 366,
+            "visible": true
+          }
+        ],
+        "mobileToggle": {
+          "type": "text",
+          "label": "Hide password"
+        },
+        "mobileNav": {
+          "pathname": "/register",
+          "h2": "Create your ScamSaathi account"
+        }
+      }
+    },
+    "mobile 390: verify email change-email form fits and keeps 44px inputs and buttons": {
+      "pass": true,
+      "detail": {
+        "left": 24,
+        "right": 366,
+        "inputHeight": 44,
+        "inputRight": 349,
+        "buttons": [
+          {
+            "text": "Cancel",
+            "w": 68,
+            "h": 44
+          },
+          {
+            "text": "Update & Resend",
+            "w": 131,
+            "h": 44
+          }
+        ]
+      }
+    },
+    "production build: StateSwitcher is absent and ?state= preview values are ignored on all five auth screens": {
+      "pass": true,
+      "detail": [
+        {
+          "key": "login",
+          "pathname": "/login",
+          "h2": "Welcome back",
+          "switcherGroups": 0,
+          "switcherButtons": 0,
+          "stateWordVisible": false,
+          "statusBanners": 0,
+          "alertBanners": 0,
+          "errorMessages": 0,
+          "emailValue": "",
+          "query": "?state=validation"
+        },
+        {
+          "key": "register",
+          "pathname": "/register",
+          "h2": "Create your ScamSaathi account",
+          "switcherGroups": 0,
+          "switcherButtons": 0,
+          "stateWordVisible": false,
+          "statusBanners": 0,
+          "alertBanners": 0,
+          "errorMessages": 0,
+          "emailValue": "",
+          "query": "?state=validation"
+        },
+        {
+          "key": "forgot-password",
+          "pathname": "/forgot-password",
+          "h2": "Reset your password",
+          "switcherGroups": 0,
+          "switcherButtons": 0,
+          "stateWordVisible": false,
+          "statusBanners": 0,
+          "alertBanners": 0,
+          "errorMessages": 0,
+          "emailValue": "",
+          "query": ""
+        },
+        {
+          "key": "reset-password",
+          "pathname": "/reset-password",
+          "h2": "Set New Password",
+          "switcherGroups": 0,
+          "switcherButtons": 0,
+          "stateWordVisible": false,
+          "statusBanners": 0,
+          "alertBanners": 0,
+          "errorMessages": 0,
+          "emailValue": null,
+          "query": ""
+        },
+        {
+          "key": "verify-email",
+          "pathname": "/verify-email",
+          "h2": "Verify your email address",
+          "switcherGroups": 0,
+          "switcherButtons": 0,
+          "stateWordVisible": false,
+          "statusBanners": 0,
+          "alertBanners": 0,
+          "errorMessages": 0,
+          "emailValue": null,
+          "query": "?state=verified"
+        }
+      ]
+    },
+    "production build: unauthenticated /overview redirects to /login": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back"
+      }
+    },
+    "production build: demo login flow signs in and opens /overview": {
+      "pass": true,
+      "detail": {
+        "pathname": "/overview",
+        "heading": "Overview",
+        "sidebar": true
+      }
+    },
+    "runtime: no uncaught exceptions or console errors during verification": {
+      "pass": true,
+      "detail": []
+    }
+  },
+  "screenshots": [
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\login-desktop-1440.png",
+      "name": "login-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\login-validation-desktop.png",
+      "name": "login-validation-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\login-invalid-desktop.png",
+      "name": "login-invalid-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\login-loading-desktop.png",
+      "name": "login-loading-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\login-success-desktop.png",
+      "name": "login-success-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\forgot-password-desktop-1440.png",
+      "name": "forgot-password-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\forgot-password-sending-desktop.png",
+      "name": "forgot-password-sending-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\forgot-password-sent-desktop.png",
+      "name": "forgot-password-sent-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\reset-password-desktop-1440.png",
+      "name": "reset-password-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\reset-password-validation-desktop.png",
+      "name": "reset-password-validation-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\reset-password-expired-desktop.png",
+      "name": "reset-password-expired-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\reset-password-loading-desktop.png",
+      "name": "reset-password-loading-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\reset-password-success-desktop.png",
+      "name": "reset-password-success-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\verify-email-desktop-1440.png",
+      "name": "verify-email-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\verify-email-cooldown-desktop.png",
+      "name": "verify-email-cooldown-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\verify-email-invalid-desktop.png",
+      "name": "verify-email-invalid-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\verify-email-loading-desktop.png",
+      "name": "verify-email-loading-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\verify-email-verified-desktop.png",
+      "name": "verify-email-verified-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\verify-email-verifying-desktop.png",
+      "name": "verify-email-verifying-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\register-desktop-1440.png",
+      "name": "register-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\register-validation-desktop.png",
+      "name": "register-validation-desktop.png",
+      "width": 1440,
+      "height": 902
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\register-loading-desktop.png",
+      "name": "register-loading-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\register-success-desktop.png",
+      "name": "register-success-desktop.png",
+      "width": 1440,
+      "height": 938
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\login-desktop-1440.png",
+      "name": "login-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\register-desktop-1440.png",
+      "name": "register-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\forgot-password-desktop-1440.png",
+      "name": "forgot-password-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\reset-password-desktop-1440.png",
+      "name": "reset-password-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\verify-email-desktop-1440.png",
+      "name": "verify-email-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\login-tablet-768.png",
+      "name": "login-tablet-768.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\register-tablet-768.png",
+      "name": "register-tablet-768.png",
+      "width": 768,
+      "height": 1138
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\forgot-password-tablet-768.png",
+      "name": "forgot-password-tablet-768.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\reset-password-tablet-768.png",
+      "name": "reset-password-tablet-768.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\verify-email-tablet-768.png",
+      "name": "verify-email-tablet-768.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\login-mobile-390.png",
+      "name": "login-mobile-390.png",
+      "width": 390,
+      "height": 1126
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\register-mobile-390.png",
+      "name": "register-mobile-390.png",
+      "width": 390,
+      "height": 1358
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\forgot-password-mobile-390.png",
+      "name": "forgot-password-mobile-390.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\reset-password-mobile-390.png",
+      "name": "reset-password-mobile-390.png",
+      "width": 390,
+      "height": 1056
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\verify-email-mobile-390.png",
+      "name": "verify-email-mobile-390.png",
+      "width": 390,
+      "height": 1041
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\login-mobile-390-validation.png",
+      "name": "login-mobile-390-validation.png",
+      "width": 390,
+      "height": 1174
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-04\\verify-email-mobile-390-change-email.png",
+      "name": "verify-email-mobile-390-change-email.png",
+      "width": 390,
+      "height": 1215
+    }
+  ],
+  "consoleErrors": [],
+  "finishedAt": "2026-12-25T10:12:37.080Z",
+  "summary": {
+    "total": 105,
+    "passed": 105,
+    "failed": 0
+  }
+}

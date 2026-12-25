@@ -1,0 +1,206 @@
+{
+  "checks": {
+    "desktop 1440 overflow": {
+      "pass": true,
+      "detail": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyScrollWidth": 1440
+      }
+    },
+    "modal opens with aria-modal and focus inside": {
+      "pass": true,
+      "detail": {
+        "present": true,
+        "ariaModal": "true",
+        "labelled": true,
+        "focusInside": true,
+        "bodyOverflow": "hidden",
+        "activeText": "Close dialog"
+      }
+    },
+    "modal focus trap (15 Tab presses)": {
+      "pass": true
+    },
+    "modal Escape closes and restores focus/scroll": {
+      "pass": true,
+      "detail": {
+        "dialogGone": true,
+        "bodyOverflow": "",
+        "focusText": "Open modal"
+      }
+    },
+    "dropdown opens, ARIA wired, first item focused, fits viewport": {
+      "pass": true,
+      "detail": {
+        "present": true,
+        "expanded": "true",
+        "controls": true,
+        "focusedRole": "menuitem",
+        "focusedText": "Workspace Settings",
+        "inViewport": true
+      }
+    },
+    "dropdown ArrowDown moves focus": {
+      "pass": true,
+      "detail": {
+        "firstItemText": "Workspace Settings",
+        "afterArrow": "Privacy Controls"
+      }
+    },
+    "dropdown Escape closes and returns focus": {
+      "pass": true,
+      "detail": {
+        "menuGone": true,
+        "expanded": "false",
+        "focusText": "Workspace menu"
+      }
+    },
+    "dropdown preserves parent trigger ref": {
+      "pass": true,
+      "detail": {
+        "parentRefAttached": "true"
+      }
+    },
+    "dropdown with parent ref opens and returns focus": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "focusInMenu": true,
+        "refFocusBack": true
+      }
+    },
+    "confirm dialog shows title and focuses Cancel": {
+      "pass": true,
+      "detail": {
+        "title": "Delete your ScamSaathi account?",
+        "focusText": "Cancel"
+      }
+    },
+    "toast appears with no close button by default": {
+      "pass": true,
+      "detail": {
+        "present": true,
+        "closeButtons": 0
+      }
+    },
+    "toast auto-dismisses": {
+      "pass": true
+    },
+    "optional toast close button renders when enabled": {
+      "pass": true,
+      "detail": {
+        "present": true,
+        "closeButton": true
+      }
+    },
+    "optional toast close button dismisses the toast": {
+      "pass": true
+    },
+    "tabs click and arrow-key navigation": {
+      "pass": true,
+      "detail": {
+        "tabMouse": {
+          "selected": "true",
+          "panelVisible": true
+        },
+        "tabKey": {
+          "selected": "true",
+          "focused": true
+        }
+      }
+    },
+    "pagination Next changes current page": {
+      "pass": true,
+      "detail": {
+        "pageAfter": "3"
+      }
+    },
+    "state switcher toggles table loading and empty states": {
+      "pass": true,
+      "detail": {
+        "loadingShown": true,
+        "emptyShown": true
+      }
+    },
+    "mobile 390 overflow": {
+      "pass": true,
+      "detail": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    "mobile touch targets >= 44px": {
+      "pass": true,
+      "detail": {
+        "total": 81,
+        "failures": [],
+        "checkboxFailures": []
+      }
+    },
+    "mobile modal fits viewport": {
+      "pass": true,
+      "detail": {
+        "left": 16,
+        "top": 229,
+        "right": 374,
+        "bottom": 615,
+        "vw": 390,
+        "vh": 844,
+        "fits": true
+      }
+    },
+    "mobile modal close button >= 44px": {
+      "pass": true,
+      "detail": {
+        "w": 44,
+        "h": 44
+      }
+    },
+    "mobile dropdown fits viewport and items >= 44px": {
+      "pass": true,
+      "detail": {
+        "left": 41,
+        "top": 452,
+        "right": 265,
+        "bottom": 697,
+        "vw": 390,
+        "vh": 844,
+        "fits": true,
+        "itemHeights": [
+          44,
+          44
+        ]
+      }
+    },
+    "mobile record cards render below 640px": {
+      "pass": true
+    },
+    "tablet 768 overflow": {
+      "pass": true,
+      "detail": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "bodyScrollWidth": 768
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-02\\preview-desktop-1440.png",
+      "width": 1440,
+      "height": 3518
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-02\\preview-mobile-390.png",
+      "width": 390,
+      "height": 6010
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-02\\preview-tablet-768.png",
+      "width": 768,
+      "height": 3830
+    }
+  ]
+}

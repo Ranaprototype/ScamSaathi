@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — ScamSaathi (Tablet)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111111',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F5F5F5',
+        'on-primary-container': '#111111',
+        'primary-hover': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-sidebar': '#FFFFFF',
+        'on-surface-sidebar': '#111111',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#111111',
+        'surface-elevated': '#FAFAFA',
+        'on-surface-elevated': '#111111',
+        'surface-variant': '#FAFAFA',
+        'on-surface-variant': '#666666',
+        'outline': '#EAEAEA',
+        'outline-subtle': '#F0F0F0',
+        'success': '#111111',
+        'on-success': '#FFFFFF',
+        'success-container': '#F5F5F5',
+        'on-success-container': '#111111',
+        'warning': '#404040',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAFAFA',
+        'on-warning-container': '#111111',
+        'critical': '#111111',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#111111',
+        'on-critical-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['30px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-page-enter {
+      animation: fadeSlideIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-page-enter { animation: none !important; }
+    }
+  </style>
+
+  <style id="responsive-tablet-polish">
+    @media (max-width: 1023px) {
+      html, body { overflow-x: hidden; }
+      .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+    }
+  </style>
+
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Brand Area -->
+    <aside aria-label="ScamSaathi platform overview" class="w-full lg:w-[44%] bg-surface-elevated border-b lg:border-b-0 lg:border-r border-outline p-8 lg:p-12 flex flex-col justify-between gap-8">
+      <div class="flex items-center gap-3">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+          <rect x="1" y="1" width="26" height="26" rx="6" fill="#111111"></rect>
+          <path d="M14 6.5L20 9.2V14.2C20 17.8 17.4 20.9 14 22C10.6 20.9 8 17.8 8 14.2V9.2L14 6.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+          <circle cx="14" cy="14" r="2" fill="#FFFFFF"></circle>
+        </svg>
+        <span class="font-title text-title-md font-semibold text-on-surface tracking-tight">ScamSaathi</span>
+      </div>
+
+      <div class="flex flex-col gap-5 max-w-md">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Detect. Investigate. Protect.</span>
+          <h1 class="font-display text-display-sm text-on-surface text-balance">Cyber Defense Workspace</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Understand suspicious messages, identify potential threats, and make informed decisions.
+          </p>
+        </div>
+
+        <ul class="flex flex-col gap-2.5 pt-2 border-t border-outline-subtle font-body text-body-sm text-on-surface-variant">
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-on-surface shrink-0" aria-hidden="true"></i>
+            <span>Evidence-first analysis for URLs, messages, and payment lures</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="file-search" class="w-4 h-4 text-on-surface shrink-0" aria-hidden="true"></i>
+            <span>Verified threat intelligence separated from community reports</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="lock" class="w-4 h-4 text-on-surface shrink-0" aria-hidden="true"></i>
+            <span>Private workspace history with explicit sharing controls</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-variant">
+        ScamSaathi Cyber Defense Platform · Demonstration Auth Flow
+      </p>
+    </aside>
+
+    <!-- Right Form Area -->
+    <main class="animate-page-enter flex-1 flex items-center justify-center p-6 sm:p-10 lg:p-14 bg-surface">
+      <div class="w-full max-w-[420px] flex flex-col gap-6">
+
+        <!-- State Preview Switcher -->
+        <div class="flex items-center gap-1.5 flex-wrap pb-4 border-b border-outline-subtle" role="group" aria-label="Login state preview">
+          <span class="font-label text-label-sm text-on-surface-variant mr-1">State:</span>
+          <button type="button" data-state="default" class="state-btn px-2 py-1 rounded font-label text-label-sm bg-primary text-on-primary">Default</button>
+          <button type="button" data-state="validation" class="state-btn px-2 py-1 rounded font-label text-label-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface">Validation</button>
+          <button type="button" data-state="credentials" class="state-btn px-2 py-1 rounded font-label text-label-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface">Invalid Login</button>
+          <button type="button" data-state="loading" class="state-btn px-2 py-1 rounded font-label text-label-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface">Loading</button>
+          <button type="button" data-state="success" class="state-btn px-2 py-1 rounded font-label text-label-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface">Success</button>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <h2 class="font-display text-display-sm text-on-surface">Welcome back</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Sign in to access your ScamSaathi workspace.</p>
+        </div>
+
+        <!-- Incorrect Credentials Error Banner -->
+        <div id="login-error-banner" hidden role="alert" class="p-3.5 border border-primary/40 bg-surface-elevated rounded flex items-start gap-2.5">
+          <i data-lucide="alert-circle" class="w-4 h-4 text-on-surface mt-0.5 shrink-0" aria-hidden="true"></i>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface">Incorrect email or password</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Check your credentials and try again, or reset your password.</span>
+          </div>
+        </div>
+
+        <!-- Successful Authentication Transition Preview -->
+        <div id="login-success-banner" hidden role="status" class="p-4 border border-outline bg-surface-elevated rounded flex flex-col gap-3">
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-on-surface mt-0.5 shrink-0" aria-hidden="true"></i>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface">Authentication successful (Preview)</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Redirecting to your ScamSaathi Overview workspace...</span>
+            </div>
+          </div>
+          <a href="../overview/Overview.html" class="h-9 px-3.5 bg-primary text-on-primary rounded font-label text-label-sm font-medium inline-flex items-center justify-center gap-1.5 hover:bg-primary-hover w-fit">
+            <span>Continue to Overview</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <form id="login-form" novalidate class="flex flex-col gap-4">
+          <!-- Email -->
+          <div class="flex flex-col gap-1.5">
+            <label for="login-email" class="font-label text-label-sm text-on-surface">Email address</label>
+            <input id="login-email" type="email" autocomplete="email" placeholder="name@organization.com" class="h-10 px-3 bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <span id="login-email-error" hidden class="font-body text-body-sm text-on-surface flex items-center gap-1.5">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              <span>Enter a valid email address.</span>
+            </span>
+          </div>
+
+          <!-- Password -->
+          <div class="flex flex-col gap-1.5">
+            <label for="login-password" class="font-label text-label-sm text-on-surface">Password</label>
+            <div class="relative">
+              <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" class="w-full h-10 pl-3 pr-10 bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button id="toggle-login-pw" type="button" aria-label="Show password" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+                <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+            <span id="login-password-error" hidden class="font-body text-body-sm text-on-surface flex items-center gap-1.5">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              <span>Password is required.</span>
+            </span>
+          </div>
+
+          <!-- Remember me + Forgot password -->
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <label class="inline-flex items-center gap-2 font-body text-body-sm text-on-surface cursor-pointer">
+              <input id="remember-me" type="checkbox" class="w-4 h-4 text-primary border-outline rounded focus:ring-primary">
+              <span>Remember me</span>
+            </label>
+            <a href="../auth-forgot-password/ForgotPassword.html" class="font-label text-label-sm text-on-surface hover:underline">Forgot password?</a>
+          </div>
+
+          <!-- Primary Submit -->
+          <button id="login-submit-btn" type="submit" class="mt-2 h-10 px-4 bg-primary text-on-primary rounded font-label text-label-md font-medium hover:bg-primary-hover active:scale-[0.99] transition-colors,transform duration-state-change inline-flex items-center justify-center gap-2">
+            <span id="login-btn-text">Sign In</span>
+          </button>
+        </form>
+
+        <p class="pt-4 border-t border-outline-subtle font-body text-body-sm text-on-surface-variant text-center">
+          Don&#39;t have an account?
+          <a href="../auth-registration/Registration.html" class="font-label text-label-sm text-on-surface hover:underline ml-1">Create one</a>
+        </p>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const emailEl = document.getElementById('login-email');
+      const pwEl = document.getElementById('login-password');
+      const emailErr = document.getElementById('login-email-error');
+      const pwErr = document.getElementById('login-password-error');
+      const errBanner = document.getElementById('login-error-banner');
+      const okBanner = document.getElementById('login-success-banner');
+      const submitBtn = document.getElementById('login-submit-btn');
+      const btnText = document.getElementById('login-btn-text');
+
+      document.getElementById('toggle-login-pw').addEventListener('click', () => {
+        const show = pwEl.type === 'password';
+        pwEl.type = show ? 'text' : 'password';
+      });
+
+      function resetStates() {
+        emailErr.hidden = true;
+        pwErr.hidden = true;
+        errBanner.hidden = true;
+        okBanner.hidden = true;
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-70');
+        btnText.textContent = 'Sign In';
+      }
+
+      function applyState(state) {
+        resetStates();
+        document.querySelectorAll('.state-btn').forEach(b => {
+          const active = b.dataset.state === state;
+          b.className = active
+            ? 'state-btn px-2 py-1 rounded font-label text-label-sm bg-primary text-on-primary'
+            : 'state-btn px-2 py-1 rounded font-label text-label-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface';
+        });
+        if (state === 'validation') {
+          emailEl.value = 'invalid-email';
+          pwEl.value = '';
+          emailErr.hidden = false;
+          pwErr.hidden = false;
+        } else if (state === 'credentials') {
+          emailEl.value = 'ananya.kulkarni@demo-workspace.scamsaathi';
+          pwEl.value = '••••••••••••';
+          errBanner.hidden = false;
+        } else if (state === 'loading') {
+          emailEl.value = 'ananya.kulkarni@demo-workspace.scamsaathi';
+          pwEl.value = '••••••••••••';
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-70');
+          btnText.textContent = 'Signing in...';
+        } else if (state === 'success') {
+          emailEl.value = 'ananya.kulkarni@demo-workspace.scamsaathi';
+          pwEl.value = '••••••••••••';
+          okBanner.hidden = false;
+        }
+      }
+
+      document.querySelectorAll('.state-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyState(btn.dataset.state));
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        resetStates();
+        const email = emailEl.value.trim();
+        const pw = pwEl.value;
+        let bad = false;
+        if (!email || !email.includes('@')) { emailErr.hidden = false; bad = true; }
+        if (!pw) { pwErr.hidden = false; bad = true; }
+        if (bad) return;
+
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-70');
+        btnText.textContent = 'Signing in...';
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-70');
+          btnText.textContent = 'Sign In';
+          okBanner.hidden = false;
+        }, 700);
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>

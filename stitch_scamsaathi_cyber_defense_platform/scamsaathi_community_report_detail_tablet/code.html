@@ -1,0 +1,585 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Report Detail — ScamSaathi (Tablet)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111111',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F5F5F5',
+        'on-primary-container': '#111111',
+        'primary-hover': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-sidebar': '#FFFFFF',
+        'on-surface-sidebar': '#111111',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#111111',
+        'surface-elevated': '#FAFAFA',
+        'on-surface-elevated': '#111111',
+        'surface-variant': '#FAFAFA',
+        'on-surface-variant': '#666666',
+        'outline': '#EAEAEA',
+        'outline-subtle': '#F0F0F0',
+        'success': '#111111',
+        'on-success': '#FFFFFF',
+        'success-container': '#F5F5F5',
+        'on-success-container': '#111111',
+        'warning': '#404040',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAFAFA',
+        'on-warning-container': '#111111',
+        'critical': '#111111',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#111111',
+        'on-critical-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['30px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-page-enter {
+      animation: fadeSlideIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .animate-popover {
+      animation: fadeSlideIn 140ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-page-enter, .animate-popover {
+        animation: none !important;
+      }
+    }
+  </style>
+  <style id="responsive-tablet-polish">
+    @media (max-width: 1023px) {
+      html, body { overflow-x: hidden; }
+      .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary/20 z-30 lg:hidden" hidden></div>
+
+    <!-- Persistent Left Sidebar (68px Icon-Only, Fixed on Desktop) -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-40 w-[68px] h-[1024px] bg-surface-sidebar text-on-surface-sidebar border-r border-outline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="h-[1024px]===h-screen">
+      <div class="flex flex-col items-center">
+        <!-- Brand Symbol -->
+        <div class="w-full h-14 flex items-center justify-center border-b border-outline relative group">
+          <a href="../overview-tablet/OverviewTablet.html" aria-label="ScamSaathi Overview" class="w-10 h-10 flex items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+              <rect x="1" y="1" width="26" height="26" rx="6" fill="#111111"></rect>
+              <path d="M14 6.5L20 9.2V14.2C20 17.8 17.4 20.9 14 22C10.6 20.9 8 17.8 8 14.2V9.2L14 6.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+              <circle cx="14" cy="14" r="2" fill="#FFFFFF"></circle>
+            </svg>
+          </a>
+          <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+            ScamSaathi
+          </span>
+        </div>
+
+        <!-- Primary Navigation Icons -->
+        <nav class="w-full py-gutter-lg flex flex-col items-center gap-gutter-sm">
+          <!-- Overview -->
+          <div class="relative group">
+            <a href="../overview-tablet/OverviewTablet.html" aria-label="Overview" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Overview
+            </span>
+          </div>
+
+          <!-- New Investigation -->
+          <div class="relative group">
+            <a href="../new-investigation-tablet/NewInvestigationTablet.html" aria-label="New Investigation" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="shield-plus" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              New Investigation
+            </span>
+          </div>
+
+          <!-- Threat Intelligence -->
+          <div class="relative group">
+            <a href="../threat-intelligence-tablet/ThreatIntelligenceTablet.html" aria-label="Threat Intelligence" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="shield" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Threat Intelligence
+            </span>
+          </div>
+
+          <!-- Community Reports (Active) -->
+          <div class="relative group">
+            <a href="../community-reports-tablet/CommunityReportsTablet.html" aria-label="Community Reports" aria-current="page" class="w-10 h-10 flex items-center justify-center rounded bg-primary-container text-on-surface border border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Community Reports
+            </span>
+          </div>
+
+          <!-- Scam Alerts -->
+          <div class="relative group">
+            <a href="../scam-alerts-tablet/ScamAlertsTablet.html" aria-label="Scam Alerts" class="relative w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bell-ring" class="w-5 h-5" aria-hidden="true"></i>
+              <span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Scam Alerts
+            </span>
+          </div>
+
+          <!-- Investigation History -->
+          <div class="relative group">
+            <a href="../investigation-history-tablet/InvestigationHistoryTablet.html" aria-label="Investigation History" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="history" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Investigation History
+            </span>
+          </div>
+
+          <!-- Analytics -->
+          <div class="relative group">
+            <a href="../analytics-tablet/AnalyticsTablet.html" aria-label="Analytics" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bar-chart-2" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Analytics
+            </span>
+          </div>
+
+          <!-- Notifications -->
+          <div class="relative group">
+            <a href="../notifications-tablet/NotificationsTablet.html" aria-label="Notifications" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Notifications
+            </span>
+          </div>
+
+          <div class="w-6 my-gutter-xs border-t border-outline-subtle"></div>
+
+          <!-- Settings -->
+          <div class="relative group">
+            <a href="../settings-profile-tablet/SettingsProfileTablet.html" aria-label="Settings" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Settings
+            </span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Privacy Status Icon -->
+      <div class="py-gutter-md border-t border-outline flex items-center justify-center relative group">
+        <button type="button" aria-label="Anonymized Sharing Active" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+          <i data-lucide="lock" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+        <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+          Anonymized Sharing
+        </span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <!-- Top Navigation Bar (Sticky) -->
+      <header class="h-14 px-5 bg-surface border-b border-outline flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden p-gutter-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-elevated rounded transition-colors duration-state-change">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Global Search -->
+          <div class="relative w-full max-w-xs sm:flex items-center hidden">
+            <span aria-hidden="true" class="absolute left-gutter-md text-on-surface-variant pointer-events-none flex items-center">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input id="global-search" type="search" aria-label="Search indicators, case IDs, or domains" placeholder="Search domain, phone, or case ID..." class="w-full pl-9 pr-10 py-1.5 bg-surface-elevated text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+            <span class="absolute right-gutter-sm px-1.5 py-0.5 bg-surface border border-outline rounded-sm font-mono text-mono-sm text-on-surface-variant pointer-events-none">⌘K</span>
+          </div>
+        </div>
+
+        <!-- Top Right Actions -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="../new-investigation-tablet/NewInvestigationTablet.html" class="inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md bg-primary text-on-primary rounded font-label hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-transform,colors duration-state-change ease-state-change whitespace-nowrap">
+            <i data-lucide="shield-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">New Investigation</span>
+          </a>
+
+          <!-- Notification Area -->
+          <a href="../notifications-tablet/NotificationsTablet.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 bg-surface text-on-surface-variant border border-outline rounded hover:bg-surface-elevated hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </a>
+
+          <!-- User Profile Area -->
+          <div class="relative pl-gutter-sm border-l border-outline">
+            <a href="../settings-profile-tablet/SettingsProfileTablet.html" class="flex items-center gap-gutter-sm py-1 px-1.5 rounded hover:bg-surface-elevated transition-colors duration-state-change">
+              <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">AK</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="animate-page-enter flex-1 w-full max-w-[1360px] mx-auto px-6 py-6 flex flex-col gap-6">
+
+        <!-- Page Header -->
+        <section aria-label="Community report header" class="flex flex-col gap-4 pb-6 border-b border-outline">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant">
+            <a href="../community-reports-tablet/CommunityReportsTablet.html" class="hover:text-on-surface transition-colors duration-state-change">Community Reports</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface font-medium">Report Detail</span>
+          </nav>
+
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h1 class="font-display text-display-sm text-on-surface tracking-tight">Community Report Detail</h1>
+                <span class="px-2.5 py-0.5 bg-surface-elevated border border-outline rounded-sm font-mono text-mono-sm text-on-surface font-medium">CR-2026-0842</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 bg-surface-elevated border border-outline rounded-sm font-label text-label-sm text-on-surface">Under Review</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 bg-surface border border-outline rounded-sm font-label text-label-sm text-on-surface-variant">Demonstration Data</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant max-w-3xl">
+                Review anonymized community submission details, extracted indicators, and moderation verification status.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <a href="../community-reports-tablet/CommunityReportsTablet.html" class="inline-flex items-center gap-1.5 h-9 px-3.5 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated whitespace-nowrap">
+                <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Back to Community Reports</span>
+              </a>
+              <a href="../new-investigation-tablet/NewInvestigationTablet.html" class="inline-flex items-center gap-1.5 h-9 px-3.5 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover whitespace-nowrap">
+                <i data-lucide="shield-plus" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Investigate Indicators</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Trust & Source Separation Notice -->
+        <section aria-label="Source and verification status" class="border border-outline rounded-md p-5 bg-surface-elevated flex flex-col gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface border border-outline font-label text-label-sm font-medium text-on-surface">
+                <i data-lucide="users" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Community Submission · Unverified Claim</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary/10 text-primary border border-primary/20 font-label text-label-sm font-medium">
+                Preliminary Pattern Match (Pending Corroboration)
+              </span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Submitted Dec 24, 2026 · 08:42 UTC</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            This record reflects an anonymized user submission and has not yet been corroborated as verified Threat Intelligence. Community reports do not independently establish fraud.
+          </p>
+        </section>
+
+        <!-- Report Metadata & Classification -->
+        <section aria-label="Report summary metadata" class="border border-outline rounded-md bg-surface divide-y divide-outline-subtle">
+          <div class="px-5 py-3.5 bg-surface-elevated flex items-center justify-between gap-2 flex-wrap">
+            <h2 class="font-title text-title-sm font-semibold text-on-surface">Report Summary</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">PII Redacted · Reporter Identity Private</span>
+          </div>
+          <div class="p-5 grid grid-cols-2 gap-5">
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Report ID</span>
+              <p class="font-mono text-mono-sm text-on-surface mt-1">CR-2026-0842</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Category</span>
+              <p class="font-body text-body-sm text-on-surface mt-1">Job Scams · WhatsApp</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Moderation Status</span>
+              <p class="font-body text-body-sm text-on-surface mt-1">Under Review (Analyst Queue)</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Risk Classification</span>
+              <p class="font-body text-body-sm text-on-surface mt-1">Elevated Pattern Similarity (Unverified)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Report Description & Evidence Summary -->
+        <section aria-label="Report description and evidence summary" class="grid grid-cols-1 gap-6">
+          <div class="border border-outline rounded-md bg-surface flex flex-col">
+            <div class="px-5 py-3.5 bg-surface-elevated border-b border-outline flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-sm font-semibold text-on-surface">Report Description &amp; Anonymized Submission</h2>
+              <span class="font-label text-label-sm text-on-surface-variant shrink-0">Redacted Excerpt</span>
+            </div>
+            <div class="p-5 flex flex-col gap-4">
+              <p class="font-body text-body-md text-on-surface leading-relaxed">
+                Reporter described receiving an unsolicited remote data-entry job offer via WhatsApp requesting an upfront refundable &#34;onboarding kit &amp; portal registration fee&#34; before task assignment.
+              </p>
+              <div class="p-4 bg-surface-elevated border border-outline rounded font-mono text-mono-sm text-on-surface leading-relaxed break-words">
+                &#34;Congratulations [REDACTED_NAME], your profile is shortlisted for Remote Payroll Coordinator ($48/hr). Complete verification at https://careers-onboarding-desk[.]net/register?ref=[REDACTED_TOKEN] and remit $35 refundable deposit to UPI/wallet [REDACTED_ACCOUNT].&#34;
+              </div>
+              <div class="grid grid-cols-3 gap-4 pt-2 border-t border-outline-subtle">
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant">Reporter Handle</span>
+                  <p class="font-mono text-mono-sm text-on-surface mt-0.5">Anonymous (#R-9941)</p>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant">Masked Contact</span>
+                  <p class="font-mono text-mono-sm text-on-surface mt-0.5">+91-98***-***14</p>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant">Region / Channel</span>
+                  <p class="font-body text-body-sm text-on-surface mt-0.5">IN · Messaging App</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Evidence Summary -->
+          <div class="border border-outline rounded-md bg-surface flex flex-col">
+            <div class="px-5 py-3.5 bg-surface-elevated border-b border-outline flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-sm font-semibold text-on-surface">Evidence Summary</h2>
+              <span class="font-label text-label-sm text-on-surface-variant shrink-0">Automated Pre-Check</span>
+            </div>
+            <div class="p-5 flex flex-col gap-4">
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="file-text" class="w-4 h-4 text-on-surface mt-0.5 shrink-0" aria-hidden="true"></i>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-on-surface">Submitted Artifacts</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">1 redacted message excerpt, 1 screenshot (EXIF stripped, 312 KB).</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-on-surface mt-0.5 shrink-0" aria-hidden="true"></i>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-on-surface">Observed Signals</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Upfront registration fee request paired with newly observed lookalike domain.</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="lock" class="w-4 h-4 text-on-surface mt-0.5 shrink-0" aria-hidden="true"></i>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-on-surface">Verification Boundary</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Awaiting analyst corroboration against verified intelligence feeds.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Extracted Indicators Table -->
+        <section aria-label="Extracted indicators" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-title text-title-md font-semibold text-on-surface">Extracted Indicators</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">3 indicators · PII masked</span>
+          </div>
+          <div class="overflow-x-auto border border-outline rounded-md bg-surface">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface-elevated">
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Type</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Indicator Value</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Verification Status</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Redaction</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle">
+                <tr>
+                  <td class="py-3 px-4 font-label text-label-sm text-on-surface whitespace-nowrap">URL</td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-on-surface break-all">https://careers-onboarding-desk[.]net/register</td>
+                  <td class="py-3 px-4 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-elevated border border-outline font-label text-label-sm text-on-surface-variant">Unverified</span>
+                  </td>
+                  <td class="py-3 px-4 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Query token stripped</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-label text-label-sm text-on-surface whitespace-nowrap">Domain</td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-on-surface break-all">careers-onboarding-desk[.]net</td>
+                  <td class="py-3 px-4 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-elevated border border-outline font-label text-label-sm text-on-surface-variant">Under Review</span>
+                  </td>
+                  <td class="py-3 px-4 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Public host</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-label text-label-sm text-on-surface whitespace-nowrap">Phone Number</td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-on-surface whitespace-nowrap">+91-98***-***14</td>
+                  <td class="py-3 px-4 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-elevated border border-outline font-label text-label-sm text-on-surface-variant">Unverified</span>
+                  </td>
+                  <td class="py-3 px-4 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Partial digits masked</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Timeline of Report Updates & Related Reports -->
+        <section aria-label="Report timeline and related reports" class="grid grid-cols-1 gap-6">
+          <!-- Timeline -->
+          <div class="flex flex-col gap-3">
+            <h2 class="font-title text-title-md font-semibold text-on-surface">Timeline of Report Updates</h2>
+            <ol class="border border-outline rounded-md p-5 bg-surface flex flex-col gap-4">
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-primary mt-1 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label text-label-sm font-medium text-on-surface">Assigned to moderator queue</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Queued for evidence corroboration review.</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 24, 2026 · 09:10 UTC</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-on-surface-variant mt-1 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label text-label-sm font-medium text-on-surface">Clustered with similar reports</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Linked to demonstration cluster PAT-C01.</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 24, 2026 · 08:45 UTC</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-on-surface-variant mt-1 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label text-label-sm font-medium text-on-surface">PII redaction &amp; submission</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Personal identifiers stripped prior to display.</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 24, 2026 · 08:42 UTC</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Related Reports -->
+          <div class="flex flex-col gap-3">
+            <h2 class="font-title text-title-md font-semibold text-on-surface">Related Community Reports</h2>
+            <div class="overflow-x-auto border border-outline rounded-md bg-surface">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface-elevated">
+                    <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Report ID</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Pattern Similarity</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Status</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Submitted</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-subtle">
+                  <tr>
+                    <td class="py-3 px-4 font-mono text-mono-sm text-on-surface whitespace-nowrap">CR-2026-0819</td>
+                    <td class="py-3 px-4 font-body text-body-sm text-on-surface">Same onboarding fee lure &amp; registrar pattern</td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-elevated border border-outline font-label text-label-sm text-on-surface-variant">Under Review</span>
+                    </td>
+                    <td class="py-3 px-4 font-body text-body-sm text-on-surface-variant whitespace-nowrap tabular-nums">Dec 21, 2026</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-mono text-mono-sm text-on-surface whitespace-nowrap">CR-2026-0798</td>
+                    <td class="py-3 px-4 font-body text-body-sm text-on-surface">Matching WhatsApp remote payroll script</td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-primary/10 text-primary border border-primary/20 font-label text-label-sm">Corroborated</span>
+                    </td>
+                    <td class="py-3 px-4 font-body text-body-sm text-on-surface-variant whitespace-nowrap tabular-nums">Dec 18, 2026</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      if (openBtn && sidebar && backdrop) {
+        openBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.hidden = true;
+        });
+      }
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>

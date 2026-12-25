@@ -1,0 +1,1421 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investigation History — ScamSaathi (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111111',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F5F5F5',
+        'on-primary-container': '#111111',
+        'primary-hover': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-sidebar': '#FFFFFF',
+        'on-surface-sidebar': '#111111',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#111111',
+        'surface-elevated': '#FAFAFA',
+        'on-surface-elevated': '#111111',
+        'surface-variant': '#FAFAFA',
+        'on-surface-variant': '#666666',
+        'outline': '#EAEAEA',
+        'outline-subtle': '#F0F0F0',
+        'success': '#111111',
+        'on-success': '#FFFFFF',
+        'success-container': '#F5F5F5',
+        'on-success-container': '#111111',
+        'warning': '#404040',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAFAFA',
+        'on-warning-container': '#111111',
+        'critical': '#111111',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#111111',
+        'on-critical-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['30px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes modalScaleIn {
+      from { opacity: 0; transform: scale(0.97) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-page-enter {
+      animation: fadeSlideIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .animate-popover {
+      animation: fadeSlideIn 140ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .animate-modal {
+      animation: modalScaleIn 170ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+  </style>
+
+  <style id="responsive-mobile-polish">
+    @media (max-width: 639px) {
+      html, body { overflow-x: hidden; }
+      .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+      button[class*="h-9"], a[class*="h-9"], button[class*="h-10"], a[class*="h-10"] {
+        min-height: 44px;
+      }
+      input[type="text"], input[type="email"], input[type="password"], input[type="search"], select {
+        min-height: 44px;
+      }
+    }
+  </style>
+
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary/20 z-30 lg:hidden" hidden></div>
+
+    <!-- Persistent Left Sidebar (68px Icon-Only) -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-40 w-[68px] min-h-[884px] bg-surface-sidebar text-on-surface-sidebar border-r border-outline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex flex-col items-center">
+        <!-- Brand Symbol -->
+        <div class="w-full h-14 flex items-center justify-center border-b border-outline relative group">
+          <a href="../overview/Overview.html" aria-label="ScamSaathi Overview" class="w-10 h-10 flex items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+              <rect x="1" y="1" width="26" height="26" rx="6" fill="#111111"></rect>
+              <path d="M14 6.5L20 9.2V14.2C20 17.8 17.4 20.9 14 22C10.6 20.9 8 17.8 8 14.2V9.2L14 6.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+              <circle cx="14" cy="14" r="2" fill="#FFFFFF"></circle>
+            </svg>
+          </a>
+          <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+            ScamSaathi
+          </span>
+        </div>
+
+        <!-- Primary Navigation Icons -->
+        <nav class="w-full py-gutter-lg flex flex-col items-center gap-gutter-sm">
+          <!-- Overview -->
+          <div class="relative group">
+            <a href="../overview/Overview.html" aria-label="Overview" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Overview
+            </span>
+          </div>
+
+          <!-- New Investigation -->
+          <div class="relative group">
+            <a href="../overview/Overview.html#quick-investigate-heading" aria-label="New Investigation" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="shield-plus" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              New Investigation
+            </span>
+          </div>
+
+          <!-- Threat Intelligence -->
+          <div class="relative group">
+            <a href="../overview/Overview.html#threat-intelligence" aria-label="Threat Intelligence" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="shield" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Threat Intelligence
+            </span>
+          </div>
+
+          <!-- Community Reports -->
+          <div class="relative group">
+            <a href="#community-reports" aria-label="Community Reports" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Community Reports
+            </span>
+          </div>
+
+          <!-- Scam Alerts -->
+          <div class="relative group">
+            <a href="#scam-alerts" aria-label="Scam Alerts" class="relative w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bell-ring" class="w-5 h-5" aria-hidden="true"></i>
+              <span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Scam Alerts
+            </span>
+          </div>
+
+          <!-- Investigation History (Active) -->
+          <div class="relative group">
+            <a href="InvestigationHistory.html" aria-label="Investigation History" aria-current="page" class="w-10 h-10 flex items-center justify-center rounded bg-primary-container text-on-surface border border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="history" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Investigation History
+            </span>
+          </div>
+
+          <!-- Analytics -->
+          <div class="relative group">
+            <a href="#analytics" aria-label="Analytics" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bar-chart-2" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Analytics
+            </span>
+          </div>
+
+          <!-- Notifications -->
+          <div class="relative group">
+            <a href="../notifications/Notifications.html" aria-label="Notifications" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Notifications
+            </span>
+          </div>
+
+          <div class="w-6 my-gutter-xs border-t border-outline-subtle"></div>
+
+          <!-- Settings -->
+          <div class="relative group">
+            <a href="#settings" aria-label="Settings" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Settings
+            </span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Privacy Status Icon -->
+      <div class="py-gutter-md border-t border-outline flex items-center justify-center relative group">
+        <button type="button" aria-label="Anonymized Sharing Active" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+          <i data-lucide="lock" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+        <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+          Anonymized Sharing
+        </span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <!-- Top Navigation Bar -->
+      <header class="h-14 px-gutter-xl bg-surface border-b border-outline flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden p-gutter-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-elevated rounded transition-colors duration-state-change">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Global Search -->
+          <div class="relative w-full max-w-md hidden sm:flex items-center">
+            <span aria-hidden="true" class="absolute left-gutter-md text-on-surface-variant pointer-events-none flex items-center">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input id="global-search" type="search" aria-label="Global search" placeholder="Search domain, phone, message hash, or case ID..." class="w-full pl-9 pr-12 py-1.5 bg-surface-elevated text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+            <span class="absolute right-gutter-sm px-1.5 py-0.5 bg-surface border border-outline rounded-sm font-mono text-mono-sm text-on-surface-variant pointer-events-none">⌘K</span>
+          </div>
+        </div>
+
+        <!-- Top Right Actions -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="../overview/Overview.html#quick-investigate-heading" class="inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md bg-primary text-on-primary rounded font-label hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-transform,colors duration-state-change ease-state-change whitespace-nowrap">
+            <i data-lucide="shield-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">New Investigation</span>
+          </a>
+
+          <!-- User Profile Area -->
+          <div class="relative pl-gutter-sm border-l border-outline">
+            <button id="profile-btn" type="button" aria-label="Workspace profile" aria-expanded="false" aria-controls="profile-dropdown" class="flex items-center gap-gutter-sm p-1 rounded hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AK</span>
+              <div class="hidden md:flex flex-col items-start text-left">
+                <span class="font-label text-label-md text-on-surface leading-tight">Ananya Kulkarni</span>
+                <span class="font-label text-label-sm text-on-surface-variant leading-tight">Personal Workspace</span>
+              </div>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-variant hidden md:block" aria-hidden="true"></i>
+            </button>
+
+            <div id="profile-dropdown" hidden class="animate-popover absolute right-0 mt-gutter-sm w-56 bg-surface border border-outline rounded-md shadow-sm z-30 py-gutter-xs">
+              <div class="px-gutter-md py-gutter-sm border-b border-outline-subtle">
+                <p class="font-label text-label-md text-on-surface">Ananya Kulkarni</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Personal Workspace</p>
+              </div>
+              <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+                <i data-lucide="settings" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                <span>Workspace Settings</span>
+              </a>
+              <a href="#privacy" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+                <i data-lucide="shield" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                <span>Privacy Controls</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="animate-page-enter flex-1 px-gutter-xl lg:px-8 py-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-outline-subtle">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h1 class="font-display text-display-sm text-on-surface text-balance">Investigation History</h1>
+              <span class="inline-flex items-center px-gutter-sm py-0.5 bg-primary-container text-on-primary-container border border-outline rounded-sm font-label text-label-sm whitespace-nowrap">
+                Demonstration Data
+              </span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Review, search and manage your previous security investigations.
+            </p>
+          </div>
+
+          <div class="flex items-center flex-wrap gap-gutter-sm shrink-0">
+            <!-- Header Date Range Filter -->
+            <div class="relative" data-dropdown="header-date">
+              <button type="button" id="header-date-btn" aria-haspopup="listbox" aria-expanded="false" class="dropdown-trigger inline-flex items-center gap-gutter-sm h-9 px-gutter-md bg-surface text-on-surface border border-outline rounded font-label text-label-md hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+                <i data-lucide="calendar" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                <span class="date-label-display">Last 30 days</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+              </button>
+              <div class="dropdown-menu animate-popover absolute right-0 mt-gutter-xs w-44 bg-surface border border-outline rounded-md shadow-sm z-30 py-gutter-xs" hidden role="listbox" aria-label="Date range">
+                <button type="button" data-filter-group="date" data-value="all" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>All time</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="date" data-value="7d" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Last 7 days</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="date" data-value="30d" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Last 30 days</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="date" data-value="90d" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Last 90 days</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Export Button -->
+            <div class="relative" data-dropdown="export">
+              <button type="button" id="export-btn" aria-haspopup="menu" aria-expanded="false" class="dropdown-trigger inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md bg-primary text-on-primary rounded font-label text-label-md hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors,transform duration-state-change whitespace-nowrap">
+                <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Export</span>
+              </button>
+              <div class="dropdown-menu animate-popover absolute right-0 mt-gutter-xs w-48 bg-surface border border-outline rounded-md shadow-sm z-30 py-gutter-xs" hidden role="menu" aria-label="Export options">
+                <button type="button" data-export-format="CSV" class="export-option w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <i data-lucide="file-spreadsheet" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                  <span>Export as CSV</span>
+                </button>
+                <button type="button" data-export-format="JSON" class="export-option w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <i data-lucide="file-json" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                  <span>Export as JSON</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search and Filter Toolbar -->
+        <section aria-label="Search and filter investigations" class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+          <!-- Search Input -->
+          <div class="relative flex-1 min-w-[280px] max-w-lg">
+            <span aria-hidden="true" class="absolute left-gutter-md top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none flex items-center">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input id="history-search" type="search" aria-label="Search by case ID, URL, phone number or keyword" placeholder="Search by case ID, URL, phone number or keyword..." class="w-full h-9 pl-9 pr-8 bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+            <button id="clear-search-btn" type="button" aria-label="Clear search" hidden class="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-on-surface-variant hover:text-on-surface rounded">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Filter Dropdowns -->
+          <div class="flex items-center flex-wrap gap-gutter-sm">
+            <!-- Investigation Type Filter -->
+            <div class="relative" data-dropdown="type">
+              <button type="button" aria-haspopup="listbox" aria-expanded="false" class="dropdown-trigger inline-flex items-center gap-gutter-sm h-9 px-gutter-md bg-surface text-on-surface border border-outline rounded font-label text-label-md hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+                <span class="text-on-surface-variant">Type:</span>
+                <span id="type-filter-label">All</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+              </button>
+              <div class="dropdown-menu animate-popover absolute left-0 xl:right-0 xl:left-auto mt-gutter-xs w-48 bg-surface border border-outline rounded-md shadow-sm z-30 py-gutter-xs" hidden role="listbox" aria-label="Investigation type">
+                <button type="button" data-filter-group="type" data-value="all" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>All Types</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="type" data-value="URL" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>URL</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="type" data-value="Message" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Message</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="type" data-value="SMS" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>SMS</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="type" data-value="Email" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Email</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="type" data-value="Phone Number" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Phone Number</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Risk Level Filter -->
+            <div class="relative" data-dropdown="risk">
+              <button type="button" aria-haspopup="listbox" aria-expanded="false" class="dropdown-trigger inline-flex items-center gap-gutter-sm h-9 px-gutter-md bg-surface text-on-surface border border-outline rounded font-label text-label-md hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+                <span class="text-on-surface-variant">Risk:</span>
+                <span id="risk-filter-label">All</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+              </button>
+              <div class="dropdown-menu animate-popover absolute left-0 xl:right-0 xl:left-auto mt-gutter-xs w-52 bg-surface border border-outline rounded-md shadow-sm z-30 py-gutter-xs" hidden role="listbox" aria-label="Risk level">
+                <button type="button" data-filter-group="risk" data-value="all" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>All Risk Levels</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="risk" data-value="High Risk" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>High Risk</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="risk" data-value="Suspicious" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Suspicious</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="risk" data-value="Low Evidence of Risk" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Low Evidence of Risk</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="risk" data-value="Inconclusive" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Inconclusive</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Investigation Status Filter -->
+            <div class="relative" data-dropdown="status">
+              <button type="button" aria-haspopup="listbox" aria-expanded="false" class="dropdown-trigger inline-flex items-center gap-gutter-sm h-9 px-gutter-md bg-surface text-on-surface border border-outline rounded font-label text-label-md hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+                <span class="text-on-surface-variant">Status:</span>
+                <span id="status-filter-label">All</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+              </button>
+              <div class="dropdown-menu animate-popover absolute left-0 xl:right-0 xl:left-auto mt-gutter-xs w-44 bg-surface border border-outline rounded-md shadow-sm z-30 py-gutter-xs" hidden role="listbox" aria-label="Investigation status">
+                <button type="button" data-filter-group="status" data-value="all" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>All Statuses</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="status" data-value="Completed" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Completed</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="status" data-value="Processing" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Processing</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="status" data-value="Failed" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Failed</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Toolbar Date Range Filter -->
+            <div class="relative" data-dropdown="toolbar-date">
+              <button type="button" aria-haspopup="listbox" aria-expanded="false" class="dropdown-trigger inline-flex items-center gap-gutter-sm h-9 px-gutter-md bg-surface text-on-surface border border-outline rounded font-label text-label-md hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+                <span class="text-on-surface-variant">Period:</span>
+                <span class="date-label-display">Last 30 days</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+              </button>
+              <div class="dropdown-menu animate-popover absolute right-0 mt-gutter-xs w-44 bg-surface border border-outline rounded-md shadow-sm z-30 py-gutter-xs" hidden role="listbox" aria-label="Date range">
+                <button type="button" data-filter-group="date" data-value="all" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>All time</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="date" data-value="7d" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Last 7 days</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="date" data-value="30d" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Last 30 days</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 check-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-filter-group="date" data-value="90d" class="filter-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                  <span>Last 90 days</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 opacity-0 check-icon" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Reset Filters -->
+            <button id="reset-filters-btn" type="button" hidden class="inline-flex items-center gap-gutter-xs h-9 px-gutter-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Search Feedback & View State Preview Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm text-body-sm text-on-surface-variant">
+          <p id="search-feedback" aria-live="polite" class="font-body text-body-sm text-on-surface-variant">
+            Showing 5 of 10 demonstration records
+          </p>
+
+          <!-- Interactive State Preview Controls -->
+          <div class="inline-flex items-center gap-gutter-xs flex-wrap" role="group" aria-label="Preview table states">
+            <span class="font-label text-label-sm text-on-surface-variant mr-1">View state:</span>
+            <button type="button" data-view-state="data" class="view-state-btn px-2 py-1 rounded bg-primary text-on-primary border border-primary font-label text-label-sm transition-colors duration-state-change">Records</button>
+            <button type="button" data-view-state="loading" class="view-state-btn px-2 py-1 rounded bg-surface-elevated text-on-surface-variant border border-outline hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Loading</button>
+            <button type="button" data-view-state="empty-history" class="view-state-btn px-2 py-1 rounded bg-surface-elevated text-on-surface-variant border border-outline hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">No History</button>
+            <button type="button" data-view-state="error" class="view-state-btn px-2 py-1 rounded bg-surface-elevated text-on-surface-variant border border-outline hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Load Error</button>
+          </div>
+        </div>
+
+        <!-- Investigation History Table Container -->
+        <section aria-label="Investigation history records" class="flex flex-col">
+          <div id="table-wrapper" class="flex flex-col gap-gutter-md">
+            <div id="history-tbody" class="flex flex-col gap-gutter-md">
+              <!-- Populated by script -->
+            </div>
+          </div>
+
+          <!-- Loading State -->
+          <div id="state-loading" hidden class="border-t border-b border-outline divide-y divide-outline-subtle">
+            <div class="py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-lg animate-pulse">
+              <div class="w-28 h-4 bg-surface-elevated rounded"></div>
+              <div class="flex-1 flex flex-col gap-2">
+                <div class="w-64 h-4 bg-surface-elevated rounded"></div>
+                <div class="w-44 h-3 bg-surface-elevated rounded"></div>
+              </div>
+              <div class="w-20 h-4 bg-surface-elevated rounded hidden sm:block"></div>
+              <div class="w-28 h-6 bg-surface-elevated rounded hidden md:block"></div>
+              <div class="w-20 h-4 bg-surface-elevated rounded hidden lg:block"></div>
+              <div class="w-28 h-4 bg-surface-elevated rounded hidden md:block"></div>
+              <div class="w-8 h-6 bg-surface-elevated rounded"></div>
+            </div>
+            <div class="py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-lg animate-pulse">
+              <div class="w-28 h-4 bg-surface-elevated rounded"></div>
+              <div class="flex-1 flex flex-col gap-2">
+                <div class="w-56 h-4 bg-surface-elevated rounded"></div>
+                <div class="w-40 h-3 bg-surface-elevated rounded"></div>
+              </div>
+              <div class="w-20 h-4 bg-surface-elevated rounded hidden sm:block"></div>
+              <div class="w-28 h-6 bg-surface-elevated rounded hidden md:block"></div>
+              <div class="w-20 h-4 bg-surface-elevated rounded hidden lg:block"></div>
+              <div class="w-28 h-4 bg-surface-elevated rounded hidden md:block"></div>
+              <div class="w-8 h-6 bg-surface-elevated rounded"></div>
+            </div>
+            <div class="py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-lg animate-pulse">
+              <div class="w-28 h-4 bg-surface-elevated rounded"></div>
+              <div class="flex-1 flex flex-col gap-2">
+                <div class="w-72 h-4 bg-surface-elevated rounded"></div>
+                <div class="w-48 h-3 bg-surface-elevated rounded"></div>
+              </div>
+              <div class="w-20 h-4 bg-surface-elevated rounded hidden sm:block"></div>
+              <div class="w-28 h-6 bg-surface-elevated rounded hidden md:block"></div>
+              <div class="w-20 h-4 bg-surface-elevated rounded hidden lg:block"></div>
+              <div class="w-28 h-4 bg-surface-elevated rounded hidden md:block"></div>
+              <div class="w-8 h-6 bg-surface-elevated rounded"></div>
+            </div>
+            <div class="py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-lg animate-pulse">
+              <div class="w-28 h-4 bg-surface-elevated rounded"></div>
+              <div class="flex-1 flex flex-col gap-2">
+                <div class="w-60 h-4 bg-surface-elevated rounded"></div>
+                <div class="w-36 h-3 bg-surface-elevated rounded"></div>
+              </div>
+              <div class="w-20 h-4 bg-surface-elevated rounded hidden sm:block"></div>
+              <div class="w-28 h-6 bg-surface-elevated rounded hidden md:block"></div>
+              <div class="w-20 h-4 bg-surface-elevated rounded hidden lg:block"></div>
+              <div class="w-28 h-4 bg-surface-elevated rounded hidden md:block"></div>
+              <div class="w-8 h-6 bg-surface-elevated rounded"></div>
+            </div>
+            <div class="px-gutter-sm py-gutter-sm bg-surface-elevated flex items-center gap-gutter-sm text-body-sm text-on-surface-variant">
+              <i data-lucide="loader-2" class="w-4 h-4 animate-spin" aria-hidden="true"></i>
+              <span>Loading investigation records...</span>
+            </div>
+          </div>
+
+          <!-- Empty State: No Matching Search Results -->
+          <div id="state-no-matches" hidden class="border-t border-b border-outline py-14 px-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-full bg-surface-elevated border border-outline flex items-center justify-center text-on-surface-variant">
+              <i data-lucide="search-x" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h2 class="font-title text-title-md text-on-surface">No matching investigations</h2>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-md">
+              No records match your current search query or selected filters. Try broadening the date range or clearing active filters.
+            </p>
+            <button id="empty-clear-filters-btn" type="button" class="mt-gutter-xs inline-flex items-center gap-gutter-xs h-9 px-gutter-md bg-surface text-on-surface border border-outline rounded font-label text-label-md hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Clear all filters</span>
+            </button>
+          </div>
+
+          <!-- Empty State: No Investigation History -->
+          <div id="state-no-history" hidden class="border-t border-b border-outline py-16 px-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-full bg-surface-elevated border border-outline flex items-center justify-center text-on-surface-variant">
+              <i data-lucide="history" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h2 class="font-title text-title-md text-on-surface">No investigation history yet</h2>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-md">
+              Investigated URLs, messages, emails, and phone numbers will appear here once you run your first check.
+            </p>
+            <a href="../overview/Overview.html#quick-investigate-heading" class="mt-gutter-xs inline-flex items-center gap-gutter-sm h-9 px-gutter-md bg-primary text-on-primary rounded font-label text-label-md hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <i data-lucide="shield-plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Start New Investigation</span>
+            </a>
+          </div>
+
+          <!-- Error State: Failed to Load History -->
+          <div id="state-error" hidden class="border-t border-b border-outline py-14 px-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-full bg-surface-elevated border border-outline flex items-center justify-center text-on-surface">
+              <i data-lucide="alert-circle" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h2 class="font-title text-title-md text-on-surface">Failed to load investigation history</h2>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-md">
+              We could not retrieve your investigation records right now. Check your connection and try again.
+            </p>
+            <button id="retry-load-btn" type="button" class="mt-gutter-xs inline-flex items-center gap-gutter-xs h-9 px-gutter-md bg-primary text-on-primary rounded font-label text-label-md hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Retry</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Pagination Bar -->
+        <nav id="pagination-bar" aria-label="Investigation history pagination" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs">
+          <div class="flex items-center gap-gutter-md flex-wrap">
+            <p id="pagination-summary" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+              Showing 1–5 of 10 results
+            </p>
+            <div class="flex items-center gap-gutter-xs">
+              <label for="rows-per-page" class="font-label text-label-sm text-on-surface-variant">Rows per page</label>
+              <select id="rows-per-page" class="h-8 pl-2.5 pr-7 bg-surface text-on-surface border border-outline rounded font-label text-label-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="7" selected>7</option>
+                <option value="10">10</option>
+                <option value="25">25</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <button id="prev-page-btn" type="button" class="inline-flex items-center gap-1 h-8 px-2.5 bg-surface text-on-surface border border-outline rounded font-label text-label-sm hover:bg-surface-elevated disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <i data-lucide="chevron-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Previous</span>
+            </button>
+
+            <div id="page-numbers" class="inline-flex items-center gap-gutter-xs">
+              <!-- Populated by script -->
+            </div>
+
+            <button id="next-page-btn" type="button" class="inline-flex items-center gap-1 h-8 px-2.5 bg-surface text-on-surface border border-outline rounded font-label text-label-sm hover:bg-surface-elevated disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span>Next</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </button>
+          </div>
+        </nav>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-primary/30">
+    <div class="animate-modal w-full max-w-md bg-surface border border-outline rounded-md shadow-sm p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-gutter-md">
+        <span class="w-9 h-9 rounded-full bg-surface-elevated border border-outline flex items-center justify-center shrink-0 text-on-surface">
+          <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="delete-modal-title" class="font-title text-title-md text-on-surface">Delete history entry?</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Are you sure you want to remove <span id="delete-case-id" class="font-mono text-mono-sm text-on-surface">INV-2026-0418</span> (<span id="delete-case-title" class="text-on-surface font-medium">Suspicious payment verification URL</span>) from your investigation history?
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button id="cancel-delete-btn" type="button" class="h-9 px-gutter-md bg-surface text-on-surface border border-outline rounded font-label text-label-md hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          Cancel
+        </button>
+        <button id="confirm-delete-btn" type="button" class="h-9 px-gutter-md bg-primary text-on-primary rounded font-label text-label-md hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors,transform duration-state-change">
+          Delete entry
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case Detail Quick Drawer / Modal -->
+  <div id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-primary/30">
+    <div class="animate-modal w-full max-w-lg bg-surface border border-outline rounded-md shadow-sm p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md pb-gutter-sm border-b border-outline-subtle">
+        <div class="flex flex-col gap-1">
+          <span id="detail-case-id" class="font-mono text-mono-sm text-on-surface-variant">INV-2026-0418</span>
+          <h2 id="detail-modal-title" class="font-title text-title-md text-on-surface">Suspicious payment verification URL</h2>
+        </div>
+        <button id="close-detail-btn" type="button" aria-label="Close details" class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-elevated rounded">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm text-body-sm">
+        <div class="p-gutter-md bg-surface-elevated border border-outline rounded font-mono text-mono-sm text-on-surface break-all" id="detail-artifact">
+          https://pay-verify-billing[.]net/login
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant">Investigation Type</p>
+            <p id="detail-type" class="font-body text-body-sm text-on-surface mt-0.5">URL</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant">Risk Assessment</p>
+            <p id="detail-risk" class="font-body text-body-sm text-on-surface mt-0.5">High Risk</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant">Status</p>
+            <p id="detail-status" class="font-body text-body-sm text-on-surface mt-0.5">Completed</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant">Recorded Date</p>
+            <p id="detail-date" class="font-body text-body-sm text-on-surface mt-0.5">Dec 24, 2026 · 14:12</p>
+          </div>
+        </div>
+        <p id="detail-summary" class="font-body text-body-sm text-on-surface-variant pt-gutter-xs border-t border-outline-subtle">
+          Demonstration summary: Artifact inspected in isolated sandbox. Risk assessment reflects observed indicators and does not constitute a guarantee of safety.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button id="close-detail-footer-btn" type="button" class="h-9 px-gutter-md bg-primary text-on-primary rounded font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="animate-popover fixed bottom-5 right-5 z-50 flex items-center gap-gutter-sm px-gutter-md py-2.5 bg-primary text-on-primary rounded shadow-sm font-label text-label-md">
+    <i data-lucide="check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+    <span id="toast-message">Action completed.</span>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // --- Demonstration Dataset (Clearly labelled, no absolute safety guarantees) ---
+    const INITIAL_RECORDS = [
+      {
+        id: 'INV-2026-0418',
+        title: 'Suspicious payment verification URL',
+        artifact: 'https://pay-verify-billing[.]net/login',
+        type: 'URL',
+        risk: 'High Risk',
+        status: 'Completed',
+        dateLabel: 'Dec 24, 2026 · 14:12',
+        daysAgo: 0,
+        summary: 'Lookalike utility billing domain requesting credential entry and card verification under an artificial disconnection deadline.'
+      },
+      {
+        id: 'INV-2026-0417',
+        title: 'Job recruitment message',
+        artifact: '"Remote payroll coordinator — $48/hr, reply on Telegram"',
+        type: 'Message',
+        risk: 'Suspicious',
+        status: 'Completed',
+        dateLabel: 'Dec 24, 2026 · 11:40',
+        daysAgo: 0,
+        summary: 'Unsolicited messaging app outreach requesting upfront equipment deposit via instant transfer.'
+      },
+      {
+        id: 'INV-2026-0416',
+        title: 'Unknown delivery payment SMS',
+        artifact: '"Parcel #4821 held at customs. Pay $2.95 redelivery fee..."',
+        type: 'SMS',
+        risk: 'High Risk',
+        status: 'Completed',
+        dateLabel: 'Dec 23, 2026 · 18:05',
+        daysAgo: 1,
+        summary: 'Shortened SMS link redirects to an unverified courier payment form harvesting card details.'
+      },
+      {
+        id: 'INV-2026-0415',
+        title: 'Bank impersonation email',
+        artifact: 'support@secure-alert-verify[.]com · "Unusual wire hold"',
+        type: 'Email',
+        risk: 'High Risk',
+        status: 'Completed',
+        dateLabel: 'Dec 22, 2026 · 09:27',
+        daysAgo: 2,
+        summary: 'Failed SPF/DKIM alignment against claimed financial institution; reply-to routed to external free webmail.'
+      },
+      {
+        id: 'INV-2026-0414',
+        title: 'Suspicious customer support phone number',
+        artifact: '+1-800-555-0194 · "Account recovery desk"',
+        type: 'Phone Number',
+        risk: 'Suspicious',
+        status: 'Processing',
+        dateLabel: 'Dec 21, 2026 · 16:50',
+        daysAgo: 3,
+        summary: 'Number appears in multiple anonymized community callback reports; carrier reputation check in progress.'
+      },
+      {
+        id: 'INV-2026-0413',
+        title: 'Cloud storage shared document link',
+        artifact: 'https://docs-portal-share[.]org/invoice-q4',
+        type: 'URL',
+        risk: 'Inconclusive',
+        status: 'Failed',
+        dateLabel: 'Dec 19, 2026 · 13:15',
+        daysAgo: 5,
+        summary: 'Remote host timed out during isolated sandbox fetch; insufficient response headers to complete assessment.'
+      },
+      {
+        id: 'INV-2026-0412',
+        title: 'Verified financial portal domain check',
+        artifact: 'https://accounts.legit-bank[.]in/signin',
+        type: 'URL',
+        risk: 'Low Evidence of Risk',
+        status: 'Completed',
+        dateLabel: 'Dec 16, 2026 · 10:04',
+        daysAgo: 8,
+        summary: 'Certificate chain and domain registration align with known institution metadata. Low evidence of risk observed at time of check.'
+      },
+      {
+        id: 'INV-2026-0411',
+        title: 'Marketplace QR refund request message',
+        artifact: '"Scan this QR code to receive your $140 buyer refund"',
+        type: 'Message',
+        risk: 'High Risk',
+        status: 'Completed',
+        dateLabel: 'Dec 10, 2026 · 15:32',
+        daysAgo: 14,
+        summary: 'QR payload initiates an outbound payment authorization rather than a refund credit.'
+      },
+      {
+        id: 'INV-2026-0409',
+        title: 'Tax authority SMS notice',
+        artifact: '"Final notice: verify bank routing for rebate #9041"',
+        type: 'SMS',
+        risk: 'Suspicious',
+        status: 'Completed',
+        dateLabel: 'Nov 28, 2026 · 08:45',
+        daysAgo: 26,
+        summary: 'Sender ID does not match official government shortcodes; linked domain registered within the past 14 days.'
+      },
+      {
+        id: 'INV-2026-0404',
+        title: 'Vendor invoice update email',
+        artifact: 'billing@northstar-supply[.]co · "Updated ACH details"',
+        type: 'Email',
+        risk: 'Low Evidence of Risk',
+        status: 'Completed',
+        dateLabel: 'Oct 18, 2026 · 17:19',
+        daysAgo: 67,
+        summary: 'DKIM signature valid for claimed sender domain; no anomalous redirect links detected in body.'
+      }
+    ];
+
+    let records = [...INITIAL_RECORDS];
+    const state = {
+      search: '',
+      type: 'all',
+      risk: 'all',
+      status: 'all',
+      date: '30d',
+      page: 1,
+      rowsPerPage: 7,
+      viewState: 'data',
+      pendingDeleteId: null
+    };
+
+    const DATE_LABELS = {
+      all: 'All time',
+      '7d': 'Last 7 days',
+      '30d': 'Last 30 days',
+      '90d': 'Last 90 days'
+    };
+
+    // --- DOM Elements ---
+    const tbody = document.getElementById('history-tbody');
+    const tableWrapper = document.getElementById('table-wrapper');
+    const paginationBar = document.getElementById('pagination-bar');
+    const stateLoading = document.getElementById('state-loading');
+    const stateNoMatches = document.getElementById('state-no-matches');
+    const stateNoHistory = document.getElementById('state-no-history');
+    const stateError = document.getElementById('state-error');
+    const searchInput = document.getElementById('history-search');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+    const searchFeedback = document.getElementById('search-feedback');
+    const paginationSummary = document.getElementById('pagination-summary');
+    const pageNumbersEl = document.getElementById('page-numbers');
+    const prevPageBtn = document.getElementById('prev-page-btn');
+    const nextPageBtn = document.getElementById('next-page-btn');
+    const rowsPerPageSelect = document.getElementById('rows-per-page');
+
+    // --- Risk & Status Badge Builders (Strictly Monochrome) ---
+    function renderRiskBadge(risk) {
+      if (risk === 'High Risk') {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary/10 text-primary border border-primary/20 font-label text-label-sm whitespace-nowrap">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>High Risk</span>
+        </span>`;
+      }
+      if (risk === 'Suspicious') {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary-container text-on-surface border border-primary/40 font-label text-label-sm whitespace-nowrap">
+          <i data-lucide="alert-triangle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Suspicious</span>
+        </span>`;
+      }
+      if (risk === 'Low Evidence of Risk') {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-elevated text-on-surface-variant border border-outline font-label text-label-sm whitespace-nowrap">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Low Evidence of Risk</span>
+        </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface text-on-surface-variant border border-outline border-dashed font-label text-label-sm whitespace-nowrap">
+        <i data-lucide="help-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        <span>Inconclusive</span>
+      </span>`;
+    }
+
+    function renderStatusBadge(status) {
+      if (status === 'Completed') {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline font-label text-label-sm text-on-surface whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+          <span>Completed</span>
+        </span>`;
+      }
+      if (status === 'Processing') {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface border border-outline font-label text-label-sm text-on-surface-variant whitespace-nowrap">
+          <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin" aria-hidden="true"></i>
+          <span>Processing</span>
+        </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary-container border border-primary/30 font-label text-label-sm text-on-surface whitespace-nowrap">
+        <i data-lucide="x-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        <span>Failed</span>
+      </span>`;
+    }
+
+    function renderTypePill(type) {
+      const iconMap = {
+        'URL': 'link',
+        'Message': 'message-square',
+        'SMS': 'smartphone',
+        'Email': 'mail',
+        'Phone Number': 'phone'
+      };
+      const icon = iconMap[type] || 'file';
+      return `<span class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface-variant whitespace-nowrap">
+        <i data-lucide="${icon}" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+        <span>${type}</span>
+      </span>`;
+    }
+
+    // --- Filtering & Pagination ---
+    function getFilteredRecords() {
+      const q = state.search.trim().toLowerCase();
+      return records.filter((rec) => {
+        if (state.type !== 'all' && rec.type !== state.type) return false;
+        if (state.risk !== 'all' && rec.risk !== state.risk) return false;
+        if (state.status !== 'all' && rec.status !== state.status) return false;
+        if (state.date === '7d' && rec.daysAgo > 7) return false;
+        if (state.date === '30d' && rec.daysAgo > 30) return false;
+        if (state.date === '90d' && rec.daysAgo > 90) return false;
+        if (q) {
+          const hay = `${rec.id} ${rec.title} ${rec.artifact} ${rec.type} ${rec.risk}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateFilterUI() {
+      document.getElementById('type-filter-label').textContent = state.type === 'all' ? 'All' : state.type;
+      document.getElementById('risk-filter-label').textContent = state.risk === 'all' ? 'All' : state.risk;
+      document.getElementById('status-filter-label').textContent = state.status === 'all' ? 'All' : state.status;
+      document.querySelectorAll('.date-label-display').forEach((el) => {
+        el.textContent = DATE_LABELS[state.date] || 'All time';
+      });
+
+      document.querySelectorAll('.filter-option').forEach((btn) => {
+        const group = btn.dataset.filterGroup;
+        const val = btn.dataset.value;
+        const isActive = state[group] === val;
+        const check = btn.querySelector('.check-icon');
+        if (check) check.classList.toggle('opacity-0', !isActive);
+        btn.classList.toggle('font-medium', isActive);
+      });
+
+      const hasActiveFilters = state.search.trim() !== '' || state.type !== 'all' || state.risk !== 'all' || state.status !== 'all' || state.date !== '30d';
+      resetFiltersBtn.hidden = !hasActiveFilters;
+      clearSearchBtn.hidden = state.search.trim() === '';
+    }
+
+    function render() {
+      updateFilterUI();
+
+      // Hide all state panels first
+      tableWrapper.hidden = true;
+      paginationBar.hidden = true;
+      stateLoading.hidden = true;
+      stateNoMatches.hidden = true;
+      stateNoHistory.hidden = true;
+      stateError.hidden = true;
+
+      if (state.viewState === 'loading') {
+        stateLoading.hidden = false;
+        searchFeedback.textContent = 'Loading investigation records...';
+        lucide.createIcons();
+        return;
+      }
+
+      if (state.viewState === 'empty-history' || records.length === 0) {
+        stateNoHistory.hidden = false;
+        searchFeedback.textContent = '0 investigation records';
+        lucide.createIcons();
+        return;
+      }
+
+      if (state.viewState === 'error') {
+        stateError.hidden = false;
+        searchFeedback.textContent = 'Unable to load records';
+        lucide.createIcons();
+        return;
+      }
+
+      const filtered = getFilteredRecords();
+      if (filtered.length === 0) {
+        stateNoMatches.hidden = false;
+        searchFeedback.textContent = '0 matching records';
+        lucide.createIcons();
+        return;
+      }
+
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.rowsPerPage));
+      if (state.page > totalPages) state.page = totalPages;
+
+      const startIdx = (state.page - 1) * state.rowsPerPage;
+      const pageItems = filtered.slice(startIdx, startIdx + state.rowsPerPage);
+
+      tbody.innerHTML = pageItems.map((rec) => `
+        <article class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-mono text-mono-sm font-medium text-on-surface">${rec.id}</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" title="${rec.dateLabel}">${rec.dateLabel}</span>
+            </div>
+            <div class="relative inline-block text-left shrink-0" data-row-menu="${rec.id}">
+              <button
+                type="button"
+                aria-label="Actions for ${rec.id}"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                class="row-menu-trigger inline-flex items-center justify-center w-9 h-9 rounded bg-surface border border-outline text-on-surface-variant hover:text-on-surface hover:bg-surface-elevated hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150"
+              >
+                <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+              <div class="row-menu-dropdown animate-popover absolute right-0 mt-1 w-48 bg-surface border border-outline rounded-md shadow-sm z-30 py-gutter-xs" hidden role="menu">
+                <button type="button" data-action="view" data-id="${rec.id}" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated transition-colors duration-150" role="menuitem">
+                  <i data-lucide="eye" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                  <span>View investigation</span>
+                </button>
+                <button type="button" data-action="reopen" data-id="${rec.id}" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated transition-colors duration-150" role="menuitem">
+                  <i data-lucide="external-link" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                  <span>Reopen report</span>
+                </button>
+                <button type="button" data-action="copy" data-id="${rec.id}" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated transition-colors duration-150" role="menuitem">
+                  <i data-lucide="copy" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                  <span>Copy case ID</span>
+                </button>
+                <div class="my-1 border-t border-outline-subtle"></div>
+                <button type="button" data-action="delete" data-id="${rec.id}" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-left font-body text-body-sm text-on-surface hover:bg-surface-elevated transition-colors duration-150" role="menuitem">
+                  <i data-lucide="trash-2" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                  <span>Delete history entry</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1 min-w-0">
+            <button type="button" data-action="view" data-id="${rec.id}" class="text-left font-body text-body-md font-medium leading-snug text-on-surface hover:underline focus-visible:outline-none focus-visible:underline">
+              ${rec.title}
+            </button>
+            <span class="font-mono text-mono-sm text-on-surface-variant break-all">${rec.artifact}</span>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-subtle flex items-center flex-wrap gap-gutter-sm">
+            ${renderTypePill(rec.type)}
+            ${renderRiskBadge(rec.risk)}
+            ${renderStatusBadge(rec.status)}
+          </div>
+        </article>
+      `).join('');
+
+      tableWrapper.hidden = false;
+      paginationBar.hidden = false;
+
+      const showingFrom = startIdx + 1;
+      const showingTo = startIdx + pageItems.length;
+      searchFeedback.textContent = `Showing ${showingFrom}–${showingTo} of ${total} demonstration records`;
+      paginationSummary.textContent = `Showing ${showingFrom}–${showingTo} of ${total} results`;
+
+      prevPageBtn.disabled = state.page <= 1;
+      nextPageBtn.disabled = state.page >= totalPages;
+
+      pageNumbersEl.innerHTML = Array.from({ length: totalPages }, (_, i) => {
+        const p = i + 1;
+        const active = p === state.page;
+        return `<button type="button" data-page="${p}" aria-current="${active ? 'page' : 'false'}" class="page-num-btn w-8 h-8 rounded font-label text-label-sm tabular-nums transition-colors duration-state-change ${active ? 'bg-primary text-on-primary border border-primary' : 'bg-surface text-on-surface border border-outline hover:bg-surface-elevated'}">${p}</button>`;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // --- Toast Feedback ---
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.hidden = true;
+      }, 2600);
+    }
+
+    // --- Close All Popovers ---
+    function closeAllMenus(except) {
+      document.querySelectorAll('.dropdown-menu, .row-menu-dropdown, #profile-dropdown').forEach((menu) => {
+        if (menu !== except) menu.hidden = true;
+      });
+      document.querySelectorAll('.dropdown-trigger, .row-menu-trigger, #profile-btn').forEach((btn) => {
+        if (!except || !btn.parentElement.contains(except)) {
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      // Header/Toolbar dropdown triggers
+      const trigger = e.target.closest('.dropdown-trigger');
+      if (trigger) {
+        const container = trigger.closest('[data-dropdown]');
+        const menu = container.querySelector('.dropdown-menu');
+        const willOpen = menu.hidden;
+        closeAllMenus();
+        menu.hidden = !willOpen;
+        trigger.setAttribute('aria-expanded', String(willOpen));
+        return;
+      }
+
+      // Row action menu triggers
+      const rowTrigger = e.target.closest('.row-menu-trigger');
+      if (rowTrigger) {
+        const container = rowTrigger.closest('[data-row-menu]');
+        const menu = container.querySelector('.row-menu-dropdown');
+        const willOpen = menu.hidden;
+        closeAllMenus();
+        menu.hidden = !willOpen;
+        rowTrigger.setAttribute('aria-expanded', String(willOpen));
+        return;
+      }
+
+      // Profile dropdown
+      const profileBtn = e.target.closest('#profile-btn');
+      if (profileBtn) {
+        const menu = document.getElementById('profile-dropdown');
+        const willOpen = menu.hidden;
+        closeAllMenus();
+        menu.hidden = !willOpen;
+        profileBtn.setAttribute('aria-expanded', String(willOpen));
+        return;
+      }
+
+      // Filter option click
+      const filterOpt = e.target.closest('.filter-option');
+      if (filterOpt) {
+        const group = filterOpt.dataset.filterGroup;
+        state[group] = filterOpt.dataset.value;
+        state.page = 1;
+        state.viewState = 'data';
+        updateViewStateButtons();
+        closeAllMenus();
+        render();
+        return;
+      }
+
+      // Export option click
+      const exportOpt = e.target.closest('.export-option');
+      if (exportOpt) {
+        closeAllMenus();
+        showToast(`Prepared ${exportOpt.dataset.exportFormat} export of current demonstration history.`);
+        return;
+      }
+
+      // Row action click
+      const actionBtn = e.target.closest('[data-action]');
+      if (actionBtn) {
+        const action = actionBtn.dataset.action;
+        const id = actionBtn.dataset.id;
+        const rec = records.find((r) => r.id === id);
+        closeAllMenus();
+        if (!rec) return;
+
+        if (action === 'view') {
+          openDetailModal(rec);
+        } else if (action === 'reopen') {
+          showToast(`Reopened report ${rec.id} in workspace.`);
+        } else if (action === 'copy') {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(rec.id).catch(() => {});
+          }
+          showToast(`Copied ${rec.id} to clipboard.`);
+        } else if (action === 'delete') {
+          openDeleteModal(rec);
+        }
+        return;
+      }
+
+      // Pagination page number
+      const pageBtn = e.target.closest('.page-num-btn');
+      if (pageBtn) {
+        state.page = Number(pageBtn.dataset.page);
+        render();
+        return;
+      }
+
+      if (!e.target.closest('.dropdown-menu, .row-menu-dropdown, #profile-dropdown')) {
+        closeAllMenus();
+      }
+    });
+
+    // --- Search & Reset ---
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      state.page = 1;
+      state.viewState = 'data';
+      updateViewStateButtons();
+      render();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.search = '';
+      state.page = 1;
+      render();
+      searchInput.focus();
+    });
+
+    function resetAllFilters() {
+      searchInput.value = '';
+      state.search = '';
+      state.type = 'all';
+      state.risk = 'all';
+      state.status = 'all';
+      state.date = '30d';
+      state.page = 1;
+      state.viewState = 'data';
+      updateViewStateButtons();
+      render();
+    }
+
+    resetFiltersBtn.addEventListener('click', resetAllFilters);
+    document.getElementById('empty-clear-filters-btn').addEventListener('click', resetAllFilters);
+
+    // --- Pagination Controls ---
+    rowsPerPageSelect.addEventListener('change', (e) => {
+      state.rowsPerPage = Number(e.target.value);
+      state.page = 1;
+      render();
+    });
+
+    prevPageBtn.addEventListener('click', () => {
+      if (state.page > 1) {
+        state.page -= 1;
+        render();
+      }
+    });
+
+    nextPageBtn.addEventListener('click', () => {
+      state.page += 1;
+      render();
+    });
+
+    // --- View State Switcher ---
+    function updateViewStateButtons() {
+      document.querySelectorAll('.view-state-btn').forEach((btn) => {
+        const active = btn.dataset.viewState === state.viewState;
+        btn.classList.toggle('bg-primary', active);
+        btn.classList.toggle('text-on-primary', active);
+        btn.classList.toggle('border-primary', active);
+        btn.classList.toggle('bg-surface-elevated', !active);
+        btn.classList.toggle('text-on-surface-variant', !active);
+        btn.classList.toggle('border-outline', !active);
+      });
+    }
+
+    document.querySelectorAll('.view-state-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.viewState = btn.dataset.viewState;
+        updateViewStateButtons();
+        render();
+      });
+    });
+
+    document.getElementById('retry-load-btn').addEventListener('click', () => {
+      state.viewState = 'loading';
+      updateViewStateButtons();
+      render();
+      setTimeout(() => {
+        state.viewState = 'data';
+        updateViewStateButtons();
+        render();
+      }, 600);
+    });
+
+    // --- Delete Confirmation Modal ---
+    const deleteModal = document.getElementById('delete-modal');
+    function openDeleteModal(rec) {
+      state.pendingDeleteId = rec.id;
+      document.getElementById('delete-case-id').textContent = rec.id;
+      document.getElementById('delete-case-title').textContent = rec.title;
+      deleteModal.hidden = false;
+    }
+
+    function closeDeleteModal() {
+      state.pendingDeleteId = null;
+      deleteModal.hidden = true;
+    }
+
+    document.getElementById('cancel-delete-btn').addEventListener('click', closeDeleteModal);
+    document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+      if (state.pendingDeleteId) {
+        const deletedId = state.pendingDeleteId;
+        records = records.filter((r) => r.id !== deletedId);
+        closeDeleteModal();
+        render();
+        showToast(`Removed ${deletedId} from investigation history.`);
+      }
+    });
+
+    // --- Detail Modal ---
+    const detailModal = document.getElementById('detail-modal');
+    function openDetailModal(rec) {
+      document.getElementById('detail-case-id').textContent = rec.id;
+      document.getElementById('detail-modal-title').textContent = rec.title;
+      document.getElementById('detail-artifact').textContent = rec.artifact;
+      document.getElementById('detail-type').textContent = rec.type;
+      document.getElementById('detail-risk').textContent = rec.risk;
+      document.getElementById('detail-status').textContent = rec.status;
+      document.getElementById('detail-date').textContent = rec.dateLabel;
+      document.getElementById('detail-summary').textContent = `${rec.summary} (Demonstration record — not a real-world guarantee of safety.)`;
+      detailModal.hidden = false;
+    }
+
+    document.getElementById('close-detail-btn').addEventListener('click', () => { detailModal.hidden = true; });
+    document.getElementById('close-detail-footer-btn').addEventListener('click', () => { detailModal.hidden = true; });
+
+    // --- Mobile Sidebar Toggle ---
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.hidden = false;
+    });
+    backdrop.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.hidden = true;
+    });
+
+    // --- Keyboard Shortcuts ---
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('global-search').focus();
+      }
+      if (e.key === 'Escape') {
+        closeAllMenus();
+        closeDeleteModal();
+        detailModal.hidden = true;
+      }
+    });
+
+    // Initial render
+    render();
+  </script>
+
+
+</body></html>

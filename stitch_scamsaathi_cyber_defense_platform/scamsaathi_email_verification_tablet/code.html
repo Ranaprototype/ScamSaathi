@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Verification — ScamSaathi (Tablet)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111111',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F5F5F5',
+        'on-primary-container': '#111111',
+        'primary-hover': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-sidebar': '#FFFFFF',
+        'on-surface-sidebar': '#111111',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#111111',
+        'surface-elevated': '#FAFAFA',
+        'on-surface-elevated': '#111111',
+        'surface-variant': '#FAFAFA',
+        'on-surface-variant': '#666666',
+        'outline': '#EAEAEA',
+        'outline-subtle': '#F0F0F0',
+        'success': '#111111',
+        'on-success': '#FFFFFF',
+        'success-container': '#F5F5F5',
+        'on-success-container': '#111111',
+        'warning': '#404040',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAFAFA',
+        'on-warning-container': '#111111',
+        'critical': '#111111',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#111111',
+        'on-critical-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['30px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-page-enter {
+      animation: fadeSlideIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-page-enter { animation: none !important; }
+    }
+  </style>
+
+  <style id="responsive-tablet-polish">
+    @media (max-width: 1023px) {
+      html, body { overflow-x: hidden; }
+      .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+    }
+  </style>
+
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Brand Area -->
+    <aside aria-label="ScamSaathi platform overview" class="w-full lg:w-[44%] bg-surface-elevated border-b lg:border-b-0 lg:border-r border-outline p-8 lg:p-12 flex flex-col justify-between gap-8">
+      <div class="flex items-center gap-3">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+          <rect x="1" y="1" width="26" height="26" rx="6" fill="#111111"></rect>
+          <path d="M14 6.5L20 9.2V14.2C20 17.8 17.4 20.9 14 22C10.6 20.9 8 17.8 8 14.2V9.2L14 6.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+          <circle cx="14" cy="14" r="2" fill="#FFFFFF"></circle>
+        </svg>
+        <span class="font-title text-title-md font-semibold text-on-surface tracking-tight">ScamSaathi</span>
+      </div>
+
+      <div class="flex flex-col gap-5 max-w-md">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Detect. Investigate. Protect.</span>
+          <h1 class="font-display text-display-sm text-on-surface text-balance">Verify Your Email</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Confirm your email to activate your private workspace.
+          </p>
+        </div>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-variant">
+        ScamSaathi Cyber Defense Platform · Demonstration Auth Flow
+      </p>
+    </aside>
+
+    <!-- Right Verification Area -->
+    <main class="animate-page-enter flex-1 flex items-center justify-center p-6 sm:p-10 lg:p-14 bg-surface">
+      <div class="w-full max-w-[440px] flex flex-col gap-6">
+
+        <!-- State Preview Switcher -->
+        <div class="flex items-center gap-1.5 flex-wrap pb-4 border-b border-outline-subtle" role="group" aria-label="Email verification state preview">
+          <span class="font-label text-label-sm text-on-surface-variant mr-1">State:</span>
+          <button type="button" data-state="pending" class="state-btn px-2 py-1 rounded font-label text-label-sm bg-primary text-on-primary">Pending</button>
+          <button type="button" data-state="cooldown" class="state-btn px-2 py-1 rounded font-label text-label-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface">Resend Cooldown</button>
+          <button type="button" data-state="change-email" class="state-btn px-2 py-1 rounded font-label text-label-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface">Change Email</button>
+          <button type="button" data-state="verified" class="state-btn px-2 py-1 rounded font-label text-label-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface">Verified</button>
+        </div>
+
+        <!-- Pending View -->
+        <div id="view-pending" class="flex flex-col gap-5">
+          <div class="w-11 h-11 rounded-full bg-surface-elevated border border-outline flex items-center justify-center text-on-surface">
+            <i data-lucide="mail" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <h2 class="font-display text-display-sm text-on-surface">Verify your email address</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Verification is pending. Open the verification link sent to your demonstration email address to activate your workspace.
+            </p>
+          </div>
+
+          <div class="p-3.5 border border-outline rounded bg-surface-elevated flex items-center justify-between gap-3">
+            <span id="masked-email-display" class="font-mono text-mono-sm text-on-surface">a••••a@demo-workspace.scamsaathi</span>
+            <button id="open-change-email-btn" type="button" class="font-label text-label-sm text-on-surface hover:underline shrink-0">Change email</button>
+          </div>
+
+          <!-- Change Email Inline Form -->
+          <form id="change-email-form" hidden class="p-4 border border-outline rounded bg-surface flex flex-col gap-3">
+            <label for="new-verify-email" class="font-label text-label-sm text-on-surface">Update email address</label>
+            <input id="new-verify-email" type="email" placeholder="new-email@organization.com" class="h-9 px-3 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <div class="flex items-center justify-end gap-2">
+              <button id="cancel-change-email-btn" type="button" class="h-8 px-3 bg-surface text-on-surface border border-outline rounded font-label text-label-sm hover:bg-surface-elevated">Cancel</button>
+              <button type="submit" class="h-8 px-3 bg-primary text-on-primary rounded font-label text-label-sm hover:bg-primary-hover">Update &amp; Resend</button>
+            </div>
+          </form>
+
+          <div class="flex flex-col gap-2.5 pt-1">
+            <button id="resend-btn" type="button" class="h-10 px-4 bg-primary text-on-primary rounded font-label text-label-md font-medium hover:bg-primary-hover transition-colors duration-state-change">
+              Resend Verification Email
+            </button>
+            <p id="cooldown-notice" hidden class="font-body text-body-sm text-on-surface-variant text-center tabular-nums">
+              You can request another verification email in <span id="cooldown-sec" class="font-medium text-on-surface">45</span>s.
+            </p>
+            <button id="simulate-verify-btn" type="button" class="h-9 px-4 bg-surface text-on-surface border border-outline rounded font-label text-label-sm hover:bg-surface-elevated">
+              Confirm Verification (Preview User Action)
+            </button>
+          </div>
+        </div>
+
+        <!-- Verified Success View -->
+        <div id="view-verified" hidden class="flex flex-col gap-5">
+          <div class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <i data-lucide="check" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <h2 class="font-display text-display-sm text-on-surface">Email verified</h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Your demonstration email address has been verified. You can now sign in to your ScamSaathi workspace.
+            </p>
+          </div>
+          <a href="../auth-login/Login.html" class="h-10 px-4 bg-primary text-on-primary rounded font-label text-label-md font-medium hover:bg-primary-hover inline-flex items-center justify-center gap-2">
+            <span>Continue to Sign In</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="pt-4 border-t border-outline-subtle flex items-center justify-center">
+          <a href="../auth-login/Login.html" class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface hover:underline">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Back to Sign In</span>
+          </a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const pendingView = document.getElementById('view-pending');
+      const verifiedView = document.getElementById('view-verified');
+      const changeForm = document.getElementById('change-email-form');
+      const resendBtn = document.getElementById('resend-btn');
+      const cooldownNotice = document.getElementById('cooldown-notice');
+      const cooldownSec = document.getElementById('cooldown-sec');
+      let timer = null;
+
+      function clearCooldown() {
+        clearInterval(timer);
+        resendBtn.disabled = false;
+        resendBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        cooldownNotice.hidden = true;
+      }
+
+      function startCooldown(seconds) {
+        clearInterval(timer);
+        let left = seconds;
+        resendBtn.disabled = true;
+        resendBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        cooldownNotice.hidden = false;
+        cooldownSec.textContent = left;
+        timer = setInterval(() => {
+          left--;
+          cooldownSec.textContent = left;
+          if (left <= 0) clearCooldown();
+        }, 1000);
+      }
+
+      function applyState(state) {
+        document.querySelectorAll('.state-btn').forEach(b => {
+          const active = b.dataset.state === state;
+          b.className = active
+            ? 'state-btn px-2 py-1 rounded font-label text-label-sm bg-primary text-on-primary'
+            : 'state-btn px-2 py-1 rounded font-label text-label-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface';
+        });
+        clearCooldown();
+        changeForm.hidden = true;
+        pendingView.hidden = state === 'verified';
+        verifiedView.hidden = state !== 'verified';
+
+        if (state === 'cooldown') {
+          startCooldown(45);
+        } else if (state === 'change-email') {
+          changeForm.hidden = false;
+        }
+      }
+
+      document.querySelectorAll('.state-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyState(btn.dataset.state));
+      });
+
+      document.getElementById('open-change-email-btn').addEventListener('click', () => {
+        changeForm.hidden = !changeForm.hidden;
+      });
+      document.getElementById('cancel-change-email-btn').addEventListener('click', () => {
+        changeForm.hidden = true;
+      });
+      changeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = document.getElementById('new-verify-email').value.trim();
+        if (val && val.includes('@')) {
+          const parts = val.split('@');
+          const masked = parts[0][0] + '••••' + parts[0].slice(-1) + '@' + parts[1];
+          document.getElementById('masked-email-display').textContent = masked;
+          changeForm.hidden = true;
+          startCooldown(45);
+        }
+      });
+
+      resendBtn.addEventListener('click', () => startCooldown(45));
+      document.getElementById('simulate-verify-btn').addEventListener('click', () => applyState('verified'));
+
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>

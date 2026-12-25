@@ -1,0 +1,1020 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investigation Detail — ScamSaathi (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111111',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F5F5F5',
+        'on-primary-container': '#111111',
+        'primary-hover': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-sidebar': '#FFFFFF',
+        'on-surface-sidebar': '#111111',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#111111',
+        'surface-elevated': '#FAFAFA',
+        'on-surface-elevated': '#111111',
+        'surface-variant': '#FAFAFA',
+        'on-surface-variant': '#666666',
+        'outline': '#EAEAEA',
+        'outline-subtle': '#F0F0F0',
+        'success': '#111111',
+        'on-success': '#FFFFFF',
+        'success-container': '#F5F5F5',
+        'on-success-container': '#111111',
+        'warning': '#404040',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAFAFA',
+        'on-warning-container': '#111111',
+        'critical': '#111111',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#111111',
+        'on-critical-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['30px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-page-enter {
+      animation: fadeSlideIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .animate-popover {
+      animation: fadeSlideIn 140ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-page-enter, .animate-popover {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <style id="responsive-mobile-polish">
+    @media (max-width: 639px) {
+      html, body { overflow-x: hidden; }
+      .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+      button[class*="h-9"], a[class*="h-9"], button[class*="h-10"], a[class*="h-10"] {
+        min-height: 44px;
+      }
+      input[type="text"], input[type="email"], input[type="password"], input[type="search"], select {
+        min-height: 44px;
+      }
+    }
+  </style>
+
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary/20 z-30 lg:hidden" hidden></div>
+
+    <!-- Persistent Left Sidebar (68px Icon-Only, Fixed on Desktop) -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-40 w-[68px] h-[884px] bg-surface-sidebar text-on-surface-sidebar border-r border-outline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="h-[884px]===h-screen">
+      <div class="flex flex-col items-center">
+        <!-- Brand Symbol -->
+        <div class="w-full h-14 flex items-center justify-center border-b border-outline relative group">
+          <a href="../overview/Overview.html" aria-label="ScamSaathi Overview" class="w-10 h-10 flex items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+              <rect x="1" y="1" width="26" height="26" rx="6" fill="#111111"></rect>
+              <path d="M14 6.5L20 9.2V14.2C20 17.8 17.4 20.9 14 22C10.6 20.9 8 17.8 8 14.2V9.2L14 6.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+              <circle cx="14" cy="14" r="2" fill="#FFFFFF"></circle>
+            </svg>
+          </a>
+          <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+            ScamSaathi
+          </span>
+        </div>
+
+        <!-- Primary Navigation Icons -->
+        <nav class="w-full py-gutter-lg flex flex-col items-center gap-gutter-sm">
+          <!-- Overview -->
+          <div class="relative group">
+            <a href="../overview/Overview.html" aria-label="Overview" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Overview
+            </span>
+          </div>
+
+          <!-- New Investigation -->
+          <div class="relative group">
+            <a href="../new-investigation/NewInvestigation.html" aria-label="New Investigation" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="shield-plus" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              New Investigation
+            </span>
+          </div>
+
+          <!-- Threat Intelligence -->
+          <div class="relative group">
+            <a href="../threat-intelligence/ThreatIntelligence.html" aria-label="Threat Intelligence" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="shield" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Threat Intelligence
+            </span>
+          </div>
+
+          <!-- Community Reports -->
+          <div class="relative group">
+            <a href="#community-reports" aria-label="Community Reports" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Community Reports
+            </span>
+          </div>
+
+          <!-- Scam Alerts -->
+          <div class="relative group">
+            <a href="#scam-alerts" aria-label="Scam Alerts" class="relative w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bell-ring" class="w-5 h-5" aria-hidden="true"></i>
+              <span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Scam Alerts
+            </span>
+          </div>
+
+          <!-- Investigation History (Active) -->
+          <div class="relative group">
+            <a href="../investigation-history/InvestigationHistory.html" aria-label="Investigation History" aria-current="page" class="w-10 h-10 flex items-center justify-center rounded bg-primary-container text-on-surface border border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="history" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Investigation History
+            </span>
+          </div>
+
+          <!-- Analytics -->
+          <div class="relative group">
+            <a href="#analytics" aria-label="Analytics" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bar-chart-2" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Analytics
+            </span>
+          </div>
+
+          <!-- Notifications -->
+          <div class="relative group">
+            <a href="../notifications/Notifications.html" aria-label="Notifications" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Notifications
+            </span>
+          </div>
+
+          <div class="w-6 my-gutter-xs border-t border-outline-subtle"></div>
+
+          <!-- Settings -->
+          <div class="relative group">
+            <a href="#settings" aria-label="Settings" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Settings
+            </span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Privacy Status Icon -->
+      <div class="py-gutter-md border-t border-outline flex items-center justify-center relative group">
+        <button type="button" aria-label="Anonymized Sharing Active" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+          <i data-lucide="lock" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+        <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+          Anonymized Sharing
+        </span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <!-- Top Navigation Bar (Fixed/Sticky) -->
+      <header class="h-14 px-gutter-xl bg-surface border-b border-outline flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden p-gutter-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-elevated rounded transition-colors duration-state-change">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Global Search -->
+          <div class="relative w-full max-w-md hidden sm:flex items-center">
+            <span aria-hidden="true" class="absolute left-gutter-md text-on-surface-variant pointer-events-none flex items-center">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input id="global-search" type="search" aria-label="Search indicators, case IDs, or domains" placeholder="Search domain, phone, message hash, or case ID..." class="w-full pl-9 pr-12 py-1.5 bg-surface-elevated text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+            <span class="absolute right-gutter-sm px-1.5 py-0.5 bg-surface border border-outline rounded-sm font-mono text-mono-sm text-on-surface-variant pointer-events-none">⌘K</span>
+          </div>
+        </div>
+
+        <!-- Top Right Actions -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="../new-investigation/NewInvestigation.html" class="inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md bg-primary text-on-primary rounded font-label hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-transform,colors duration-state-change ease-state-change whitespace-nowrap">
+            <i data-lucide="shield-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">New Investigation</span>
+          </a>
+
+          <!-- Notification Area -->
+          <div class="relative">
+            <button id="notifications-btn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notifications-popover" class="relative inline-flex items-center justify-center w-9 h-9 bg-surface text-on-surface-variant border border-outline rounded hover:bg-surface-elevated hover:text-on-surface active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors,transform duration-state-change ease-state-change">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-primary"></span>
+            </button>
+
+            <div id="notifications-popover" hidden class="animate-popover absolute right-0 mt-gutter-sm w-80 bg-surface border border-outline rounded-md shadow-sm z-30">
+              <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between">
+                <span class="font-title text-title-sm text-on-surface">Notifications</span>
+                <a href="../notifications/Notifications.html" class="font-label text-label-sm text-on-surface hover:underline">View all</a>
+              </div>
+              <div class="divide-y divide-outline-subtle">
+                <div class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs hover:bg-surface-elevated transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-surface">Case status updated</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums">15m ago</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Case <span class="font-mono text-mono-sm text-on-surface">INV-2026-0394</span> marked Completed after review.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Profile Area -->
+          <div class="relative pl-gutter-sm border-l border-outline">
+            <button id="profile-btn" type="button" aria-label="Workspace profile" aria-expanded="false" aria-controls="profile-dropdown" class="flex items-center gap-gutter-sm p-1 rounded hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AK</span>
+              <div class="hidden md:flex flex-col items-start text-left">
+                <span class="font-label text-label-md text-on-surface leading-tight">Ananya Kulkarni</span>
+                <span class="font-label text-label-sm text-on-surface-variant leading-tight">Personal Workspace</span>
+              </div>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-variant hidden md:block" aria-hidden="true"></i>
+            </button>
+
+            <div id="profile-dropdown" hidden class="animate-popover absolute right-0 mt-gutter-sm w-56 bg-surface border border-outline rounded-md shadow-sm z-30 py-gutter-xs">
+              <div class="px-gutter-md py-gutter-sm border-b border-outline-subtle">
+                <p class="font-label text-label-md text-on-surface">Ananya Kulkarni</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Personal Workspace</p>
+              </div>
+              <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+                <i data-lucide="settings" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                <span>Workspace Settings</span>
+              </a>
+              <a href="#privacy" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+                <i data-lucide="shield" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                <span>Privacy Controls</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="animate-page-enter flex-1 px-gutter-xl lg:px-10 pt-8 pb-24 max-w-[1280px] w-full mx-auto flex flex-col gap-9">
+
+        <!-- 2. Page Header -->
+        <div class="flex flex-col gap-4 pb-6 border-b border-outline">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant flex-wrap">
+            <a href="../overview/Overview.html" class="hover:text-on-surface transition-colors duration-state-change">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="../investigation-history/InvestigationHistory.html" class="hover:text-on-surface transition-colors duration-state-change">Investigation History</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface" aria-current="page">Investigation Detail</span>
+          </nav>
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h1 class="font-display text-display-sm text-on-surface text-balance">Investigation Detail</h1>
+                <span class="px-2.5 py-0.5 bg-surface-elevated text-on-surface border border-outline rounded-sm font-mono text-mono-sm font-medium">INV-2026-0394</span>
+                <span id="header-status-pill" class="px-2.5 py-0.5 bg-primary/10 text-primary border border-primary/20 rounded-sm font-label text-label-sm">Completed</span>
+                <span class="px-2.5 py-0.5 bg-primary-container text-on-primary-container border border-outline rounded-sm font-label text-label-sm">Demonstration Data</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Review the complete evidence, assessment history, and activity associated with this investigation.
+              </p>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-3 font-body text-body-sm text-on-surface-variant shrink-0">
+              <span class="inline-flex items-center gap-1.5 tabular-nums">
+                <i data-lucide="calendar" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Created Dec 22, 2026 · 09:14 UTC</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Header Actions Row -->
+          <div class="flex items-center justify-between flex-wrap gap-3 pt-1">
+            <a href="../investigation-history/InvestigationHistory.html" class="inline-flex items-center gap-1.5 h-9 px-3.5 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated transition-colors duration-state-change whitespace-nowrap">
+              <i data-lucide="arrow-left" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+              <span>Back to Investigation History</span>
+            </a>
+
+            <div class="flex items-center gap-2 relative">
+              <button id="export-case-btn" type="button" class="inline-flex items-center gap-1.5 h-9 px-3.5 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors,transform duration-state-change whitespace-nowrap">
+                <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Export Investigation</span>
+              </button>
+
+              <div class="relative">
+                <button id="more-actions-btn" type="button" aria-label="More actions" aria-expanded="false" aria-controls="more-actions-menu" class="inline-flex items-center gap-1.5 h-9 px-3 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap">
+                  <span>More actions</span>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                </button>
+
+                <div id="more-actions-menu" hidden class="animate-popover absolute right-0 mt-1.5 w-52 bg-surface border border-outline rounded-md shadow-sm z-30 py-1">
+                  <button type="button" id="menu-copy-id" class="w-full text-left flex items-center gap-2 px-3.5 py-2 font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                    <i data-lucide="copy" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                    <span>Copy Case ID</span>
+                  </button>
+                  <button type="button" id="menu-mark-reviewed" class="w-full text-left flex items-center gap-2 px-3.5 py-2 font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                    <span>Mark as Reviewed</span>
+                  </button>
+                  <div class="my-1 border-t border-outline-subtle"></div>
+                  <button type="button" id="menu-archive-case" class="w-full text-left flex items-center gap-2 px-3.5 py-2 font-body text-body-sm text-on-surface hover:bg-surface-elevated">
+                    <i data-lucide="archive" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                    <span>Archive Investigation</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Investigation Summary -->
+        <section aria-label="Investigation summary" class="border border-outline rounded-md p-6 bg-surface flex flex-col gap-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-primary/10 text-primary border border-primary/20 font-label text-label-md font-semibold">
+                <i data-lucide="shield-alert" class="w-4 h-4" aria-hidden="true"></i>
+                <span>High Risk</span>
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-sm bg-surface-elevated border border-outline font-label text-label-sm text-on-surface">
+                Evidence strength: Strong (3 corroborated indicators)
+              </span>
+            </div>
+            <span id="summary-last-updated" class="font-body text-body-sm text-on-surface-variant tabular-nums">Last updated Dec 24, 2026 · 14:05 UTC</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 pt-2 border-t border-outline-subtle">
+            <div class="lg:col-span-2 min-w-0">
+              <span class="font-label text-label-sm text-on-surface-variant">Investigated Artifact</span>
+              <p class="font-mono text-mono-sm text-on-surface font-medium mt-1 break-words [overflow-wrap:anywhere]">https://parcel-fee-redelivery[.]com/track?ref=pkg_****41</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant">Artifact Type</span>
+              <p class="font-body text-body-sm text-on-surface font-medium mt-1">URL</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant">Risk Assessment</span>
+              <p class="font-body text-body-sm text-on-surface font-medium mt-1">High Risk</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant">Investigation Status</span>
+              <p id="summary-status-text" class="font-body text-body-sm text-on-surface font-medium mt-1">Completed</p>
+            </div>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-variant pt-3.5 border-t border-outline-subtle leading-relaxed">
+            Risk assessments are evidence-based and reflect observed indicators and verified intelligence at the time of inspection. They do not guarantee safety or establish legal fraud.
+          </p>
+        </section>
+
+        <!-- 4. Submitted Evidence -->
+        <section aria-label="Submitted evidence" class="pt-8 border-t border-outline-subtle flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <h2 class="font-title text-title-md font-semibold tracking-tight text-on-surface">Submitted Evidence</h2>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant">
+              <i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>PII Masked · Recipient &amp; account identifiers redacted</span>
+            </span>
+          </div>
+
+          <div class="border border-outline rounded-md bg-surface-elevated p-5 flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="flex flex-col gap-1 min-w-0 flex-1">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Original Submitted Artifact</span>
+                <code class="font-mono text-mono-md text-on-surface break-words [overflow-wrap:anywhere] leading-relaxed">https://parcel-fee-redelivery[.]com/track?ref=pkg_****41</code>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="copy-evidence-btn" type="button" class="inline-flex items-center gap-1.5 h-8 px-3 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated whitespace-nowrap">
+                  <i data-lucide="copy" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+                  <span>Copy</span>
+                </button>
+                <button id="toggle-raw-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-1.5 h-8 px-3 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated whitespace-nowrap">
+                  <span id="toggle-raw-label">Expand attachment</span>
+                  <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-outline font-body text-body-sm">
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant">Submission Method</span>
+                <p class="text-on-surface mt-0.5">Manual URL &amp; SMS Capture</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant">Submission Timestamp</span>
+                <p class="text-on-surface mt-0.5 tabular-nums">Dec 22, 2026 · 09:14:22 UTC</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant">Attached File</span>
+                <p class="font-mono text-mono-sm text-on-surface mt-0.5">courier-sms-capture.txt (1.4 KB)</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant">Privacy &amp; Redaction</span>
+                <p class="text-on-surface mt-0.5">Recipient phone &amp; tracking token masked</p>
+              </div>
+            </div>
+
+            <!-- Expandable Attached Transcript -->
+            <div id="raw-attachment-panel" hidden class="p-4 bg-surface border border-outline rounded flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Redacted Attachment Preview — courier-sms-capture.txt</span>
+              <pre class="font-mono text-mono-sm text-on-surface whitespace-pre-wrap break-words [overflow-wrap:anywhere] leading-relaxed">&#34;Parcel #PKG-****41 is held at customs. Confirm redelivery fee ($2.95) within 12 hours at https://parcel-fee-redelivery[.]com/track?ref=pkg_****41 or item will be returned.&#34;</pre>
+            </div>
+          </div>
+
+          <!-- Extracted Artifacts -->
+          <div class="border border-outline rounded-md bg-surface overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface-elevated">
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Extracted Type</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Indicator Value</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Redaction Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle font-body text-body-sm">
+                <tr>
+                  <td class="py-3 px-4 font-medium text-on-surface whitespace-nowrap">URL</td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-on-surface break-words [overflow-wrap:anywhere]">https://parcel-fee-redelivery[.]com/track?ref=pkg_****41</td>
+                  <td class="py-3 px-4 text-on-surface-variant whitespace-nowrap">Query token masked</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-medium text-on-surface whitespace-nowrap">Domain</td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-on-surface break-words [overflow-wrap:anywhere]">parcel-fee-redelivery[.]com</td>
+                  <td class="py-3 px-4 text-on-surface-variant whitespace-nowrap">Public host</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-medium text-on-surface whitespace-nowrap">Phone Number</td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-on-surface whitespace-nowrap">+91-98200-01482</td>
+                  <td class="py-3 px-4 text-on-surface-variant whitespace-nowrap">Sender SMS origin</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. Investigation Findings -->
+        <section aria-label="Investigation findings" class="pt-8 border-t border-outline-subtle flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <h2 class="font-title text-title-md font-semibold tracking-tight text-on-surface">Investigation Findings</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">3 warning indicators evaluated</span>
+          </div>
+
+          <div class="overflow-x-auto border border-outline rounded-md bg-surface">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface-elevated">
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Warning Indicator</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Supporting Evidence</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Severity</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Confidence</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Explanation</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle font-body text-body-sm">
+                <tr>
+                  <td class="py-4 px-4 font-medium text-on-surface whitespace-nowrap align-top">Impersonated courier domain</td>
+                  <td class="py-4 px-4 font-mono text-mono-sm text-on-surface align-top break-words [overflow-wrap:anywhere]">parcel-fee-redelivery[.]com registered 7 days prior</td>
+                  <td class="py-4 px-4 align-top">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-primary/10 text-primary border border-primary/20 font-label text-label-sm whitespace-nowrap">Elevated</span>
+                  </td>
+                  <td class="py-4 px-4 text-on-surface whitespace-nowrap align-top">High</td>
+                  <td class="py-4 px-4 text-on-surface-variant align-top leading-relaxed">Domain is unaffiliated with licensed postal or courier operators.</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-4 font-medium text-on-surface whitespace-nowrap align-top">Low-fee credential lure</td>
+                  <td class="py-4 px-4 font-mono text-mono-sm text-on-surface align-top break-words [overflow-wrap:anywhere]">Checkout form requests full card &amp; CVV for $2.95</td>
+                  <td class="py-4 px-4 align-top">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-primary/10 text-primary border border-primary/20 font-label text-label-sm whitespace-nowrap">Elevated</span>
+                  </td>
+                  <td class="py-4 px-4 text-on-surface whitespace-nowrap align-top">High</td>
+                  <td class="py-4 px-4 text-on-surface-variant align-top leading-relaxed">Small redelivery fees lower user skepticism while harvesting payment credentials.</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-4 font-medium text-on-surface whitespace-nowrap align-top">Correlated sender origin</td>
+                  <td class="py-4 px-4 font-mono text-mono-sm text-on-surface align-top break-words [overflow-wrap:anywhere]">+91-98200-01482 referenced in ADV-2026-0398</td>
+                  <td class="py-4 px-4 align-top">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-primary-container text-on-surface border border-outline font-label text-label-sm whitespace-nowrap">Moderate</span>
+                  </td>
+                  <td class="py-4 px-4 text-on-surface whitespace-nowrap align-top">Moderate</td>
+                  <td class="py-4 px-4 text-on-surface-variant align-top leading-relaxed">Originating number appears in separate verified fraud advisories.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Clear Separation: Observed Facts vs External Intel vs Analytical Observations -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="border border-outline rounded-md p-5 bg-surface flex flex-col gap-1.5">
+              <h3 class="font-label text-label-md font-semibold text-on-surface">Observed Facts</h3>
+              <p class="font-body text-body-sm text-on-surface-variant leading-relaxed">
+                Sandbox inspection confirmed the page requests payment card details for a $2.95 fee on a 7-day-old domain with no valid corporate registration.
+              </p>
+            </div>
+            <div class="border border-outline rounded-md p-5 bg-surface flex flex-col gap-1.5">
+              <h3 class="font-label text-label-md font-semibold text-on-surface">External Intelligence Matches</h3>
+              <p class="font-body text-body-sm text-on-surface-variant leading-relaxed">
+                Matched verified advisory <span class="font-mono text-mono-sm text-on-surface">ADV-2026-0409</span> from the Official Security Advisory catalog.
+              </p>
+            </div>
+            <div class="border border-outline rounded-md p-5 bg-surface-elevated flex flex-col gap-1.5">
+              <h3 class="font-label text-label-md font-semibold text-on-surface">Analytical Observations</h3>
+              <p class="font-body text-body-sm text-on-surface-variant leading-relaxed">
+                Co-occurrence of the sender phone number with prior task-fraud campaigns suggests shared SMS distribution infrastructure.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Threat Intelligence References -->
+        <section aria-label="Threat intelligence references" class="pt-8 border-t border-outline-subtle flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <h2 class="font-title text-title-md font-semibold tracking-tight text-on-surface">Threat Intelligence References</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">Verified advisories only · Unverified community submissions excluded</span>
+          </div>
+
+          <div class="border border-outline rounded-md divide-y divide-outline-subtle bg-surface">
+            <div class="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex flex-col gap-1.5 min-w-0">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-elevated border border-outline font-mono text-mono-sm text-on-surface font-medium">ADV-2026-0409</span>
+                  <span class="font-body text-body-sm font-medium text-on-surface">Fake Courier Customs Clearance Link</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-primary/10 text-primary border border-primary/20 font-label text-label-sm">Active · Verified</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant leading-relaxed">
+                  Match explanation: Submitted URL and domain match documented parcel-fee redelivery phishing pattern.
+                </p>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Source: Official Security Advisory · Last verified Dec 24, 2026 · 12:30 UTC</span>
+              </div>
+              <a href="../threat-intelligence/ThreatIntelligence.html" class="inline-flex items-center gap-1.5 h-8 px-3 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated shrink-0 self-start lg:self-center whitespace-nowrap">
+                <span>View Advisory</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Investigation Activity Timeline & 8. Analyst Notes / Case Management -->
+        <div class="pt-8 border-t border-outline-subtle grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- 7. Chronological Timeline -->
+          <section aria-label="Investigation activity timeline" class="lg:col-span-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md font-semibold tracking-tight text-on-surface">Activity Timeline</h2>
+              <span class="font-label text-label-sm text-on-surface-variant">Demo Audit Log</span>
+            </div>
+
+            <ol id="activity-timeline" class="border border-outline rounded-md p-5 bg-surface flex flex-col gap-4">
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-primary mt-1 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label text-label-sm font-medium text-on-surface">Investigation status updated</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Marked Completed by Ananya Kulkarni.</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 24, 2026 · 14:05 UTC</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-on-surface-variant mt-1 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label text-label-sm font-medium text-on-surface">User reviewed findings</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Analyst verified courier domain &amp; advisory match.</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 23, 2026 · 11:40 UTC</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-on-surface-variant mt-1 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label text-label-sm font-medium text-on-surface">Risk assessment generated</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Assigned High Risk (3 corroborated indicators).</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 22, 2026 · 09:15 UTC</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-on-surface-variant mt-1 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label text-label-sm font-medium text-on-surface">Intelligence sources checked</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Matched ADV-2026-0409 in Official Security Advisory.</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 22, 2026 · 09:15 UTC</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-on-surface-variant mt-1 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label text-label-sm font-medium text-on-surface">Indicators extracted</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Extracted 1 URL, 1 domain, and 1 phone number.</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 22, 2026 · 09:15 UTC</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-on-surface-variant mt-1 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label text-label-sm font-medium text-on-surface">Evidence processed</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">PII masked on courier-sms-capture.txt.</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 22, 2026 · 09:14 UTC</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-on-surface-variant mt-1 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label text-label-sm font-medium text-on-surface">Investigation submitted</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Created case INV-2026-0394 via manual submission.</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 22, 2026 · 09:14 UTC</span>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- 8. Analyst Notes & Case Management -->
+          <section aria-label="Analyst notes and case management" class="lg:col-span-7 flex flex-col gap-4">
+            <h2 class="font-title text-title-md font-semibold tracking-tight text-on-surface">Analyst Notes &amp; Case Management</h2>
+
+            <!-- Case Status & Follow-Up Controls -->
+            <div class="border border-outline rounded-md p-5 bg-surface-elevated flex flex-col gap-4">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div class="flex flex-col gap-1 flex-1">
+                  <label for="case-status-select" class="font-label text-label-sm text-on-surface-variant">Investigation Status</label>
+                  <select id="case-status-select" class="h-9 px-3 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option value="Completed" selected>Completed</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Requires Review">Requires Review</option>
+                    <option value="Failed">Failed</option>
+                  </select>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button id="update-status-btn" type="button" class="h-9 px-3.5 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover whitespace-nowrap">Update Status</button>
+                  <button id="mark-reviewed-btn" type="button" class="h-9 px-3.5 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated whitespace-nowrap">Mark as Reviewed</button>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-outline flex items-center justify-between gap-3 flex-wrap">
+                <span class="font-body text-body-sm text-on-surface-variant">Need to close or remove this case from active history?</span>
+                <button id="archive-case-btn" type="button" class="h-8 px-3 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated whitespace-nowrap">Archive Investigation</button>
+              </div>
+            </div>
+
+            <!-- Internal Notes -->
+            <div class="border border-outline rounded-md p-5 bg-surface flex flex-col gap-4">
+              <div class="flex flex-col gap-2">
+                <label for="new-note-input" class="font-label text-label-md font-semibold text-on-surface">Add Internal Note or Follow-Up Information</label>
+                <textarea id="new-note-input" rows="2" placeholder="Document analyst observations, follow-up verification, or case context..." class="w-full p-3 bg-surface-elevated text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+                <div class="flex justify-end">
+                  <button id="add-note-btn" type="button" class="h-8 px-3.5 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover whitespace-nowrap">Add Note</button>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-outline-subtle flex flex-col gap-3">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Existing Notes</span>
+                <ul id="notes-list" class="flex flex-col gap-3">
+                  <li class="p-3.5 bg-surface-elevated border border-outline-subtle rounded flex flex-col gap-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label text-label-sm font-medium text-on-surface">Ananya Kulkarni</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 23, 2026 · 11:40 UTC</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant leading-relaxed">Confirmed domain is unrelated to official postal services; linked to ADV-2026-0409 for tracking.</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 9. Related Investigations -->
+        <section aria-label="Related investigations" class="pt-8 border-t border-outline-subtle flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <h2 class="font-title text-title-md font-semibold tracking-tight text-on-surface">Related Investigations</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">Linked by shared domain or sender origin indicators</span>
+          </div>
+
+          <div class="overflow-x-auto border border-outline rounded-md bg-surface">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface-elevated">
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Case ID</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Shared Indicator</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Why Related</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Risk Assessment</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Date</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase tracking-wider text-right whitespace-nowrap">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle font-body text-body-sm">
+                <tr class="hover:bg-surface-elevated/60 transition-colors duration-150">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm font-medium text-on-surface whitespace-nowrap">INV-2026-0361</td>
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface break-words [overflow-wrap:anywhere]">parcel-fee-redelivery[.]com</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Identical root phishing domain observed in prior submission.</td>
+                  <td class="py-3.5 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-primary/10 text-primary border border-primary/20 font-label text-label-sm whitespace-nowrap">High Risk</span></td>
+                  <td class="py-3.5 px-4 text-on-surface-variant whitespace-nowrap tabular-nums">Dec 16, 2026</td>
+                  <td class="py-3.5 px-4 text-right"><a href="../investigation-results/InvestigationResults.html" class="inline-flex items-center h-8 px-3 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated whitespace-nowrap">View Investigation</a></td>
+                </tr>
+                <tr class="hover:bg-surface-elevated/60 transition-colors duration-150">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm font-medium text-on-surface whitespace-nowrap">INV-2026-0318</td>
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface whitespace-nowrap">+91-98200-01482</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Shares originating SMS phone number across separate lure.</td>
+                  <td class="py-3.5 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-primary-container text-on-surface border border-outline font-label text-label-sm whitespace-nowrap">Suspicious</span></td>
+                  <td class="py-3.5 px-4 text-on-surface-variant whitespace-nowrap tabular-nums">Dec 09, 2026</td>
+                  <td class="py-3.5 px-4 text-right"><a href="../investigation-results/InvestigationResults.html" class="inline-flex items-center h-8 px-3 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated whitespace-nowrap">View Investigation</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Destructive Action Confirmation Modal -->
+  <div id="archive-modal" hidden role="dialog" aria-modal="true" aria-labelledby="archive-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-primary/30">
+    <div class="animate-popover w-full max-w-md bg-surface border border-outline rounded-md shadow-sm p-6 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-4 pb-3 border-b border-outline-subtle">
+        <h2 id="archive-modal-title" class="font-title text-title-md text-on-surface">Archive Investigation?</h2>
+        <button id="close-archive-btn" type="button" aria-label="Close modal" class="p-1 text-on-surface-variant hover:text-on-surface rounded">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant leading-relaxed">
+        Archiving <span class="font-mono text-mono-sm text-on-surface">INV-2026-0394</span> removes it from your active Investigation History list. Evidence records remain preserved in audit logs.
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancel-archive-btn" type="button" class="h-9 px-4 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated">Cancel</button>
+        <button id="confirm-archive-btn" type="button" class="h-9 px-4 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover">Confirm Archive</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="animate-popover fixed bottom-6 right-6 z-50 px-gutter-lg py-gutter-md bg-primary text-on-primary rounded-md shadow-sm font-body text-body-sm flex items-center gap-gutter-sm">
+    <i data-lucide="check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+    <span id="toast-message">Action completed.</span>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // --- Copy & Expand Evidence ---
+    document.getElementById('copy-evidence-btn').addEventListener('click', () => {
+      navigator.clipboard?.writeText('https://parcel-fee-redelivery[.]com/track?ref=pkg_****41').catch(() => {});
+      showToast('Submitted artifact copied to clipboard.');
+    });
+
+    const toggleRawBtn = document.getElementById('toggle-raw-btn');
+    const rawPanel = document.getElementById('raw-attachment-panel');
+    toggleRawBtn.addEventListener('click', () => {
+      const expanded = toggleRawBtn.getAttribute('aria-expanded') === 'true';
+      toggleRawBtn.setAttribute('aria-expanded', String(!expanded));
+      rawPanel.hidden = expanded;
+      document.getElementById('toggle-raw-label').textContent = expanded ? 'Expand attachment' : 'Hide attachment';
+    });
+
+    // --- Header Actions & More Menu ---
+    document.getElementById('export-case-btn').addEventListener('click', () => {
+      showToast('Use the canvas Export toolbar to export this investigation.');
+    });
+
+    const moreBtn = document.getElementById('more-actions-btn');
+    const moreMenu = document.getElementById('more-actions-menu');
+    moreBtn.addEventListener('click', () => {
+      const open = moreMenu.hidden;
+      moreMenu.hidden = !open;
+      moreBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    document.getElementById('menu-copy-id').addEventListener('click', () => {
+      moreMenu.hidden = true;
+      navigator.clipboard?.writeText('INV-2026-0394').catch(() => {});
+      showToast('Case ID INV-2026-0394 copied.');
+    });
+
+    // --- Case Management & Analyst Notes ---
+    function updateCaseStatus(newStatus) {
+      document.getElementById('header-status-pill').textContent = newStatus;
+      document.getElementById('summary-status-text').textContent = newStatus;
+      document.getElementById('case-status-select').value = newStatus;
+      prependTimeline('Investigation status updated', `Status changed to ${newStatus} by Ananya Kulkarni.`);
+      showToast(`Investigation status updated to ${newStatus}.`);
+    }
+
+    document.getElementById('update-status-btn').addEventListener('click', () => {
+      updateCaseStatus(document.getElementById('case-status-select').value);
+    });
+
+    function markReviewed() {
+      moreMenu.hidden = true;
+      prependTimeline('User reviewed findings', 'Case marked as reviewed by Ananya Kulkarni.');
+      showToast('Investigation marked as reviewed.');
+    }
+
+    document.getElementById('mark-reviewed-btn').addEventListener('click', markReviewed);
+    document.getElementById('menu-mark-reviewed').addEventListener('click', markReviewed);
+
+    document.getElementById('add-note-btn').addEventListener('click', () => {
+      const input = document.getElementById('new-note-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const li = document.createElement('li');
+      li.className = 'p-3.5 bg-surface-elevated border border-outline-subtle rounded flex flex-col gap-1';
+      li.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-label-sm font-medium text-on-surface">Ananya Kulkarni</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Just now</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant leading-relaxed"></p>
+      `;
+      li.querySelector('p').textContent = text;
+      document.getElementById('notes-list').prepend(li);
+      input.value = '';
+      prependTimeline('Internal note added', 'Follow-up analyst note recorded on case.');
+      showToast('Internal note added.');
+    });
+
+    function prependTimeline(title, desc) {
+      const li = document.createElement('li');
+      li.className = 'flex items-start gap-3';
+      li.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0" aria-hidden="true"></span>
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="font-label text-label-sm font-medium text-on-surface"></span>
+          <span class="font-body text-body-sm text-on-surface-variant"></span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Just now</span>
+        </div>
+      `;
+      const spans = li.querySelectorAll('span');
+      spans[1].textContent = title;
+      spans[2].textContent = desc;
+      document.getElementById('activity-timeline').prepend(li);
+    }
+
+    // --- Archive Confirmation Modal ---
+    const archiveModal = document.getElementById('archive-modal');
+    function openArchiveModal() {
+      moreMenu.hidden = true;
+      archiveModal.hidden = false;
+    }
+    document.getElementById('archive-case-btn').addEventListener('click', openArchiveModal);
+    document.getElementById('menu-archive-case').addEventListener('click', openArchiveModal);
+    document.getElementById('close-archive-btn').addEventListener('click', () => { archiveModal.hidden = true; });
+    document.getElementById('cancel-archive-btn').addEventListener('click', () => { archiveModal.hidden = true; });
+    document.getElementById('confirm-archive-btn').addEventListener('click', () => {
+      archiveModal.hidden = true;
+      showToast('Case INV-2026-0394 archived (Demo).');
+    });
+
+    // --- Popovers & Mobile Sidebar ---
+    const notifBtn = document.getElementById('notifications-btn');
+    const notifPopover = document.getElementById('notifications-popover');
+    const profileBtn = document.getElementById('profile-btn');
+    const profileDropdown = document.getElementById('profile-dropdown');
+
+    notifBtn.addEventListener('click', () => {
+      const open = notifPopover.hidden;
+      profileDropdown.hidden = true;
+      notifPopover.hidden = !open;
+      notifBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    profileBtn.addEventListener('click', () => {
+      const open = profileDropdown.hidden;
+      notifPopover.hidden = true;
+      profileDropdown.hidden = !open;
+      profileBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#notifications-btn, #notifications-popover')) {
+        notifPopover.hidden = true;
+        notifBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (!e.target.closest('#profile-btn, #profile-dropdown')) {
+        profileDropdown.hidden = true;
+        profileBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (!e.target.closest('#more-actions-btn, #more-actions-menu')) {
+        moreMenu.hidden = true;
+        moreBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.hidden = false;
+    });
+    backdrop.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.hidden = true;
+    });
+
+    // --- Toast & Keyboard ---
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('global-search').focus();
+      }
+      if (e.key === 'Escape') {
+        notifPopover.hidden = true;
+        profileDropdown.hidden = true;
+        moreMenu.hidden = true;
+        archiveModal.hidden = true;
+      }
+    });
+  </script>
+
+
+</body></html>

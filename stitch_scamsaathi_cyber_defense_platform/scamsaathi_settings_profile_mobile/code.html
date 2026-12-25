@@ -1,0 +1,1100 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings &amp; Profile — ScamSaathi (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111111',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F5F5F5',
+        'on-primary-container': '#111111',
+        'primary-hover': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-sidebar': '#FFFFFF',
+        'on-surface-sidebar': '#111111',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#111111',
+        'surface-elevated': '#FAFAFA',
+        'on-surface-elevated': '#111111',
+        'surface-variant': '#FAFAFA',
+        'on-surface-variant': '#666666',
+        'outline': '#EAEAEA',
+        'outline-subtle': '#F0F0F0',
+        'success': '#111111',
+        'on-success': '#FFFFFF',
+        'success-container': '#F5F5F5',
+        'on-success-container': '#111111',
+        'warning': '#404040',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAFAFA',
+        'on-warning-container': '#111111',
+        'critical': '#111111',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#111111',
+        'on-critical-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['30px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-page-enter {
+      animation: fadeSlideIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .animate-popover {
+      animation: fadeSlideIn 140ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-page-enter, .animate-popover {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <style id="responsive-mobile-polish">
+    @media (max-width: 639px) {
+      html, body { overflow-x: hidden; }
+      .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+      button[class*="h-9"], a[class*="h-9"], button[class*="h-10"], a[class*="h-10"] {
+        min-height: 44px;
+      }
+      input[type="text"], input[type="email"], input[type="password"], input[type="search"], select {
+        min-height: 44px;
+      }
+    }
+  </style>
+
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary/20 z-30 lg:hidden" hidden></div>
+
+    <!-- Persistent Left Sidebar (68px Icon-Only, Fixed on Desktop) -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-40 w-[68px] h-[884px] bg-surface-sidebar text-on-surface-sidebar border-r border-outline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="h-[884px]===h-screen">
+      <div class="flex flex-col items-center">
+        <!-- Brand Symbol -->
+        <div class="w-full h-14 flex items-center justify-center border-b border-outline relative group">
+          <a href="../overview/Overview.html" aria-label="ScamSaathi Overview" class="w-10 h-10 flex items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+              <rect x="1" y="1" width="26" height="26" rx="6" fill="#111111"></rect>
+              <path d="M14 6.5L20 9.2V14.2C20 17.8 17.4 20.9 14 22C10.6 20.9 8 17.8 8 14.2V9.2L14 6.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path>
+              <circle cx="14" cy="14" r="2" fill="#FFFFFF"></circle>
+            </svg>
+          </a>
+          <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+            ScamSaathi
+          </span>
+        </div>
+
+        <!-- Primary Navigation Icons -->
+        <nav class="w-full py-gutter-lg flex flex-col items-center gap-gutter-sm">
+          <!-- Overview -->
+          <div class="relative group">
+            <a href="../overview/Overview.html" aria-label="Overview" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Overview
+            </span>
+          </div>
+
+          <!-- New Investigation -->
+          <div class="relative group">
+            <a href="../new-investigation/NewInvestigation.html" aria-label="New Investigation" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="shield-plus" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              New Investigation
+            </span>
+          </div>
+
+          <!-- Threat Intelligence -->
+          <div class="relative group">
+            <a href="../threat-intelligence/ThreatIntelligence.html" aria-label="Threat Intelligence" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="shield" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Threat Intelligence
+            </span>
+          </div>
+
+          <!-- Community Reports -->
+          <div class="relative group">
+            <a href="../community-reports/CommunityReports.html" aria-label="Community Reports" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Community Reports
+            </span>
+          </div>
+
+          <!-- Scam Alerts -->
+          <div class="relative group">
+            <a href="../scam-alerts/ScamAlerts.html" aria-label="Scam Alerts" class="relative w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bell-ring" class="w-5 h-5" aria-hidden="true"></i>
+              <span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Scam Alerts
+            </span>
+          </div>
+
+          <!-- Investigation History -->
+          <div class="relative group">
+            <a href="../investigation-history/InvestigationHistory.html" aria-label="Investigation History" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="history" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Investigation History
+            </span>
+          </div>
+
+          <!-- Analytics -->
+          <div class="relative group">
+            <a href="../analytics/Analytics.html" aria-label="Analytics" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bar-chart-2" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Analytics
+            </span>
+          </div>
+
+          <!-- Notifications -->
+          <div class="relative group">
+            <a href="../notifications/Notifications.html" aria-label="Notifications" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Notifications
+            </span>
+          </div>
+
+          <div class="w-6 my-gutter-xs border-t border-outline-subtle"></div>
+
+          <!-- Settings (Active) -->
+          <div class="relative group">
+            <a href="#settings" aria-label="Settings" aria-current="page" class="w-10 h-10 flex items-center justify-center rounded bg-primary-container text-on-surface border border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+              <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+              Settings
+            </span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Privacy Status Icon -->
+      <div class="py-gutter-md border-t border-outline flex items-center justify-center relative group">
+        <button type="button" aria-label="Anonymized Sharing Active" class="w-10 h-10 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 ease-out">
+          <i data-lucide="lock" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+        <span role="tooltip" class="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded shadow-sm font-label text-label-md whitespace-nowrap opacity-0 invisible -translate-x-1 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-x-0 transition-[opacity,transform,visibility] duration-150 ease-out z-50">
+          Anonymized Sharing
+        </span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <!-- Top Navigation Bar (Sticky) -->
+      <header class="h-14 px-gutter-xl bg-surface border-b border-outline flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden p-gutter-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-elevated rounded transition-colors duration-state-change">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Global Search -->
+          <div class="relative w-full max-w-md hidden sm:flex items-center">
+            <span aria-hidden="true" class="absolute left-gutter-md text-on-surface-variant pointer-events-none flex items-center">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input id="global-search" type="search" aria-label="Search indicators, case IDs, or domains" placeholder="Search domain, phone, message hash, or case ID..." class="w-full pl-9 pr-12 py-1.5 bg-surface-elevated text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+            <span class="absolute right-gutter-sm px-1.5 py-0.5 bg-surface border border-outline rounded-sm font-mono text-mono-sm text-on-surface-variant pointer-events-none">⌘K</span>
+          </div>
+        </div>
+
+        <!-- Top Right Actions -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="../new-investigation/NewInvestigation.html" class="inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md bg-primary text-on-primary rounded font-label hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-transform,colors duration-state-change ease-state-change whitespace-nowrap">
+            <i data-lucide="shield-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">New Investigation</span>
+          </a>
+
+          <!-- Notification Area -->
+          <div class="relative">
+            <button id="notifications-btn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notifications-popover" class="relative inline-flex items-center justify-center w-9 h-9 bg-surface text-on-surface-variant border border-outline rounded hover:bg-surface-elevated hover:text-on-surface active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors,transform duration-state-change ease-state-change">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-primary"></span>
+            </button>
+
+            <div id="notifications-popover" hidden class="animate-popover absolute right-0 mt-gutter-sm w-80 bg-surface border border-outline rounded-md shadow-sm z-30">
+              <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between">
+                <span class="font-title text-title-sm text-on-surface">Notifications</span>
+                <a href="../notifications/Notifications.html" class="font-label text-label-sm text-on-surface hover:underline">View all</a>
+              </div>
+              <div class="divide-y divide-outline-subtle">
+                <div class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs hover:bg-surface-elevated transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-surface">Investigation complete</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums">12m ago</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Case <span class="font-mono text-mono-sm text-on-surface">INV-2026-0412</span> analysis is ready to review.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Profile Area -->
+          <div class="relative pl-gutter-sm border-l border-outline">
+            <button id="profile-btn" type="button" aria-label="Workspace profile" aria-expanded="false" aria-controls="profile-dropdown" class="flex items-center gap-gutter-sm p-1 rounded hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AK</span>
+              <div class="hidden md:flex flex-col items-start text-left">
+                <span class="font-label text-label-md text-on-surface leading-tight">Ananya Kulkarni</span>
+                <span class="font-label text-label-sm text-on-surface-variant leading-tight">Personal Workspace</span>
+              </div>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-variant hidden md:block" aria-hidden="true"></i>
+            </button>
+
+            <div id="profile-dropdown" hidden class="animate-popover absolute right-0 mt-gutter-sm w-56 bg-surface border border-outline rounded-md shadow-sm z-30 py-gutter-xs">
+              <div class="px-gutter-md py-gutter-sm border-b border-outline-subtle">
+                <p class="font-label text-label-md text-on-surface">Ananya Kulkarni</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Personal Workspace</p>
+              </div>
+              <a href="#sec-profile" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+                <i data-lucide="user" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                <span>Profile Settings</span>
+              </a>
+              <a href="#sec-privacy" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+                <i data-lucide="shield" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                <span>Privacy &amp; Data</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main id="settings" class="animate-page-enter flex-1 px-gutter-xl lg:px-10 pt-8 pb-24 max-w-[1280px] w-full mx-auto flex flex-col gap-8">
+
+        <!-- 3. Page Header -->
+        <div class="flex flex-col gap-4 pb-6 border-b border-outline">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant flex-wrap">
+            <a href="../overview/Overview.html" class="hover:text-on-surface transition-colors duration-state-change">Overview</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface" aria-current="page">Settings</span>
+          </nav>
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h1 class="font-display text-display-sm text-on-surface text-balance">Settings</h1>
+                <span class="px-2.5 py-0.5 bg-primary-container text-on-primary-container border border-outline rounded-sm font-label text-label-sm">Demonstration Workspace</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Manage your account, security, privacy, and workspace preferences.
+              </p>
+            </div>
+
+            <!-- Unsaved Changes / Save Status Banner -->
+            <div id="unsaved-banner" hidden class="flex items-center gap-3 px-3.5 py-2 border border-primary/40 bg-surface-elevated rounded">
+              <span class="font-label text-label-sm text-on-surface">Unsaved changes</span>
+              <button type="button" id="discard-all-btn" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">Discard</button>
+              <button type="button" id="save-all-btn" class="h-7 px-3 bg-primary text-on-primary rounded font-label text-label-sm hover:bg-primary-hover">Save</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Layout: Internal Left Navigation + Right Content -->
+        <div class="flex flex-col lg:flex-row gap-8 items-start">
+
+          <!-- 4. Internal Settings Navigation (Compact Mobile Dropdown Selector) -->
+          <nav aria-label="Settings sections" class="w-full shrink-0">
+            <div class="flex flex-col gap-1.5">
+              <label for="settings-section-select" class="font-label text-label-sm text-on-surface-variant">Settings Section</label>
+              <div class="relative">
+                <select id="settings-section-select" aria-label="Select settings section" class="w-full h-11 pl-3.5 pr-10 bg-surface text-on-surface border border-outline rounded-md font-label text-label-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none appearance-none">
+                  <option value="sec-profile" selected>Profile</option>
+                  <option value="sec-account">Account Preferences</option>
+                  <option value="sec-security">Security</option>
+                  <option value="sec-privacy">Privacy &amp; Data</option>
+                  <option value="sec-notifications">Notifications</option>
+                  <option value="sec-services">Connected Services</option>
+                </select>
+                <span aria-hidden="true" class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant flex items-center">
+                  <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </div>
+          </nav>
+
+          <!-- Right Settings Sections -->
+          <div class="flex-1 min-w-0 w-full flex flex-col gap-8">
+
+            <!-- 5. PROFILE -->
+            <section id="sec-profile" aria-labelledby="heading-profile" class="border border-outline rounded-md bg-surface p-6 flex flex-col gap-6 scroll-mt-20">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-outline-subtle">
+                <div class="flex items-center gap-4">
+                  <div class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center font-display text-title-md font-semibold shrink-0">AK</div>
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h2 id="heading-profile" class="font-title text-title-md font-semibold text-on-surface">Profile</h2>
+                      <span class="px-2 py-0.5 rounded-sm font-label text-label-sm bg-primary-container text-on-surface-variant border border-outline">Demo Profile</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant">Workspace identity and contact details.</p>
+                  </div>
+                </div>
+                <button id="edit-profile-btn" type="button" class="h-9 px-3.5 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated shrink-0">
+                  Edit Profile
+                </button>
+              </div>
+
+              <!-- Read-only Summary -->
+              <div id="profile-summary" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant">Full Name</span>
+                  <span id="summary-full-name" class="font-body text-body-md text-on-surface font-medium">Ananya Kulkarni</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant">Display Name</span>
+                  <span id="summary-display-name" class="font-body text-body-md text-on-surface font-medium">Ananya K.</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant">Email Address</span>
+                  <span id="summary-email" class="font-body text-body-md text-on-surface">ananya.kulkarni@demo-workspace.scamsaathi</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant">Account Type</span>
+                  <span class="font-body text-body-md text-on-surface">Personal Workspace (Demo)</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant">Account Created</span>
+                  <span class="font-body text-body-md text-on-surface tabular-nums">Oct 14, 2026</span>
+                </div>
+              </div>
+
+              <!-- Edit Profile Form -->
+              <form id="profile-edit-form" hidden class="flex flex-col gap-4">
+                <div id="profile-error-box" hidden class="p-3 border border-primary/40 bg-surface-elevated rounded font-body text-body-sm text-on-surface">
+                  Please enter a valid full name and email address before saving.
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-sm text-on-surface">Full Name</span>
+                    <input id="input-full-name" type="text" value="Ananya Kulkarni" class="h-9 px-3 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  </label>
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-sm text-on-surface">Display Name</span>
+                    <input id="input-display-name" type="text" value="Ananya K." class="h-9 px-3 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  </label>
+                  <label class="flex flex-col gap-1.5 sm:col-span-2">
+                    <span class="font-label text-label-sm text-on-surface">Email Address</span>
+                    <input id="input-email" type="email" value="ananya.kulkarni@demo-workspace.scamsaathi" class="h-9 px-3 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  </label>
+                </div>
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                  <button id="cancel-profile-btn" type="button" class="h-9 px-4 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated">Cancel</button>
+                  <button type="submit" class="h-9 px-4 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover">Save Changes</button>
+                </div>
+              </form>
+
+              <div id="profile-save-success" hidden class="p-3 border border-outline bg-surface-elevated rounded font-body text-body-sm text-on-surface flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span>Profile details updated for this demonstration workspace.</span>
+              </div>
+            </section>
+
+            <!-- 6. ACCOUNT PREFERENCES -->
+            <section id="sec-account" aria-labelledby="heading-account" class="border border-outline rounded-md bg-surface p-6 flex flex-col gap-5 scroll-mt-20">
+              <div class="pb-4 border-b border-outline-subtle">
+                <h2 id="heading-account" class="font-title text-title-md font-semibold text-on-surface">Account Preferences</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Regional formatting and default workspace behavior.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-on-surface">Preferred Language</span>
+                  <select class="dirty-watch h-9 px-3 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option selected>English</option>
+                    <option>Hindi</option>
+                    <option>Marathi</option>
+                    <option>Tamil</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-on-surface">Time Zone</span>
+                  <select class="dirty-watch h-9 px-3 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option selected>UTC+05:30 (Asia/Kolkata)</option>
+                    <option>UTC+00:00 (UTC)</option>
+                    <option>UTC-08:00 (America/Los_Angeles)</option>
+                    <option>UTC+01:00 (Europe/Berlin)</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-on-surface">Date Format</span>
+                  <select class="dirty-watch h-9 px-3 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option selected>MMM DD, YYYY (Dec 24, 2026)</option>
+                    <option>DD/MM/YYYY (24/12/2026)</option>
+                    <option>YYYY-MM-DD (2026-12-24)</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-on-surface">Default Investigation Input Mode</span>
+                  <select class="dirty-watch h-9 px-3 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option selected>URL / Website</option>
+                    <option>Text / Message</option>
+                    <option>Phone Number</option>
+                    <option>Payment / QR</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1.5 sm:col-span-2">
+                  <span class="font-label text-label-sm text-on-surface">Workspace Display Density</span>
+                  <select class="dirty-watch h-9 px-3 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option selected>Standard (Recommended for 1440×900)</option>
+                    <option>Compact (Dense tables and feeds)</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <!-- 7. SECURITY -->
+            <section id="sec-security" aria-labelledby="heading-security" class="border border-outline rounded-md bg-surface p-6 flex flex-col gap-6 scroll-mt-20">
+              <div class="pb-4 border-b border-outline-subtle">
+                <h2 id="heading-security" class="font-title text-title-md font-semibold text-on-surface">Security</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Password management, two-factor authentication, and active workspace sessions (interface states).</p>
+              </div>
+
+              <!-- Change Password -->
+              <form id="password-form" class="flex flex-col gap-4 pb-6 border-b border-outline-subtle">
+                <h3 class="font-label text-label-md text-on-surface">Change Password</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-sm text-on-surface">Current Password</span>
+                    <div class="relative">
+                      <input type="password" placeholder="••••••••••••" class="pw-input w-full h-9 pl-3 pr-9 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                      <button type="button" aria-label="Toggle password visibility" class="toggle-pw-btn absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+                        <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </label>
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-sm text-on-surface">New Password</span>
+                    <div class="relative">
+                      <input id="pw-new" type="password" placeholder="Minimum 12 characters" class="pw-input w-full h-9 pl-3 pr-9 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                      <button type="button" aria-label="Toggle password visibility" class="toggle-pw-btn absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+                        <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </label>
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-sm text-on-surface">Confirm New Password</span>
+                    <div class="relative">
+                      <input id="pw-confirm" type="password" placeholder="Re-enter new password" class="pw-input w-full h-9 pl-3 pr-9 bg-surface text-on-surface border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                      <button type="button" aria-label="Toggle password visibility" class="toggle-pw-btn absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+                        <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </label>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p class="font-body text-body-sm text-on-surface-variant">Requirements: at least 12 characters, including uppercase, lowercase, and a number.</p>
+                  <button type="submit" class="h-9 px-4 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover shrink-0">Update Password</button>
+                </div>
+              </form>
+
+              <!-- Two-Factor Authentication -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-outline-subtle">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-label text-label-md text-on-surface">Two-Factor Authentication (2FA)</h3>
+                    <span id="twofa-badge" class="px-2 py-0.5 rounded-sm font-label text-label-sm bg-surface-elevated text-on-surface-variant border border-outline">Disabled (Demo State)</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Interface state preview — backend authenticator enrollment is not connected in this workspace.</p>
+                </div>
+                <button id="toggle-twofa-btn" type="button" class="h-9 px-4 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated shrink-0">
+                  Enable 2FA
+                </button>
+              </div>
+
+              <!-- Active Sessions -->
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 class="font-label text-label-md text-on-surface">Active Sessions (Demo)</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant">Devices currently signed in to this demonstration workspace.</p>
+                  </div>
+                  <button id="signout-sessions-btn" type="button" class="h-8 px-3 bg-surface text-on-surface border border-outline rounded font-label text-label-sm hover:bg-surface-elevated shrink-0">
+                    Sign Out Other Sessions
+                  </button>
+                </div>
+
+                <div id="sessions-list" class="border border-outline rounded divide-y divide-outline-subtle">
+                  <div class="p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <i data-lucide="laptop" class="w-4 h-4 text-on-surface shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <span class="font-body text-body-sm text-on-surface font-medium block">Chrome 131 on macOS · Current Session</span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Last active: Just now</span>
+                      </div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-sm font-label text-label-sm bg-primary-container text-on-surface border border-outline">Active</span>
+                  </div>
+                  <div id="secondary-session-row" class="p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <i data-lucide="smartphone" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <span class="font-body text-body-sm text-on-surface font-medium block">Safari on iOS</span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Last active: 2 hours ago</span>
+                      </div>
+                    </div>
+                    <span class="font-label text-label-sm text-on-surface-variant">Session (Demo)</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 8. PRIVACY & DATA -->
+            <section id="sec-privacy" aria-labelledby="heading-privacy" class="border border-outline rounded-md bg-surface p-6 flex flex-col gap-5 scroll-mt-20">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-outline-subtle">
+                <div>
+                  <h2 id="heading-privacy" class="font-title text-title-md font-semibold text-on-surface">Privacy &amp; Data</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Control investigation retention, evidence privacy, and community sharing consent.</p>
+                </div>
+                <a href="#privacy-policy" class="font-label text-label-sm text-on-surface hover:underline shrink-0">Privacy Policy (Placeholder)</a>
+              </div>
+
+              <!-- Privacy Guarantees -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3.5 border border-outline rounded bg-surface-elevated flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface">Investigation Data Retention</span>
+                  <p class="font-body text-body-sm text-on-surface-variant">Investigation records remain private to your workspace history until you export or delete them.</p>
+                </div>
+                <div class="p-3.5 border border-outline rounded bg-surface-elevated flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface">Personal Information Handling</span>
+                  <p class="font-body text-body-sm text-on-surface-variant">Phone numbers, account IDs, and personal details are redacted before any public display.</p>
+                </div>
+                <div class="p-3.5 border border-outline rounded bg-surface-elevated flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface">Evidence Upload Privacy</span>
+                  <p class="font-body text-body-sm text-on-surface-variant">Uploaded screenshots, headers, and artifacts never automatically become public.</p>
+                </div>
+                <div class="p-3.5 border border-outline rounded bg-surface-elevated flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface">Community Sharing Consent</span>
+                  <p class="font-body text-body-sm text-on-surface-variant">Community report sharing requires explicit user consent on each submission.</p>
+                </div>
+              </div>
+
+              <!-- Consent Management -->
+              <div class="divide-y divide-outline-subtle border border-outline rounded">
+                <label class="p-4 flex items-center justify-between gap-4 cursor-pointer">
+                  <div>
+                    <span class="font-label text-label-md text-on-surface block">Allow Explicit Community Pattern Opt-In</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Prompt me to optionally share redacted scam patterns after an investigation completes.</span>
+                  </div>
+                  <input type="checkbox" class="dirty-watch w-4 h-4 text-primary border-outline rounded focus:ring-primary">
+                </label>
+                <label class="p-4 flex items-center justify-between gap-4 cursor-pointer">
+                  <div>
+                    <span class="font-label text-label-md text-on-surface block">Strict PII Redaction Preview</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Require manual confirmation of redacted fields before submitting any community report.</span>
+                  </div>
+                  <input type="checkbox" checked class="dirty-watch w-4 h-4 text-primary border-outline rounded focus:ring-primary">
+                </label>
+              </div>
+
+              <!-- Data Export & Progress -->
+              <div id="data-export-progress" hidden class="p-3.5 border border-outline rounded bg-surface-elevated flex items-center gap-3">
+                <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-on-surface" aria-hidden="true"></i>
+                <span class="font-body text-body-sm text-on-surface">Preparing personal workspace archive (demonstration export)...</span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <button id="download-data-btn" type="button" class="h-9 px-4 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated inline-flex items-center gap-2">
+                  <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Download My Data</span>
+                </button>
+                <button type="button" class="open-delete-modal-btn h-9 px-4 bg-surface text-on-surface-variant border border-outline rounded font-label text-label-sm hover:text-on-surface hover:bg-surface-elevated">
+                  Delete Account...
+                </button>
+              </div>
+            </section>
+
+            <!-- 9. NOTIFICATION PREFERENCES -->
+            <section id="sec-notifications" aria-labelledby="heading-notifications" class="border border-outline rounded-md bg-surface p-6 flex flex-col gap-5 scroll-mt-20">
+              <div class="pb-4 border-b border-outline-subtle">
+                <h2 id="heading-notifications" class="font-title text-title-md font-semibold text-on-surface">Notification Preferences</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Choose which workspace events trigger in-app notifications.</p>
+              </div>
+
+              <div class="divide-y divide-outline-subtle border border-outline rounded">
+                <label class="p-4 flex items-center justify-between gap-4 cursor-pointer">
+                  <div>
+                    <span class="font-label text-label-md text-on-surface block">High-priority scam alerts</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Notify when high-priority protective advisories are published.</span>
+                  </div>
+                  <input type="checkbox" checked class="notif-pref-toggle w-4 h-4 text-primary border-outline rounded focus:ring-primary">
+                </label>
+                <label class="p-4 flex items-center justify-between gap-4 cursor-pointer">
+                  <div>
+                    <span class="font-label text-label-md text-on-surface block">Investigation completion</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Notify when a submitted URL, message, or file investigation finishes.</span>
+                  </div>
+                  <input type="checkbox" checked class="notif-pref-toggle w-4 h-4 text-primary border-outline rounded focus:ring-primary">
+                </label>
+                <label class="p-4 flex items-center justify-between gap-4 cursor-pointer">
+                  <div>
+                    <span class="font-label text-label-md text-on-surface block">Community report review updates</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Notify when moderators update the status of your anonymized submissions.</span>
+                  </div>
+                  <input type="checkbox" checked class="notif-pref-toggle w-4 h-4 text-primary border-outline rounded focus:ring-primary">
+                </label>
+                <label class="p-4 flex items-center justify-between gap-4 cursor-pointer">
+                  <div>
+                    <span class="font-label text-label-md text-on-surface block">Security notifications</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Notify on password changes, 2FA updates, and new session activity.</span>
+                  </div>
+                  <input type="checkbox" checked class="notif-pref-toggle w-4 h-4 text-primary border-outline rounded focus:ring-primary">
+                </label>
+                <label class="p-4 flex items-center justify-between gap-4 cursor-pointer">
+                  <div>
+                    <span class="font-label text-label-md text-on-surface block">Product announcements</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Occasional workspace release notes and platform updates.</span>
+                  </div>
+                  <input type="checkbox" class="notif-pref-toggle w-4 h-4 text-primary border-outline rounded focus:ring-primary">
+                </label>
+              </div>
+
+              <div class="flex justify-end">
+                <button id="save-notif-prefs-btn" type="button" class="h-9 px-4 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover">
+                  Save Preferences
+                </button>
+              </div>
+            </section>
+
+            <!-- 10. CONNECTED SERVICES -->
+            <section id="sec-services" aria-labelledby="heading-services" class="border border-outline rounded-md bg-surface p-6 flex flex-col gap-5 scroll-mt-20">
+              <div class="pb-4 border-b border-outline-subtle">
+                <h2 id="heading-services" class="font-title text-title-md font-semibold text-on-surface">Connected Services</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">External analysis and intelligence integrations (demonstration states only; no live external accounts connected).</p>
+              </div>
+
+              <div class="divide-y divide-outline-subtle border border-outline rounded">
+                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-label text-label-md text-on-surface">Sarvam AI Integration</span>
+                      <span class="px-2 py-0.5 rounded-sm font-label text-label-sm bg-surface-elevated text-on-surface-variant border border-outline">Not Connected (Demo State)</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant">Multilingual scam message translation and regional language indicator extraction.</p>
+                  </div>
+                  <button type="button" data-service="Sarvam AI" class="manage-service-btn h-8 px-3 bg-surface text-on-surface border border-outline rounded font-label text-label-sm hover:bg-surface-elevated shrink-0">Configure</button>
+                </div>
+
+                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-label text-label-md text-on-surface">External Threat Feed Sync</span>
+                      <span class="px-2 py-0.5 rounded-sm font-label text-label-sm bg-surface-elevated text-on-surface-variant border border-outline">Not Connected (Demo State)</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant">Optional API connector for verified external cyber-threat advisory feeds.</p>
+                  </div>
+                  <button type="button" data-service="External Threat Feed Sync" class="manage-service-btn h-8 px-3 bg-surface text-on-surface border border-outline rounded font-label text-label-sm hover:bg-surface-elevated shrink-0">Manage</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 11. DANGEROUS ACTIONS -->
+            <section aria-labelledby="heading-danger" class="border border-primary/30 rounded-md bg-surface p-6 flex flex-col gap-4">
+              <div class="pb-3 border-b border-outline-subtle">
+                <h2 id="heading-danger" class="font-title text-title-md font-semibold text-on-surface">Account Actions</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Sign out of your current session or permanently delete your workspace account.</p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="font-label text-label-md text-on-surface block">Sign out of ScamSaathi</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Ends your current active session on this browser.</span>
+                </div>
+                <button id="signout-btn" type="button" class="h-9 px-4 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated shrink-0">Sign Out</button>
+              </div>
+
+              <div class="pt-4 border-t border-outline-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="font-label text-label-md text-on-surface block">Delete Account</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Permanently removes your profile, investigation history, and workspace preferences. This cannot be undone.</span>
+                </div>
+                <button type="button" class="open-delete-modal-btn h-9 px-4 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover shrink-0">Delete Account</button>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal: Generic (2FA / Sessions / Sign Out) -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/30">
+    <div class="bg-surface border border-outline rounded-md shadow-sm w-full max-w-md p-6 flex flex-col gap-4">
+      <div class="flex flex-col gap-1">
+        <h2 id="confirm-modal-title" class="font-title text-title-md font-semibold text-on-surface">Confirm Action</h2>
+        <p id="confirm-modal-desc" class="font-body text-body-sm text-on-surface-variant"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-outline-subtle">
+        <button id="confirm-cancel-btn" type="button" class="h-9 px-4 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated">Cancel</button>
+        <button id="confirm-ok-btn" type="button" class="h-9 px-4 bg-primary text-on-primary rounded font-label text-label-sm font-medium hover:bg-primary-hover">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Account Confirmation Modal -->
+  <div id="delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/30">
+    <div class="bg-surface border border-outline rounded-md shadow-sm w-full max-w-md p-6 flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-full bg-surface-elevated border border-outline flex items-center justify-center text-on-surface shrink-0">
+          <i data-lucide="alert-triangle" class="w-4 h-4" aria-hidden="true"></i>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 id="delete-modal-title" class="font-title text-title-md font-semibold text-on-surface">Delete your ScamSaathi account?</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            This permanently deletes your personal workspace, saved investigation history, and uploaded evidence. Anonymized community patterns already published cannot be un-aggregated.
+          </p>
+        </div>
+      </div>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-sm text-on-surface">Type <code class="font-mono">DELETE</code> to confirm</span>
+        <input id="delete-confirm-input" type="text" placeholder="DELETE" class="h-9 px-3 bg-surface text-on-surface border border-outline rounded font-mono text-mono-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+      </label>
+      <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-outline-subtle">
+        <button id="delete-cancel-btn" type="button" class="h-9 px-4 bg-surface text-on-surface border border-outline rounded font-label text-label-sm font-medium hover:bg-surface-elevated">Cancel</button>
+        <button id="delete-confirm-btn" type="button" disabled class="h-9 px-4 bg-primary text-on-primary rounded font-label text-label-sm font-medium opacity-40 cursor-not-allowed">Delete Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 bg-primary text-on-primary px-4 py-2.5 rounded shadow-sm font-body text-body-sm flex items-center gap-2.5">
+    <i data-lucide="check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+    <span id="toast-message">Settings updated.</span>
+  </div>
+
+  <script>
+    (function () {
+      function showToast(msg) {
+        const toast = document.getElementById('toast-banner');
+        document.getElementById('toast-message').textContent = msg;
+        toast.hidden = false;
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => { toast.hidden = true; }, 3000);
+      }
+
+      // Internal settings dropdown navigation
+      const settingsSectionSelect = document.getElementById('settings-section-select');
+      if (settingsSectionSelect) {
+        settingsSectionSelect.addEventListener('change', (e) => {
+          const targetSection = document.getElementById(e.target.value);
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+        document.querySelectorAll('a[href^="#sec-"]').forEach(anchor => {
+          anchor.addEventListener('click', () => {
+            const id = anchor.getAttribute('href').slice(1);
+            if (Array.from(settingsSectionSelect.options).some(opt => opt.value === id)) {
+              settingsSectionSelect.value = id;
+            }
+          });
+        });
+      }
+
+      // Unsaved changes tracking
+      const unsavedBanner = document.getElementById('unsaved-banner');
+      document.querySelectorAll('.dirty-watch').forEach(el => {
+        el.addEventListener('change', () => { unsavedBanner.hidden = false; });
+      });
+      document.getElementById('save-all-btn').addEventListener('click', () => {
+        unsavedBanner.hidden = true;
+        showToast('Workspace preferences saved (demo).');
+      });
+      document.getElementById('discard-all-btn').addEventListener('click', () => {
+        unsavedBanner.hidden = true;
+        showToast('Unsaved changes discarded.');
+      });
+
+      // Profile edit mode
+      const editBtn = document.getElementById('edit-profile-btn');
+      const summaryEl = document.getElementById('profile-summary');
+      const formEl = document.getElementById('profile-edit-form');
+      const errorBox = document.getElementById('profile-error-box');
+      const successBox = document.getElementById('profile-save-success');
+
+      editBtn.addEventListener('click', () => {
+        summaryEl.hidden = true;
+        formEl.hidden = false;
+        editBtn.hidden = true;
+        successBox.hidden = true;
+        errorBox.hidden = true;
+      });
+      document.getElementById('cancel-profile-btn').addEventListener('click', () => {
+        summaryEl.hidden = false;
+        formEl.hidden = true;
+        editBtn.hidden = false;
+        errorBox.hidden = true;
+      });
+      formEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const full = document.getElementById('input-full-name').value.trim();
+        const disp = document.getElementById('input-display-name').value.trim();
+        const email = document.getElementById('input-email').value.trim();
+        if (!full || !email.includes('@')) {
+          errorBox.hidden = false;
+          return;
+        }
+        errorBox.hidden = true;
+        document.getElementById('summary-full-name').textContent = full;
+        document.getElementById('summary-display-name').textContent = disp || full;
+        document.getElementById('summary-email').textContent = email;
+        summaryEl.hidden = false;
+        formEl.hidden = true;
+        editBtn.hidden = false;
+        successBox.hidden = false;
+        showToast('Profile saved.');
+      });
+
+      // Password visibility toggles
+      document.querySelectorAll('.toggle-pw-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const input = btn.parentElement.querySelector('input');
+          input.type = input.type === 'password' ? 'text' : 'password';
+        });
+      });
+
+      document.getElementById('password-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const n = document.getElementById('pw-new').value;
+        const c = document.getElementById('pw-confirm').value;
+        if (n.length < 12 || n !== c) {
+          showToast('New passwords must match and be at least 12 characters.');
+          return;
+        }
+        showToast('Password updated (demonstration state).');
+        e.target.reset();
+      });
+
+      // Confirmation modal helper
+      const confirmModal = document.getElementById('confirm-modal');
+      let confirmHandler = null;
+      function openConfirm(title, desc, onConfirm) {
+        document.getElementById('confirm-modal-title').textContent = title;
+        document.getElementById('confirm-modal-desc').textContent = desc;
+        confirmHandler = onConfirm;
+        confirmModal.hidden = false;
+      }
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => { confirmModal.hidden = true; });
+      document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+        confirmModal.hidden = true;
+        if (confirmHandler) confirmHandler();
+      });
+
+      // 2FA toggle
+      let twofaEnabled = false;
+      const twofaBadge = document.getElementById('twofa-badge');
+      const twofaBtn = document.getElementById('toggle-twofa-btn');
+      twofaBtn.addEventListener('click', () => {
+        const next = !twofaEnabled;
+        openConfirm(
+          next ? 'Enable Two-Factor Authentication?' : 'Disable Two-Factor Authentication?',
+          next ? 'This updates the workspace interface preview to 2FA Enabled.' : 'This updates the workspace interface preview to 2FA Disabled.',
+          () => {
+            twofaEnabled = next;
+            twofaBadge.textContent = twofaEnabled ? 'Enabled (Demo State)' : 'Disabled (Demo State)';
+            twofaBtn.textContent = twofaEnabled ? 'Disable 2FA' : 'Enable 2FA';
+            showToast(twofaEnabled ? '2FA preview enabled.' : '2FA preview disabled.');
+          }
+        );
+      });
+
+      // Sign out other sessions
+      document.getElementById('signout-sessions-btn').addEventListener('click', () => {
+        openConfirm(
+          'Sign out all other sessions?',
+          'Other active browser and mobile sessions will be terminated immediately.',
+          () => {
+            const sec = document.getElementById('secondary-session-row');
+            if (sec) sec.hidden = true;
+            showToast('Other sessions signed out (demo).');
+          }
+        );
+      });
+
+      // Sign out
+      document.getElementById('signout-btn').addEventListener('click', () => {
+        openConfirm(
+          'Sign out of ScamSaathi?',
+          'You will be returned to the sign-in screen for this workspace.',
+          () => showToast('Signed out (demonstration preview).')
+        );
+      });
+
+      // Download My Data
+      document.getElementById('download-data-btn').addEventListener('click', () => {
+        const prog = document.getElementById('data-export-progress');
+        prog.hidden = false;
+        setTimeout(() => {
+          prog.hidden = true;
+          showToast('Workspace data archive prepared (demo).');
+        }, 1200);
+      });
+
+      // Notification preferences
+      document.getElementById('save-notif-prefs-btn').addEventListener('click', () => {
+        showToast('Notification preferences saved.');
+      });
+
+      // Connected services
+      document.querySelectorAll('.manage-service-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showToast(`${btn.dataset.service} configuration is a preview state; no external account is connected.`);
+        });
+      });
+
+      // Delete account modal
+      const deleteModal = document.getElementById('delete-modal');
+      const deleteInput = document.getElementById('delete-confirm-input');
+      const deleteConfirmBtn = document.getElementById('delete-confirm-btn');
+      document.querySelectorAll('.open-delete-modal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          deleteInput.value = '';
+          deleteConfirmBtn.disabled = true;
+          deleteConfirmBtn.classList.add('opacity-40', 'cursor-not-allowed');
+          deleteModal.hidden = false;
+        });
+      });
+      document.getElementById('delete-cancel-btn').addEventListener('click', () => { deleteModal.hidden = true; });
+      deleteInput.addEventListener('input', () => {
+        const valid = deleteInput.value.trim() === 'DELETE';
+        deleteConfirmBtn.disabled = !valid;
+        deleteConfirmBtn.classList.toggle('opacity-40', !valid);
+        deleteConfirmBtn.classList.toggle('cursor-not-allowed', !valid);
+      });
+      deleteConfirmBtn.addEventListener('click', () => {
+        deleteModal.hidden = true;
+        showToast('Account deletion confirmed (demonstration preview — no data removed).');
+      });
+
+      // Sidebar & header popovers
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      backdrop.addEventListener('click', () => {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      });
+
+      const notifBtn = document.getElementById('notifications-btn');
+      const notifPopover = document.getElementById('notifications-popover');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+
+      notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = notifPopover.hidden;
+        notifPopover.hidden = !open;
+        notifBtn.setAttribute('aria-expanded', String(open));
+        profileDropdown.hidden = true;
+      });
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = profileDropdown.hidden;
+        profileDropdown.hidden = !open;
+        profileBtn.setAttribute('aria-expanded', String(open));
+        notifPopover.hidden = true;
+      });
+      document.addEventListener('click', () => {
+        notifPopover.hidden = true;
+        profileDropdown.hidden = true;
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>

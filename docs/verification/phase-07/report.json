@@ -1,0 +1,2732 @@
+{
+  "phase": "07",
+  "startedAt": "2026-12-25T13:55:43.543Z",
+  "checks": {
+    "unauthenticated /investigations/results/:id redirects to /login (remembering the requested path) and does not render a report": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "hasSession": false,
+        "from": "/investigations/results/INV-DEMO-NOAUTH",
+        "hasResultsForm": false
+      }
+    },
+    "demo login returns to the requested results URL; missing route state opens the clearly labelled unavailable state with no fabricated report": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/results/INV-DEMO-NOAUTH",
+        "h1": "Investigation Results",
+        "h2": [
+          "Investigation data unavailable"
+        ],
+        "status": "No data",
+        "idChip": "INV-DEMO-NOAUTH",
+        "demoChip": "Demonstration Data",
+        "hasRisk": false,
+        "hasReport": false
+      }
+    },
+    "results (URL flow): loading → /investigations/results/:id, route state preserves ID/artifact/mode/syntheticDemo, header shows correct ID/type/status/demo labels, zero network requests": {
+      "pass": true,
+      "detail": {
+        "id": "INV-DEMO-31ZMB5",
+        "loading": {
+          "label": "Analyzing artifact...",
+          "disabled": true,
+          "pathname": "/investigations/new"
+        },
+        "spy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 109,
+          "resourceAfter": 109
+        },
+        "state": {
+          "investigationId": "INV-DEMO-31ZMB5",
+          "artifact": "https://pay-verify-billing.net/verify-account/utility-billing-disconnection-notice?reference=ACCT1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ&campaign=urgent-payment",
+          "artifactMode": "url",
+          "syntheticDemo": true
+        },
+        "header": {
+          "h1": [
+            "Investigation Results"
+          ],
+          "crumbs": [
+            {
+              "text": "Overview",
+              "href": "/overview",
+              "current": false
+            },
+            {
+              "text": "New Investigation",
+              "href": "/investigations/new",
+              "current": false
+            },
+            {
+              "text": "Investigation Results",
+              "href": null,
+              "current": true
+            }
+          ],
+          "idChip": "INV-DEMO-31ZMB5",
+          "demoChip": "Demonstration Data",
+          "status": "Synthetic preview",
+          "meta": "Demo timestamp: Dec 24, 2026 · 14:12 UTC",
+          "toolbar": [
+            {
+              "id": "download-report-btn",
+              "text": "Download Report",
+              "pressed": null,
+              "hasIcon": true,
+              "h": 36
+            },
+            {
+              "id": "copy-id-btn",
+              "text": "Copy Investigation ID",
+              "pressed": null,
+              "hasIcon": true,
+              "h": 36
+            },
+            {
+              "id": "save-inv-btn",
+              "text": "Save Investigation",
+              "pressed": "false",
+              "hasIcon": true,
+              "h": 36
+            },
+            {
+              "id": "submit-community-btn",
+              "text": "Submit Community Report",
+              "pressed": null,
+              "hasIcon": true,
+              "h": 36
+            }
+          ]
+        },
+        "demoNotice": {
+          "role": "note",
+          "text": "Demonstration preview. This report is synthetic sample content generated in the browser for interface preview. Nothing was visited, uploaded, queried, verified, or analyzed, and nothing here is a real finding about the submitted artifact."
+        },
+        "flags": {
+          "loadingOk": true,
+          "stateOk": true,
+          "headerOk": true,
+          "spyOk": true,
+          "noticeOk": true,
+          "sectionsOk": true
+        }
+      }
+    },
+    "results (URL flow): long URL artifact is preserved exactly as submitted, with Stitch eyebrow/timestamp and Copy/Expand controls": {
+      "pass": true,
+      "detail": {
+        "present": true,
+        "text": "https://pay-verify-billing.net/verify-account/utility-billing-disconnection-notice?reference=ACCT1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ&campaign=urgent-payment",
+        "eyebrow": "URL and Domain",
+        "time": "Demo submission time: Dec 24, 2026 · 14:11 UTC",
+        "copyLabel": "Copy",
+        "toggleLabel": "Expand details",
+        "toggleExpanded": "false",
+        "expandedHidden": true,
+        "expandedFields": [
+          {
+            "label": "Artifact Type",
+            "value": "URL (HTTPS)"
+          },
+          {
+            "label": "Submission Context",
+            "value": "None supplied"
+          },
+          {
+            "label": "External Verification",
+            "value": "Not performed — demonstration preview"
+          }
+        ]
+      }
+    },
+    "results (URL flow): risk assessment shows approved High Risk classification, synthetic evidence strength, explanation, and safety/fraud disclaimer": {
+      "pass": true,
+      "detail": {
+        "present": true,
+        "badge": "High Risk",
+        "strength": "Evidence strength: Synthetic illustration · 4 demo indicators",
+        "timestamp": "Demo assessment time: Dec 24, 2026 · 14:12 UTC",
+        "explanation": "Synthetic demonstration assessment: this URL sample is paired with illustrative urgency, lookalike-domain, and credential-request indicators to preview the High Risk layout. No domain registration, redirect chain, page content, or external source was inspected.",
+        "footer": "This synthetic classification is demonstration content only. It is not a real finding, a guaranteed verdict of safety, or a legal determination of fraud."
+      }
+    },
+    "results (URL flow): Detected Warning Indicators table has four labelled synthetic rows matching the mobile card data (Elevated ×3, Moderate ×1)": {
+      "pass": true,
+      "detail": {
+        "heading": "Detected Warning Indicators",
+        "count": "Synthetic demonstration · 4 indicators",
+        "tableVisible": true,
+        "mobileListVisible": false,
+        "tableWrapScrollOk": true,
+        "tableHeaders": [
+          "Indicator",
+          "Evidence",
+          "Severity",
+          "Explanation"
+        ],
+        "tableRows": [
+          {
+            "name": "Urgent payment request",
+            "evidence": "\"Service disconnection in 2 hours unless verified\" (synthetic sample)",
+            "severity": "Elevated",
+            "explanation": "Illustrates how artificial time pressure can discourage independent verification. Demonstration content only."
+          },
+          {
+            "name": "Lookalike domain pattern",
+            "evidence": "Host name combines billing keywords (format pattern only)",
+            "severity": "Elevated",
+            "explanation": "Illustrates keyword stacking in a hostname. Registration age and ownership were not checked."
+          },
+          {
+            "name": "Credential request wording",
+            "evidence": "\"Enter card number, CVV, and PIN to restore service\" (synthetic sample)",
+            "severity": "Elevated",
+            "explanation": "Illustrates a payment-credential lure. No page or form was retrieved or inspected."
+          },
+          {
+            "name": "Unverified sender identity",
+            "evidence": "No organization identity verified (not checked)",
+            "severity": "Moderate",
+            "explanation": "Illustrates an identity gap. No certificate, registry, or ownership lookup was performed."
+          }
+        ],
+        "mobileCards": [
+          {
+            "name": "Urgent payment request",
+            "severity": "Elevated",
+            "evidence": "\"Service disconnection in 2 hours unless verified\" (synthetic sample)",
+            "explanation": "Illustrates how artificial time pressure can discourage independent verification. Demonstration content only."
+          },
+          {
+            "name": "Lookalike domain pattern",
+            "severity": "Elevated",
+            "evidence": "Host name combines billing keywords (format pattern only)",
+            "explanation": "Illustrates keyword stacking in a hostname. Registration age and ownership were not checked."
+          },
+          {
+            "name": "Credential request wording",
+            "severity": "Elevated",
+            "evidence": "\"Enter card number, CVV, and PIN to restore service\" (synthetic sample)",
+            "explanation": "Illustrates a payment-credential lure. No page or form was retrieved or inspected."
+          },
+          {
+            "name": "Unverified sender identity",
+            "severity": "Moderate",
+            "evidence": "No organization identity verified (not checked)",
+            "explanation": "Illustrates an identity gap. No certificate, registry, or ownership lookup was performed."
+          }
+        ],
+        "caption": "Synthetic demonstration indicators — not real findings",
+        "empty": "",
+        "mobileListLabel": "Detected Warning Indicators (synthetic demonstration)"
+      }
+    },
+    "results (URL flow): Threat Intelligence Matches keeps external, advisory, and unverified community lanes separate and names no invented source (all \"not checked/not connected\")": {
+      "pass": true,
+      "detail": {
+        "heading": "Threat Intelligence Matches",
+        "helper": "Separate lanes — verified intelligence is never mixed with unverified community claims.",
+        "rows": [
+          {
+            "badge": "External Verified Intelligence",
+            "badgeDashed": false,
+            "title": "No external verification performed",
+            "description": "No external registry, feed, or advisory source was contacted, matched, or cited for this demonstration.",
+            "status": "Not checked",
+            "rowClass": "flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
+          },
+          {
+            "badge": "Previously Reviewed Advisory",
+            "badgeDashed": false,
+            "title": "No advisory references queried",
+            "description": "No ScamSaathi advisory or reference identifier is attached to this synthetic preview.",
+            "status": "Not checked",
+            "rowClass": "flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
+          },
+          {
+            "badge": "Unverified Community Claims",
+            "badgeDashed": true,
+            "title": "No community claims connected",
+            "description": "No community reports were retrieved. Unverified community claims stay separate and are never treated as confirmed or as proof of fraud.",
+            "status": "Not connected",
+            "rowClass": "flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center bg-surface-elevated/40"
+          }
+        ]
+      }
+    },
+    "results (URL flow): Why This Assessment separates Observed Facts, Analytical Observations (Synthetic), External Verified Intelligence, and Unverified Community Claims": {
+      "pass": true,
+      "detail": {
+        "heading": "Why This Assessment?",
+        "cells": [
+          {
+            "heading": "Observed Facts",
+            "body": "Submitted artifact type: URL. The artifact is shown above exactly as entered. No additional context was supplied."
+          },
+          {
+            "heading": "Analytical Observations (Synthetic)",
+            "body": "Synthetic demonstration only: 4 illustrative indicators paired with the High Risk layout state. No automated or human analysis was performed."
+          },
+          {
+            "heading": "External Verified Intelligence",
+            "body": "Not queried. No external registry, feed, or advisory source was contacted or matched for this demonstration."
+          },
+          {
+            "heading": "Unverified Community Claims",
+            "body": "None connected. No community reports were retrieved, and unverified claims are never presented as confirmed or counted as proof of fraud."
+          }
+        ]
+      }
+    },
+    "results (URL flow): Recommended Next Steps matches Stitch (5 items with hidden decorative icons); Investigation Metadata is a labelled collapsed disclosure with an h2 heading": {
+      "pass": true,
+      "detail": {
+        "recSteps": {
+          "heading": "Recommended Next Steps",
+          "steps": [
+            {
+              "text": "Do not transfer money or enter payment details until independently verified.",
+              "iconHidden": "true"
+            },
+            {
+              "text": "Avoid opening or forwarding suspicious links or attachments.",
+              "iconHidden": "true"
+            },
+            {
+              "text": "Do not share OTPs, passwords, or banking credentials.",
+              "iconHidden": "true"
+            },
+            {
+              "text": "Contact the organization using independently verified official contact details.",
+              "iconHidden": "true"
+            },
+            {
+              "text": "Report suspected cybercrime through appropriate official channels.",
+              "iconHidden": "true"
+            }
+          ]
+        },
+        "metaInitial": {
+          "summaryText": "Investigation Metadata Technical details",
+          "open": false,
+          "summaryHeadingTag": "H2",
+          "summaryHeading": "Investigation Metadata",
+          "fields": [
+            {
+              "label": "",
+              "value": ""
+            },
+            {
+              "label": "",
+              "value": ""
+            },
+            {
+              "label": "",
+              "value": ""
+            },
+            {
+              "label": "",
+              "value": ""
+            },
+            {
+              "label": "",
+              "value": ""
+            },
+            {
+              "label": "",
+              "value": ""
+            }
+          ]
+        }
+      }
+    },
+    "results (URL flow): trust and terminology scan passes (no forbidden risk labels, no invented sources/sandbox/AI claims, synthetic labels present, no prototype state switcher)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true
+      }
+    },
+    "desktop 1440×900: no horizontal overflow, clipped cards/text, or overlapping badges/controls": {
+      "pass": true,
+      "detail": {
+        "vw": 1440,
+        "vh": 900,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainScrollWidth": 1360,
+        "mainClientWidth": 1360,
+        "wrapper": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 2126,
+          "width": 1280,
+          "height": 2046
+        },
+        "reportBody": {
+          "left": 114,
+          "right": 1394,
+          "top": 383,
+          "bottom": 2126,
+          "width": 1280,
+          "height": 1743
+        },
+        "riskSection": {
+          "left": 114,
+          "right": 1394,
+          "top": 383,
+          "bottom": 573,
+          "width": 1280,
+          "height": 190,
+          "padding": "24px"
+        },
+        "riskParts": [
+          {
+            "id": "risk-badge",
+            "left": 139,
+            "right": 242,
+            "top": 408,
+            "bottom": 434,
+            "width": 103,
+            "height": 26
+          },
+          {
+            "id": "evidence-strength",
+            "left": 254,
+            "right": 651,
+            "top": 409,
+            "bottom": 433,
+            "width": 397,
+            "height": 24
+          },
+          {
+            "id": "risk-timestamp",
+            "left": 1055,
+            "right": 1369,
+            "top": 412,
+            "bottom": 430,
+            "width": 314,
+            "height": 18
+          }
+        ],
+        "riskOverlaps": [],
+        "riskInside": true,
+        "artifact": {
+          "left": 135,
+          "right": 1132,
+          "top": 719,
+          "bottom": 761,
+          "width": 997,
+          "height": 42,
+          "scrollWidth": 997,
+          "clientWidth": 997,
+          "whiteSpace": "pre-wrap"
+        },
+        "artifactCard": {
+          "left": 114,
+          "right": 1394,
+          "top": 678,
+          "bottom": 782,
+          "width": 1280,
+          "height": 104
+        },
+        "offenderCount": 0,
+        "offenders": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "summary": {
+          "left": 115,
+          "right": 1393,
+          "top": 2071,
+          "bottom": 2125,
+          "width": 1278,
+          "height": 54,
+          "scrollWidth": 1278,
+          "clientWidth": 1278
+        }
+      }
+    },
+    "desktop 1440×900: risk, terminology, and honesty scan clean (approved classification only, synthetic labels visible, no invented sources or real-analysis claims)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true
+      }
+    },
+    "desktop 1440×900: accessibility structure (single h1, heading hierarchy, labelled sections, named controls, table/card semantics, unique ids)": {
+      "pass": true,
+      "detail": {
+        "h1": "Investigation Results",
+        "h1Count": 1,
+        "h2s": [
+          "Investigated Artifact",
+          "Detected Warning Indicators",
+          "Threat Intelligence Matches",
+          "Why This Assessment?",
+          "Recommended Next Steps",
+          "Investigation Metadata"
+        ],
+        "h3s": [
+          "Observed Facts",
+          "Analytical Observations (Synthetic)",
+          "External Verified Intelligence",
+          "Unverified Community Claims"
+        ],
+        "unnamed": [],
+        "dupIds": [],
+        "sections": [
+          {
+            "ariaLabel": "Risk assessment summary",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Investigated Artifact",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Detected Warning Indicators",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Threat Intelligence Matches",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Why this assessment",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Recommended next steps",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Investigation metadata",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          }
+        ],
+        "tableVisible": true,
+        "tableInfo": {
+          "caption": "Synthetic demonstration indicators — not real findings",
+          "thScopes": [
+            "col",
+            "col",
+            "col",
+            "col"
+          ],
+          "colCount": 4
+        },
+        "mobileVisible": false,
+        "mobileListLabel": "Detected Warning Indicators (synthetic demonstration)",
+        "demoNoticeRole": "note",
+        "hiddenFocusable": 0
+      }
+    },
+    "desktop 1440×900: 1280px wrapper, 4-column indicator table visible (cards hidden), Why This Assessment and Recommended Next Steps share a 12-column row, toolbar sits in one row": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 2126,
+          "width": 1280,
+          "height": 2046
+        },
+        "riskSection": {
+          "left": 114,
+          "right": 1394,
+          "top": 383,
+          "bottom": 573,
+          "width": 1280,
+          "height": 190,
+          "padding": "24px"
+        },
+        "indicators": {
+          "tableDisplay": "block",
+          "tableVisible": true,
+          "mobileDisplay": "none",
+          "mobileVisible": false,
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 114,
+            "right": 1394,
+            "top": 887,
+            "bottom": 1229,
+            "width": 1280,
+            "height": 342
+          },
+          "mobileBox": {
+            "left": 0,
+            "right": 0,
+            "top": 199,
+            "bottom": 199,
+            "width": 0,
+            "height": 0
+          },
+          "mobileCards": [
+            {
+              "left": 0,
+              "right": 0,
+              "top": 199,
+              "bottom": 199,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 199,
+              "bottom": 199,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 199,
+              "bottom": 199,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 199,
+              "bottom": 199,
+              "width": 0,
+              "height": 0
+            }
+          ]
+        },
+        "grid": {
+          "display": "grid",
+          "columns": "77.3281px 77.3281px 77.3281px 77.3281px 77.3281px 77.3281px 77.3281px 77.3281px 77.3281px 77.3281px 77.3281px 77.3281px",
+          "why": {
+            "left": 114,
+            "right": 847,
+            "top": 1668,
+            "bottom": 2018,
+            "width": 733,
+            "height": 350
+          },
+          "rec": {
+            "left": 879,
+            "right": 1394,
+            "top": 1668,
+            "bottom": 2018,
+            "width": 515,
+            "height": 350
+          }
+        },
+        "toolbar": [
+          {
+            "id": "download-report-btn",
+            "text": "Download Report",
+            "left": 114,
+            "right": 273,
+            "top": 190,
+            "bottom": 226,
+            "width": 159,
+            "height": 36
+          },
+          {
+            "id": "copy-id-btn",
+            "text": "Copy Investigation ID",
+            "left": 281,
+            "right": 465,
+            "top": 190,
+            "bottom": 226,
+            "width": 184,
+            "height": 36
+          },
+          {
+            "id": "save-inv-btn",
+            "text": "Save Investigation",
+            "left": 473,
+            "right": 639,
+            "top": 190,
+            "bottom": 226,
+            "width": 166,
+            "height": 36
+          },
+          {
+            "id": "submit-community-btn",
+            "text": "Submit Community Report",
+            "left": 647,
+            "right": 861,
+            "top": 190,
+            "bottom": 226,
+            "width": 214,
+            "height": 36
+          }
+        ],
+        "artifactButtons": [
+          {
+            "tag": "button",
+            "id": "copy-artifact-btn",
+            "label": "Copy",
+            "w": 80,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": "toggle-artifact-btn",
+            "label": "Expand details",
+            "w": 138,
+            "h": 32
+          }
+        ]
+      }
+    },
+    "tablet 768×1024: no horizontal overflow, clipped cards/text, or overlapping badges/controls": {
+      "pass": true,
+      "detail": {
+        "vw": 768,
+        "vh": 1024,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "mainScrollWidth": 768,
+        "mainClientWidth": 768,
+        "wrapper": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 2869,
+          "width": 720,
+          "height": 2789
+        },
+        "reportBody": {
+          "left": 24,
+          "right": 744,
+          "top": 478,
+          "bottom": 2869,
+          "width": 720,
+          "height": 2391
+        },
+        "riskSection": {
+          "left": 24,
+          "right": 744,
+          "top": 478,
+          "bottom": 748,
+          "width": 720,
+          "height": 270,
+          "padding": "24px"
+        },
+        "riskParts": [
+          {
+            "id": "risk-badge",
+            "left": 49,
+            "right": 152,
+            "top": 503,
+            "bottom": 529,
+            "width": 103,
+            "height": 26
+          },
+          {
+            "id": "evidence-strength",
+            "left": 49,
+            "right": 446,
+            "top": 541,
+            "bottom": 565,
+            "width": 397,
+            "height": 24
+          },
+          {
+            "id": "risk-timestamp",
+            "left": 469,
+            "right": 719,
+            "top": 516,
+            "bottom": 552,
+            "width": 250,
+            "height": 36
+          }
+        ],
+        "riskOverlaps": [],
+        "riskInside": true,
+        "artifact": {
+          "left": 45,
+          "right": 482,
+          "top": 894,
+          "bottom": 978,
+          "width": 437,
+          "height": 85,
+          "scrollWidth": 437,
+          "clientWidth": 437,
+          "whiteSpace": "pre-wrap"
+        },
+        "artifactCard": {
+          "left": 24,
+          "right": 744,
+          "top": 853,
+          "bottom": 999,
+          "width": 720,
+          "height": 147
+        },
+        "offenderCount": 0,
+        "offenders": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "summary": {
+          "left": 25,
+          "right": 743,
+          "top": 2814,
+          "bottom": 2868,
+          "width": 718,
+          "height": 54,
+          "scrollWidth": 718,
+          "clientWidth": 718
+        }
+      }
+    },
+    "tablet 768×1024: risk, terminology, and honesty scan clean (approved classification only, synthetic labels visible, no invented sources or real-analysis claims)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true
+      }
+    },
+    "tablet 768×1024: accessibility structure (single h1, heading hierarchy, labelled sections, named controls, table/card semantics, unique ids)": {
+      "pass": true,
+      "detail": {
+        "h1": "Investigation Results",
+        "h1Count": 1,
+        "h2s": [
+          "Investigated Artifact",
+          "Detected Warning Indicators",
+          "Threat Intelligence Matches",
+          "Why This Assessment?",
+          "Recommended Next Steps",
+          "Investigation Metadata"
+        ],
+        "h3s": [
+          "Observed Facts",
+          "Analytical Observations (Synthetic)",
+          "External Verified Intelligence",
+          "Unverified Community Claims"
+        ],
+        "unnamed": [],
+        "dupIds": [],
+        "sections": [
+          {
+            "ariaLabel": "Risk assessment summary",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Investigated Artifact",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Detected Warning Indicators",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Threat Intelligence Matches",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Why this assessment",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Recommended next steps",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Investigation metadata",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          }
+        ],
+        "tableVisible": true,
+        "tableInfo": {
+          "caption": "Synthetic demonstration indicators — not real findings",
+          "thScopes": [
+            "col",
+            "col",
+            "col",
+            "col"
+          ],
+          "colCount": 4
+        },
+        "mobileVisible": false,
+        "mobileListLabel": "Detected Warning Indicators (synthetic demonstration)",
+        "demoNoticeRole": "note",
+        "hiddenFocusable": 0
+      }
+    },
+    "tablet 768×1024: 720px column with 4-column indicator table (no horizontal scroll), stacked Why/Recommended sections, no clipped toolbar/labels": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 2869,
+          "width": 720,
+          "height": 2789
+        },
+        "riskSection": {
+          "left": 24,
+          "right": 744,
+          "top": 478,
+          "bottom": 748,
+          "width": 720,
+          "height": 270,
+          "padding": "24px"
+        },
+        "indicators": {
+          "tableDisplay": "block",
+          "tableVisible": true,
+          "mobileDisplay": "none",
+          "mobileVisible": false,
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 24,
+            "right": 744,
+            "top": 1104,
+            "bottom": 1625,
+            "width": 720,
+            "height": 521
+          },
+          "mobileBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "mobileCards": [
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          ]
+        },
+        "grid": {
+          "display": "grid",
+          "columns": "720px",
+          "why": {
+            "left": 24,
+            "right": 744,
+            "top": 2141,
+            "bottom": 2421,
+            "width": 720,
+            "height": 281
+          },
+          "rec": {
+            "left": 24,
+            "right": 744,
+            "top": 2453,
+            "bottom": 2761,
+            "width": 720,
+            "height": 308
+          }
+        },
+        "riskParts": [
+          {
+            "id": "risk-badge",
+            "left": 49,
+            "right": 152,
+            "top": 503,
+            "bottom": 529,
+            "width": 103,
+            "height": 26
+          },
+          {
+            "id": "evidence-strength",
+            "left": 49,
+            "right": 446,
+            "top": 541,
+            "bottom": 565,
+            "width": 397,
+            "height": 24
+          },
+          {
+            "id": "risk-timestamp",
+            "left": 469,
+            "right": 719,
+            "top": 516,
+            "bottom": 552,
+            "width": 250,
+            "height": 36
+          }
+        ],
+        "toolbar": [
+          {
+            "id": "download-report-btn",
+            "text": "Download Report",
+            "left": 24,
+            "right": 183,
+            "top": 220,
+            "bottom": 256,
+            "width": 159,
+            "height": 36
+          },
+          {
+            "id": "copy-id-btn",
+            "text": "Copy Investigation ID",
+            "left": 191,
+            "right": 375,
+            "top": 220,
+            "bottom": 256,
+            "width": 184,
+            "height": 36
+          },
+          {
+            "id": "save-inv-btn",
+            "text": "Save Investigation",
+            "left": 383,
+            "right": 549,
+            "top": 220,
+            "bottom": 256,
+            "width": 166,
+            "height": 36
+          },
+          {
+            "id": "submit-community-btn",
+            "text": "Submit Community Report",
+            "left": 24,
+            "right": 238,
+            "top": 264,
+            "bottom": 300,
+            "width": 214,
+            "height": 36
+          }
+        ],
+        "interactiveHeights": [
+          {
+            "id": null,
+            "w": 58,
+            "h": 14
+          },
+          {
+            "id": null,
+            "w": 111,
+            "h": 14
+          },
+          {
+            "id": "download-report-btn",
+            "w": 159,
+            "h": 36
+          },
+          {
+            "id": "copy-id-btn",
+            "w": 184,
+            "h": 36
+          },
+          {
+            "id": "save-inv-btn",
+            "w": 166,
+            "h": 36
+          },
+          {
+            "id": "submit-community-btn",
+            "w": 214,
+            "h": 36
+          },
+          {
+            "id": "copy-artifact-btn",
+            "w": 80,
+            "h": 32
+          },
+          {
+            "id": "toggle-artifact-btn",
+            "w": 138,
+            "h": 32
+          },
+          {
+            "id": null,
+            "w": 718,
+            "h": 54
+          }
+        ]
+      }
+    },
+    "mobile 390×844: no horizontal overflow, clipped cards/text, or overlapping badges/controls": {
+      "pass": true,
+      "detail": {
+        "vw": 390,
+        "vh": 844,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "mainScrollWidth": 390,
+        "mainClientWidth": 390,
+        "wrapper": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 4575,
+          "width": 342,
+          "height": 4495
+        },
+        "reportBody": {
+          "left": 24,
+          "right": 366,
+          "top": 778,
+          "bottom": 4575,
+          "width": 342,
+          "height": 3797
+        },
+        "riskSection": {
+          "left": 24,
+          "right": 366,
+          "top": 778,
+          "bottom": 1243,
+          "width": 342,
+          "height": 465,
+          "padding": "24px"
+        },
+        "riskParts": [
+          {
+            "id": "risk-badge",
+            "left": 49,
+            "right": 152,
+            "top": 803,
+            "bottom": 829,
+            "width": 103,
+            "height": 26
+          },
+          {
+            "id": "evidence-strength",
+            "left": 49,
+            "right": 341,
+            "top": 841,
+            "bottom": 879,
+            "width": 292,
+            "height": 38
+          },
+          {
+            "id": "risk-timestamp",
+            "left": 49,
+            "right": 341,
+            "top": 891,
+            "bottom": 927,
+            "width": 292,
+            "height": 36
+          }
+        ],
+        "riskOverlaps": [],
+        "riskInside": true,
+        "artifact": {
+          "left": 45,
+          "right": 345,
+          "top": 1423,
+          "bottom": 1528,
+          "width": 300,
+          "height": 106,
+          "scrollWidth": 300,
+          "clientWidth": 300,
+          "whiteSpace": "pre-wrap"
+        },
+        "artifactCard": {
+          "left": 24,
+          "right": 366,
+          "top": 1382,
+          "bottom": 1609,
+          "width": 342,
+          "height": 228
+        },
+        "offenderCount": 0,
+        "offenders": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "summary": {
+          "left": 25,
+          "right": 365,
+          "top": 4498,
+          "bottom": 4574,
+          "width": 340,
+          "height": 76,
+          "scrollWidth": 340,
+          "clientWidth": 340
+        }
+      }
+    },
+    "mobile 390×844: risk, terminology, and honesty scan clean (approved classification only, synthetic labels visible, no invented sources or real-analysis claims)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true
+      }
+    },
+    "mobile 390×844: accessibility structure (single h1, heading hierarchy, labelled sections, named controls, table/card semantics, unique ids)": {
+      "pass": true,
+      "detail": {
+        "h1": "Investigation Results",
+        "h1Count": 1,
+        "h2s": [
+          "Investigated Artifact",
+          "Detected Warning Indicators",
+          "Threat Intelligence Matches",
+          "Why This Assessment?",
+          "Recommended Next Steps",
+          "Investigation Metadata"
+        ],
+        "h3s": [
+          "Urgent payment request",
+          "Lookalike domain pattern",
+          "Credential request wording",
+          "Unverified sender identity",
+          "Observed Facts",
+          "Analytical Observations (Synthetic)",
+          "External Verified Intelligence",
+          "Unverified Community Claims"
+        ],
+        "unnamed": [],
+        "dupIds": [],
+        "sections": [
+          {
+            "ariaLabel": "Risk assessment summary",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Investigated Artifact",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Detected Warning Indicators",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Threat Intelligence Matches",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Why this assessment",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Recommended next steps",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Investigation metadata",
+            "labelledby": null,
+            "labelledbyIsHeading": null
+          }
+        ],
+        "tableVisible": false,
+        "tableInfo": null,
+        "mobileVisible": true,
+        "mobileListLabel": "Detected Warning Indicators (synthetic demonstration)",
+        "demoNoticeRole": "note",
+        "hiddenFocusable": 0
+      }
+    },
+    "mobile 390×844: 342px column; long URL wraps inside its card; Stitch table becomes four readable indicator cards (no clipped columns); Why/Recommended stack": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 4575,
+          "width": 342,
+          "height": 4495
+        },
+        "riskSection": {
+          "left": 24,
+          "right": 366,
+          "top": 778,
+          "bottom": 1243,
+          "width": 342,
+          "height": 465,
+          "padding": "24px"
+        },
+        "artifact": {
+          "left": 45,
+          "right": 345,
+          "top": 1423,
+          "bottom": 1528,
+          "width": 300,
+          "height": 106,
+          "scrollWidth": 300,
+          "clientWidth": 300,
+          "whiteSpace": "pre-wrap"
+        },
+        "artifactCard": {
+          "left": 24,
+          "right": 366,
+          "top": 1382,
+          "bottom": 1609,
+          "width": 342,
+          "height": 228
+        },
+        "indicators": {
+          "tableVisible": false,
+          "mobileVisible": true,
+          "mobileCards": [
+            {
+              "left": 25,
+              "right": 365,
+              "top": 1749,
+              "bottom": 1980,
+              "width": 340,
+              "height": 230
+            },
+            {
+              "left": 25,
+              "right": 365,
+              "top": 1980,
+              "bottom": 2211,
+              "width": 340,
+              "height": 231
+            },
+            {
+              "left": 25,
+              "right": 365,
+              "top": 2211,
+              "bottom": 2421,
+              "width": 340,
+              "height": 210
+            },
+            {
+              "left": 25,
+              "right": 365,
+              "top": 2421,
+              "bottom": 2631,
+              "width": 340,
+              "height": 210
+            }
+          ]
+        },
+        "grid": {
+          "display": "grid",
+          "columns": "342px",
+          "why": {
+            "left": 24,
+            "right": 366,
+            "top": 3437,
+            "bottom": 3978,
+            "width": 342,
+            "height": 542
+          },
+          "rec": {
+            "left": 24,
+            "right": 366,
+            "top": 4010,
+            "bottom": 4445,
+            "width": 342,
+            "height": 434
+          }
+        },
+        "riskParts": [
+          {
+            "id": "risk-badge",
+            "left": 49,
+            "right": 152,
+            "top": 803,
+            "bottom": 829,
+            "width": 103,
+            "height": 26
+          },
+          {
+            "id": "evidence-strength",
+            "left": 49,
+            "right": 341,
+            "top": 841,
+            "bottom": 879,
+            "width": 292,
+            "height": 38
+          },
+          {
+            "id": "risk-timestamp",
+            "left": 49,
+            "right": 341,
+            "top": 891,
+            "bottom": 927,
+            "width": 292,
+            "height": 36
+          }
+        ],
+        "toolbar": [
+          {
+            "id": "download-report-btn",
+            "text": "Download Report",
+            "left": 24,
+            "right": 183,
+            "top": 336,
+            "bottom": 380,
+            "width": 159,
+            "height": 44
+          },
+          {
+            "id": "copy-id-btn",
+            "text": "Copy Investigation ID",
+            "left": 24,
+            "right": 208,
+            "top": 388,
+            "bottom": 432,
+            "width": 184,
+            "height": 44
+          },
+          {
+            "id": "save-inv-btn",
+            "text": "Save Investigation",
+            "left": 24,
+            "right": 190,
+            "top": 440,
+            "bottom": 484,
+            "width": 166,
+            "height": 44
+          },
+          {
+            "id": "submit-community-btn",
+            "text": "Submit Community Report",
+            "left": 24,
+            "right": 238,
+            "top": 492,
+            "bottom": 536,
+            "width": 214,
+            "height": 44
+          }
+        ]
+      }
+    },
+    "mobile 390×844: every visible interactive control in the main column meets the 44×44px minimum touch target (including breadcrumb links, toolbar, Copy/Expand, metadata summary)": {
+      "pass": true,
+      "detail": {
+        "count": 9,
+        "smallTargets": [],
+        "targets": [
+          {
+            "tag": "a",
+            "id": null,
+            "label": "Overview",
+            "w": 58,
+            "h": 44
+          },
+          {
+            "tag": "a",
+            "id": null,
+            "label": "New Investigation",
+            "w": 111,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "download-report-btn",
+            "label": "Download Report",
+            "w": 159,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "copy-id-btn",
+            "label": "Copy Investigation ID",
+            "w": 184,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "save-inv-btn",
+            "label": "Save Investigation",
+            "w": 166,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "submit-community-btn",
+            "label": "Submit Community Report",
+            "w": 214,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "copy-artifact-btn",
+            "label": "Copy",
+            "w": 80,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "toggle-artifact-btn",
+            "label": "Expand details",
+            "w": 138,
+            "h": 44
+          },
+          {
+            "tag": "summary",
+            "id": null,
+            "label": "Investigation Metadata Technical d",
+            "w": 340,
+            "h": 76
+          }
+        ]
+      }
+    },
+    "mobile 390×844: off-canvas navigation remains functional from results (44px links, body scroll lock, closes on navigate) and history Back restores the synthetic result": {
+      "pass": true,
+      "detail": {
+        "mobileDrawer": {
+          "open": true,
+          "expanded": "true",
+          "links": [
+            {
+              "label": "ScamSaathi Overview",
+              "h": 44,
+              "left": 16,
+              "right": 135,
+              "visible": true
+            },
+            {
+              "label": "Overview",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "New Investigation",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Threat Intelligence",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Community Reports",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Scam Alerts",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Investigation History",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Analytics",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Notifications",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Settings",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            }
+          ],
+          "bodyOverflow": "hidden"
+        },
+        "mobileNavAfter": {
+          "pathname": "/investigations/new",
+          "h1": "New Investigation",
+          "drawerClosed": true,
+          "bodyOverflow": ""
+        },
+        "restoredMobile": {
+          "pathname": "/investigations/results/INV-DEMO-31ZMB5",
+          "artifact": "https://pay-verify-billing.net/verify-account/utility-billing-disconnection-notice?reference=ACCT1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ&campaign=urgent-payment",
+          "h1": "Investigation Results"
+        }
+      }
+    },
+    "results actions: Copy artifact and Copy Investigation ID copy the exact values, Download Report stays an honest demo without generating a file, and Save toggles locally with truthful labels/toasts": {
+      "pass": true,
+      "detail": {
+        "copyArtifact": {
+          "copied": [
+            "https://pay-verify-billing.net/verify-account/utility-billing-disconnection-notice?reference=ACCT1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ&campaign=urgent-payment"
+          ],
+          "toasts": [
+            "Copied artifact to clipboard."
+          ]
+        },
+        "copyId": {
+          "copied": [
+            "https://pay-verify-billing.net/verify-account/utility-billing-disconnection-notice?reference=ACCT1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ&campaign=urgent-payment",
+            "INV-DEMO-31ZMB5"
+          ],
+          "toasts": [
+            "Copied artifact to clipboard.",
+            "Copied investigation ID to clipboard."
+          ]
+        },
+        "downloadState": {
+          "toasts": [
+            "Copied artifact to clipboard.",
+            "Copied investigation ID to clipboard.",
+            "Demonstration preview: report export is unavailable, so no file was downloaded."
+          ],
+          "downloadEvents": 0
+        },
+        "savedState": {
+          "pressed": "true",
+          "label": "Saved (Demo)",
+          "toasts": [
+            "Copied investigation ID to clipboard.",
+            "Demonstration preview: report export is unavailable, so no file was downloaded.",
+            "Saved to this demonstration preview only. Nothing is stored on a server."
+          ]
+        },
+        "unsavedState": {
+          "pressed": "false",
+          "label": "Save Investigation",
+          "toasts": [
+            "Copied investigation ID to clipboard.",
+            "Demonstration preview: report export is unavailable, so no file was downloaded.",
+            "Saved to this demonstration preview only. Nothing is stored on a server.",
+            "Removed from saved items in this preview."
+          ]
+        },
+        "downloadEvents": []
+      }
+    },
+    "investigated artifact details: Expand details reveals observed type/context and \"not performed\" verification unambiguously, without masking, defanging, or claiming a lookup": {
+      "pass": true,
+      "detail": {
+        "expanded": {
+          "present": true,
+          "text": "https://pay-verify-billing.net/verify-account/utility-billing-disconnection-notice?reference=ACCT1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ&campaign=urgent-payment",
+          "eyebrow": "URL and Domain",
+          "time": "Demo submission time: Dec 24, 2026 · 14:11 UTC",
+          "copyLabel": "Copy",
+          "toggleLabel": "Collapse details",
+          "toggleExpanded": "true",
+          "expandedHidden": false,
+          "expandedFields": [
+            {
+              "label": "Artifact Type",
+              "value": "URL (HTTPS)"
+            },
+            {
+              "label": "Submission Context",
+              "value": "None supplied"
+            },
+            {
+              "label": "External Verification",
+              "value": "Not performed — demonstration preview"
+            }
+          ]
+        },
+        "collapsed": {
+          "expanded": "false",
+          "hidden": true,
+          "label": "Expand details"
+        }
+      }
+    },
+    "keyboard: Tab moves between header toolbar buttons with a visible focus indicator, and Enter activates Save Investigation and Expand details": {
+      "pass": true,
+      "detail": {
+        "kbFocus": {
+          "id": "save-inv-btn",
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(17, 17, 17) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outlineStyle": "solid"
+        },
+        "kbFocusVisible": true,
+        "kbSaveOn": {
+          "pressed": "true",
+          "activeId": "save-inv-btn"
+        },
+        "kbSaveOff": {
+          "pressed": "false",
+          "activeId": "save-inv-btn"
+        },
+        "kbExpandOn": {
+          "expanded": "true",
+          "hidden": false
+        },
+        "kbExpandOff": {
+          "expanded": "false",
+          "hidden": true
+        }
+      }
+    },
+    "investigation metadata disclosure: native details/summary opens by click and Enter, exposes six honest technical fields (demo preview, no queries, not analyzed, no processing)": {
+      "pass": true,
+      "detail": {
+        "metaOpen": {
+          "summaryText": "Investigation Metadata Technical details",
+          "open": true,
+          "summaryHeadingTag": "H2",
+          "summaryHeading": "Investigation Metadata",
+          "fields": [
+            {
+              "label": "Investigation ID",
+              "value": "INV-DEMO-31ZMB5"
+            },
+            {
+              "label": "Artifact Type",
+              "value": "URL"
+            },
+            {
+              "label": "Analysis Status",
+              "value": "Demonstration preview only"
+            },
+            {
+              "label": "Evidence Sources",
+              "value": "None queried — observed facts plus synthetic demonstration content"
+            },
+            {
+              "label": "Last Analyzed",
+              "value": "Not analyzed — demo reference time Dec 24, 2026 · 14:12:08 UTC"
+            },
+            {
+              "label": "Processing Information",
+              "value": "No processing performed — frontend demonstration fixture (Demo)"
+            }
+          ]
+        },
+        "metaKbOpen": true,
+        "metaKbClosed": false
+      }
+    },
+    "community report modal: Stitch confirmation dialog with Unverified copy + demo note, checkbox gates Confirm, focus trap works, Confirm/Cancel/Escape close it honestly and restore focus": {
+      "pass": true,
+      "detail": {
+        "modalOpen": {
+          "present": true,
+          "ariaModal": "true",
+          "title": "Submit Community Report",
+          "paragraphs": [
+            "Community submissions are marked Unverified until reviewed. Please confirm you have reviewed the artifact and removed any personal identifiers.",
+            "Demonstration preview: no report will be sent, stored, or published from this screen."
+          ],
+          "checkboxChecked": false,
+          "confirmDisabled": true,
+          "cancelDisabled": false,
+          "buttons": [
+            "Close dialog",
+            "Cancel",
+            "Confirm Submission"
+          ],
+          "checkboxLabelText": "I confirm personal information has been removed and I want to submit this anonymized report.",
+          "fitsViewport": true,
+          "bodyOverflow": "hidden",
+          "focusInside": true
+        },
+        "trapOk": true,
+        "afterDisabledConfirm": {
+          "dialog": true,
+          "checked": false
+        },
+        "afterCheck": {
+          "checked": true,
+          "confirmDisabled": false
+        },
+        "afterConfirm": {
+          "dialog": false,
+          "focusOnTrigger": true,
+          "bodyOverflow": "",
+          "toasts": [
+            "Demonstration preview only — no community report was submitted or shared."
+          ]
+        },
+        "afterCancel": {
+          "dialog": false,
+          "focusOnTrigger": true,
+          "bodyOverflow": ""
+        },
+        "afterEscape": {
+          "dialog": false,
+          "focusOnTrigger": true,
+          "bodyOverflow": ""
+        }
+      }
+    },
+    "results actions runtime: zero fetch/XHR/beacon calls, no new resource requests, and no download events during all toolbar, modal, and disclosure interactions": {
+      "pass": true,
+      "detail": {
+        "actionsSpy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 109,
+          "resourceAfter": 109
+        },
+        "downloadEvents": []
+      }
+    },
+    "navigation: Investigation History sidebar route and Overview/New Investigation breadcrumbs work; browser Back restores the result with its synthetic state intact": {
+      "pass": true,
+      "detail": {
+        "historyPage": {
+          "pathname": "/investigation-history",
+          "h1": "Investigation History",
+          "body": "Investigation History Shell placeholder. Screen content will be implemented in a later phase. Application shell verification This temporary route confirms the sidebar, top bar, and content frame. All data in this build is synthetic demonstration data. No backend services are connected."
+        },
+        "restoredFromHistory": {
+          "pathname": "/investigations/results/INV-DEMO-31ZMB5",
+          "artifact": "https://pay-verify-billing.net/verify-account/utility-billing-disconnection-notice?reference=ACCT1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ&campaign=urgent-payment",
+          "status": "Synthetic preview",
+          "idChip": "INV-DEMO-31ZMB5"
+        },
+        "overviewPage": {
+          "pathname": "/overview",
+          "h1": "Overview"
+        },
+        "restoredAfterOverview": {
+          "pathname": "/investigations/results/INV-DEMO-31ZMB5",
+          "artifact": "https://pay-verify-billing.net/verify-account/utility-billing-disconnection-notice?reference=ACCT1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ&campaign=urgent-payment"
+        },
+        "newInvestigationPage": {
+          "pathname": "/investigations/new",
+          "h1": "New Investigation",
+          "urlValue": "",
+          "banner": false
+        }
+      }
+    },
+    "results (Message flow): preserves multiline message text verbatim (including leading/trailing spaces), correct ID/type, Suspicious classification, demo labels, zero network requests": {
+      "pass": true,
+      "detail": {
+        "id": "INV-DEMO-3208O4",
+        "flags": {
+          "id": "INV-DEMO-3208O4",
+          "loading": {
+            "label": "Analyzing artifact...",
+            "disabled": true,
+            "pathname": "/investigations/new"
+          },
+          "headerOk": true,
+          "artifactOk": true,
+          "riskOk": true,
+          "noticeOk": true,
+          "spyOk": true,
+          "sectionsOk": true,
+          "riskClean": true,
+          "overflowOk": true,
+          "loadingOk": true,
+          "stateOk": true,
+          "state": {
+            "investigationId": "INV-DEMO-3208O4",
+            "artifact": "  Urgent: Your electricity connection will be disconnected tonight.\nPay now at https://bit.ly/demo-pay or call +1-800-555-0194.  ",
+            "artifactMode": "message",
+            "syntheticDemo": true
+          },
+          "risk": {
+            "present": true,
+            "badge": "Suspicious",
+            "strength": "Evidence strength: Synthetic illustration · 3 demo indicators",
+            "timestamp": "Demo assessment time: Dec 24, 2026 · 14:12 UTC",
+            "explanation": "Synthetic demonstration assessment: this message sample is paired with illustrative urgency, payment-pressure, and sender-identity indicators to preview the Suspicious layout. No message content was analyzed and no sender or link was checked.",
+            "footer": "This synthetic classification is demonstration content only. It is not a real finding, a guaranteed verdict of safety, or a legal determination of fraud."
+          },
+          "riskScan": {
+            "forbiddenHits": [],
+            "badHits": [],
+            "aiHits": [],
+            "devSwitcher": false,
+            "hasDemoChip": true,
+            "hasDemoNotice": true,
+            "hasSyntheticWord": true
+          },
+          "overflow": {
+            "vw": 1440,
+            "docScrollWidth": 1440,
+            "bodyScrollWidth": 1440,
+            "mainScrollWidth": 1360,
+            "mainClientWidth": 1360,
+            "offenderCount": 0,
+            "offenders": []
+          }
+        },
+        "artifactExact": true,
+        "risk": {
+          "present": true,
+          "badge": "Suspicious",
+          "strength": "Evidence strength: Synthetic illustration · 3 demo indicators",
+          "timestamp": "Demo assessment time: Dec 24, 2026 · 14:12 UTC",
+          "explanation": "Synthetic demonstration assessment: this message sample is paired with illustrative urgency, payment-pressure, and sender-identity indicators to preview the Suspicious layout. No message content was analyzed and no sender or link was checked.",
+          "footer": "This synthetic classification is demonstration content only. It is not a real finding, a guaranteed verdict of safety, or a legal determination of fraud."
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "mainScrollWidth": 1360,
+          "mainClientWidth": 1360,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "results (Message flow): three synthetic indicators, separated evidence lanes, recommendations, collapsed metadata, and clean trust scan": {
+      "pass": true,
+      "detail": {
+        "id": "INV-DEMO-3208O4",
+        "indicators": {
+          "heading": "Detected Warning Indicators",
+          "count": "Synthetic demonstration · 3 indicators",
+          "tableVisible": true,
+          "mobileListVisible": false,
+          "tableWrapScrollOk": true,
+          "tableHeaders": [
+            "Indicator",
+            "Evidence",
+            "Severity",
+            "Explanation"
+          ],
+          "tableRows": [
+            {
+              "name": "Urgency and deadline pressure",
+              "evidence": "\"scheduled for disconnection tonight\" (synthetic sample)",
+              "severity": "Elevated",
+              "explanation": "Illustrates time pressure often used to rush a decision. Demonstration content only."
+            },
+            {
+              "name": "Payment or link prompt",
+              "evidence": "\"Pay now\" with a shortened link (synthetic sample)",
+              "severity": "Elevated",
+              "explanation": "Illustrates a common payment lure pattern. No link or attachment was opened or checked."
+            },
+            {
+              "name": "Unverified sender identity",
+              "evidence": "Sender identity not established in this demonstration",
+              "severity": "Moderate",
+              "explanation": "Illustrates the absence of a verified identity. No sender or number lookup was performed."
+            }
+          ],
+          "mobileCards": [
+            {
+              "name": "Urgency and deadline pressure",
+              "severity": "Elevated",
+              "evidence": "\"scheduled for disconnection tonight\" (synthetic sample)",
+              "explanation": "Illustrates time pressure often used to rush a decision. Demonstration content only."
+            },
+            {
+              "name": "Payment or link prompt",
+              "severity": "Elevated",
+              "evidence": "\"Pay now\" with a shortened link (synthetic sample)",
+              "explanation": "Illustrates a common payment lure pattern. No link or attachment was opened or checked."
+            },
+            {
+              "name": "Unverified sender identity",
+              "severity": "Moderate",
+              "evidence": "Sender identity not established in this demonstration",
+              "explanation": "Illustrates the absence of a verified identity. No sender or number lookup was performed."
+            }
+          ],
+          "caption": "Synthetic demonstration indicators — not real findings",
+          "empty": "",
+          "mobileListLabel": "Detected Warning Indicators (synthetic demonstration)"
+        },
+        "why": {
+          "heading": "Why This Assessment?",
+          "cells": [
+            {
+              "heading": "Observed Facts",
+              "body": "Submitted artifact type: Message. The artifact is shown above exactly as entered. No additional context was supplied."
+            },
+            {
+              "heading": "Analytical Observations (Synthetic)",
+              "body": "Synthetic demonstration only: 3 illustrative indicators paired with the Suspicious layout state. No automated or human analysis was performed."
+            },
+            {
+              "heading": "External Verified Intelligence",
+              "body": "Not queried. No external registry, feed, or advisory source was contacted or matched for this demonstration."
+            },
+            {
+              "heading": "Unverified Community Claims",
+              "body": "None connected. No community reports were retrieved, and unverified claims are never presented as confirmed or counted as proof of fraud."
+            }
+          ]
+        },
+        "intel": {
+          "heading": "Threat Intelligence Matches",
+          "helper": "Separate lanes — verified intelligence is never mixed with unverified community claims.",
+          "rows": [
+            {
+              "badge": "External Verified Intelligence",
+              "badgeDashed": false,
+              "title": "No external verification performed",
+              "description": "No external registry, feed, or advisory source was contacted, matched, or cited for this demonstration.",
+              "status": "Not checked",
+              "rowClass": "flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
+            },
+            {
+              "badge": "Previously Reviewed Advisory",
+              "badgeDashed": false,
+              "title": "No advisory references queried",
+              "description": "No ScamSaathi advisory or reference identifier is attached to this synthetic preview.",
+              "status": "Not checked",
+              "rowClass": "flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
+            },
+            {
+              "badge": "Unverified Community Claims",
+              "badgeDashed": true,
+              "title": "No community claims connected",
+              "description": "No community reports were retrieved. Unverified community claims stay separate and are never treated as confirmed or as proof of fraud.",
+              "status": "Not connected",
+              "rowClass": "flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center bg-surface-elevated/40"
+            }
+          ]
+        },
+        "risk": {
+          "forbiddenHits": [],
+          "badHits": [],
+          "aiHits": [],
+          "devSwitcher": false,
+          "hasDemoChip": true,
+          "hasDemoNotice": true,
+          "hasSyntheticWord": true
+        }
+      }
+    },
+    "results (Phone Number flow): preserves +country-code artifact and context in state, shows Inconclusive (dashed badge), demo labels, and zero network requests": {
+      "pass": true,
+      "detail": {
+        "id": "INV-DEMO-320BM5",
+        "flags": {
+          "id": "INV-DEMO-320BM5",
+          "loading": {
+            "label": "Analyzing artifact...",
+            "disabled": true,
+            "pathname": "/investigations/new"
+          },
+          "headerOk": true,
+          "artifactOk": true,
+          "riskOk": true,
+          "noticeOk": true,
+          "spyOk": true,
+          "sectionsOk": true,
+          "riskClean": true,
+          "overflowOk": true,
+          "loadingOk": true,
+          "stateOk": true,
+          "state": {
+            "investigationId": "INV-DEMO-320BM5",
+            "artifact": "+91 98765 43210",
+            "artifactMode": "phone",
+            "syntheticDemo": true,
+            "context": "Unsolicited bank fraud desk call requesting remote screen access"
+          },
+          "risk": {
+            "present": true,
+            "badge": "Inconclusive",
+            "strength": "Evidence strength: Insufficient evidence (demo state)",
+            "timestamp": "Demo assessment time: Dec 24, 2026 · 14:12 UTC",
+            "explanation": "Synthetic demonstration state: a phone number alone is paired with no illustrative indicators in this preview, so the Inconclusive layout is shown. Ownership, carrier data, and call activity were not looked up.",
+            "footer": "This synthetic classification is demonstration content only. It is not a real finding, a guaranteed verdict of safety, or a legal determination of fraud."
+          },
+          "riskScan": {
+            "forbiddenHits": [],
+            "badHits": [],
+            "aiHits": [],
+            "devSwitcher": false,
+            "hasDemoChip": true,
+            "hasDemoNotice": true,
+            "hasSyntheticWord": true
+          },
+          "overflow": {
+            "vw": 1440,
+            "docScrollWidth": 1440,
+            "bodyScrollWidth": 1440,
+            "mainScrollWidth": 1360,
+            "mainClientWidth": 1360,
+            "offenderCount": 0,
+            "offenders": []
+          }
+        },
+        "risk": {
+          "present": true,
+          "badge": "Inconclusive",
+          "strength": "Evidence strength: Insufficient evidence (demo state)",
+          "timestamp": "Demo assessment time: Dec 24, 2026 · 14:12 UTC",
+          "explanation": "Synthetic demonstration state: a phone number alone is paired with no illustrative indicators in this preview, so the Inconclusive layout is shown. Ownership, carrier data, and call activity were not looked up.",
+          "footer": "This synthetic classification is demonstration content only. It is not a real finding, a guaranteed verdict of safety, or a legal determination of fraud."
+        },
+        "state": {
+          "investigationId": "INV-DEMO-320BM5",
+          "artifact": "+91 98765 43210",
+          "artifactMode": "phone",
+          "syntheticDemo": true,
+          "context": "Unsolicited bank fraud desk call requesting remote screen access"
+        },
+        "whyObserved": {
+          "heading": "Observed Facts",
+          "body": "Submitted artifact type: Phone Number. The artifact is shown above exactly as entered. Context supplied: Unsolicited bank fraud desk call requesting remote screen access."
+        }
+      }
+    },
+    "results (Phone Number flow): Inconclusive state renders the honest insufficient-indicators empty state (no rows/cards, no fabricated findings) with clean trust scan": {
+      "pass": true,
+      "detail": {
+        "id": "INV-DEMO-320BM5",
+        "indicators": {
+          "heading": "Detected Warning Indicators",
+          "count": "Synthetic demonstration · 0 indicators",
+          "tableVisible": false,
+          "mobileListVisible": false,
+          "tableWrapScrollOk": null,
+          "tableHeaders": [],
+          "tableRows": [],
+          "mobileCards": [],
+          "caption": "",
+          "empty": "Insufficient illustrative indicators are included for this phone-number demonstration. This empty state previews the Inconclusive layout; no artifact inspection was performed.",
+          "mobileListLabel": null
+        },
+        "why": {
+          "heading": "Why This Assessment?",
+          "cells": [
+            {
+              "heading": "Observed Facts",
+              "body": "Submitted artifact type: Phone Number. The artifact is shown above exactly as entered. Context supplied: Unsolicited bank fraud desk call requesting remote screen access."
+            },
+            {
+              "heading": "Analytical Observations (Synthetic)",
+              "body": "Synthetic demonstration only: 0 illustrative indicators paired with the Inconclusive layout state. No automated or human analysis was performed."
+            },
+            {
+              "heading": "External Verified Intelligence",
+              "body": "Not queried. No external registry, feed, or advisory source was contacted or matched for this demonstration."
+            },
+            {
+              "heading": "Unverified Community Claims",
+              "body": "None connected. No community reports were retrieved, and unverified claims are never presented as confirmed or counted as proof of fraud."
+            }
+          ]
+        },
+        "risk": {
+          "forbiddenHits": [],
+          "badHits": [],
+          "aiHits": [],
+          "devSwitcher": false,
+          "hasDemoChip": true,
+          "hasDemoNotice": true,
+          "hasSyntheticWord": true
+        }
+      }
+    },
+    "results (Email flow): preserves sender artifact, subject context, and attachment reference in state; shows Low Evidence of Risk (approved vocabulary, not \"Low Risk\"), demo labels, zero network requests": {
+      "pass": true,
+      "detail": {
+        "id": "INV-DEMO-320EW7",
+        "flags": {
+          "id": "INV-DEMO-320EW7",
+          "loading": {
+            "label": "Analyzing artifact...",
+            "disabled": true,
+            "pathname": "/investigations/new"
+          },
+          "headerOk": true,
+          "artifactOk": true,
+          "riskOk": true,
+          "noticeOk": true,
+          "spyOk": true,
+          "sectionsOk": true,
+          "riskClean": true,
+          "overflowOk": true,
+          "loadingOk": true,
+          "stateOk": true,
+          "state": {
+            "investigationId": "INV-DEMO-320EW7",
+            "artifact": "support@example-verify.com",
+            "artifactMode": "email",
+            "syntheticDemo": true,
+            "context": "Action required: Unusual account sign-in",
+            "attachments": [
+              {
+                "name": "evidence_notice.png",
+                "kind": "Screenshot",
+                "size": "2 KB"
+              }
+            ]
+          },
+          "risk": {
+            "present": true,
+            "badge": "Low Evidence of Risk",
+            "strength": "Evidence strength: Synthetic illustration · 1 demo indicator",
+            "timestamp": "Demo assessment time: Dec 24, 2026 · 14:12 UTC",
+            "explanation": "Synthetic demonstration assessment: this email sample is paired with a single illustrative subject-line observation to preview the Low Evidence of Risk layout. No sender authentication, headers, or external source was checked, and this is not a verdict of safety.",
+            "footer": "This synthetic classification is demonstration content only. It is not a real finding, a guaranteed verdict of safety, or a legal determination of fraud."
+          },
+          "riskScan": {
+            "forbiddenHits": [],
+            "badHits": [],
+            "aiHits": [],
+            "devSwitcher": false,
+            "hasDemoChip": true,
+            "hasDemoNotice": true,
+            "hasSyntheticWord": true
+          },
+          "overflow": {
+            "vw": 1440,
+            "docScrollWidth": 1440,
+            "bodyScrollWidth": 1440,
+            "mainScrollWidth": 1360,
+            "mainClientWidth": 1360,
+            "offenderCount": 0,
+            "offenders": []
+          }
+        },
+        "risk": {
+          "present": true,
+          "badge": "Low Evidence of Risk",
+          "strength": "Evidence strength: Synthetic illustration · 1 demo indicator",
+          "timestamp": "Demo assessment time: Dec 24, 2026 · 14:12 UTC",
+          "explanation": "Synthetic demonstration assessment: this email sample is paired with a single illustrative subject-line observation to preview the Low Evidence of Risk layout. No sender authentication, headers, or external source was checked, and this is not a verdict of safety.",
+          "footer": "This synthetic classification is demonstration content only. It is not a real finding, a guaranteed verdict of safety, or a legal determination of fraud."
+        },
+        "state": {
+          "investigationId": "INV-DEMO-320EW7",
+          "artifact": "support@example-verify.com",
+          "artifactMode": "email",
+          "syntheticDemo": true,
+          "context": "Action required: Unusual account sign-in",
+          "attachments": [
+            {
+              "name": "evidence_notice.png",
+              "kind": "Screenshot",
+              "size": "2 KB"
+            }
+          ]
+        },
+        "whyObserved": {
+          "heading": "Observed Facts",
+          "body": "Submitted artifact type: Email. The artifact is shown above exactly as entered. Context supplied: Action required: Unusual account sign-in. 1 local attachment reference supplied (metadata only; not uploaded)."
+        }
+      }
+    },
+    "results (Email flow): one Moderate illustrative indicator, separated lanes, and clean trust scan": {
+      "pass": true,
+      "detail": {
+        "id": "INV-DEMO-320EW7",
+        "indicators": {
+          "heading": "Detected Warning Indicators",
+          "count": "Synthetic demonstration · 1 indicator",
+          "tableVisible": true,
+          "mobileListVisible": false,
+          "tableWrapScrollOk": true,
+          "tableHeaders": [
+            "Indicator",
+            "Evidence",
+            "Severity",
+            "Explanation"
+          ],
+          "tableRows": [
+            {
+              "name": "Urgent account-warning subject",
+              "evidence": "\"Action required: Unusual account sign-in\" (synthetic context)",
+              "severity": "Moderate",
+              "explanation": "Illustrates a common urgency subject line. No header, sender authentication, or external lookup was performed."
+            }
+          ],
+          "mobileCards": [
+            {
+              "name": "Urgent account-warning subject",
+              "severity": "Moderate",
+              "evidence": "\"Action required: Unusual account sign-in\" (synthetic context)",
+              "explanation": "Illustrates a common urgency subject line. No header, sender authentication, or external lookup was performed."
+            }
+          ],
+          "caption": "Synthetic demonstration indicators — not real findings",
+          "empty": "",
+          "mobileListLabel": "Detected Warning Indicators (synthetic demonstration)"
+        },
+        "why": {
+          "heading": "Why This Assessment?",
+          "cells": [
+            {
+              "heading": "Observed Facts",
+              "body": "Submitted artifact type: Email. The artifact is shown above exactly as entered. Context supplied: Action required: Unusual account sign-in. 1 local attachment reference supplied (metadata only; not uploaded)."
+            },
+            {
+              "heading": "Analytical Observations (Synthetic)",
+              "body": "Synthetic demonstration only: 1 illustrative indicator paired with the Low Evidence of Risk layout state. No automated or human analysis was performed."
+            },
+            {
+              "heading": "External Verified Intelligence",
+              "body": "Not queried. No external registry, feed, or advisory source was contacted or matched for this demonstration."
+            },
+            {
+              "heading": "Unverified Community Claims",
+              "body": "None connected. No community reports were retrieved, and unverified claims are never presented as confirmed or counted as proof of fraud."
+            }
+          ]
+        },
+        "risk": {
+          "forbiddenHits": [],
+          "badHits": [],
+          "aiHits": [],
+          "devSwitcher": false,
+          "hasDemoChip": true,
+          "hasDemoNotice": true,
+          "hasSyntheticWord": true
+        }
+      }
+    },
+    "missing route state: direct link renders the Stitch-style unavailable card with no risk classification, no fabricated report, and a working \"Run New Investigation\" link": {
+      "pass": true,
+      "detail": {
+        "missing": {
+          "pathname": "/investigations/results/INV-DEMO-MISSING",
+          "title": "Investigation Results — ScamSaathi",
+          "h1s": [
+            "Investigation Results"
+          ],
+          "description": "Review the evidence, risk indicators, and intelligence associated with this investigation.",
+          "crumbs": [
+            {
+              "text": "Overview",
+              "href": "/overview",
+              "current": false
+            },
+            {
+              "text": "New Investigation",
+              "href": "/investigations/new",
+              "current": false
+            },
+            {
+              "text": "Investigation Results",
+              "href": null,
+              "current": true
+            }
+          ],
+          "idChip": "INV-DEMO-MISSING",
+          "demoChip": "Demonstration Data",
+          "headerStatus": "No data",
+          "metaStripText": "Demo timestamp: Dec 24, 2026 · 14:12 UTC",
+          "toolbarButtons": [],
+          "risk": {
+            "present": false
+          },
+          "artifact": {
+            "present": false,
+            "text": null,
+            "eyebrow": "",
+            "time": "",
+            "copyLabel": "",
+            "toggleLabel": "",
+            "toggleExpanded": null,
+            "expandedHidden": null,
+            "expandedFields": []
+          },
+          "indicators": {
+            "heading": "",
+            "count": "",
+            "tableVisible": false,
+            "mobileListVisible": false,
+            "tableWrapScrollOk": null,
+            "tableHeaders": [],
+            "tableRows": [],
+            "mobileCards": [],
+            "caption": "",
+            "empty": "",
+            "mobileListLabel": null
+          },
+          "intel": {
+            "heading": "",
+            "helper": "",
+            "rows": []
+          },
+          "why": {
+            "heading": "",
+            "cells": []
+          },
+          "recommendations": {
+            "heading": "",
+            "steps": []
+          },
+          "metadata": {
+            "summaryText": "",
+            "open": null,
+            "summaryHeadingTag": null,
+            "summaryHeading": "",
+            "fields": []
+          },
+          "demoNotice": {
+            "role": null,
+            "text": ""
+          },
+          "statusBanner": "missing",
+          "missingHeading": "Investigation data unavailable",
+          "missingBody": "This results link was opened without valid demonstration submission data. Run a new investigation to generate a synthetic results preview. No analysis was performed.",
+          "missingCta": {
+            "text": "Run New Investigation",
+            "href": "/investigations/new"
+          },
+          "sectionLabels": [
+            "Investigation data unavailable"
+          ],
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nNew Investigation\n/\nInvestigation Results\nInvestigation Results\nINV-DEMO-MISSING\nDemonstration Data\n\nReview the evidence, risk indicators, and intelligence associated with this investigation.\n\nStatus: No data\nDemo timestamp: Dec 24, 2026 · 14:12 UTC\nInvestigation data unavailable\n\nThis results link was opened without valid demonstration submission data. Run a new investigation to generate a synthetic results preview. No analysis was performed.\n\nRun New Investigation",
+          "stateUsr": null
+        },
+        "missingRisk": {
+          "forbiddenHits": [],
+          "badHits": [],
+          "aiHits": [],
+          "devSwitcher": false,
+          "hasDemoChip": true,
+          "hasDemoNotice": false,
+          "hasSyntheticWord": true
+        },
+        "missingOverflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "mainScrollWidth": 1360,
+          "mainClientWidth": 1360,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "missing route state (mobile 390×844): unavailable card fits the viewport with no overflow and a ≥44px Run New Investigation action": {
+      "pass": true,
+      "detail": {
+        "wrapperWidth": 342,
+        "docScrollWidth": 390,
+        "vw": 390,
+        "offenders": 0,
+        "cta": {
+          "w": 184,
+          "h": 44,
+          "text": "Run New Investigation"
+        }
+      }
+    },
+    "missing route state: \"Run New Investigation\" navigates to /investigations/new with a clean empty form": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/new",
+        "h1": "New Investigation",
+        "urlValue": ""
+      }
+    },
+    "invalid route state: unsupported mode, syntheticDemo=false, blank artifact, and missing artifact all open the unavailable state instead of fabricating a report or risk classification": {
+      "pass": true,
+      "detail": {
+        "badMode": {
+          "id": "INV-DEMO-BADMODE",
+          "heading": "Investigation data unavailable",
+          "status": "No data",
+          "risk": false
+        },
+        "notDemo": {
+          "id": "INV-DEMO-NOTDEMO",
+          "heading": "Investigation data unavailable",
+          "status": "No data",
+          "risk": false
+        },
+        "blankArtifact": {
+          "id": "INV-DEMO-BLANK",
+          "heading": "Investigation data unavailable",
+          "status": "No data",
+          "risk": false
+        },
+        "missingArtifact": {
+          "id": "INV-DEMO-NOARTIFACT",
+          "heading": "Investigation data unavailable",
+          "status": "No data",
+          "risk": false
+        }
+      }
+    },
+    "Investigation Detail route /investigations/:id remains the existing clearly labelled shell placeholder (not implemented in Phase 07)": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/INV-DEMO-DETAIL",
+        "h1": "Investigation Detail",
+        "body": "Investigation Detail Shell placeholder. Screen content will be implemented in a later phase. Application shell verification This temporary route confirms the sidebar, top bar, and content frame. All data in this build is synthetic demonstration data. No backend services are connected."
+      }
+    },
+    "production build: unauthenticated results URL redirects to /login remembering the path": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "from": "/investigations/results/INV-DEMO-PROD"
+      }
+    },
+    "production build: demo login returns to the requested results URL and shows the unavailable state when no submission state exists": {
+      "pass": true,
+      "detail": {
+        "h1": "Investigation Results",
+        "heading": "Investigation data unavailable",
+        "status": "No data",
+        "hasReport": false
+      }
+    },
+    "production build: full URL flow renders the built results screen with synthetic labels, approved High Risk classification, preserved artifact, separated evidence lanes, no dev state switcher, and zero network requests": {
+      "pass": true,
+      "detail": {
+        "id": "INV-DEMO-320T7H",
+        "loading": {
+          "label": "Analyzing artifact...",
+          "disabled": true,
+          "pathname": "/investigations/new"
+        },
+        "flags": {
+          "loadingOk": true,
+          "stateOk": true,
+          "headerOk": true,
+          "artifactOk": true,
+          "riskOk": true,
+          "noticeOk": true,
+          "spyOk": true,
+          "sectionsOk": true,
+          "riskClean": true,
+          "overflowOk": true
+        },
+        "spy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 5,
+          "resourceAfter": 5
+        },
+        "risk": {
+          "forbiddenHits": [],
+          "badHits": [],
+          "aiHits": [],
+          "devSwitcher": false,
+          "hasDemoChip": true,
+          "hasDemoNotice": true,
+          "hasSyntheticWord": true
+        },
+        "riskBadge": "High Risk",
+        "artifact": "https://pay-verify-billing.net/invoice?ref=acct_1234567890",
+        "state": {
+          "investigationId": "INV-DEMO-320T7H",
+          "artifact": "https://pay-verify-billing.net/invoice?ref=acct_1234567890",
+          "artifactMode": "url",
+          "syntheticDemo": true
+        }
+      }
+    },
+    "runtime: no uncaught exceptions or console errors during verification": {
+      "pass": true,
+      "detail": []
+    }
+  },
+  "screenshots": [
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-desktop-1440.png",
+      "name": "results-desktop-1440.png",
+      "width": 1440,
+      "height": 2150
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-full-page.png",
+      "name": "results-full-page.png",
+      "width": 1440,
+      "height": 2150
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-desktop-1440-viewport.png",
+      "name": "results-desktop-1440-viewport.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-risk-assessment.png",
+      "name": "results-risk-assessment.png",
+      "width": 1280,
+      "height": 190
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-evidence-section.png",
+      "name": "results-evidence-section.png",
+      "width": 1280,
+      "height": 174
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-warning-indicators.png",
+      "name": "results-warning-indicators.png",
+      "width": 1280,
+      "height": 411
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-threat-intelligence-lanes.png",
+      "name": "results-threat-intelligence-lanes.png",
+      "width": 1280,
+      "height": 335
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-evidence-lanes.png",
+      "name": "results-evidence-lanes.png",
+      "width": 734,
+      "height": 350
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-tablet-768.png",
+      "name": "results-tablet-768.png",
+      "width": 768,
+      "height": 2893
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-tablet-768-viewport.png",
+      "name": "results-tablet-768-viewport.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-mobile-390.png",
+      "name": "results-mobile-390.png",
+      "width": 390,
+      "height": 4599
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-mobile-390-viewport.png",
+      "name": "results-mobile-390-viewport.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-artifact-expanded.png",
+      "name": "results-artifact-expanded.png",
+      "width": 1280,
+      "height": 247
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-metadata-expanded.png",
+      "name": "results-metadata-expanded.png",
+      "width": 1280,
+      "height": 242
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-community-modal.png",
+      "name": "results-community-modal.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-message-mode.png",
+      "name": "results-message-mode.png",
+      "width": 1440,
+      "height": 2078
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-phone-inconclusive.png",
+      "name": "results-phone-inconclusive.png",
+      "width": 1440,
+      "height": 1890
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-email-low-evidence.png",
+      "name": "results-email-low-evidence.png",
+      "width": 1440,
+      "height": 1907
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-missing-state.png",
+      "name": "results-missing-state.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-missing-state-mobile.png",
+      "name": "results-missing-state-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-07\\results-production-preview.png",
+      "name": "results-production-preview.png",
+      "width": 1440,
+      "height": 2129
+    }
+  ],
+  "consoleErrors": [],
+  "finishedAt": "2026-12-25T13:56:47.214Z",
+  "summary": {
+    "total": 46,
+    "passed": 46,
+    "failed": 0
+  }
+}

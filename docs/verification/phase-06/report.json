@@ -1,0 +1,2655 @@
+{
+  "phase": "06",
+  "startedAt": "2026-12-25T13:06:00.289Z",
+  "checks": {
+    "unauthenticated /investigations/new redirects to /login (remembering the requested path) and does not mount the investigation form": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "hasSession": false,
+        "from": "/investigations/new"
+      }
+    },
+    "demo login after a protected redirect returns to /investigations/new inside the authenticated shell": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/new",
+        "hasShell": true,
+        "h1": "New Investigation"
+      }
+    },
+    "demo login + sidebar navigation: opens /investigations/new inside the shell with active New Investigation nav item and title": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/new",
+        "h1": "New Investigation",
+        "title": "New Investigation — ScamSaathi",
+        "navActive": true,
+        "navLabel": "New Investigation",
+        "hasSidebar": true,
+        "hasTopbar": true,
+        "topbarNewInvestigation": true,
+        "state": null
+      }
+    },
+    "header: breadcrumb, single h1, Stitch description, Personal Workspace + Demonstration Mode chips": {
+      "pass": true,
+      "detail": {
+        "h1": [
+          "New Investigation"
+        ],
+        "description": "Analyze suspicious URLs, messages, emails, and phone numbers using evidence-based threat intelligence.",
+        "crumbs": [
+          {
+            "text": "Overview",
+            "href": "/overview"
+          },
+          {
+            "text": "New Investigation",
+            "href": null
+          }
+        ],
+        "chips": [
+          {
+            "text": "Personal Workspace",
+            "title": null
+          },
+          {
+            "text": "Demonstration Mode",
+            "title": "Demonstration preview only. Nothing is sent to a server and no real analysis is performed."
+          }
+        ]
+      }
+    },
+    "structure: header → form workspace → guidelines, Stitch headings (h2/h3), privacy card, and actions": {
+      "pass": true,
+      "detail": {
+        "wrapperChildren": [
+          "HEADER",
+          "FORM",
+          "SECTION"
+        ],
+        "h2s": [
+          "1. Select Artifact Type",
+          "2. Evidence Attachments",
+          "Supported Investigation Types",
+          "Accepted File Formats",
+          "How Investigation Works"
+        ],
+        "h3s": [
+          "Privacy & Data Handling"
+        ],
+        "privacy": {
+          "title": "Privacy & Data Handling",
+          "bullets": [
+            "Personal information is handled carefully and isolated to your workspace.",
+            "Sensitive identifiers should be removed before any community sharing.",
+            "Submitting an investigation does not automatically publish a community report."
+          ],
+          "button": "Privacy details"
+        },
+        "actions": {
+          "disclaimer": "Investigation results are evidence-based assessments, not guarantees of safety or fraud.",
+          "clearLabel": "Clear Form",
+          "submitLabel": "Investigate Artifact",
+          "liveRegion": "",
+          "rowButtons": [
+            "Clear Form",
+            "Investigate Artifact"
+          ]
+        },
+        "guidelines": {
+          "ariaLabel": "Investigation guidelines and supported formats",
+          "columns": [
+            {
+              "heading": "Supported Investigation Types",
+              "body": "Submit suspicious web URLs, SMS or WhatsApp messages, email sender addresses and headers, or unknown phone numbers for structured analysis.",
+              "hasIcon": true
+            },
+            {
+              "heading": "Accepted File Formats",
+              "body": "Attach screenshots (PNG, JPG, WebP), documents (PDF, TXT, EML), or voice recordings (MP3, WAV, M4A) up to 25 MB.",
+              "hasIcon": true
+            },
+            {
+              "heading": "How Investigation Works",
+              "body": "In the full product, artifacts are inspected in an isolated environment to extract technical indicators, check verified intelligence references, and summarize observable risk signals. This demonstration preview performs no external checks.",
+              "hasIcon": true
+            }
+          ]
+        }
+      }
+    },
+    "honest demonstration copy: URL helper and How Investigation Works describe the full product without implying live analysis here": {
+      "pass": true,
+      "detail": {
+        "urlHelper": "In the full product, ScamSaathi inspects domain registration metadata, redirect chains, and known indicator patterns without visiting the link from your browser. This demonstration preview checks URL format only.",
+        "worksBody": "In the full product, artifacts are inspected in an isolated environment to extract technical indicators, check verified intelligence references, and summarize observable risk signals. This demonstration preview performs no external checks.",
+        "demoNote": "Demonstration preview: attached files stay in this browser tab and are not uploaded, stored, or analyzed."
+      }
+    },
+    "mode selector: Stitch 4-tab tablist with icons and matching tabpanels; URL selected by default": {
+      "pass": true,
+      "detail": {
+        "tablist": {
+          "label": "Artifact input modes",
+          "count": 4,
+          "labels": [
+            "URL",
+            "Message",
+            "Phone Number",
+            "Email"
+          ],
+          "selected": [
+            "URL"
+          ],
+          "tabbable": 1,
+          "allHaveIcons": true,
+          "iconsHidden": true,
+          "controlsAllResolve": true
+        },
+        "panels": [
+          {
+            "id": "_r_c_-panel-url",
+            "labelledby": "_r_c_-tab-url",
+            "labelledbyResolves": true,
+            "hidden": false,
+            "visible": true
+          },
+          {
+            "id": "_r_c_-panel-message",
+            "labelledby": "_r_c_-tab-message",
+            "labelledbyResolves": true,
+            "hidden": true,
+            "visible": false
+          },
+          {
+            "id": "_r_c_-panel-phone",
+            "labelledby": "_r_c_-tab-phone",
+            "labelledbyResolves": true,
+            "hidden": true,
+            "visible": false
+          },
+          {
+            "id": "_r_c_-panel-email",
+            "labelledby": "_r_c_-tab-email",
+            "labelledbyResolves": true,
+            "hidden": true,
+            "visible": false
+          }
+        ]
+      }
+    },
+    "initial URL panel: exact Stitch label, idle badge, mono input, and no fabricated attachments or fake seeded file": {
+      "pass": true,
+      "detail": {
+        "url": {
+          "badgeText": "Include http:// or https://",
+          "badgeLive": "polite",
+          "helper": "In the full product, ScamSaathi inspects domain registration metadata, redirect chains, and known indicator patterns without visiting the link from your browser. This demonstration preview checks URL format only.",
+          "hasStatusIcon": false,
+          "value": "",
+          "type": "url",
+          "fontFamily": "\"JetBrains Mono\", monospace",
+          "height": 44
+        },
+        "message": {
+          "value": "",
+          "rows": "6",
+          "maxLength": "2000",
+          "placeholder": "Paste suspicious SMS or WhatsApp message here.",
+          "counter": "0 / 2,000 characters",
+          "helper": "Remove personal account numbers, OTPs, or private addresses if they are not needed for analysis."
+        },
+        "phone": {
+          "options": [
+            "+1",
+            "+91",
+            "+44",
+            "+61",
+            "+65",
+            "+49"
+          ],
+          "country": "+1",
+          "countryLabel": "Country code",
+          "inputType": "tel",
+          "placeholder": "555-0194",
+          "contextLabel": "Optional Context",
+          "contextPlaceholder": "e.g., Unsolicited bank fraud desk call requesting remote screen access",
+          "value": "",
+          "contextValue": "",
+          "height": 0,
+          "selectHeight": 0
+        },
+        "email": {
+          "senderPlaceholder": "support@example-verify.com",
+          "subjectPlaceholder": "e.g., Action required: Unusual account sign-in",
+          "bodyPlaceholder": "Paste the email body, links, or raw authentication headers here...",
+          "sender": "",
+          "subject": "",
+          "body": ""
+        },
+        "attachments": {
+          "listPresent": false,
+          "demoNote": "Demonstration preview: attached files stay in this browser tab and are not uploaded, stored, or analyzed.",
+          "dropTitle": "Drag and drop files here, or browse from your device",
+          "formats": "Screenshots (PNG, JPG, WebP), Documents (PDF, TXT, EML), Audio (MP3, WAV, M4A) · Max 25 MB each",
+          "browseLabel": "Browse files",
+          "accept": ".png,.jpg,.jpeg,.webp,.pdf,.txt,.eml,.mp3,.wav,.m4a",
+          "multiple": true
+        },
+        "actions": {
+          "disclaimer": "Investigation results are evidence-based assessments, not guarantees of safety or fraud.",
+          "clearLabel": "Clear Form",
+          "submitLabel": "Investigate Artifact",
+          "liveRegion": "",
+          "rowButtons": [
+            "Clear Form",
+            "Investigate Artifact"
+          ]
+        }
+      }
+    },
+    "URL mode: live format badge and status icon track invalid vs valid URL format; demonstration helper is shown": {
+      "pass": true,
+      "detail": {
+        "urlBad": {
+          "badge": "Enter a complete URL (e.g. https://example.com)",
+          "icon": false,
+          "error": false
+        },
+        "urlGood": {
+          "badge": "Valid URL format",
+          "icon": true,
+          "iconHidden": "true",
+          "error": false,
+          "value": "https://pay-verify-billing.net/invoice",
+          "badgeWeight": "500",
+          "badgeLive": "polite"
+        }
+      }
+    },
+    "Message mode: selecting the tab shows only its panel (aria-controls/labelledby synced), and the textarea preserves text verbatim with live character count": {
+      "pass": true,
+      "detail": {
+        "messageActive": {
+          "selectedLabel": "Message",
+          "selectedCount": 1,
+          "tabbable": [
+            "Message"
+          ],
+          "visiblePanels": [
+            "_r_c_-panel-message"
+          ],
+          "visiblePanelCount": 1,
+          "activeControls": "_r_c_-panel-message",
+          "activePanelLabelledby": "_r_c_-tab-message",
+          "activeTabId": "_r_c_-tab-message",
+          "activeControl": "Message",
+          "activeElementId": "_r_c_-tab-message",
+          "activeElementOutline": {
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "none"
+          }
+        },
+        "messageData": {
+          "value": "Urgent: Your utility connection is scheduled for disconnection tonight.\nPay now: https://bit.ly/demo",
+          "counter": "100 / 2,000 characters",
+          "helper": "Remove personal account numbers, OTPs, or private addresses if they are not needed for analysis.",
+          "valueLength": 100,
+          "expectedCounter": "100 / 2,000 characters"
+        }
+      }
+    },
+    "Phone Number mode: country-code select, mono phone input, and optional context render and accept input without country-specific ownership claims": {
+      "pass": true,
+      "detail": {
+        "phoneActive": {
+          "selectedLabel": "Phone Number",
+          "selectedCount": 1,
+          "tabbable": [
+            "Phone Number"
+          ],
+          "visiblePanels": [
+            "_r_c_-panel-phone"
+          ],
+          "visiblePanelCount": 1,
+          "activeControls": "_r_c_-panel-phone",
+          "activePanelLabelledby": "_r_c_-tab-phone",
+          "activeTabId": "_r_c_-tab-phone",
+          "activeControl": "Phone Number",
+          "activeElementId": "_r_c_-tab-phone",
+          "activeElementOutline": {
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "none"
+          }
+        },
+        "phoneData": {
+          "country": "+91",
+          "options": [
+            {
+              "value": "+1",
+              "label": "+1 (US / CA)"
+            },
+            {
+              "value": "+91",
+              "label": "+91 (IN)"
+            },
+            {
+              "value": "+44",
+              "label": "+44 (UK)"
+            },
+            {
+              "value": "+61",
+              "label": "+61 (AU)"
+            },
+            {
+              "value": "+65",
+              "label": "+65 (SG)"
+            },
+            {
+              "value": "+49",
+              "label": "+49 (DE)"
+            }
+          ],
+          "number": "98765 43210",
+          "numberHeight": 44,
+          "selectHeight": 44,
+          "context": "Unsolicited bank fraud desk call requesting remote screen access",
+          "contextPlaceholder": "e.g., Unsolicited bank fraud desk call requesting remote screen access",
+          "countryLabel": "Country code"
+        }
+      }
+    },
+    "Email tab (Stitch fourth mode): panel switches cleanly and captures sender, subject, and body as an honest extra frontend-only mode": {
+      "pass": true,
+      "detail": {
+        "emailActive": {
+          "selectedLabel": "Email",
+          "selectedCount": 1,
+          "tabbable": [
+            "Email"
+          ],
+          "visiblePanels": [
+            "_r_c_-panel-email"
+          ],
+          "visiblePanelCount": 1,
+          "activeControls": "_r_c_-panel-email",
+          "activePanelLabelledby": "_r_c_-tab-email",
+          "activeTabId": "_r_c_-tab-email",
+          "activeControl": "Email",
+          "activeElementId": "_r_c_-tab-email",
+          "activeElementOutline": {
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "none"
+          }
+        },
+        "emailData": {
+          "sender": "support@example-verify.com",
+          "subject": "Action required: Unusual account sign-in",
+          "body": "Please verify your account immediately at the link below.",
+          "senderFont": "\"JetBrains Mono\", monospace",
+          "bodyRows": "5"
+        }
+      }
+    },
+    "keyboard: tablist ArrowLeft/ArrowRight/Home/End move selection and DOM focus with a visible focus indicator, wrapping at the ends": {
+      "pass": true,
+      "detail": {
+        "key1": {
+          "selectedLabel": "Message",
+          "selectedCount": 1,
+          "tabbable": [
+            "Message"
+          ],
+          "visiblePanels": [
+            "_r_c_-panel-message"
+          ],
+          "visiblePanelCount": 1,
+          "activeControls": "_r_c_-panel-message",
+          "activePanelLabelledby": "_r_c_-tab-message",
+          "activeTabId": "_r_c_-tab-message",
+          "activeControl": "Message",
+          "activeElementId": "_r_c_-tab-message",
+          "activeElementOutline": {
+            "outlineStyle": "solid",
+            "outlineWidth": "2px",
+            "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(17, 17, 17) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        "key2": {
+          "selectedLabel": "Phone Number",
+          "selectedCount": 1,
+          "tabbable": [
+            "Phone Number"
+          ],
+          "visiblePanels": [
+            "_r_c_-panel-phone"
+          ],
+          "visiblePanelCount": 1,
+          "activeControls": "_r_c_-panel-phone",
+          "activePanelLabelledby": "_r_c_-tab-phone",
+          "activeTabId": "_r_c_-tab-phone",
+          "activeControl": "Phone Number",
+          "activeElementId": "_r_c_-tab-phone",
+          "activeElementOutline": {
+            "outlineStyle": "solid",
+            "outlineWidth": "2px",
+            "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(17, 17, 17) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        "key3": {
+          "selectedLabel": "Email",
+          "selectedCount": 1,
+          "tabbable": [
+            "Email"
+          ],
+          "visiblePanels": [
+            "_r_c_-panel-email"
+          ],
+          "visiblePanelCount": 1,
+          "activeControls": "_r_c_-panel-email",
+          "activePanelLabelledby": "_r_c_-tab-email",
+          "activeTabId": "_r_c_-tab-email",
+          "activeControl": "Email",
+          "activeElementId": "_r_c_-tab-email",
+          "activeElementOutline": {
+            "outlineStyle": "solid",
+            "outlineWidth": "2px",
+            "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(17, 17, 17) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        "key4": {
+          "selectedLabel": "URL",
+          "selectedCount": 1,
+          "tabbable": [
+            "URL"
+          ],
+          "visiblePanels": [
+            "_r_c_-panel-url"
+          ],
+          "visiblePanelCount": 1,
+          "activeControls": "_r_c_-panel-url",
+          "activePanelLabelledby": "_r_c_-tab-url",
+          "activeTabId": "_r_c_-tab-url",
+          "activeControl": "URL",
+          "activeElementId": "_r_c_-tab-url",
+          "activeElementOutline": {
+            "outlineStyle": "solid",
+            "outlineWidth": "2px",
+            "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(17, 17, 17) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        "key5": {
+          "selectedLabel": "Email",
+          "selectedCount": 1,
+          "tabbable": [
+            "Email"
+          ],
+          "visiblePanels": [
+            "_r_c_-panel-email"
+          ],
+          "visiblePanelCount": 1,
+          "activeControls": "_r_c_-panel-email",
+          "activePanelLabelledby": "_r_c_-tab-email",
+          "activeTabId": "_r_c_-tab-email",
+          "activeControl": "Email",
+          "activeElementId": "_r_c_-tab-email",
+          "activeElementOutline": {
+            "outlineStyle": "solid",
+            "outlineWidth": "2px",
+            "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(17, 17, 17) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        "focusVisible": true
+      }
+    },
+    "validation (URL empty): submit is rejected in place, aria-invalid + aria-describedby link error and helper, role=alert message appears, focus moves to field": {
+      "pass": true,
+      "detail": {
+        "alerts": [
+          "Enter a suspicious URL or domain to investigate."
+        ],
+        "activeElementId": "url-input",
+        "pathname": "/investigations/new",
+        "url-input": {
+          "ariaInvalid": "true",
+          "describedby": [
+            "url-input-error",
+            "url-helper"
+          ],
+          "describedbyResolve": [
+            {
+              "token": "url-input-error",
+              "exists": true
+            },
+            {
+              "token": "url-helper",
+              "exists": true
+            }
+          ],
+          "errorText": "Enter a suspicious URL or domain to investigate. | In the full product, ScamSaathi inspects domain registration metadata, redirect chains, and known indicator patterns without visiting the link from your browser. This demonstration preview checks URL format only."
+        },
+        "message-input": {
+          "ariaInvalid": null,
+          "describedby": [
+            "message-helper"
+          ],
+          "describedbyResolve": [
+            {
+              "token": "message-helper",
+              "exists": true
+            }
+          ],
+          "errorText": "Remove personal account numbers, OTPs, or private addresses if they are not needed for analysis."
+        },
+        "phone-input": {
+          "ariaInvalid": null,
+          "describedby": [],
+          "describedbyResolve": [],
+          "errorText": ""
+        },
+        "email-sender": {
+          "ariaInvalid": null,
+          "describedby": [],
+          "describedbyResolve": [],
+          "errorText": ""
+        },
+        "email-subject": {
+          "ariaInvalid": null,
+          "describedby": [],
+          "describedbyResolve": [],
+          "errorText": ""
+        },
+        "email-body": {
+          "ariaInvalid": null,
+          "describedby": [],
+          "describedbyResolve": [],
+          "errorText": ""
+        }
+      }
+    },
+    "validation: correcting the URL immediately clears the error, aria-invalid, and restores helper-only aria-describedby": {
+      "pass": true,
+      "detail": {
+        "invalid": null,
+        "describedby": "url-helper",
+        "errorExists": false,
+        "alerts": []
+      }
+    },
+    "validation (invalid URL): malformed URL is rejected with accessible error text, stays on the page, and focuses the URL field": {
+      "pass": true,
+      "detail": {
+        "alerts": [
+          "Enter a complete URL starting with http:// or https:// (e.g. https://example.com)."
+        ],
+        "activeElementId": "url-input",
+        "pathname": "/investigations/new",
+        "url-input": {
+          "ariaInvalid": "true",
+          "describedby": [
+            "url-input-error",
+            "url-helper"
+          ],
+          "describedbyResolve": [
+            {
+              "token": "url-input-error",
+              "exists": true
+            },
+            {
+              "token": "url-helper",
+              "exists": true
+            }
+          ],
+          "errorText": "Enter a complete URL starting with http:// or https:// (e.g. https://example.com). | In the full product, ScamSaathi inspects domain registration metadata, redirect chains, and known indicator patterns without visiting the link from your browser. This demonstration preview checks URL format only."
+        },
+        "message-input": {
+          "ariaInvalid": null,
+          "describedby": [
+            "message-helper"
+          ],
+          "describedbyResolve": [
+            {
+              "token": "message-helper",
+              "exists": true
+            }
+          ],
+          "errorText": "Remove personal account numbers, OTPs, or private addresses if they are not needed for analysis."
+        },
+        "phone-input": {
+          "ariaInvalid": null,
+          "describedby": [],
+          "describedbyResolve": [],
+          "errorText": ""
+        },
+        "email-sender": {
+          "ariaInvalid": null,
+          "describedby": [],
+          "describedbyResolve": [],
+          "errorText": ""
+        },
+        "email-subject": {
+          "ariaInvalid": null,
+          "describedby": [],
+          "describedbyResolve": [],
+          "errorText": ""
+        },
+        "email-body": {
+          "ariaInvalid": null,
+          "describedby": [],
+          "describedbyResolve": [],
+          "errorText": ""
+        }
+      }
+    },
+    "validation: fixing an invalid URL clears the error": {
+      "pass": true,
+      "detail": {
+        "invalid": null,
+        "errorExists": false
+      }
+    },
+    "validation (Message empty): rejected with role=alert error linked to message field and helper, focus on textarea; typing clears it": {
+      "pass": true,
+      "detail": {
+        "emptyMessage": {
+          "alerts": [
+            "Enter or paste the suspicious message content."
+          ],
+          "activeElementId": "message-input",
+          "pathname": "/investigations/new",
+          "url-input": {
+            "ariaInvalid": null,
+            "describedby": [
+              "url-helper"
+            ],
+            "describedbyResolve": [
+              {
+                "token": "url-helper",
+                "exists": true
+              }
+            ],
+            "errorText": "In the full product, ScamSaathi inspects domain registration metadata, redirect chains, and known indicator patterns without visiting the link from your browser. This demonstration preview checks URL format only."
+          },
+          "message-input": {
+            "ariaInvalid": "true",
+            "describedby": [
+              "message-input-error",
+              "message-helper"
+            ],
+            "describedbyResolve": [
+              {
+                "token": "message-input-error",
+                "exists": true
+              },
+              {
+                "token": "message-helper",
+                "exists": true
+              }
+            ],
+            "errorText": "Enter or paste the suspicious message content. | Remove personal account numbers, OTPs, or private addresses if they are not needed for analysis."
+          },
+          "phone-input": {
+            "ariaInvalid": null,
+            "describedby": [],
+            "describedbyResolve": [],
+            "errorText": ""
+          },
+          "email-sender": {
+            "ariaInvalid": null,
+            "describedby": [],
+            "describedbyResolve": [],
+            "errorText": ""
+          },
+          "email-subject": {
+            "ariaInvalid": null,
+            "describedby": [],
+            "describedbyResolve": [],
+            "errorText": ""
+          },
+          "email-body": {
+            "ariaInvalid": null,
+            "describedby": [],
+            "describedbyResolve": [],
+            "errorText": ""
+          }
+        },
+        "fixedMessage": {
+          "invalid": null,
+          "errorExists": false
+        }
+      }
+    },
+    "validation (Phone Number): empty, too-short, and non-phone inputs are rejected with accessible messages (no country assumption); valid input clears the error": {
+      "pass": true,
+      "detail": {
+        "emptyPhone": {
+          "ariaInvalid": "true",
+          "describedby": [
+            "phone-input-error"
+          ],
+          "describedbyResolve": [
+            {
+              "token": "phone-input-error",
+              "exists": true
+            }
+          ],
+          "errorText": "Enter the phone number you want to investigate."
+        },
+        "shortPhone": {
+          "ariaInvalid": "true",
+          "describedby": [
+            "phone-input-error"
+          ],
+          "describedbyResolve": [
+            {
+              "token": "phone-input-error",
+              "exists": true
+            }
+          ],
+          "errorText": "Enter a valid phone number using 6–15 digits (spaces, dashes, parentheses, or + country code are allowed)."
+        },
+        "lettersPhone": {
+          "ariaInvalid": "true",
+          "describedby": [
+            "phone-input-error"
+          ],
+          "describedbyResolve": [
+            {
+              "token": "phone-input-error",
+              "exists": true
+            }
+          ],
+          "errorText": "Enter a valid phone number using 6–15 digits (spaces, dashes, parentheses, or + country code are allowed)."
+        },
+        "fixedPhone": {
+          "invalid": null,
+          "errorExists": false
+        }
+      }
+    },
+    "validation (Email): empty email and malformed sender are rejected accessibly and clear on correction": {
+      "pass": true,
+      "detail": {
+        "emptyEmail": {
+          "ariaInvalid": "true",
+          "describedby": [
+            "email-sender-error"
+          ],
+          "describedbyResolve": [
+            {
+              "token": "email-sender-error",
+              "exists": true
+            }
+          ],
+          "errorText": "Enter a sender email address or paste the email content."
+        },
+        "invalidEmail": {
+          "ariaInvalid": "true",
+          "describedby": [
+            "email-sender-error"
+          ],
+          "describedbyResolve": [
+            {
+              "token": "email-sender-error",
+              "exists": true
+            }
+          ],
+          "errorText": "Enter a valid sender email address (e.g. support@example.com)."
+        },
+        "fixedEmail": {
+          "invalid": null,
+          "errorExists": false
+        }
+      }
+    },
+    "attachments: file picker lists accepted files by metadata only (Screenshot/Audio/Document with size), skips unsupported types with a clear toast, and shows demo storage note": {
+      "pass": true,
+      "detail": {
+        "listAfterAdd": {
+          "present": true,
+          "ariaLabel": "Attached evidence files",
+          "items": [
+            {
+              "text": "payment_notice_screenshot.png Screenshot · 418 KB Remove",
+              "name": "payment_notice_screenshot.png",
+              "meta": "Screenshot · 418 KB",
+              "removeLabel": "Remove payment_notice_screenshot.png",
+              "removeText": "Remove",
+              "removeHeight": 22,
+              "hasIcon": true
+            },
+            {
+              "text": "voicemail.mp3 Audio recording · 2 KB Remove",
+              "name": "voicemail.mp3",
+              "meta": "Audio recording · 2 KB",
+              "removeLabel": "Remove voicemail.mp3",
+              "removeText": "Remove",
+              "removeHeight": 22,
+              "hasIcon": true
+            },
+            {
+              "text": "email_headers.eml Document · 100 B Remove",
+              "name": "email_headers.eml",
+              "meta": "Document · 100 B",
+              "removeLabel": "Remove email_headers.eml",
+              "removeText": "Remove",
+              "removeHeight": 22,
+              "hasIcon": true
+            }
+          ]
+        },
+        "toastsAfterAdd": [
+          "Attached locally (demonstration only).",
+          "Some files were not attached. Use PNG, JPG, WebP, PDF, TXT, EML, MP3, WAV, or M4A files up to 25 MB each."
+        ]
+      }
+    },
+    "attachments: Remove button (accessible name + visible label) removes only that file and confirms with a toast": {
+      "pass": true,
+      "detail": {
+        "items": [
+          {
+            "text": "voicemail.mp3 Audio recording · 2 KB Remove",
+            "name": "voicemail.mp3",
+            "meta": "Audio recording · 2 KB",
+            "removeLabel": "Remove voicemail.mp3",
+            "removeText": "Remove",
+            "removeHeight": 22,
+            "hasIcon": true
+          },
+          {
+            "text": "email_headers.eml Document · 100 B Remove",
+            "name": "email_headers.eml",
+            "meta": "Document · 100 B",
+            "removeLabel": "Remove email_headers.eml",
+            "removeText": "Remove",
+            "removeHeight": 22,
+            "hasIcon": true
+          }
+        ],
+        "removeToast": true
+      }
+    },
+    "privacy details modal: Stitch title/paragraphs plus demonstration note, fits viewport, Escape and Understood close it, restore focus, and release scroll lock": {
+      "pass": true,
+      "detail": {
+        "modalOpen": {
+          "present": true,
+          "ariaModal": "true",
+          "title": "Privacy & Data Handling",
+          "titleTag": "H2",
+          "paragraphs": [
+            "Investigations you submit remain private to your Personal Workspace by default. Nothing is shared with the Community Protection Network unless you explicitly submit an anonymized report.",
+            "Before any optional community sharing, ScamSaathi prompts you to redact personal names, phone digits, account numbers, and private addresses.",
+            "Demonstration preview: this screen does not send, store, or analyze anything you enter. Submitting only opens a synthetic, clearly labelled demonstration results screen."
+          ],
+          "buttons": [
+            "Close dialog",
+            "Understood"
+          ],
+          "fitsViewport": true,
+          "bodyOverflow": "hidden",
+          "focusInside": true
+        },
+        "modalAfterEscape": {
+          "dialog": false,
+          "focusOnTrigger": true,
+          "bodyOverflow": ""
+        },
+        "modalAfterUnderstood": {
+          "dialog": false,
+          "focusOnTrigger": true,
+          "bodyOverflow": ""
+        }
+      }
+    },
+    "Clear Form: resets every field, message counter, URL badge, and local attachments while keeping the selected mode; confirms with a toast": {
+      "pass": true,
+      "detail": {
+        "beforeClear": {
+          "counter": "11 / 2,000 characters",
+          "attachments": true,
+          "urlValue": "https://pay-verify-billing.net/invoice"
+        },
+        "afterClear": {
+          "selected": "Message",
+          "messageValue": "",
+          "counter": "0 / 2,000 characters",
+          "urlValue": "",
+          "phoneValue": "",
+          "phoneContext": "",
+          "phoneCountry": "+1",
+          "attachments": false,
+          "errors": 0,
+          "toast": true,
+          "urlBadge": "Include http:// or https://"
+        }
+      }
+    },
+    "Overview → New Investigation (URL): Quick Actions submits synthetic state; matching tab, prefilled artifact, and demonstration context banner are shown": {
+      "pass": true,
+      "detail": {
+        "overviewValue": "https://pay-verify-billing.net/invoice",
+        "integration": {
+          "pathname": "/investigations/new",
+          "title": "New Investigation — ScamSaathi",
+          "selectedTab": "URL",
+          "visiblePanels": 1,
+          "panelLabel": "Suspicious URL or Domain Valid URL format In the",
+          "values": {
+            "url": "https://pay-verify-billing.net/invoice",
+            "message": "",
+            "phone": "",
+            "phoneCountry": "+1",
+            "phoneContext": "",
+            "emailSender": "",
+            "emailSubject": "",
+            "emailBody": ""
+          },
+          "banner": "Demonstration context. Opened from Overview Quick Actions with synthetic demonstration data. Submitting runs a simulated frontend preview only — no external lookup, upload, or real analysis is performed.",
+          "bannerRole": "status",
+          "state": {
+            "artifact": "https://pay-verify-billing.net/invoice",
+            "artifactMode": "url",
+            "syntheticDemo": true
+          },
+          "demoChip": true,
+          "invalidFields": 0
+        }
+      }
+    },
+    "Overview → New Investigation (Message): Quick Actions submits synthetic state; matching tab, prefilled artifact, and demonstration context banner are shown": {
+      "pass": true,
+      "detail": {
+        "overviewValue": "Urgent: Your utility connection is scheduled for disconnection tonight.",
+        "integration": {
+          "pathname": "/investigations/new",
+          "title": "New Investigation — ScamSaathi",
+          "selectedTab": "Message",
+          "visiblePanels": 1,
+          "panelLabel": "SMS or WhatsApp Message Content 71 / 2,000 chara",
+          "values": {
+            "url": "",
+            "message": "Urgent: Your utility connection is scheduled for disconnection tonight.",
+            "phone": "",
+            "phoneCountry": "+1",
+            "phoneContext": "",
+            "emailSender": "",
+            "emailSubject": "",
+            "emailBody": ""
+          },
+          "banner": "Demonstration context. Opened from Overview Quick Actions with synthetic demonstration data. Submitting runs a simulated frontend preview only — no external lookup, upload, or real analysis is performed.",
+          "bannerRole": "status",
+          "state": {
+            "artifact": "Urgent: Your utility connection is scheduled for disconnection tonight.",
+            "artifactMode": "message",
+            "syntheticDemo": true
+          },
+          "demoChip": true,
+          "invalidFields": 0
+        }
+      }
+    },
+    "Overview → New Investigation (Phone Number): Quick Actions submits synthetic state; matching tab, prefilled artifact, and demonstration context banner are shown": {
+      "pass": true,
+      "detail": {
+        "overviewValue": "+1-800-555-0194",
+        "integration": {
+          "pathname": "/investigations/new",
+          "title": "New Investigation — ScamSaathi",
+          "selectedTab": "Phone Number",
+          "visiblePanels": 1,
+          "panelLabel": "Phone Number +1 (US / CA) +91 (IN) +44 (UK) +61 ",
+          "values": {
+            "url": "",
+            "message": "",
+            "phone": "+1-800-555-0194",
+            "phoneCountry": "+1",
+            "phoneContext": "",
+            "emailSender": "",
+            "emailSubject": "",
+            "emailBody": ""
+          },
+          "banner": "Demonstration context. Opened from Overview Quick Actions with synthetic demonstration data. Submitting runs a simulated frontend preview only — no external lookup, upload, or real analysis is performed.",
+          "bannerRole": "status",
+          "state": {
+            "artifact": "+1-800-555-0194",
+            "artifactMode": "phone",
+            "syntheticDemo": true
+          },
+          "demoChip": true,
+          "invalidFields": 0
+        }
+      }
+    },
+    "route state: missing state opens the normal empty URL screen; malformed mode is ignored; valid mode with missing artifact still prefills gracefully": {
+      "pass": true,
+      "detail": {
+        "noState": {
+          "pathname": "/investigations/new",
+          "selected": "URL",
+          "url": "",
+          "banner": false,
+          "state": null
+        },
+        "malformedState": {
+          "pathname": "/investigations/new",
+          "selected": "URL",
+          "url": "",
+          "message": "",
+          "phone": "",
+          "banner": false,
+          "errors": 0
+        },
+        "partialState": {
+          "selected": "Phone Number",
+          "phone": "",
+          "phoneCountry": "+1",
+          "banner": true
+        }
+      }
+    },
+    "submission loading state: approved disabled \"Analyzing artifact...\" button with spinner, other controls locked, and polite status announcement (no sandbox claim)": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/new",
+        "disabled": true,
+        "ariaBusy": "true",
+        "label": "Analyzing artifact...",
+        "spinnerClass": "lucide lucide-loader-circle shrink-0 animate-spin-mono h-3.5 w-3.5",
+        "clearDisabled": true,
+        "activeTabDisabled": false,
+        "inactiveTabsDisabled": true,
+        "live": [
+          "Analyzing artifact. Preparing a demonstration investigation preview."
+        ],
+        "toastSandbox": false
+      }
+    },
+    "submission (URL): navigates to /investigations/results/:id with synthetic INV-DEMO id, preserves artifact+mode+context in route state, and results screen reiterates demonstration data": {
+      "pass": true,
+      "detail": {
+        "resultDash": {
+          "pathname": "/investigations/results/INV-DEMO-308EF6",
+          "h1": "Investigation Results",
+          "bodyIncludesSynthetic": true,
+          "bodyIncludesNoBackend": true,
+          "state": {
+            "investigationId": "INV-DEMO-308EF6",
+            "artifact": "https://pay-verify-billing.net/invoice?id=42",
+            "artifactMode": "url",
+            "syntheticDemo": true
+          },
+          "toastSandbox": false
+        },
+        "id": "INV-DEMO-308EF6",
+        "spy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 99,
+          "resourceAfter": 99
+        }
+      }
+    },
+    "submission (Message): shows loading then navigates with message text preserved verbatim (including whitespace/newlines) and mode=syntheticDemo, with zero network requests": {
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "loadingNow": {
+          "label": "Analyzing artifact...",
+          "disabled": true,
+          "pathname": "/investigations/new"
+        },
+        "arrived": {
+          "pathname": "/investigations/results/INV-DEMO-308GFU",
+          "h1": "Investigation Results",
+          "state": {
+            "investigationId": "INV-DEMO-308GFU",
+            "artifact": "  Urgent: pay immediately\nSecond line with spaces  ",
+            "artifactMode": "message",
+            "syntheticDemo": true
+          }
+        },
+        "spy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 99,
+          "resourceAfter": 99
+        },
+        "id": "INV-DEMO-308GFU"
+      }
+    },
+    "submission (Phone Number): builds artifact with selected +country code, preserves optional context and mode in route state, with zero network requests": {
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "loadingNow": {
+          "label": "Analyzing artifact...",
+          "disabled": true,
+          "pathname": "/investigations/new"
+        },
+        "arrived": {
+          "pathname": "/investigations/results/INV-DEMO-308IK8",
+          "h1": "Investigation Results",
+          "state": {
+            "investigationId": "INV-DEMO-308IK8",
+            "artifact": "+91 98765 43210",
+            "artifactMode": "phone",
+            "syntheticDemo": true,
+            "context": "Unsolicited bank fraud desk call"
+          }
+        },
+        "spy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 99,
+          "resourceAfter": 99
+        },
+        "id": "INV-DEMO-308IK8"
+      }
+    },
+    "submission (Email): extra Stitch mode also submits through the same simulated loading → synthetic results flow with zero network requests": {
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "loadingNow": {
+          "label": "Analyzing artifact...",
+          "disabled": true,
+          "pathname": "/investigations/new"
+        },
+        "arrived": {
+          "pathname": "/investigations/results/INV-DEMO-308KO6",
+          "h1": "Investigation Results",
+          "state": {
+            "investigationId": "INV-DEMO-308KO6",
+            "artifact": "support@example-verify.com",
+            "artifactMode": "email",
+            "syntheticDemo": true,
+            "context": "Action required: Unusual account sign-in"
+          }
+        },
+        "spy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 99,
+          "resourceAfter": 99
+        },
+        "id": "INV-DEMO-308KO6"
+      }
+    },
+    "keyboard flow: Tab moves from URL input to visible controls only (hidden panels skipped), focused submit shows a focus ring, and Enter on the form triggers accessible validation": {
+      "pass": true,
+      "detail": {
+        "afterTab1": {
+          "id": "browse-files-btn",
+          "tag": "BUTTON"
+        },
+        "afterTab2": {
+          "id": "privacy-info-btn",
+          "tag": "BUTTON"
+        },
+        "afterTab3": {
+          "id": "clear-form-btn",
+          "tag": "BUTTON"
+        },
+        "afterTab4": {
+          "id": "investigate-btn",
+          "tag": "BUTTON",
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(17, 17, 17) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outlineStyle": "solid"
+        },
+        "tab4FocusVisible": true,
+        "enterSubmit": {
+          "pathname": "/investigations/new",
+          "invalid": "true",
+          "describedby": "url-input-error url-helper",
+          "activeElementId": "url-input",
+          "error": "Enter a suspicious URL or domain to investigate."
+        }
+      }
+    },
+    "desktop 1440×900: no horizontal overflow, no element past the viewport, no overlapping or clipped controls": {
+      "pass": true,
+      "detail": {
+        "vw": 1440,
+        "vh": 900,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainScrollWidth": 1360,
+        "mainClientWidth": 1360,
+        "wrapper": {
+          "left": 174,
+          "right": 1334,
+          "top": 80,
+          "bottom": 1075,
+          "width": 1160,
+          "height": 995
+        },
+        "section": {
+          "left": 174,
+          "right": 1334,
+          "top": 209,
+          "bottom": 914,
+          "width": 1160,
+          "height": 705,
+          "display": "flex",
+          "flexDirection": "column",
+          "paddingLeft": "32px"
+        },
+        "offenderCount": 0,
+        "offenders": [],
+        "controlsOutsideSection": [],
+        "overlapPairs": [],
+        "clippedButtons": [],
+        "clippedLabels": []
+      }
+    },
+    "desktop 1440×900: risk and honesty scan — no forbidden risk terms, no dishonest sandbox/safety claims, demonstration labelling present": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badClaims": [],
+        "hasDemoChip": true,
+        "hasAssessmentNote": true
+      }
+    },
+    "desktop 1440×900: accessibility structure (heading hierarchy, named controls, tab/panel wiring, unique ids, live regions)": {
+      "pass": true,
+      "detail": {
+        "h1": "New Investigation",
+        "h1Count": 1,
+        "h2s": [
+          "1. Select Artifact Type",
+          "2. Evidence Attachments",
+          "Supported Investigation Types",
+          "Accepted File Formats",
+          "How Investigation Works"
+        ],
+        "h3s": [
+          "Privacy & Data Handling"
+        ],
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "url-input",
+            "type": "url",
+            "visible": true,
+            "name": "Suspicious URL or Domain",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "message-input",
+            "type": null,
+            "visible": false,
+            "name": "SMS or WhatsApp Message Content",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "phone-country",
+            "type": null,
+            "visible": false,
+            "name": "Country code",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "phone-input",
+            "type": "tel",
+            "visible": false,
+            "name": "Phone Number",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "phone-context",
+            "type": "text",
+            "visible": false,
+            "name": "Optional Context",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "email-sender",
+            "type": "email",
+            "visible": false,
+            "name": "Sender Email Address",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "email-subject",
+            "type": "text",
+            "visible": false,
+            "name": "Subject",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "email-body",
+            "type": null,
+            "visible": false,
+            "name": "Email Content",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "file-input",
+            "type": "file",
+            "visible": false,
+            "name": "",
+            "ariaHidden": "true",
+            "tabIndex": -1
+          }
+        ],
+        "dupIds": [],
+        "tablist": {
+          "label": "Artifact input modes",
+          "count": 4
+        },
+        "tabs": [
+          {
+            "id": "_r_4_-tab-url",
+            "label": "URL",
+            "selected": "true",
+            "tabIndex": 0,
+            "controls": "_r_4_-panel-url",
+            "controlsResolve": true,
+            "panelRole": "tabpanel",
+            "panelLabelledbyMatches": true,
+            "panelHidden": false
+          },
+          {
+            "id": "_r_4_-tab-message",
+            "label": "Message",
+            "selected": "false",
+            "tabIndex": -1,
+            "controls": "_r_4_-panel-message",
+            "controlsResolve": true,
+            "panelRole": "tabpanel",
+            "panelLabelledbyMatches": true,
+            "panelHidden": true
+          },
+          {
+            "id": "_r_4_-tab-phone",
+            "label": "Phone Number",
+            "selected": "false",
+            "tabIndex": -1,
+            "controls": "_r_4_-panel-phone",
+            "controlsResolve": true,
+            "panelRole": "tabpanel",
+            "panelLabelledbyMatches": true,
+            "panelHidden": true
+          },
+          {
+            "id": "_r_4_-tab-email",
+            "label": "Email",
+            "selected": "false",
+            "tabIndex": -1,
+            "controls": "_r_4_-panel-email",
+            "controlsResolve": true,
+            "panelRole": "tabpanel",
+            "panelLabelledbyMatches": true,
+            "panelHidden": true
+          }
+        ],
+        "liveRegions": [
+          {
+            "tag": "span",
+            "role": null,
+            "live": "polite",
+            "text": "Include http:// or https://"
+          },
+          {
+            "tag": "p",
+            "role": "status",
+            "live": "polite",
+            "text": ""
+          }
+        ],
+        "sections": [
+          {
+            "ariaLabel": "Investigation input workspace",
+            "ariaLabelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Investigation guidelines and supported formats",
+            "ariaLabelledby": null,
+            "labelledbyIsHeading": null
+          }
+        ],
+        "fileInput": {
+          "ariaHidden": "true",
+          "tabIndex": -1
+        }
+      }
+    },
+    "desktop 1440×900: page wrapper is 1160px, four tabs in one row, three guideline columns side by side, actions share a row": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 174,
+          "right": 1334,
+          "top": 80,
+          "bottom": 1075,
+          "width": 1160,
+          "height": 995
+        },
+        "section": {
+          "left": 174,
+          "right": 1334,
+          "top": 209,
+          "bottom": 914,
+          "width": 1160,
+          "height": 705,
+          "display": "flex",
+          "flexDirection": "column",
+          "paddingLeft": "32px"
+        },
+        "tablist": {
+          "left": 207,
+          "right": 1301,
+          "top": 272,
+          "bottom": 312,
+          "width": 1094,
+          "height": 40,
+          "columns": "267.5px 267.5px 267.5px 267.5px",
+          "display": "grid"
+        },
+        "guidelines": {
+          "left": 174,
+          "right": 1334,
+          "top": 938,
+          "bottom": 1075,
+          "width": 1160,
+          "height": 137,
+          "columns": "370.656px 370.672px 370.656px",
+          "columnBoxes": [
+            {
+              "left": 174,
+              "right": 545,
+              "top": 947,
+              "bottom": 1075,
+              "width": 371,
+              "height": 128
+            },
+            {
+              "left": 569,
+              "right": 939,
+              "top": 947,
+              "bottom": 1075,
+              "width": 371,
+              "height": 128
+            },
+            {
+              "left": 963,
+              "right": 1334,
+              "top": 947,
+              "bottom": 1075,
+              "width": 371,
+              "height": 128
+            }
+          ]
+        },
+        "actionButtons": [
+          {
+            "id": "clear-form-btn",
+            "text": "Clear Form",
+            "left": 999,
+            "right": 1101,
+            "top": 841,
+            "bottom": 881,
+            "width": 102,
+            "height": 40,
+            "fontSize": "13px"
+          },
+          {
+            "id": "investigate-btn",
+            "text": "Investigate Artifact",
+            "left": 1109,
+            "right": 1301,
+            "top": 841,
+            "bottom": 881,
+            "width": 192,
+            "height": 40,
+            "fontSize": "13px"
+          }
+        ],
+        "actionNote": {
+          "left": 207,
+          "right": 754,
+          "top": 852,
+          "bottom": 870,
+          "width": 547,
+          "height": 18
+        }
+      }
+    },
+    "tablet 768×1024: no horizontal overflow, no element past the viewport, no overlapping or clipped controls": {
+      "pass": true,
+      "detail": {
+        "vw": 768,
+        "vh": 1024,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "mainScrollWidth": 768,
+        "mainClientWidth": 768,
+        "wrapper": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 1158,
+          "width": 720,
+          "height": 1078
+        },
+        "section": {
+          "left": 24,
+          "right": 744,
+          "top": 229,
+          "bottom": 934,
+          "width": 720,
+          "height": 705,
+          "display": "flex",
+          "flexDirection": "column",
+          "paddingLeft": "24px"
+        },
+        "offenderCount": 0,
+        "offenders": [],
+        "controlsOutsideSection": [],
+        "overlapPairs": [],
+        "clippedButtons": [],
+        "clippedLabels": []
+      }
+    },
+    "tablet 768×1024: risk and honesty scan — no forbidden risk terms, no dishonest sandbox/safety claims, demonstration labelling present": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badClaims": [],
+        "hasDemoChip": true,
+        "hasAssessmentNote": true
+      }
+    },
+    "tablet 768×1024: accessibility structure (heading hierarchy, named controls, tab/panel wiring, unique ids, live regions)": {
+      "pass": true,
+      "detail": {
+        "h1": "New Investigation",
+        "h1Count": 1,
+        "h2s": [
+          "1. Select Artifact Type",
+          "2. Evidence Attachments",
+          "Supported Investigation Types",
+          "Accepted File Formats",
+          "How Investigation Works"
+        ],
+        "h3s": [
+          "Privacy & Data Handling"
+        ],
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "url-input",
+            "type": "url",
+            "visible": true,
+            "name": "Suspicious URL or Domain",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "message-input",
+            "type": null,
+            "visible": false,
+            "name": "SMS or WhatsApp Message Content",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "phone-country",
+            "type": null,
+            "visible": false,
+            "name": "Country code",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "phone-input",
+            "type": "tel",
+            "visible": false,
+            "name": "Phone Number",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "phone-context",
+            "type": "text",
+            "visible": false,
+            "name": "Optional Context",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "email-sender",
+            "type": "email",
+            "visible": false,
+            "name": "Sender Email Address",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "email-subject",
+            "type": "text",
+            "visible": false,
+            "name": "Subject",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "email-body",
+            "type": null,
+            "visible": false,
+            "name": "Email Content",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "file-input",
+            "type": "file",
+            "visible": false,
+            "name": "",
+            "ariaHidden": "true",
+            "tabIndex": -1
+          }
+        ],
+        "dupIds": [],
+        "tablist": {
+          "label": "Artifact input modes",
+          "count": 4
+        },
+        "tabs": [
+          {
+            "id": "_r_4_-tab-url",
+            "label": "URL",
+            "selected": "true",
+            "tabIndex": 0,
+            "controls": "_r_4_-panel-url",
+            "controlsResolve": true,
+            "panelRole": "tabpanel",
+            "panelLabelledbyMatches": true,
+            "panelHidden": false
+          },
+          {
+            "id": "_r_4_-tab-message",
+            "label": "Message",
+            "selected": "false",
+            "tabIndex": -1,
+            "controls": "_r_4_-panel-message",
+            "controlsResolve": true,
+            "panelRole": "tabpanel",
+            "panelLabelledbyMatches": true,
+            "panelHidden": true
+          },
+          {
+            "id": "_r_4_-tab-phone",
+            "label": "Phone Number",
+            "selected": "false",
+            "tabIndex": -1,
+            "controls": "_r_4_-panel-phone",
+            "controlsResolve": true,
+            "panelRole": "tabpanel",
+            "panelLabelledbyMatches": true,
+            "panelHidden": true
+          },
+          {
+            "id": "_r_4_-tab-email",
+            "label": "Email",
+            "selected": "false",
+            "tabIndex": -1,
+            "controls": "_r_4_-panel-email",
+            "controlsResolve": true,
+            "panelRole": "tabpanel",
+            "panelLabelledbyMatches": true,
+            "panelHidden": true
+          }
+        ],
+        "liveRegions": [
+          {
+            "tag": "span",
+            "role": null,
+            "live": "polite",
+            "text": "Include http:// or https://"
+          },
+          {
+            "tag": "p",
+            "role": "status",
+            "live": "polite",
+            "text": ""
+          }
+        ],
+        "sections": [
+          {
+            "ariaLabel": "Investigation input workspace",
+            "ariaLabelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Investigation guidelines and supported formats",
+            "ariaLabelledby": null,
+            "labelledbyIsHeading": null
+          }
+        ],
+        "fileInput": {
+          "ariaHidden": "true",
+          "tabIndex": -1
+        }
+      }
+    },
+    "tablet 768×1024: four tabs stay in a single row, guidelines show three columns, buttons share a row, and page width fills the shell column": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 1158,
+          "width": 720,
+          "height": 1078
+        },
+        "tablist": {
+          "left": 49,
+          "right": 719,
+          "top": 284,
+          "bottom": 324,
+          "width": 670,
+          "height": 40,
+          "columns": "161.5px 161.5px 161.5px 161.5px",
+          "display": "grid"
+        },
+        "tabs": {
+          "columns": "161.5px 161.5px 161.5px 161.5px",
+          "rows": 1,
+          "allFit": true
+        },
+        "guidelines": {
+          "left": 24,
+          "right": 744,
+          "top": 958,
+          "bottom": 1158,
+          "width": 720,
+          "height": 200,
+          "columns": "224px 224px 224px",
+          "columnBoxes": [
+            {
+              "left": 24,
+              "right": 248,
+              "top": 967,
+              "bottom": 1158,
+              "width": 224,
+              "height": 191
+            },
+            {
+              "left": 272,
+              "right": 496,
+              "top": 967,
+              "bottom": 1158,
+              "width": 224,
+              "height": 191
+            },
+            {
+              "left": 520,
+              "right": 744,
+              "top": 967,
+              "bottom": 1158,
+              "width": 224,
+              "height": 191
+            }
+          ]
+        },
+        "actionButtons": [
+          {
+            "id": "clear-form-btn",
+            "text": "Clear Form",
+            "left": 417,
+            "right": 519,
+            "top": 869,
+            "bottom": 909,
+            "width": 102,
+            "height": 40,
+            "fontSize": "13px"
+          },
+          {
+            "id": "investigate-btn",
+            "text": "Investigate Artifact",
+            "left": 527,
+            "right": 719,
+            "top": 869,
+            "bottom": 909,
+            "width": 192,
+            "height": 40,
+            "fontSize": "13px"
+          }
+        ],
+        "section": {
+          "left": 24,
+          "right": 744,
+          "top": 229,
+          "bottom": 934,
+          "width": 720,
+          "height": 705,
+          "display": "flex",
+          "flexDirection": "column",
+          "paddingLeft": "24px"
+        }
+      }
+    },
+    "mobile 390×844: no horizontal overflow, no element past the viewport, no overlapping or clipped controls": {
+      "pass": true,
+      "detail": {
+        "vw": 390,
+        "vh": 844,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "mainScrollWidth": 390,
+        "mainClientWidth": 390,
+        "wrapper": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 1961,
+          "width": 342,
+          "height": 1881
+        },
+        "section": {
+          "left": 24,
+          "right": 366,
+          "top": 317,
+          "bottom": 1582,
+          "width": 342,
+          "height": 1265,
+          "display": "flex",
+          "flexDirection": "column",
+          "paddingLeft": "24px"
+        },
+        "offenderCount": 0,
+        "offenders": [],
+        "controlsOutsideSection": [],
+        "overlapPairs": [],
+        "clippedButtons": [],
+        "clippedLabels": []
+      }
+    },
+    "mobile 390×844: risk and honesty scan — no forbidden risk terms, no dishonest sandbox/safety claims, demonstration labelling present": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badClaims": [],
+        "hasDemoChip": true,
+        "hasAssessmentNote": true
+      }
+    },
+    "mobile 390×844: accessibility structure (heading hierarchy, named controls, tab/panel wiring, unique ids, live regions)": {
+      "pass": true,
+      "detail": {
+        "h1": "New Investigation",
+        "h1Count": 1,
+        "h2s": [
+          "1. Select Artifact Type",
+          "2. Evidence Attachments",
+          "Supported Investigation Types",
+          "Accepted File Formats",
+          "How Investigation Works"
+        ],
+        "h3s": [
+          "Privacy & Data Handling"
+        ],
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "url-input",
+            "type": "url",
+            "visible": true,
+            "name": "Suspicious URL or Domain",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "message-input",
+            "type": null,
+            "visible": false,
+            "name": "SMS or WhatsApp Message Content",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "phone-country",
+            "type": null,
+            "visible": false,
+            "name": "Country code",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "phone-input",
+            "type": "tel",
+            "visible": false,
+            "name": "Phone Number",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "phone-context",
+            "type": "text",
+            "visible": false,
+            "name": "Optional Context",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "email-sender",
+            "type": "email",
+            "visible": false,
+            "name": "Sender Email Address",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "email-subject",
+            "type": "text",
+            "visible": false,
+            "name": "Subject",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "email-body",
+            "type": null,
+            "visible": false,
+            "name": "Email Content",
+            "ariaHidden": null,
+            "tabIndex": 0
+          },
+          {
+            "id": "file-input",
+            "type": "file",
+            "visible": false,
+            "name": "",
+            "ariaHidden": "true",
+            "tabIndex": -1
+          }
+        ],
+        "dupIds": [],
+        "tablist": {
+          "label": "Artifact input modes",
+          "count": 4
+        },
+        "tabs": [
+          {
+            "id": "_r_4_-tab-url",
+            "label": "URL",
+            "selected": "true",
+            "tabIndex": 0,
+            "controls": "_r_4_-panel-url",
+            "controlsResolve": true,
+            "panelRole": "tabpanel",
+            "panelLabelledbyMatches": true,
+            "panelHidden": false
+          },
+          {
+            "id": "_r_4_-tab-message",
+            "label": "Message",
+            "selected": "false",
+            "tabIndex": -1,
+            "controls": "_r_4_-panel-message",
+            "controlsResolve": true,
+            "panelRole": "tabpanel",
+            "panelLabelledbyMatches": true,
+            "panelHidden": true
+          },
+          {
+            "id": "_r_4_-tab-phone",
+            "label": "Phone Number",
+            "selected": "false",
+            "tabIndex": -1,
+            "controls": "_r_4_-panel-phone",
+            "controlsResolve": true,
+            "panelRole": "tabpanel",
+            "panelLabelledbyMatches": true,
+            "panelHidden": true
+          },
+          {
+            "id": "_r_4_-tab-email",
+            "label": "Email",
+            "selected": "false",
+            "tabIndex": -1,
+            "controls": "_r_4_-panel-email",
+            "controlsResolve": true,
+            "panelRole": "tabpanel",
+            "panelLabelledbyMatches": true,
+            "panelHidden": true
+          }
+        ],
+        "liveRegions": [
+          {
+            "tag": "span",
+            "role": null,
+            "live": "polite",
+            "text": "Include http:// or https://"
+          },
+          {
+            "tag": "p",
+            "role": "status",
+            "live": "polite",
+            "text": ""
+          }
+        ],
+        "sections": [
+          {
+            "ariaLabel": "Investigation input workspace",
+            "ariaLabelledby": null,
+            "labelledbyIsHeading": null
+          },
+          {
+            "ariaLabel": "Investigation guidelines and supported formats",
+            "ariaLabelledby": null,
+            "labelledbyIsHeading": null
+          }
+        ],
+        "fileInput": {
+          "ariaHidden": "true",
+          "tabIndex": -1
+        }
+      }
+    },
+    "mobile 390×844: 2×2 mode tabs (44px tall, unclipped), stacked guidelines (one column), action note above side-by-side buttons, 24px section padding": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 1961,
+          "width": 342,
+          "height": 1881
+        },
+        "section": {
+          "left": 24,
+          "right": 366,
+          "top": 317,
+          "bottom": 1582,
+          "width": 342,
+          "height": 1265,
+          "display": "flex",
+          "flexDirection": "column",
+          "paddingLeft": "24px"
+        },
+        "tablist": {
+          "left": 49,
+          "right": 341,
+          "top": 398,
+          "bottom": 494,
+          "width": 292,
+          "height": 96,
+          "columns": "142px 142px",
+          "display": "grid"
+        },
+        "tabs": {
+          "columns": "142px 142px",
+          "rects": [
+            {
+              "l": 49,
+              "t": 398,
+              "r": 191,
+              "b": 442,
+              "h": 44,
+              "w": 142,
+              "sw": 140,
+              "cw": 140,
+              "text": "URL"
+            },
+            {
+              "l": 199,
+              "t": 398,
+              "r": 341,
+              "b": 442,
+              "h": 44,
+              "w": 142,
+              "sw": 140,
+              "cw": 140,
+              "text": "Message"
+            },
+            {
+              "l": 49,
+              "t": 450,
+              "r": 191,
+              "b": 494,
+              "h": 44,
+              "w": 142,
+              "sw": 140,
+              "cw": 140,
+              "text": "Phone Number"
+            },
+            {
+              "l": 199,
+              "t": 450,
+              "r": 341,
+              "b": 494,
+              "h": 44,
+              "w": 142,
+              "sw": 140,
+              "cw": 140,
+              "text": "Email"
+            }
+          ],
+          "allFit": true
+        },
+        "guidelines": {
+          "left": 24,
+          "right": 366,
+          "top": 1606,
+          "bottom": 1961,
+          "width": 342,
+          "height": 355,
+          "columns": "342px",
+          "columnBoxes": [
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1615,
+              "bottom": 1700,
+              "width": 342,
+              "height": 85
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1724,
+              "bottom": 1810,
+              "width": 342,
+              "height": 85
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1834,
+              "bottom": 1961,
+              "width": 342,
+              "height": 128
+            }
+          ]
+        },
+        "actionNote": {
+          "left": 49,
+          "right": 341,
+          "top": 1447,
+          "bottom": 1501,
+          "width": 292,
+          "height": 54
+        },
+        "actionButtons": [
+          {
+            "id": "clear-form-btn",
+            "text": "Clear Form",
+            "left": 49,
+            "right": 151,
+            "top": 1513,
+            "bottom": 1557,
+            "width": 102,
+            "height": 44,
+            "fontSize": "13px"
+          },
+          {
+            "id": "investigate-btn",
+            "text": "Investigate Artifact",
+            "left": 159,
+            "right": 335,
+            "top": 1513,
+            "bottom": 1557,
+            "width": 176,
+            "height": 44,
+            "fontSize": "13px"
+          }
+        ]
+      }
+    },
+    "mobile 390×844: every visible interactive control in the main column meets the 44×44px minimum touch target": {
+      "pass": true,
+      "detail": {
+        "count": 10,
+        "smallTargets": [],
+        "targets": [
+          {
+            "tag": "a",
+            "id": null,
+            "label": "Overview",
+            "w": 58,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "_r_4_-tab-url",
+            "label": "URL",
+            "w": 142,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "_r_4_-tab-message",
+            "label": "Message",
+            "w": 142,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "_r_4_-tab-phone",
+            "label": "Phone Number",
+            "w": 142,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "_r_4_-tab-email",
+            "label": "Email",
+            "w": 142,
+            "h": 44
+          },
+          {
+            "tag": "input",
+            "id": "url-input",
+            "label": "https://example.com",
+            "w": 292,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "browse-files-btn",
+            "label": "Browse files",
+            "w": 129,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "privacy-info-btn",
+            "label": "Privacy details",
+            "w": 85,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "clear-form-btn",
+            "label": "Clear Form",
+            "w": 102,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "investigate-btn",
+            "label": "Investigate Artifact",
+            "w": 176,
+            "h": 44
+          }
+        ]
+      }
+    },
+    "mobile 390×844 (Phone Number mode): stacked select/number/context inputs all meet 44px touch targets and stay inside the section without overflow": {
+      "pass": true,
+      "detail": {
+        "count": 12,
+        "smallTargets": [],
+        "controls": [
+          {
+            "tag": "select",
+            "id": "phone-country",
+            "label": "Country code",
+            "w": 292,
+            "h": 44
+          },
+          {
+            "tag": "input",
+            "id": "phone-input",
+            "label": "555-0194",
+            "w": 292,
+            "h": 44
+          },
+          {
+            "tag": "input",
+            "id": "phone-context",
+            "label": "e.g., Unsolicited bank fraud desk ",
+            "w": 292,
+            "h": 44
+          }
+        ],
+        "offenders": []
+      }
+    },
+    "mobile 390×844: validation error is visible, associated with the field, inside the card, and causes no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "invalid": "true",
+        "describedby": "phone-input-error",
+        "errorText": "Enter the phone number you want to investigate.",
+        "visibleInViewport": true,
+        "withinSection": true,
+        "docScrollWidth": 390
+      }
+    },
+    "mobile 390×844: approved off-canvas navigation still opens from the top bar, marks New Investigation active, and closes when navigating to Overview": {
+      "pass": true,
+      "detail": {
+        "mobileMenu": {
+          "display": "flex",
+          "w": 44,
+          "h": 44,
+          "drawerClosed": true
+        },
+        "mobileDrawer": {
+          "open": true,
+          "expanded": "true",
+          "active": "New Investigation",
+          "links": [
+            {
+              "label": "ScamSaathi Overview",
+              "h": 44,
+              "left": 16,
+              "right": 135,
+              "visible": true
+            },
+            {
+              "label": "Overview",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "New Investigation",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Threat Intelligence",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Community Reports",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Scam Alerts",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Investigation History",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Analytics",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Notifications",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Settings",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            }
+          ],
+          "bodyOverflow": "hidden"
+        },
+        "mobileDrawerAfter": {
+          "pathname": "/overview",
+          "h1": "Overview",
+          "drawerClosed": true,
+          "bodyOverflow": ""
+        }
+      }
+    },
+    "production build: unauthenticated /investigations/new redirects to /login": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back"
+      }
+    },
+    "production build: demo login opens the built New Investigation screen with Stitch structure, 4 tabs, empty URL field, and demonstration labelling": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/new",
+        "title": "New Investigation — ScamSaathi",
+        "h1": [
+          "New Investigation"
+        ],
+        "tabs": 4,
+        "chips": [
+          {
+            "text": "Personal Workspace",
+            "title": null
+          },
+          {
+            "text": "Demonstration Mode",
+            "title": "Demonstration preview only. Nothing is sent to a server and no real analysis is performed."
+          }
+        ],
+        "h2s": [
+          "1. Select Artifact Type",
+          "2. Evidence Attachments",
+          "Supported Investigation Types",
+          "Accepted File Formats",
+          "How Investigation Works"
+        ],
+        "devState": false
+      }
+    },
+    "production build: no horizontal overflow, clipped controls, or overlapping interactive elements at 1440×900 (page width 1160px, 4 tabs in one row)": {
+      "pass": true,
+      "detail": {
+        "docScrollWidth": 1440,
+        "vw": 1440,
+        "wrapper": {
+          "left": 174,
+          "right": 1334,
+          "top": 80,
+          "bottom": 1075,
+          "width": 1160,
+          "height": 995
+        },
+        "offenderCount": 0,
+        "overlaps": [],
+        "clipped": []
+      }
+    },
+    "production build: valid submit shows loading, navigates to synthetic results route with artifact+mode+context preserved, results labelled demonstration data, and zero network requests": {
+      "pass": true,
+      "detail": {
+        "prodLoading": {
+          "label": "Analyzing artifact...",
+          "disabled": true
+        },
+        "prodResult": {
+          "pathname": "/investigations/results/INV-DEMO-308VAN",
+          "h1": "Investigation Results",
+          "state": {
+            "investigationId": "INV-DEMO-308VAN",
+            "artifact": "https://pay-verify-billing.net/invoice",
+            "artifactMode": "url",
+            "syntheticDemo": true
+          }
+        },
+        "prodSpy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 5,
+          "resourceAfter": 5
+        }
+      }
+    },
+    "runtime: no uncaught exceptions or console errors during verification": {
+      "pass": true,
+      "detail": []
+    }
+  },
+  "screenshots": [
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-desktop-1440.png",
+      "name": "new-investigation-desktop-1440.png",
+      "width": 1440,
+      "height": 1099
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-desktop-1440-viewport.png",
+      "name": "new-investigation-desktop-1440-viewport.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-url-mode.png",
+      "name": "new-investigation-url-mode.png",
+      "width": 1440,
+      "height": 1099
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-message-mode.png",
+      "name": "new-investigation-message-mode.png",
+      "width": 1440,
+      "height": 1199
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-phone-mode.png",
+      "name": "new-investigation-phone-mode.png",
+      "width": 1440,
+      "height": 1127
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-email-mode.png",
+      "name": "new-investigation-email-mode.png",
+      "width": 1440,
+      "height": 1212
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-validation-error.png",
+      "name": "new-investigation-validation-error.png",
+      "width": 1440,
+      "height": 1125
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-attachments.png",
+      "name": "new-investigation-attachments.png",
+      "width": 1440,
+      "height": 1265
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-privacy-modal.png",
+      "name": "new-investigation-privacy-modal.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-prefilled-url-overview.png",
+      "name": "new-investigation-prefilled-url-overview.png",
+      "width": 1440,
+      "height": 1191
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-prefilled-message-overview.png",
+      "name": "new-investigation-prefilled-message-overview.png",
+      "width": 1440,
+      "height": 1291
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-prefilled-phone-overview.png",
+      "name": "new-investigation-prefilled-phone-overview.png",
+      "width": 1440,
+      "height": 1219
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-loading.png",
+      "name": "new-investigation-loading.png",
+      "width": 1440,
+      "height": 1099
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-results-demo.png",
+      "name": "new-investigation-results-demo.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-tablet-768.png",
+      "name": "new-investigation-tablet-768.png",
+      "width": 768,
+      "height": 1182
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-tablet-768-viewport.png",
+      "name": "new-investigation-tablet-768-viewport.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-mobile-390.png",
+      "name": "new-investigation-mobile-390.png",
+      "width": 390,
+      "height": 1985
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-mobile-390-viewport.png",
+      "name": "new-investigation-mobile-390-viewport.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-mobile-390-validation.png",
+      "name": "new-investigation-mobile-390-validation.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-06\\new-investigation-production-desktop-1440.png",
+      "name": "new-investigation-production-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "consoleErrors": [],
+  "finishedAt": "2026-12-25T13:07:03.158Z",
+  "summary": {
+    "total": 55,
+    "passed": 55,
+    "failed": 0
+  }
+}

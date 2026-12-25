@@ -1,0 +1,459 @@
+{
+  "checks": {
+    "/ redirects to /overview and renders shell outlet": {
+      "pass": true,
+      "detail": {
+        "pathname": "/overview",
+        "heading": "Overview"
+      }
+    },
+    "desktop 1440 has no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyScrollWidth": 1440
+      }
+    },
+    "desktop sidebar is 68px, icon-only, with the approved navigation order": {
+      "pass": true,
+      "detail": {
+        "asideLeft": 0,
+        "asideRight": 68,
+        "asideWidth": 68,
+        "asideVisible": true,
+        "headerHeight": 56,
+        "headerPosition": "sticky",
+        "mainMaxWidth": "1360px",
+        "mainWidth": 1360,
+        "labels": [
+          "Overview",
+          "New Investigation",
+          "Threat Intelligence",
+          "Community Reports",
+          "Scam Alerts",
+          "Investigation History",
+          "Analytics",
+          "Notifications",
+          "Settings"
+        ],
+        "activeLabel": "Overview",
+        "activeBg": "rgb(245, 245, 245)",
+        "activeBorder": "rgb(234, 234, 234)",
+        "labelDisplay": "none",
+        "hasAdmin": false,
+        "inert": false,
+        "ariaHidden": null,
+        "searchVisible": true
+      }
+    },
+    "desktop sidebar excludes Admin navigation": {
+      "pass": true
+    },
+    "desktop active item uses approved active surface and border": {
+      "pass": true,
+      "detail": {
+        "activeLabel": "Overview",
+        "activeBg": "rgb(245, 245, 245)",
+        "activeBorder": "rgb(234, 234, 234)"
+      }
+    },
+    "desktop top bar is 56px sticky and content stays within 1360px": {
+      "pass": true,
+      "detail": {
+        "headerHeight": 56,
+        "headerPosition": "sticky",
+        "mainMaxWidth": "1360px",
+        "mainWidth": 1360
+      }
+    },
+    "desktop search is visible with shortcut indicator": {
+      "pass": true
+    },
+    "search shows the ⌘K shortcut indicator": {
+      "pass": true
+    },
+    "sidebar tooltip appears on hover": {
+      "pass": true,
+      "detail": {
+        "text": "Threat Intelligence",
+        "visibility": "visible",
+        "opacity": "1"
+      }
+    },
+    "sidebar tooltip appears on keyboard focus": {
+      "pass": true,
+      "detail": {
+        "activeLabel": "Overview",
+        "text": "Overview",
+        "visibility": "visible",
+        "opacity": "1"
+      }
+    },
+    "search opens grouped synthetic demo results and fits the viewport": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "focused": true,
+        "controls": true,
+        "inViewport": true,
+        "headers": [
+          "Investigations",
+          "Threat intelligence",
+          "Community reports"
+        ]
+      }
+    },
+    "search typing filters grouped results and shows clear button": {
+      "pass": true,
+      "detail": {
+        "value": "courier",
+        "clearVisible": true,
+        "headers": [
+          "Investigations",
+          "Threat intelligence",
+          "Community reports"
+        ],
+        "results": 3
+      }
+    },
+    "search shows an empty state for no demo matches": {
+      "pass": true,
+      "detail": {
+        "resultCount": 0
+      }
+    },
+    "search clear button clears the query and keeps demo groups": {
+      "pass": true,
+      "detail": {
+        "value": "",
+        "focused": true,
+        "groups": 3,
+        "clearGone": true
+      }
+    },
+    "search ArrowDown focuses a result and Escape closes results": {
+      "pass": true,
+      "detail": {
+        "searchArrow": {
+          "onResult": true,
+          "text": "Demo case INV-2026-0418\nSynthetic KYC ph"
+        },
+        "searchEscaped": {
+          "panelGone": true,
+          "focusedSearch": true
+        }
+      }
+    },
+    "Ctrl+K focuses global search and opens results": {
+      "pass": true,
+      "detail": {
+        "focusedSearch": true,
+        "panelOpen": true
+      }
+    },
+    "search result navigates to the demo route and closes the panel": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/INV-2026-0418",
+        "heading": "Investigation Detail",
+        "panelGone": true
+      }
+    },
+    "notifications trigger and sidebar show unread state": {
+      "pass": true,
+      "detail": {
+        "label": "Notifications (3 unread, synthetic demo)",
+        "hasDot": true,
+        "sidebarHasDot": true
+      }
+    },
+    "notifications popover opens with synthetic demo list, unread dots, and view-all action": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "expanded": "true",
+        "controls": true,
+        "count": 3,
+        "unreadDots": 3,
+        "inViewport": true,
+        "hasViewAll": true,
+        "focusInPanel": true
+      }
+    },
+    "notifications mark as read updates unread state and keeps sidebar in sync": {
+      "pass": true,
+      "detail": {
+        "label": "Notifications (2 unread, synthetic demo)",
+        "unreadDots": 2,
+        "header": "Notifications\nSynthetic demo · 2 unread",
+        "sidebarHasDot": true,
+        "focusInPanel": true,
+        "markButtons": 2
+      }
+    },
+    "notifications Escape closes and returns focus to trigger": {
+      "pass": true,
+      "detail": {
+        "panelGone": true,
+        "focusOnBell": true,
+        "expanded": "false"
+      }
+    },
+    "notifications View all navigates to /notifications": {
+      "pass": true,
+      "detail": {
+        "pathname": "/notifications",
+        "heading": "Notifications",
+        "panelGone": true
+      }
+    },
+    "profile menu opens with synthetic demo profile and actions": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "expanded": "true",
+        "focusedText": "Workspace Settings",
+        "items": [
+          "Workspace Settings",
+          "Privacy Controls",
+          "Log out"
+        ],
+        "inViewport": true
+      }
+    },
+    "profile menu keyboard navigation and Escape focus return work": {
+      "pass": true,
+      "detail": {
+        "profileArrow": "Privacy Controls",
+        "menuGone": true,
+        "focusTrigger": true
+      }
+    },
+    "profile menu Settings navigates to /settings": {
+      "pass": true,
+      "detail": {
+        "pathname": "/settings",
+        "heading": "Settings",
+        "menuGone": true
+      }
+    },
+    "profile Log out shows demo-only feedback without changing the session": {
+      "pass": true,
+      "detail": {
+        "menuGone": true,
+        "pathname": "/settings",
+        "toastText": "Synthetic demo: logout is not connected to an authentication session."
+      }
+    },
+    "all nine sidebar links navigate and update aria-current": {
+      "pass": true,
+      "detail": {
+        "checked": 9
+      }
+    },
+    "top bar New Investigation action navigates to /investigations/new": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/new",
+        "heading": "New Investigation"
+      }
+    },
+    "/admin/moderation is a direct route with no sidebar item": {
+      "pass": true,
+      "detail": {
+        "pathname": "/admin/moderation",
+        "heading": "Admin Moderation",
+        "sidebarAdmin": false,
+        "activeCount": 0
+      }
+    },
+    "tablet 768 has no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "bodyScrollWidth": 768
+      }
+    },
+    "tablet sidebar is off-canvas and topbar shows menu, search, and actions": {
+      "pass": true,
+      "detail": {
+        "asideRight": 0,
+        "asideInert": true,
+        "asideAriaHidden": "true",
+        "menuVisible": true,
+        "menuSize": {
+          "w": 44,
+          "h": 44
+        },
+        "searchVisible": true,
+        "newVisible": true,
+        "newHeight": 44,
+        "bellSize": {
+          "w": 44,
+          "h": 44
+        },
+        "profileHeight": 44
+      }
+    },
+    "tablet drawer opens with backdrop, 44px targets, labels, and initial focus": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "left": 0,
+        "width": 264,
+        "inert": false,
+        "backdrop": true,
+        "bodyOverflow": "hidden",
+        "minItemHeight": 44,
+        "closeSize": {
+          "w": 44,
+          "h": 44
+        },
+        "labelVisible": true,
+        "focusInDrawer": true,
+        "focusLabel": "Close navigation"
+      }
+    },
+    "tablet drawer traps Tab focus inside": {
+      "pass": true
+    },
+    "tablet drawer Escape closes and returns focus to menu button": {
+      "pass": true,
+      "detail": {
+        "closed": true,
+        "backdropGone": true,
+        "bodyOverflow": "",
+        "focusLabel": "Open navigation",
+        "expanded": "false"
+      }
+    },
+    "tablet drawer closes after navigation selection and returns focus": {
+      "pass": true,
+      "detail": {
+        "pathname": "/analytics",
+        "heading": "Analytics",
+        "closed": true,
+        "focusLabel": "Open navigation",
+        "bodyOverflow": ""
+      }
+    },
+    "tablet backdrop click closes the drawer": {
+      "pass": true,
+      "detail": {
+        "closed": true,
+        "focusLabel": "Open navigation"
+      }
+    },
+    "mobile 390 has no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    "mobile 390 hides search, preserves New Investigation, and uses 44px topbar targets": {
+      "pass": true,
+      "detail": {
+        "asideRight": 0,
+        "asideInert": true,
+        "searchHidden": true,
+        "menu": {
+          "w": 44,
+          "h": 44
+        },
+        "newBtn": {
+          "w": 159,
+          "h": 44
+        },
+        "newVisible": true,
+        "bell": {
+          "w": 44,
+          "h": 44
+        },
+        "profile": {
+          "w": 44,
+          "h": 44
+        },
+        "allTouchTargets44": true,
+        "allWithinViewport": true,
+        "profileTextHidden": true
+      }
+    },
+    "mobile drawer opens with backdrop, fits viewport, and meets 44px targets": {
+      "pass": true,
+      "detail": {
+        "left": 0,
+        "width": 264,
+        "right": 264,
+        "fitsViewport": true,
+        "minTarget": 44,
+        "focusLabel": "Close navigation",
+        "backdrop": true
+      }
+    },
+    "mobile drawer closes after navigation and returns focus": {
+      "pass": true,
+      "detail": {
+        "pathname": "/scam-alerts",
+        "heading": "Scam Alerts",
+        "closed": true,
+        "focusLabel": "Open navigation"
+      }
+    },
+    "mobile notifications popover fits viewport with 44px actions": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "fits": true,
+        "markHeight": 44,
+        "viewAllHeight": 44
+      }
+    },
+    "mobile profile menu fits viewport with 44px items": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "fits": true,
+        "minItemHeight": 44,
+        "focusInside": true
+      }
+    },
+    "hidden mobile search is not opened by the keyboard shortcut": {
+      "pass": true,
+      "detail": {
+        "focusedSearch": false,
+        "panel": false
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-03\\shell-desktop-1440.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-03\\shell-tablet-768.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-03\\shell-mobile-390.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-03\\shell-mobile-390-drawer.png",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "summary": {
+    "total": 43,
+    "passed": 43,
+    "failed": 0
+  }
+}
