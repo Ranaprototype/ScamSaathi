@@ -9,6 +9,7 @@ import {
   type ArtifactModeId,
   type ArtifactSample,
 } from '@/data/demoOverview';
+import { setInvestigationDraft } from '@/lib/investigationSession';
 
 const chipClass =
   'rounded-sm font-mono text-mono-sm text-on-surface underline decoration-outline underline-offset-2 transition-colors duration-state-change hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:px-1';
@@ -63,11 +64,14 @@ export function QuickActions() {
       return;
     }
 
-    // Route state lets the New Investigation screen pre-fill this artifact once it exists;
-    // nothing is stored or transmitted from the Overview page itself.
-    navigate(overviewRoutes.newInvestigation, {
-      state: { artifact: value, artifactMode: activeMode.id, syntheticDemo: true },
+    // Hand off the prefilled artifact through in-memory state only. Raw typed content must not
+    // be placed in URL parameters or React Router history state (Phase 19 privacy requirement).
+    setInvestigationDraft({
+      artifact: value,
+      artifactMode: activeMode.id,
+      syntheticDemo: true,
     });
+    navigate(overviewRoutes.newInvestigation);
   }
 
   return (

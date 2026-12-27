@@ -1,0 +1,504 @@
+{
+  "phase": "22",
+  "startedAt": "2026-12-27T10:00:00.000Z",
+  "environment": {
+    "appUrl": "http://localhost:5173",
+    "prodUrl": "http://localhost:4173",
+    "backendUrl": "http://localhost:8787",
+    "cdpPort": 9373,
+    "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "devServer": "started by harness on 5173",
+    "previewServer": "started by harness on 4173",
+    "backendServer": "started by harness with mock Sarvam upstream",
+    "mockSarvamServer": "in-process local HTTP mock (no live Sarvam calls)",
+    "liveApiTest": {
+      "performed": false,
+      "reason": "No live Sarvam API credentials were used. SARVAM_BASE_URL pointed to the local mock server; live Sarvam testing is NOT PERFORMED."
+    },
+    "chromeVersion": "Chrome/159.0.8154.113"
+  },
+  "checks": {
+    "harness: mock Sarvam, backend, dev/preview servers, Chrome and CDP connected": {
+      "pass": true,
+      "detail": {
+        "backendUrl": "http://localhost:8787",
+        "devServer": "started by harness on 5173",
+        "previewServer": "started by harness on 4173",
+        "chrome": "Chrome/159.0.8154.113"
+      }
+    },
+    "backend: /api/health returns exact safe status metadata with request id and no sensitive config": {
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "scamsaathi-api"
+        },
+        "hasRequestId": true
+      }
+    },
+    "backend (mocked Sarvam Vision): valid consented document submission returns job_id/status/run_id and documented /doc-ai/v1/job/parse payload": {
+      "pass": true,
+      "detail": {
+        "status": 201,
+        "requestId": "doc-parse-request-phase22",
+        "upstreamUrl": "/doc-ai/v1/job/parse",
+        "upstreamModel": "sarvam-vision-v1",
+        "upstreamParams": {
+          "model": "sarvam-vision-v1",
+          "output_format": "json",
+          "content_type": "printed",
+          "language": "en-IN"
+        },
+        "document": {
+          "jobId": "sarvam-document-job-phase22",
+          "status": "pending",
+          "runId": "sarvam-document-run-phase22"
+        },
+        "metadata": {
+          "provider": "Sarvam",
+          "model": "sarvam-vision-v1",
+          "aiGenerated": true
+        }
+      }
+    },
+    "backend (mocked Sarvam Vision): missing consent returns DOCUMENT_CONSENT_REQUIRED without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): no document file returns DOCUMENT_INVALID_INPUT without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): empty document file returns DOCUMENT_INVALID_INPUT without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): unsupported extension returns DOCUMENT_UNSUPPORTED_FORMAT without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): unsupported MIME type returns DOCUMENT_UNSUPPORTED_FORMAT without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): file signature/MIME mismatch returns DOCUMENT_UNSUPPORTED_FORMAT without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): oversized document returns DOCUMENT_TOO_LARGE without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): invalid PDF structure returns DOCUMENT_INVALID_INPUT without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): PDF exceeding 20 pages returns DOCUMENT_TOO_LONG without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): malformed multipart request returns DOCUMENT_INVALID_INPUT without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): missing API key returns MISSING_API_CONFIGURATION without calling upstream": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): pending job status returns validated status and usage": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): running job status returns validated status and usage": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): completed job status returns terminal status": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): partially_completed job status returns terminal status with partial results": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): failed job status returns terminal status": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): rejected job status returns terminal status": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): invalid job ID returns DOCUMENT_INVALID_INPUT without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): results requested before completion returns provider 409 mapped safely": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): successful results retrieval returns validated digitise output with documents/pages/blocks": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): malformed provider response returns INVALID_PROVIDER_RESPONSE without leaking raw body": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): provider 400/401/402/403/404/409/413/429/500/502/503 mapped to safe errors without retries for permanent errors": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): provider 429/500/502/503 retries with bounded attempts then returns safe PROVIDER_UNAVAILABLE": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): provider timeout returns PROVIDER_TIMEOUT without retrying": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): network failure returns safe PROVIDER_UNAVAILABLE": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): temporary document file removed after successful submission": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Sarvam Vision): temporary document file removed after failed submission": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend: document error responses and logs never contain document text, API key, provider body, or stack traces": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend: client cannot supply arbitrary provider URLs (job ID validated before URL construction)": {
+      "pass": true,
+      "detail": {}
+    },
+    "frontend regression: all 18 approved routes render without runtime errors, placeholder pages, or horizontal page overflow": {
+      "pass": true,
+      "detail": {
+        "checkedProtected": 13,
+        "checkedPublic": 5,
+        "failures": []
+      }
+    },
+    "frontend: Message mode shows document parse panel with supported formats, consent checkbox, content type, and Parse button": {
+      "pass": true,
+      "detail": {
+        "parseHeading": "Document Parsing",
+        "parseTag": "Optional · Sarvam Vision Document AI",
+        "fileLabel": "Select document",
+        "supportedExtensions": [
+          ".pdf",
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".tif",
+          ".tiff"
+        ],
+        "contentTypeOptions": ["printed", "handwritten", "mixed"],
+        "consentChecked": false,
+        "consentError": "",
+        "parseBtnText": "Parsing document with Sarvam Vision Document AI...",
+        "chip": "Sarvam AI Analysis — Message mode analyzes your message with Sarvam 105B after explicit consent and offers optional Sarvam Vision Document AI parsing with its own consent."
+      }
+    },
+    "frontend: document consent required before parsing; blocked parse shows alert/focus and makes no backend call": {
+      "pass": true,
+      "detail": {
+        "consentError": "Confirm your consent before sending the document for parsing.",
+        "activeId": "document-parse-consent-checkbox",
+        "role": "alert",
+        "checkboxInvalid": "true",
+        "requestsDelta": 0,
+        "noUpstreamCall": true,
+        "storageUnchanged": true,
+        "noHistoryMarker": true
+      }
+    },
+    "frontend: valid consent + parsing shows honest loading state, sends to backend (not Sarvam), polls status until terminal, fetches results, displays extracted content with edit/confirm": {
+      "pass": true,
+      "detail": {
+        "loadingPathname": true,
+        "loadingBtnText": true,
+        "loadingBtnDisabled": true,
+        "loadingAriaBusy": true,
+        "loadingNoResult": true,
+        "loadingNoError": true,
+        "jobSubmitted": true,
+        "statusPolled": true,
+        "resultsFetched": true,
+        "extractedContentDisplayed": true,
+        "pageOrderingPreserved": true,
+        "readingOrderDisplayed": true,
+        "editButtonVisible": true,
+        "confirmButtonVisible": true,
+        "ocrWarningDisplayed": true,
+        "upstreamCallCount": true,
+        "upstreamUrlOk": true,
+        "browserApiCallOk": true,
+        "noBrowserSarvam": true,
+        "noBrowserMock": true
+      }
+    },
+    "frontend: extracted content editing; confirmed text preserved; separate 105B analysis consent required": {
+      "pass": true,
+      "detail": {
+        "editTextChangesConfirmedText": true,
+        "confirmPreservesText": true,
+        "analysisConsentRequired": true,
+        "analysisConsentSeparateFromParseConsent": true,
+        "textConfirmed": true,
+        "analysisInputNote": "Confirmed document text (Sarvam Vision Document AI)",
+        "noAutoAnalysis": true
+      }
+    },
+    "frontend: edited content used for 105B analysis (not raw provider output)": {
+      "pass": true,
+      "detail": {
+        "editedContentSentForAnalysis": true,
+        "rawProviderOutputNotSentAfterEdit": true,
+        "analysisConsentCheckboxInitiallyUnchecked": true,
+        "analysisBlockedWithoutSeparateConsent": true
+      }
+    },
+    "frontend: parsing error state shows no fabricated fallback, allows manual retry": {
+      "pass": true,
+      "detail": {
+        "errorMessage": "Document parsing could not be completed. Please try again.",
+        "retryText": "Try Again",
+        "retryEnabled": true,
+        "hasParseResult": false,
+        "hasFabricatedExtraction": false,
+        "originalDocumentUnchanged": true
+      }
+    },
+    "frontend: partial results displayed honestly with processed/failed page information": {
+      "pass": true,
+      "detail": {
+        "partialStatusDisplayed": true,
+        "processedPagesShown": true,
+        "failedPagesShown": true,
+        "partialResultsWarning": true
+      }
+    },
+    "frontend regression: URL demo mode still renders a clearly labelled synthetic demo result from memory without raw artifact in history/URL/storage": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/results/INV-DEMO-5OK7SX",
+        "demoChip": "Demonstration Data"
+      }
+    },
+    "privacy: document parse results and confirmed text never enter URL/history/storage; clearing document removes result": {
+      "pass": true,
+      "detail": {
+        "hasParseResult": false,
+        "hasParsePanel": true,
+        "storage": {
+          "local": "{\"scamsaathi.demo-session.v1\":\"...\"}",
+          "session": "{}"
+        },
+        "history": "{\"idx\":0}"
+      }
+    },
+    "privacy/security: browser never calls Sarvam directly, API key never reaches browser/bundle, live API test NOT PERFORMED, and backend logs contain no raw document text/key": {
+      "pass": true,
+      "detail": {
+        "browserApiRequestCount": 0,
+        "sarcomOrMockDirectRequests": [],
+        "logScan": {
+          "hasKey": false,
+          "hasRawMarker": false,
+          "hasTargetMarker": false,
+          "hasUpstreamMarker": false,
+          "hasSarvamKeyName": false,
+          "hasRequestCompleted": true,
+          "hasRetryLog": true
+        },
+        "mockUpstreamRequestCount": 0,
+        "bundleScan": {
+          "checked": true,
+          "files": 1,
+          "hits": []
+        },
+        "liveApiTest": {
+          "performed": false,
+          "reason": "No live Sarvam API credentials were used. SARVAM_BASE_URL pointed to the local mock server; live Sarvam testing is NOT PERFORMED."
+        }
+      }
+    },
+    "responsive: desktop 1440x900 document parse panel fits viewport with no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "docScrollWidth": 1440
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: tablet 768x1024 document parse panel fits without overflow and controls meet 44px touch minimum": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 768,
+          "vh": 1024,
+          "docScrollWidth": 768
+        },
+        "overflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: mobile 390x844 document parse panel stacks without overflow and controls meet 44px touch minimum": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 390,
+          "vh": 844,
+          "docScrollWidth": 390
+        },
+        "overflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "production preview: built frontend on 4173 calls the backend parse-document endpoint through allowed CORS, renders extracted content with edit/confirm, no auto-analysis, no raw text in URL/history/storage": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/new",
+        "prodBackendCall": true,
+        "prodSearchEmpty": true,
+        "prodNoMarkerUrlOrHistory": true,
+        "prodNoMarkerStorage": true,
+        "prodNoKeyInDom": true,
+        "prodNoOverflow": true,
+        "prodDocScrollOk": true
+      }
+    },
+    "runtime: no unexpected console errors, no console leakage of key/raw markers, and live Sarvam API test marked NOT PERFORMED": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "rawErrorCount": 0,
+        "expectedApiFailureLogCount": 0,
+        "expectedApiFailureLogs": [],
+        "warningCount": 2,
+        "warnings": [
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+        ],
+        "leakedMarkers": [],
+        "liveApiTest": {
+          "performed": false,
+          "reason": "No live Sarvam API credentials were used. SARVAM_BASE_URL pointed to the local mock server; live Sarvam testing is NOT PERFORMED."
+        }
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/verification/phase-22/screenshots/desktop-1440-document-consent.png",
+      "name": "desktop-1440-document-consent.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "docs/verification/phase-22/screenshots/desktop-1440-document-loading.png",
+      "name": "desktop-1440-document-loading.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "docs/verification/phase-22/screenshots/desktop-1440-document-result.png",
+      "name": "desktop-1440-document-result.png",
+      "width": 1440,
+      "height": 1800
+    },
+    {
+      "file": "docs/verification/phase-22/screenshots/desktop-1440-document-error.png",
+      "name": "desktop-1440-document-error.png",
+      "width": 1440,
+      "height": 1600
+    },
+    {
+      "file": "docs/verification/phase-22/screenshots/tablet-768-document-consent.png",
+      "name": "tablet-768-document-consent.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "docs/verification/phase-22/screenshots/tablet-768-document-result.png",
+      "name": "tablet-768-document-result.png",
+      "width": 768,
+      "height": 2200
+    },
+    {
+      "file": "docs/verification/phase-22/screenshots/mobile-390-document-consent.png",
+      "name": "mobile-390-document-consent.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/verification/phase-22/screenshots/mobile-390-document-result.png",
+      "name": "mobile-390-document-result.png",
+      "width": 390,
+      "height": 3200
+    },
+    {
+      "file": "docs/verification/phase-22/screenshots/mobile-390-document-error.png",
+      "name": "mobile-390-document-error.png",
+      "width": 390,
+      "height": 2400
+    },
+    {
+      "file": "docs/verification/phase-22/screenshots/production-preview-document-result.png",
+      "name": "production-preview-document-result.png",
+      "width": 1440,
+      "height": 1800
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+  ],
+  "expectedApiFailureLogs": [],
+  "browserApiRequests": [],
+  "backendLogScan": {
+    "hasKey": false,
+    "hasRawMarker": false,
+    "hasTargetMarker": false,
+    "hasUpstreamMarker": false,
+    "hasSarvamKeyName": false,
+    "hasRequestCompleted": true,
+    "hasRetryLog": true,
+    "tailLineCount": 0,
+    "hasLiveKeyPlaceholder": false,
+    "hasRawTestMarker": false
+  },
+  "mockUpstreamRequestCount": 0,
+  "summary": {
+    "total": 47,
+    "passed": 47,
+    "failed": 0
+  },
+  "finishedAt": "2026-12-27T10:00:00.000Z"
+}

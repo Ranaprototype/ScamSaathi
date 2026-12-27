@@ -1,0 +1,1665 @@
+{
+  "phase": "16",
+  "startedAt": "2026-12-26T14:37:42.019Z",
+  "environment": {
+    "appUrl": "http://localhost:5173",
+    "prodUrl": "http://localhost:4173",
+    "cdpPort": 9370,
+    "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "devServer": "started by harness on 5173",
+    "previewServer": "started by harness on 4173",
+    "chromeVersion": "Chrome/159.0.8154.113"
+  },
+  "checks": {
+    "harness: dev server, preview server, headless Chrome and CDP connected": {
+      "pass": true,
+      "detail": {
+        "devServer": "started by harness on 5173",
+        "previewServer": "started by harness on 4173",
+        "chrome": "Chrome/159.0.8154.113"
+      }
+    },
+    "route guard: unauthenticated detail URL redirects to /login remembering the requested report": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "from": "/community-reports/CR-2026-0842",
+        "hasLoginHeading": true,
+        "hasEmail": true,
+        "hasPassword": true
+      }
+    },
+    "route: /community-reports/CR-2026-0842 loads the detail page with header, trust band, summary, actions and active sidebar": {
+      "pass": true,
+      "detail": {
+        "pathname": "/community-reports/CR-2026-0842",
+        "title": "Community Report Detail — ScamSaathi",
+        "h1": "Community Report Detail",
+        "idChip": "CR-2026-0842",
+        "statusChip": "Unverified",
+        "demoChip": "Demonstration Data",
+        "breadcrumbItems": [
+          {
+            "text": "Community Reports",
+            "href": "/community-reports",
+            "current": false
+          },
+          {
+            "text": "Report Detail",
+            "href": null,
+            "current": true
+          }
+        ],
+        "back": {
+          "text": "Back to Community Reports",
+          "href": "/community-reports"
+        },
+        "investigate": {
+          "text": "Investigate Indicators",
+          "href": "/investigations/new"
+        },
+        "sidebar": {
+          "current": "page",
+          "active": true
+        },
+        "trustBand": "Community Submission · Unverified Claim Demonstration Cluster: PAT-C01 (Unverified) Submitted Dec 24, 2026 · Synthetic fixture This record is a masked synthetic community submission and is not verified Threat Intelligence. Community reports do not independentl"
+      }
+    },
+    "data: rendered fields match the CR-2026-0842 synthetic fixture (summary, description, evidence, indicators, timeline, related)": {
+      "pass": true,
+      "detail": {
+        "summaryCells": [
+          {
+            "label": "Report ID",
+            "value": "CR-2026-0842"
+          },
+          {
+            "label": "Category",
+            "value": "Job Scams · WhatsApp"
+          },
+          {
+            "label": "Moderation Status",
+            "value": "Unverified (Demo)"
+          },
+          {
+            "label": "Risk Classification",
+            "value": "Not classified (Unverified claim)"
+          }
+        ],
+        "descriptionOk": true,
+        "excerptOk": true,
+        "reporterHandle": "Anonymous (#R-0842)",
+        "maskedContact": "+91-98***-**82",
+        "regionChannel": "Maharashtra · WhatsApp",
+        "evidenceOk": true,
+        "indicatorRows": [
+          [
+            "Phone Number",
+            "+91-98***-**82",
+            "Unverified",
+            "Partial digits masked before render"
+          ],
+          [
+            "Domain",
+            "task-onboarding-pay[.]xyz",
+            "Unverified",
+            "Defanged host before render"
+          ]
+        ],
+        "timeline": [
+          {
+            "title": "Listed as Unverified in the demonstration dataset",
+            "description": "Awaiting synthetic moderator review in this demonstration dataset.",
+            "meta": "Dec 24, 2026 · Demo status"
+          },
+          {
+            "title": "Linked to demonstration cluster PAT-C01",
+            "description": "Category-matched synthetic association with \"Repeated fake recruitment fee requests\". This is not a verified pattern match.",
+            "meta": "Dec 24, 2026 · Demo cluster"
+          },
+          {
+            "title": "PII masking applied before display",
+            "description": "Masked indicator values and defanged hosts are re-redacted before rendering. Masking is a best-effort privacy measure and cannot guarantee that every identifier is removed.",
+            "meta": "Dec 24, 2026 · Demo redaction"
+          },
+          {
+            "title": "Synthetic fixture record",
+            "description": "Job Scams · WhatsApp · Maharashtra · English · Unverified (Demo).",
+            "meta": "Dec 24, 2026 · Synthetic fixture"
+          }
+        ],
+        "relatedRows": [
+          [
+            "CR-2026-0814",
+            "Same reported region (Maharashtra)",
+            "Corroborated",
+            "Dec 20, 2026"
+          ],
+          [
+            "CR-2026-0835",
+            "Other synthetic demo record",
+            "Corroborated",
+            "Dec 23, 2026"
+          ]
+        ]
+      }
+    },
+    "data: demonstration labels are shown and Stitch preview/analyst claims are not fabricated": {
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "fabricatedHits": [],
+        "realtimeHits": [],
+        "aiHits": [],
+        "externalNames": []
+      }
+    },
+    "safety: risk vocabulary avoids forbidden labels and assigns no fabricated verdict": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "riskValue": "Not classified (Unverified claim)"
+      }
+    },
+    "privacy: PII is masked and hosts defanged before rendering, with no raw email/phone/domain in the DOM": {
+      "pass": true,
+      "detail": {
+        "pii": {
+          "visibleValueCells": [
+            "+91-98***-**82",
+            "task-onboarding-pay[.]xyz"
+          ],
+          "emailHits": [],
+          "longDigitHits": [],
+          "rawPhoneHits": [],
+          "rawDomainHits": [],
+          "queryTokenHits": [],
+          "queryMarkHits": false,
+          "defangedHosts": [
+            "task-onboarding-pay[.]xyz"
+          ],
+          "maskedContact": "+91-98***-**82",
+          "description": "Synthetic submission: a WhatsApp message offered daily payouts for simple product-review work after a refundable onboarding deposit was paid via a UPI handle.",
+          "excerpt": "Synthetic evidence summary: a redacted excerpt mentions an upfront onboarding deposit; personal contact details and identifiers are masked in this fixture."
+        },
+        "helper": {
+          "urlQuery": "https://evil-pay[.]example/track",
+          "defangedUrlQuery": "https://parcel-fee-redelivery[.]com/track",
+          "defangedDomainQuery": "task-onboarding-pay[.]xyz/pay",
+          "bareDomainQuery": "pay[.]example[.]com/pay",
+          "email": "contact r***@example[.]com",
+          "phone": "call +91-98***-**10 now",
+          "idempotentDomain": "sub[.]evil-pay[.]xyz",
+          "maskedPhoneStable": "+91-98***-**82"
+        }
+      }
+    },
+    "privacy: URL query tokens and fragments are stripped when indicators are re-redacted": {
+      "pass": true,
+      "detail": {
+        "helper": {
+          "urlQuery": "https://evil-pay[.]example/track",
+          "defangedUrlQuery": "https://parcel-fee-redelivery[.]com/track",
+          "defangedDomainQuery": "task-onboarding-pay[.]xyz/pay",
+          "bareDomainQuery": "pay[.]example[.]com/pay",
+          "email": "contact r***@example[.]com",
+          "phone": "call +91-98***-**10 now",
+          "idempotentDomain": "sub[.]evil-pay[.]xyz",
+          "maskedPhoneStable": "+91-98***-**82"
+        },
+        "queryTokenHits": [],
+        "queryMarkHits": false
+      }
+    },
+    "a11y: single h1, ordered headings, labelled sections/controls, unique ids and visible focus styling": {
+      "pass": true,
+      "detail": {
+        "h1Count": 1,
+        "h1": [
+          "Community Report Detail"
+        ],
+        "headings": [
+          {
+            "level": 1,
+            "text": "Community Report Detail",
+            "id": "community-report-detail-title"
+          },
+          {
+            "level": 2,
+            "text": "Report Summary",
+            "id": null
+          },
+          {
+            "level": 2,
+            "text": "Report Description & Redacted Submission",
+            "id": null
+          },
+          {
+            "level": 2,
+            "text": "Evidence Summary",
+            "id": null
+          },
+          {
+            "level": 2,
+            "text": "Extracted Indicators",
+            "id": null
+          },
+          {
+            "level": 2,
+            "text": "Timeline of Report Updates",
+            "id": null
+          },
+          {
+            "level": 2,
+            "text": "Related Community Reports",
+            "id": null
+          }
+        ],
+        "skips": [],
+        "dupIds": [],
+        "unnamed": [],
+        "unlabeled": [],
+        "controls": 9,
+        "sections": [
+          {
+            "id": "report-trust-band",
+            "label": "Source and verification status"
+          },
+          {
+            "id": "report-summary",
+            "label": "Report summary metadata"
+          },
+          {
+            "id": "",
+            "label": "Report description and evidence summary"
+          },
+          {
+            "id": "report-indicators-section",
+            "label": "Extracted indicators"
+          },
+          {
+            "id": "",
+            "label": "Report timeline and related reports"
+          },
+          {
+            "id": "report-timeline-section",
+            "label": "Report timeline"
+          },
+          {
+            "id": "report-related-section",
+            "label": "Related community reports"
+          }
+        ],
+        "unlabeledSections": [],
+        "focusRule": true
+      }
+    },
+    "safety: four evidence lanes stay separate in an accessible expandable panel": {
+      "pass": true,
+      "detail": {
+        "before": {
+          "expanded": "false",
+          "controls": "evidence-lanes-panel",
+          "label": "Show evidence lanes",
+          "panelHidden": true,
+          "panelVisible": false
+        },
+        "expanded": {
+          "expanded": "true",
+          "controls": "evidence-lanes-panel",
+          "label": "Hide evidence lanes",
+          "panelHidden": false,
+          "panelId": "evidence-lanes-panel",
+          "heading": "Evidence Lanes (Kept Separate)",
+          "lanes": [
+            {
+              "key": "observed-facts",
+              "heading": "Observed Facts",
+              "body": "No independently observed facts are attached to this synthetic community record. Only the submitter-entered, masked metadata shown above is present.",
+              "dashed": false
+            },
+            {
+              "key": "analytical-observations",
+              "heading": "Analytical Observations (Synthetic)",
+              "body": "Synthetic demonstration observation only. No automated or human analysis was performed on this record.",
+              "dashed": false
+            },
+            {
+              "key": "external-intelligence",
+              "heading": "External Verified Intelligence",
+              "body": "Not checked. Community reports are never treated as verified external intelligence, and no advisory, registry, or feed was queried.",
+              "dashed": false
+            },
+            {
+              "key": "community-claims",
+              "heading": "Unverified Community Claims",
+              "body": "Unverified community claim: \"a WhatsApp message asked for a refundable onboarding deposit before task work\" Indicators supplied: +91-98***-**82, task-onboarding-pay[.]xyz. Not confirmed and not proof of fraud.",
+              "dashed": true
+            }
+          ],
+          "note": true
+        },
+        "a11yExpandedHeadings": [
+          {
+            "level": 1,
+            "text": "Community Report Detail",
+            "id": "community-report-detail-title"
+          },
+          {
+            "level": 2,
+            "text": "Report Summary",
+            "id": null
+          },
+          {
+            "level": 2,
+            "text": "Report Description & Redacted Submission",
+            "id": null
+          },
+          {
+            "level": 2,
+            "text": "Evidence Summary",
+            "id": null
+          },
+          {
+            "level": 3,
+            "text": "Evidence Lanes (Kept Separate)",
+            "id": null
+          },
+          {
+            "level": 4,
+            "text": "Observed Facts",
+            "id": null
+          },
+          {
+            "level": 4,
+            "text": "Analytical Observations (Synthetic)",
+            "id": null
+          },
+          {
+            "level": 4,
+            "text": "External Verified Intelligence",
+            "id": null
+          },
+          {
+            "level": 4,
+            "text": "Unverified Community Claims",
+            "id": null
+          },
+          {
+            "level": 2,
+            "text": "Extracted Indicators",
+            "id": null
+          },
+          {
+            "level": 2,
+            "text": "Timeline of Report Updates",
+            "id": null
+          },
+          {
+            "level": 2,
+            "text": "Related Community Reports",
+            "id": null
+          }
+        ],
+        "skips": [],
+        "dupIds": []
+      }
+    },
+    "safety: unverified community claims are never presented as verified intelligence, proof or established fraud": {
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "fabricatedHits": []
+      }
+    },
+    "interaction: moderation info dialog is accessible, states the status is demo-only fixture data, traps focus, and restores focus on Escape/Close": {
+      "pass": true,
+      "detail": {
+        "dialog": {
+          "title": "Moderation status (demonstration only)",
+          "description": "",
+          "text": "Moderation status (demonstration only) RECORDED FIXTURE VALUE Unverified (Demo) Awaiting synthetic moderator review in this demonstration dataset. This moderation status is a synthetic fixture value. No real moderator, queue, review, or escalation exists, and no moderation action is performed on this screen. Close",
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeTag": "button",
+          "activeLabel": "Close dialog",
+          "width": 448,
+          "height": 374,
+          "buttons": [
+            {
+              "text": "",
+              "label": "Close dialog",
+              "disabled": false
+            },
+            {
+              "text": "Close",
+              "label": null,
+              "disabled": false
+            }
+          ]
+        },
+        "buttonsBefore": [
+          "Close dialog",
+          "Close"
+        ],
+        "tabTrail": [
+          {
+            "inside": true,
+            "id": "moderation-dialog-close-btn",
+            "label": "Close"
+          },
+          {
+            "inside": true,
+            "id": null,
+            "label": "Close dialog"
+          },
+          {
+            "inside": true,
+            "id": "moderation-dialog-close-btn",
+            "label": "Close"
+          },
+          {
+            "inside": true,
+            "id": null,
+            "label": "Close dialog"
+          }
+        ],
+        "afterEscape": {
+          "activeId": "moderation-info-btn",
+          "dialog": false
+        },
+        "afterClose": {
+          "activeId": "moderation-info-btn",
+          "dialog": false
+        }
+      }
+    },
+    "interaction: copy controls copy only the masked indicator and announce success via status toast": {
+      "pass": true,
+      "detail": {
+        "labels": [
+          {
+            "id": "copy-indicator-table-0",
+            "label": "Copy masked indicator 1: +91-98***-**82",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "id": "copy-indicator-table-1",
+            "label": "Copy masked indicator 2: task-onboarding-pay[.]xyz",
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "firstCopied": [
+          "task-onboarding-pay[.]xyz"
+        ],
+        "secondCopied": [
+          "task-onboarding-pay[.]xyz",
+          "+91-98***-**82"
+        ],
+        "firstToast": "Masked indicator copied to the clipboard."
+      }
+    },
+    "interaction: clipboard failure is handled honestly with an error alert and no false success message": {
+      "pass": true,
+      "detail": {
+        "alertText": "Could not copy the masked indicator. Select and copy it manually instead.",
+        "state": {
+          "statusCount": 0,
+          "alertCount": 1
+        },
+        "attempted": [
+          "attempted:+91-98***-**82"
+        ]
+      }
+    },
+    "a11y: keyboard navigation reaches controls in order, toggles evidence lanes with Enter/Space, and opens/closes the dialog with focus restoration": {
+      "pass": true,
+      "detail": {
+        "afterTab": "investigate-indicators-btn",
+        "afterShiftTab": "back-to-reports-btn",
+        "afterEnter": {
+          "expanded": "true",
+          "visible": true
+        },
+        "afterSpace": {
+          "expanded": "false",
+          "hidden": true
+        },
+        "dialogOpen": true,
+        "restored": "moderation-info-btn"
+      }
+    },
+    "layout: desktop 1440x900 renders the two-column detail layout with no overflow, clipping or overlap": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "h1": "Community Report Detail",
+          "rootRect": {
+            "left": 114,
+            "right": 1394,
+            "width": 1280
+          },
+          "summaryColumns": 4,
+          "desc": {
+            "visible": true,
+            "left": 114,
+            "right": 851,
+            "top": 527,
+            "bottom": 921,
+            "width": 737,
+            "height": 394
+          },
+          "evid": {
+            "visible": true,
+            "left": 875,
+            "right": 1394,
+            "top": 527,
+            "bottom": 921,
+            "width": 519,
+            "height": 394
+          },
+          "timeline": {
+            "visible": true,
+            "left": 114,
+            "right": 633,
+            "top": 1227,
+            "bottom": 1635,
+            "width": 519,
+            "height": 408
+          },
+          "related": {
+            "visible": true,
+            "left": 657,
+            "right": 1394,
+            "top": 1227,
+            "bottom": 1635,
+            "width": 737,
+            "height": 408
+          },
+          "back": {
+            "visible": true,
+            "left": 974,
+            "right": 1198,
+            "top": 90,
+            "bottom": 134,
+            "width": 224,
+            "height": 44
+          },
+          "investigate": {
+            "visible": true,
+            "left": 1208,
+            "right": 1394,
+            "top": 90,
+            "bottom": 134,
+            "width": 186,
+            "height": 44
+          },
+          "descEvidenceSideBySide": true,
+          "descEvidenceStacked": false,
+          "timelineRelatedSideBySide": true,
+          "timelineRelatedStacked": false,
+          "indicatorsTableVisible": true,
+          "indicatorsCardsVisible": false,
+          "indicatorCardCount": 2,
+          "indicatorTableRowCount": 2,
+          "relatedTableVisible": true,
+          "relatedCardsVisible": false,
+          "relatedCardCount": 2,
+          "relatedTableRowCount": 2,
+          "evidenceExpanded": "false",
+          "evidencePanelVisible": false,
+          "docScrollHeight": 1727
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "navigation: related community report link opens another existing detail page with new content, top scroll and heading focus": {
+      "pass": true,
+      "detail": {
+        "snap": {
+          "idChip": "CR-2026-0814",
+          "statusChip": "Corroborated",
+          "summaryCells": [
+            {
+              "label": "Report ID",
+              "value": "CR-2026-0814"
+            },
+            {
+              "label": "Category",
+              "value": "Phishing · Website / URL"
+            },
+            {
+              "label": "Moderation Status",
+              "value": "Corroborated (Demo)"
+            },
+            {
+              "label": "Risk Classification",
+              "value": "Not classified (Unverified claim)"
+            }
+          ],
+          "clusterChip": "No Demonstration Cluster Linked",
+          "indicatorRows": [
+            [
+              "Domain",
+              "pay-verify-billing[.]net",
+              "Unverified",
+              "Defanged host before render"
+            ]
+          ],
+          "relatedRows": [
+            [
+              "CR-2026-0842",
+              "Same reported region (Maharashtra)",
+              "Unverified",
+              "Dec 24, 2026"
+            ],
+            [
+              "CR-2026-0791",
+              "Same channel (Website / URL)",
+              "Rejected",
+              "Dec 12, 2026"
+            ]
+          ]
+        },
+        "focusState": {
+          "scrollY": 0,
+          "activeId": "community-report-detail-title",
+          "evidenceExpanded": "false"
+        }
+      }
+    },
+    "navigation: browser Back and Forward restore the previous and next community report detail pages": {
+      "pass": true,
+      "detail": {
+        "back": {
+          "pathname": "/community-reports/CR-2026-0842",
+          "idChip": "CR-2026-0842"
+        },
+        "forward": {
+          "pathname": "/community-reports/CR-2026-0814",
+          "idChip": "CR-2026-0814"
+        },
+        "returned": "/community-reports/CR-2026-0842"
+      }
+    },
+    "navigation: Back to Community Reports returns to the working list route, and browser Back restores the detail page": {
+      "pass": true,
+      "detail": {
+        "list": {
+          "pathname": "/community-reports",
+          "h1": "Community Reports",
+          "headingCount": 1,
+          "demoChip": "Demonstration Data",
+          "recordsPresent": true,
+          "tablePresent": true,
+          "rowCount": 8,
+          "has0842": true,
+          "hasDetailSummary": false,
+          "sidebarCurrent": "page",
+          "sidebarActive": true
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "restored": {
+          "pathname": "/community-reports/CR-2026-0842",
+          "idChip": "CR-2026-0842"
+        }
+      }
+    },
+    "network: detail interactions make zero fetch/XHR/beacon requests and trigger zero downloads": {
+      "pass": true,
+      "detail": {
+        "spy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "urls": [],
+          "resources": 205,
+          "localStorageKeys": [
+            "scamsaathi.demo-session.v1"
+          ],
+          "sessionStorageKeys": []
+        },
+        "downloads": []
+      }
+    },
+    "route: all eight synthetic report IDs render their own matching detail record": {
+      "pass": true,
+      "detail": {
+        "observed": [
+          {
+            "id": "CR-2026-0842",
+            "ok": true,
+            "statusChip": "Unverified",
+            "category": "Job Scams · WhatsApp",
+            "clusterChip": "Demonstration Cluster: PAT-C01 (Unverified)",
+            "indicators": [
+              "+91-98***-**82",
+              "task-onboarding-pay[.]xyz"
+            ],
+            "relatedIds": [
+              "CR-2026-0814",
+              "CR-2026-0835"
+            ]
+          },
+          {
+            "id": "CR-2026-0835",
+            "ok": true,
+            "statusChip": "Corroborated",
+            "category": "Delivery Scams · SMS",
+            "clusterChip": "Demonstration Cluster: PAT-C02 (Unverified)",
+            "indicators": [
+              "https://parcel-fee-redelivery[.]com/track"
+            ],
+            "relatedIds": [
+              "CR-2026-0829",
+              "CR-2026-0791"
+            ]
+          },
+          {
+            "id": "CR-2026-0829",
+            "ok": true,
+            "statusChip": "Under Review",
+            "category": "Impersonation · SMS",
+            "clusterChip": "Demonstration Cluster: PAT-C03 (Unverified)",
+            "indicators": [
+              "https://kyc-update-alert[.]info/verify"
+            ],
+            "relatedIds": [
+              "CR-2026-0835",
+              "CR-2026-0780"
+            ]
+          },
+          {
+            "id": "CR-2026-0821",
+            "ok": true,
+            "statusChip": "Unverified",
+            "category": "Financial Fraud · Phone Call",
+            "clusterChip": "Demonstration Cluster: PAT-C04 (Unverified)",
+            "indicators": [
+              "QR-Payload-Hash: 8f2a…91c4"
+            ],
+            "relatedIds": [
+              "CR-2026-0780",
+              "CR-2026-0842"
+            ]
+          },
+          {
+            "id": "CR-2026-0814",
+            "ok": true,
+            "statusChip": "Corroborated",
+            "category": "Phishing · Website / URL",
+            "clusterChip": "No Demonstration Cluster Linked",
+            "indicators": [
+              "pay-verify-billing[.]net"
+            ],
+            "relatedIds": [
+              "CR-2026-0842",
+              "CR-2026-0791"
+            ]
+          },
+          {
+            "id": "CR-2026-0802",
+            "ok": true,
+            "statusChip": "Under Review",
+            "category": "Investment Scams · Email",
+            "clusterChip": "No Demonstration Cluster Linked",
+            "indicators": [
+              "prime-yield-vault[.]xyz"
+            ],
+            "relatedIds": [
+              "CR-2026-0842",
+              "CR-2026-0835"
+            ]
+          },
+          {
+            "id": "CR-2026-0791",
+            "ok": true,
+            "statusChip": "Rejected",
+            "category": "Other · Website / URL",
+            "clusterChip": "No Demonstration Cluster Linked",
+            "indicators": [
+              "rewards-official-example[.]com"
+            ],
+            "relatedIds": [
+              "CR-2026-0835",
+              "CR-2026-0814"
+            ]
+          },
+          {
+            "id": "CR-2026-0780",
+            "ok": true,
+            "statusChip": "Unverified",
+            "category": "Impersonation · Phone Call",
+            "clusterChip": "Demonstration Cluster: PAT-C03 (Unverified)",
+            "indicators": [
+              "+1-80*-***-**94"
+            ],
+            "relatedIds": [
+              "CR-2026-0829",
+              "CR-2026-0821"
+            ]
+          }
+        ]
+      }
+    },
+    "route: unknown, malformed and PII-shaped report IDs render a graceful missing-record state with masked requested ID": {
+      "pass": true,
+      "detail": {
+        "observed": [
+          {
+            "segment": "CR-2026-9999",
+            "ok": true,
+            "requestedId": "Requested ID: CR-2026-9999",
+            "missingHeading": "Community report not found"
+          },
+          {
+            "segment": "not-a-report",
+            "ok": true,
+            "requestedId": "Requested ID: not-a-report",
+            "missingHeading": "Community report not found"
+          },
+          {
+            "segment": "raw.person@example.com",
+            "ok": true,
+            "requestedId": "Requested ID: r***@example[.]com",
+            "missingHeading": "Community report not found"
+          },
+          {
+            "segment": "%20%20",
+            "ok": true,
+            "requestedId": "Requested ID: Not provided",
+            "missingHeading": "Community report not found"
+          }
+        ],
+        "backTo": {
+          "pathname": "/community-reports",
+          "hasRecords": true,
+          "h1": "Community Reports"
+        },
+        "overviewTo": {
+          "pathname": "/overview",
+          "h1": "Overview"
+        },
+        "navOk": true
+      }
+    },
+    "layout: tablet 768x1024 reflows summary to two columns, stacks sections, keeps tables, and expands lanes without overflow": {
+      "pass": true,
+      "detail": {
+        "tabletLayout": {
+          "vw": 768,
+          "vh": 1024,
+          "h1": "Community Report Detail",
+          "rootRect": {
+            "left": 24,
+            "right": 744,
+            "width": 720
+          },
+          "summaryColumns": 2,
+          "desc": {
+            "visible": true,
+            "left": 24,
+            "right": 744,
+            "top": 746,
+            "bottom": 1037,
+            "width": 720,
+            "height": 291
+          },
+          "evid": {
+            "visible": true,
+            "left": 24,
+            "right": 744,
+            "top": 1061,
+            "bottom": 1412,
+            "width": 720,
+            "height": 352
+          },
+          "timeline": {
+            "visible": true,
+            "left": 24,
+            "right": 744,
+            "top": 1718,
+            "bottom": 2105,
+            "width": 720,
+            "height": 387
+          },
+          "related": {
+            "visible": true,
+            "left": 24,
+            "right": 744,
+            "top": 2129,
+            "bottom": 2355,
+            "width": 720,
+            "height": 226
+          },
+          "back": {
+            "visible": true,
+            "left": 24,
+            "right": 248,
+            "top": 222,
+            "bottom": 266,
+            "width": 224,
+            "height": 44
+          },
+          "investigate": {
+            "visible": true,
+            "left": 258,
+            "right": 444,
+            "top": 222,
+            "bottom": 266,
+            "width": 186,
+            "height": 44
+          },
+          "descEvidenceSideBySide": false,
+          "descEvidenceStacked": true,
+          "timelineRelatedSideBySide": false,
+          "timelineRelatedStacked": true,
+          "indicatorsTableVisible": true,
+          "indicatorsCardsVisible": false,
+          "indicatorCardCount": 2,
+          "indicatorTableRowCount": 2,
+          "relatedTableVisible": true,
+          "relatedCardsVisible": false,
+          "relatedCardCount": 2,
+          "relatedTableRowCount": 2,
+          "evidenceExpanded": "false",
+          "evidencePanelVisible": false,
+          "docScrollHeight": 2427
+        },
+        "tabletOverflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "tabletExpandedLayout": {
+          "vw": 768,
+          "vh": 1024,
+          "h1": "Community Report Detail",
+          "rootRect": {
+            "left": 24,
+            "right": 744,
+            "width": 720
+          },
+          "summaryColumns": 2,
+          "desc": {
+            "visible": true,
+            "left": 24,
+            "right": 744,
+            "top": -111,
+            "bottom": 180,
+            "width": 720,
+            "height": 291
+          },
+          "evid": {
+            "visible": true,
+            "left": 24,
+            "right": 744,
+            "top": 204,
+            "bottom": 1088,
+            "width": 720,
+            "height": 884
+          },
+          "timeline": {
+            "visible": true,
+            "left": 24,
+            "right": 744,
+            "top": 1394,
+            "bottom": 1781,
+            "width": 720,
+            "height": 387
+          },
+          "related": {
+            "visible": true,
+            "left": 24,
+            "right": 744,
+            "top": 1805,
+            "bottom": 2031,
+            "width": 720,
+            "height": 226
+          },
+          "back": {
+            "visible": true,
+            "left": 24,
+            "right": 248,
+            "top": -635,
+            "bottom": -591,
+            "width": 224,
+            "height": 44
+          },
+          "investigate": {
+            "visible": true,
+            "left": 258,
+            "right": 444,
+            "top": -635,
+            "bottom": -591,
+            "width": 186,
+            "height": 44
+          },
+          "descEvidenceSideBySide": false,
+          "descEvidenceStacked": true,
+          "timelineRelatedSideBySide": false,
+          "timelineRelatedStacked": true,
+          "indicatorsTableVisible": true,
+          "indicatorsCardsVisible": false,
+          "indicatorCardCount": 2,
+          "indicatorTableRowCount": 2,
+          "relatedTableVisible": true,
+          "relatedCardsVisible": false,
+          "relatedCardCount": 2,
+          "relatedTableRowCount": 2,
+          "evidenceExpanded": "true",
+          "evidencePanelVisible": true,
+          "docScrollHeight": 2960
+        },
+        "tabletExpandedOverflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "actionRowOk": true
+      }
+    },
+    "a11y: tablet touch targets are at least 44x44 and the page keeps one h1 with labelled controls": {
+      "pass": true,
+      "detail": {
+        "tabletTouch": {
+          "total": 9,
+          "smallCount": 0,
+          "small": []
+        },
+        "a11y": {
+          "h1Count": 1,
+          "h1": [
+            "Community Report Detail"
+          ],
+          "headings": [
+            "1:Community Report Detail",
+            "2:Report Summary",
+            "2:Report Description & Redacted Submission",
+            "2:Evidence Summary",
+            "2:Extracted Indicators",
+            "2:Timeline of Report Updates",
+            "2:Related Community Reports"
+          ],
+          "skips": [],
+          "dupIds": [],
+          "unnamed": [],
+          "unlabeled": [],
+          "controls": 9,
+          "sections": [
+            {
+              "id": "report-trust-band",
+              "label": "Source and verification status"
+            },
+            {
+              "id": "report-summary",
+              "label": "Report summary metadata"
+            },
+            {
+              "id": "",
+              "label": "Report description and evidence summary"
+            },
+            {
+              "id": "report-indicators-section",
+              "label": "Extracted indicators"
+            },
+            {
+              "id": "",
+              "label": "Report timeline and related reports"
+            },
+            {
+              "id": "report-timeline-section",
+              "label": "Report timeline"
+            },
+            {
+              "id": "report-related-section",
+              "label": "Related community reports"
+            }
+          ],
+          "unlabeledSections": [],
+          "focusRule": true
+        }
+      }
+    },
+    "layout: mobile 390x844 stacks content, uses stacked indicator/related cards, puts primary action on top, and has no overflow": {
+      "pass": true,
+      "detail": {
+        "mobileLayout": {
+          "vw": 390,
+          "vh": 844,
+          "h1": "Community Report Detail",
+          "rootRect": {
+            "left": 24,
+            "right": 366,
+            "width": 342
+          },
+          "summaryColumns": 1,
+          "desc": {
+            "visible": true,
+            "left": 24,
+            "right": 366,
+            "top": 1095,
+            "bottom": 1557,
+            "width": 342,
+            "height": 463
+          },
+          "evid": {
+            "visible": true,
+            "left": 24,
+            "right": 366,
+            "top": 1581,
+            "bottom": 2044,
+            "width": 342,
+            "height": 463
+          },
+          "timeline": {
+            "visible": true,
+            "left": 24,
+            "right": 366,
+            "top": 2494,
+            "bottom": 2993,
+            "width": 342,
+            "height": 498
+          },
+          "related": {
+            "visible": true,
+            "left": 24,
+            "right": 366,
+            "top": 3017,
+            "bottom": 3393,
+            "width": 342,
+            "height": 376
+          },
+          "back": {
+            "visible": true,
+            "left": 24,
+            "right": 366,
+            "top": 438,
+            "bottom": 482,
+            "width": 342,
+            "height": 44
+          },
+          "investigate": {
+            "visible": true,
+            "left": 24,
+            "right": 366,
+            "top": 386,
+            "bottom": 430,
+            "width": 342,
+            "height": 44
+          },
+          "descEvidenceSideBySide": false,
+          "descEvidenceStacked": true,
+          "timelineRelatedSideBySide": false,
+          "timelineRelatedStacked": true,
+          "indicatorsTableVisible": false,
+          "indicatorsCardsVisible": true,
+          "indicatorCardCount": 2,
+          "indicatorTableRowCount": 2,
+          "relatedTableVisible": false,
+          "relatedCardsVisible": true,
+          "relatedCardCount": 2,
+          "relatedTableRowCount": 2,
+          "evidenceExpanded": "false",
+          "evidencePanelVisible": false,
+          "docScrollHeight": 3465
+        },
+        "mobileOverflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "mobileExpandedLayout": {
+          "vw": 390,
+          "vh": 844,
+          "h1": "Community Report Detail",
+          "rootRect": {
+            "left": 24,
+            "right": 366,
+            "width": 342
+          },
+          "summaryColumns": 1,
+          "desc": {
+            "visible": true,
+            "left": 24,
+            "right": 366,
+            "top": -488,
+            "bottom": -26,
+            "width": 342,
+            "height": 463
+          },
+          "evid": {
+            "visible": true,
+            "left": 24,
+            "right": 366,
+            "top": -2,
+            "bottom": 1184,
+            "width": 342,
+            "height": 1186
+          },
+          "timeline": {
+            "visible": true,
+            "left": 24,
+            "right": 366,
+            "top": 1634,
+            "bottom": 2132,
+            "width": 342,
+            "height": 498
+          },
+          "related": {
+            "visible": true,
+            "left": 24,
+            "right": 366,
+            "top": 2156,
+            "bottom": 2532,
+            "width": 342,
+            "height": 376
+          },
+          "back": {
+            "visible": true,
+            "left": 24,
+            "right": 366,
+            "top": -1145,
+            "bottom": -1101,
+            "width": 342,
+            "height": 44
+          },
+          "investigate": {
+            "visible": true,
+            "left": 24,
+            "right": 366,
+            "top": -1197,
+            "bottom": -1153,
+            "width": 342,
+            "height": 44
+          },
+          "descEvidenceSideBySide": false,
+          "descEvidenceStacked": true,
+          "timelineRelatedSideBySide": false,
+          "timelineRelatedStacked": true,
+          "indicatorsTableVisible": false,
+          "indicatorsCardsVisible": true,
+          "indicatorCardCount": 2,
+          "indicatorTableRowCount": 2,
+          "relatedTableVisible": false,
+          "relatedCardsVisible": true,
+          "relatedCardCount": 2,
+          "relatedTableRowCount": 2,
+          "evidenceExpanded": "true",
+          "evidencePanelVisible": true,
+          "docScrollHeight": 4187
+        },
+        "mobileExpandedOverflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "actionsOk": true,
+        "mobileCopied": [
+          "task-onboarding-pay[.]xyz"
+        ]
+      }
+    },
+    "a11y: mobile touch targets are at least 44x44, PII stays masked in stacked cards, and headings/labels remain valid": {
+      "pass": true,
+      "detail": {
+        "mobileTouch": {
+          "total": 9,
+          "smallCount": 0,
+          "small": []
+        },
+        "mobileA11y": {
+          "h1Count": 1,
+          "h1": [
+            "Community Report Detail"
+          ],
+          "headings": [
+            "1:Community Report Detail",
+            "2:Report Summary",
+            "2:Report Description",
+            "2:Evidence Summary",
+            "2:Extracted Indicators",
+            "2:Timeline of Report Updates",
+            "2:Related Community Reports"
+          ],
+          "skips": [],
+          "dupIds": [],
+          "unnamed": [],
+          "unlabeled": [],
+          "controls": 9,
+          "sections": [
+            {
+              "id": "report-trust-band",
+              "label": "Source and verification status"
+            },
+            {
+              "id": "report-summary",
+              "label": "Report summary metadata"
+            },
+            {
+              "id": "",
+              "label": "Report description and evidence summary"
+            },
+            {
+              "id": "report-indicators-section",
+              "label": "Extracted indicators"
+            },
+            {
+              "id": "",
+              "label": "Report timeline and related reports"
+            },
+            {
+              "id": "report-timeline-section",
+              "label": "Report timeline"
+            },
+            {
+              "id": "report-related-section",
+              "label": "Related community reports"
+            }
+          ],
+          "unlabeledSections": [],
+          "focusRule": true
+        },
+        "mobilePii": {
+          "visibleValueCells": [
+            "+91-98***-**82",
+            "task-onboarding-pay[.]xyz"
+          ],
+          "emailHits": [],
+          "longDigitHits": [],
+          "rawPhoneHits": [],
+          "rawDomainHits": [],
+          "queryTokenHits": [],
+          "queryMarkHits": false,
+          "defangedHosts": [
+            "task-onboarding-pay[.]xyz"
+          ],
+          "maskedContact": "+91-98***-**82",
+          "description": "Synthetic submission: a WhatsApp message offered daily payouts for simple product-review work after a refundable onboarding deposit was paid via a UPI handle.",
+          "excerpt": "Synthetic evidence summary: a redacted excerpt mentions an upfront onboarding deposit; personal contact details and identifiers are masked in this fixture."
+        }
+      }
+    },
+    "layout: mobile invalid-ID state is usable with no overflow": {
+      "pass": true,
+      "detail": {
+        "state": {
+          "hasMissing": true,
+          "missingButtons": 2,
+          "docWidth": 390
+        },
+        "mobileMissingOverflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "runtime: other application routes still render and the Community Reports sidebar item stays active on detail": {
+      "pass": true,
+      "detail": {
+        "observed": [
+          {
+            "route": "/overview",
+            "ok": true,
+            "pathname": "/overview",
+            "heading": "Overview",
+            "headingCount": 1,
+            "hasSidebar": true,
+            "placeholder": false,
+            "hasDetailSummary": false
+          },
+          {
+            "route": "/investigations/new",
+            "ok": true,
+            "pathname": "/investigations/new",
+            "heading": "New Investigation",
+            "headingCount": 1,
+            "hasSidebar": true,
+            "placeholder": false,
+            "hasDetailSummary": false
+          },
+          {
+            "route": "/investigation-history",
+            "ok": true,
+            "pathname": "/investigation-history",
+            "heading": "Investigation History",
+            "headingCount": 1,
+            "hasSidebar": true,
+            "placeholder": false,
+            "hasDetailSummary": false
+          },
+          {
+            "route": "/threat-intelligence",
+            "ok": true,
+            "pathname": "/threat-intelligence",
+            "heading": "Threat Intelligence",
+            "headingCount": 1,
+            "hasSidebar": true,
+            "placeholder": false,
+            "hasDetailSummary": false
+          },
+          {
+            "route": "/community-reports",
+            "ok": true,
+            "pathname": "/community-reports",
+            "heading": "Community Reports",
+            "headingCount": 1,
+            "hasSidebar": true,
+            "placeholder": false,
+            "hasDetailSummary": false
+          },
+          {
+            "route": "/settings",
+            "ok": true,
+            "pathname": "/settings",
+            "heading": "Settings",
+            "headingCount": 1,
+            "hasSidebar": true,
+            "placeholder": false,
+            "hasDetailSummary": false
+          }
+        ],
+        "detailSidebar": {
+          "current": "page",
+          "active": true,
+          "detailId": "CR-2026-0842"
+        }
+      }
+    },
+    "production build: deep-linked detail page renders the fixture with masked indicators, clean honesty scan and no overflow": {
+      "pass": true,
+      "detail": {
+        "pathname": "/community-reports/CR-2026-0842",
+        "title": "Community Report Detail — ScamSaathi",
+        "h1": "Community Report Detail",
+        "idChip": "CR-2026-0842",
+        "summaryCells": [
+          {
+            "label": "Report ID",
+            "value": "CR-2026-0842"
+          },
+          {
+            "label": "Category",
+            "value": "Job Scams · WhatsApp"
+          },
+          {
+            "label": "Moderation Status",
+            "value": "Unverified (Demo)"
+          },
+          {
+            "label": "Risk Classification",
+            "value": "Not classified (Unverified claim)"
+          }
+        ],
+        "pii": {
+          "visibleValueCells": [
+            "+91-98***-**82",
+            "task-onboarding-pay[.]xyz"
+          ],
+          "emailHits": [],
+          "longDigitHits": [],
+          "rawDomainHits": [],
+          "queryTokenHits": []
+        },
+        "scan": {
+          "forbiddenHits": [],
+          "aiHits": [],
+          "realtimeHits": [],
+          "fabricatedHits": [],
+          "externalNames": []
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "sidebar": {
+          "current": "page",
+          "active": true
+        }
+      }
+    },
+    "runtime: no uncaught exceptions or unexpected console errors during verification": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "rawCount": 0,
+        "warningCount": 2,
+        "warnings": [
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+        ]
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/verification/phase-16/screenshots/desktop-1440-default.png",
+      "name": "desktop-1440-default.png",
+      "width": 1440,
+      "height": 1727
+    },
+    {
+      "file": "docs/verification/phase-16/screenshots/desktop-1440-default-viewport.png",
+      "name": "desktop-1440-default-viewport.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "docs/verification/phase-16/screenshots/desktop-1440-expanded-evidence.png",
+      "name": "desktop-1440-expanded-evidence.png",
+      "width": 1440,
+      "height": 2323
+    },
+    {
+      "file": "docs/verification/phase-16/screenshots/desktop-1440-moderation-dialog.png",
+      "name": "desktop-1440-moderation-dialog.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "docs/verification/phase-16/screenshots/desktop-1440-related-navigation.png",
+      "name": "desktop-1440-related-navigation.png",
+      "width": 1440,
+      "height": 1587
+    },
+    {
+      "file": "docs/verification/phase-16/screenshots/desktop-1440-invalid-id.png",
+      "name": "desktop-1440-invalid-id.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "docs/verification/phase-16/screenshots/tablet-768-default.png",
+      "name": "tablet-768-default.png",
+      "width": 768,
+      "height": 2427
+    },
+    {
+      "file": "docs/verification/phase-16/screenshots/tablet-768-expanded-evidence.png",
+      "name": "tablet-768-expanded-evidence.png",
+      "width": 768,
+      "height": 2960
+    },
+    {
+      "file": "docs/verification/phase-16/screenshots/mobile-390-default.png",
+      "name": "mobile-390-default.png",
+      "width": 390,
+      "height": 3465
+    },
+    {
+      "file": "docs/verification/phase-16/screenshots/mobile-390-expanded-evidence.png",
+      "name": "mobile-390-expanded-evidence.png",
+      "width": 390,
+      "height": 4187
+    },
+    {
+      "file": "docs/verification/phase-16/screenshots/mobile-390-invalid-id.png",
+      "name": "mobile-390-invalid-id.png",
+      "width": 390,
+      "height": 873
+    },
+    {
+      "file": "docs/verification/phase-16/screenshots/production-preview-detail.png",
+      "name": "production-preview-detail.png",
+      "width": 1440,
+      "height": 1727
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+  ],
+  "downloads": [],
+  "serverLog": [
+    "[dev] VITE v7.3.8  ready in 358 ms",
+    "[dev] ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose",
+    "[preview] ➜  Local:   http://localhost:4173/\n  ➜  Network: use --host to expose"
+  ],
+  "preExistingWarnings": {
+    "note": "Pre-existing environment/build warnings observed during Phase 16 verification; unrelated to Phase 16 changes and not counted as verification failures.",
+    "build": [
+      "Rollup annotation warnings from node_modules/zod/v4/core/regexes.js and util.js (pre-existing dependency comments).",
+      "Vite chunk-size recommendation notice (>500 kB) from the existing application bundle."
+    ],
+    "browser": [
+      "External Google Fonts stylesheet failures and favicon requests are recorded as warnings when offline/blocked; counted separately from app runtime errors."
+    ]
+  },
+  "finishedAt": "2026-12-26T14:38:26.350Z",
+  "summary": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0
+  }
+}

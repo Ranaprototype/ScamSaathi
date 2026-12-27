@@ -1,0 +1,661 @@
+{
+  "phase": "20",
+  "startedAt": "2026-12-27T13:57:36.297Z",
+  "environment": {
+    "appUrl": "http://localhost:5173",
+    "prodUrl": "http://localhost:4173",
+    "backendUrl": "http://localhost:8787",
+    "cdpPort": 9372,
+    "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "devServer": "reused existing server on 5173",
+    "previewServer": "started by harness on 4173",
+    "backendServer": "started by harness with mock Sarvam upstream",
+    "mockSarvamServer": "in-process local HTTP mock (no live Sarvam calls)",
+    "liveApiTest": {
+      "performed": false,
+      "reason": "No live Sarvam API credentials were used. SARVAM_BASE_URL pointed to the local mock server; live Sarvam testing is NOT PERFORMED."
+    },
+    "chromeVersion": "Chrome/159.0.8154.113"
+  },
+  "checks": {
+    "harness: mock Sarvam, backend, dev/preview servers, Chrome and CDP connected": {
+      "pass": true,
+      "detail": {
+        "backendUrl": "http://localhost:8787",
+        "devServer": "reused existing server on 5173",
+        "previewServer": "started by harness on 4173",
+        "chrome": "Chrome/159.0.8154.113"
+      }
+    },
+    "backend: /api/health returns exact safe status metadata with request id and no sensitive config": {
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "scamsaathi-api"
+        },
+        "hasRequestId": true
+      }
+    },
+    "backend (mocked Mayura): valid consented translation returns validated output and documented Sarvam /translate payload": {
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "requestId": "17340802-da6c-48b8-8cde-0c686a1ea152",
+        "upstreamUrl": "/translate",
+        "upstreamModel": "mayura:v1",
+        "upstreamParams": {
+          "input": "SYNTHETIC TRANSLATION INPUT phase20-raw-marker-2e9c: आपका खाता रोक दिया जाएगा। एक छोटा शुल्क अदा करें और कोड 000000 साझा करें।",
+          "source_language_code": "auto",
+          "target_language_code": "en-IN",
+          "model": "mayura:v1",
+          "mode": "formal",
+          "output_script": null,
+          "numerals_format": "international"
+        }
+      }
+    },
+    "backend (mocked Mayura): missing consent returns TRANSLATION_CONSENT_REQUIRED without upstream call": {
+      "pass": true
+    },
+    "backend (mocked Mayura): unsupported target language returns TRANSLATION_UNSUPPORTED_LANGUAGE without upstream call": {
+      "pass": true
+    },
+    "frontend regression: all 18 approved routes render without runtime errors, placeholder pages, or horizontal page overflow": {
+      "pass": true,
+      "detail": {
+        "checkedProtected": 13,
+        "checkedPublic": 5,
+        "failures": []
+      }
+    },
+    "frontend: Message mode shows translation panel with target language, advanced options, consent checkbox, and Translate button": {
+      "pass": true,
+      "detail": {
+        "translateHeading": "Translate Message",
+        "translateLabel": "Translate Message Optional · Sarvam Mayura Optionally translate the message text with Sarvam Mayura to help understand it in another supported language. Translation is separate from AI analysis and never replaces your original message. Translate to English (en-IN) Bengali (bn-IN) Gujarati (gu-IN) Hindi (hi-IN) Kannada (kn-IN) Malayalam (ml-IN) Marathi (mr-IN) Odia (od-IN) Punjabi (pa-IN) Tamil (ta-IN) Telugu (te-IN) Sarvam Mayura supports 11 languages: English and 10 Indian languages (Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, and Telugu). Other Indian languages are currently unavailable for this translation feature and are not silently routed to another translation model. Sarvam Mayura accepts up to 1,000 characters per translation. Current message: 0 / 1,000 characters. Advanced translation options Your message will be sent to Sarvam Mayura through the ScamSaathi backend for translation. Do not submit passwords, OTPs, PINs or sensitive account information. Sarvam Mayura is an external service and processes the text under its own terms and data-retention settings. No automatic redaction is applied before sending; this is not an anonymisation guarantee. The translation uses the message exactly as submitted. ScamSaathi does not store your message or translation. Translation results stay in this browser tab memory only and are cleared when you change the message, clear the form, or leave the page. Translation only converts text between languages. It does not determine whether a message is fraudulent, verify a sender, check a link, or assign a risk classification. I understand and consent to sending this message to Sarvam Mayura for translation Translate Message",
+        "targetLabel": "English (en-IN) Bengali (bn-IN) Gujarati (gu-IN) Hindi (hi-IN) Kannada (kn-IN) Malayalam (ml-IN) Marathi (mr-IN) Odia (od-IN) Punjabi (pa-IN) Tamil (ta-IN) Telugu (te-IN)",
+        "consentChecked": false,
+        "consentError": "",
+        "translateBtnText": "Translate Message",
+        "clearBtn": false,
+        "chip": "Sarvam AI Analysis — Message mode analyzes your message with Sarvam 105B after explicit consent and offers optional Sarvam Mayura translation with its own consent. Both send text through the ScamSaathi backend only; output is unverified analytical assistance and does not assign a final risk classification.",
+        "translationConsentParagraph": "Your message will be sent to Sarvam Mayura through the ScamSaathi backend for translation. Do not submit passwords, OTPs, PINs or sensitive account information. Sarvam Mayura is an external service and processes the text under its own terms and data-retention settings. No automatic redaction is applied before sending; this is not an anonymisation guarantee. The translation uses the message exactly as submitted. ScamSaathi does not store your message or translation. Translation results stay in this browser tab memory only and are cleared when you change the message, clear the form, or leave the page. Translation only converts text between languages. It does not determine whether a message is fraudulent, verify a sender, check a link, or assign a risk classification."
+      }
+    },
+    "frontend: translation consent required before translation; blocked submit shows alert/focus and makes no backend call or navigation": {
+      "pass": true,
+      "detail": {
+        "consentError": "Confirm your consent before sending the message to Sarvam Mayura for translation.",
+        "activeId": "translation-consent-checkbox",
+        "role": "alert",
+        "checkboxInvalid": "true",
+        "requestsDelta": 0,
+        "conditions": {
+          "blockedPathname": true,
+          "blockedConsentError": true,
+          "blockedRoleAlert": true,
+          "blockedCheckboxInvalid": true,
+          "blockedCheckboxDescribedBy": true,
+          "blockedNoResult": true,
+          "blockedNoErrorPanel": true,
+          "noUpstreamCall": true,
+          "storageUnchanged": true,
+          "noHistoryMarker": true,
+          "afterCheckChecked": true,
+          "afterCheckNoError": true,
+          "afterEditUnchecked": true,
+          "afterEditNoError": true
+        },
+        "afterCheck": {
+          "checked": true,
+          "error": null
+        },
+        "afterEdit": {
+          "checked": false,
+          "error": null
+        }
+      }
+    },
+    "frontend: valid consent + translation shows honest loading state, sends to backend (not Sarvam), displays original and translated separately, original unchanged": {
+      "pass": true,
+      "detail": {
+        "conditions": {
+          "loadingPathname": true,
+          "loadingBtnText": true,
+          "loadingBtnDisabled": true,
+          "loadingAriaBusy": true,
+          "loadingNoResult": true,
+          "loadingNoError": true,
+          "snapPathname": true,
+          "snapSearchEmpty": true,
+          "noMarkerInUrlOrHistory": true,
+          "noMarkerInStorage": true,
+          "storageKeysOk": true,
+          "sessionKeysEmpty": true,
+          "noLocalMarker": true,
+          "noKeyInDom": true,
+          "originalUnchanged": true,
+          "translatedTextOk": true,
+          "sourceLanguageOk": true,
+          "targetLanguageOk": true,
+          "modelMetaOk": true,
+          "upstreamCallCount": true,
+          "upstreamUrlOk": true,
+          "upstreamKeyOk": true,
+          "browserPostOk": true,
+          "noBrowserSarvam": true,
+          "noBrowserMock": true
+        },
+        "snapshot": {
+          "pathname": "/investigations/new",
+          "search": "?verify=1798379878913-2",
+          "href": "http://localhost:5173/investigations/new?verify=1798379878913-2",
+          "historyState": "{\"idx\":0}",
+          "h1": "New Investigation",
+          "originalText": "SYNTHETIC TRANSLATION INPUT phase20-raw-marker-2e9c: आपका खाता रोक दिया जाएगा। एक छोटा शुल्क अदा करें और कोड 000000 साझा करें।",
+          "translatedText": "Your account will be blocked. Pay a small fee and share code 000000.",
+          "sourceLanguage": "Hindi (hi-IN)",
+          "targetLanguage": "English (en-IN)",
+          "modelMeta": "Translation Result\nSarvam Mayura · automated translation\nCopy translated text\nORIGINAL MESSAGE\nUnchanged — as entered\n\nSYNTHETIC TRANSLATION INPUT phase20-raw-marker-2e9c: आपका खाता रोक दिया जाएगा। एक छोटा शुल्क अदा करें और कोड 000000 साझा करें।\n\nTRANSLATED TEXT\n\nYour account will be blocked. Pay a small fee and share code 000000.\n\nDetected source language: Hindi (hi-IN)\nTarget language: English (en-IN)\nModel: mayura:v1\n\nTranslation generated by Sarvam Mayura. Automated translations may contain errors. Review the original message before taking action.\n\nTranslation is text conversion only. It does not determine whether a message is fraudulent, verify the sender, check a link, or assign a risk classification. Your original message remains unchanged.\n\nText to analyze with Sarvam 105B\nAnalyze original message\nSends your original message for AI analysis. Your original message also remains your Observed Facts.\nAnalyze translated text\nSends the Sarvam Mayura translated text for AI analysis instead. Your original message is preserved separately as Observed Facts, and analysis consent is required again.",
+          "originalUnchanged": "SYNTHETIC TRANSLATION INPUT phase20-raw-marker-2e9c: आपका खाता रोक दिया जाएगा। एक छोटा शुल्क अदा करें और कोड 000000 साझा करें।",
+          "hasTranslationPanel": true,
+          "hasTranslationResult": true,
+          "hasTranslationError": false,
+          "hasAnalysisResult": false,
+          "translationHeading": "Translate Message",
+          "translateBtnText": "Translate Message",
+          "clearTranslationBtn": true,
+          "analysisInputOriginal": true,
+          "analysisInputTranslated": false,
+          "consentChecked": true,
+          "consentError": "",
+          "errorMessage": "",
+          "retryBtn": null,
+          "retryDisabled": false,
+          "keyInDom": false,
+          "markerInUrlOrHistory": false,
+          "markerInStorage": false,
+          "storage": {
+            "local": "{\"scamsaathi.demo-session.v1\":\"{\\\"demo\\\":true,\\\"name\\\":\\\"Ananya Kulkarni\\\",\\\"email\\\":\\\"ananya.kulkarni@demo-workspace.scamsaathi\\\",\\\"signedInAt\\\":\\\"2026-12-27T13:57:58.913Z\\\"}\"}",
+            "session": "{}",
+            "localKeys": [
+              "scamsaathi.demo-session.v1"
+            ],
+            "sessionKeys": []
+          },
+          "mainText": "Overview\n/\nNew Investigation\nNew Investigation\n\nInspect suspicious URLs, messages, emails, and phone numbers with demonstration previews, consented AI-assisted message analysis, and optional Sarvam Mayura translation.\n\nPersonal Workspace\nSarvam AI Analysis\n— Message mode analyzes your message with Sarvam 105B after explicit consent and offers optional Sarvam Mayura translation with its own consent. Both send text through the ScamSaathi backend only; output is unverified analytical assistance and does not assign a final risk classification.\n1. Select Artifact Type\nChoose the format of the suspicious content\nURL\nMessage\nPhone Number\nEmail\nSMS or WhatsApp Message Content\n126 / 2,000 characters\n\nRemove personal account numbers, OTPs, or private addresses if they are not needed for analysis.\n\nVoice Transcription\nOptional · Sarvam Saaras v4\n\nOptionally transcribe an audio recording with Sarvam Saaras v4 to help understand its contents. Transcription is separate from AI analysis and never replaces your original recording.\n\nSelect audio recording\nSupported formats: WAV, MP3, AAC, AIFF, OGG, Opus, FLAC, MP4/M4A, AMR, WMA and WebM. Recordings up to 30 seconds are supported.\n\nYour audio recording will be sent to Sarvam Saaras v4 through the ScamSaathi backend for speech-to-text transcription. The recording may contain personal or sensitive information.\n\nSarvam Saaras v4 is an external service and processes the recording under its own terms and data-retention settings. No automatic redaction is applied before sending; this is not an anonymisation guarantee. Transcription uses the recording exactly as submitted.\n\nScamSaathi does not store your recording or transcript. Transcription results stay in this browser tab memory only and are cleared when you change the recording, clear the form, or leave the page.\n\nTranscription only converts speech to text. It does not determine whether a recording is fraudulent, verify a speaker, check a link, or assign a risk classification.\n\nI understand and consent to sending this audio recording to Sarvam Saaras v4 for transcription\nTranscribing audio with Sarvam Saaras v4...\nDocument Parsing\nOptional · Sarvam Vision Document AI\n\nOptionally extract text and structure from a suspicious document with Sarvam Vision Document AI. Parsing is separate from AI analysis and never replaces your original document.\n\nSelect document\nSupported formats: PDF, JPEG/JPG, PNG, TIFF/TIF. Documents up to 20 pages and 20 MB are supported.\n\nYour document will be sent to Sarvam Vision Document AI through the ScamSaathi backend for text and structure extraction. The document may contain personal or financial information.\n\nSarvam Document AI is an external service and processes the document under its own terms and data-retention settings. Sarvam reports an eight-day retention window for Document AI data. No automatic redaction is applied before sending; this is not an anonymisation guarantee. Parsing uses the document exactly as submitted.\n\nScamSaathi does not store your document or extracted text. Results stay in this browser tab memory only and are cleared when you change the document, clear the form, or leave the page.\n\nDocument parsing only extracts text and structure. It does not verify document authenticity, confirm a company or bank, check payments, verify URLs or phone numbers, or assign a risk classification.\n\nDocument text type\nPrinted text\nHandwritten text\nMixed text\n\nChoose the kind of text in the document. This helps Sarvam Vision read it more accurately.\n\nI understand and consent to sending this document to Sarvam Vision Document AI for parsing\nParsing document with Sarvam Vision Document AI...\nTranslate Message\nOptional · Sarvam Mayura\n\nOptionally translate the message text with Sarvam Mayura to help understand it in another supported language. Translation is separate from AI analysis and never replaces your original message.\n\nTranslate to\nEnglish (en-IN)\nBengali (bn-IN)\nGujarati (gu-IN)\nHindi (hi-IN)\nKannada (kn-IN)\nMalayalam (ml-IN)\nMarathi (mr-IN)\nOdia (od-IN)\nPunjabi (pa-IN)\nTamil (ta-IN)\nTelugu (te-IN)\n\nSarvam Mayura supports 11 languages: English and 10 Indian languages (Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, and Telugu). Other Indian languages are currently unavailable for this translation feature and are not silently routed to another translation model.\n\nSarvam Mayura accepts up to 1,000 characters per translation. Current message: 126 / 1,000 characters.\n\nAdvanced translation options\n\nYour message will be sent to Sarvam Mayura through the ScamSaathi backend for translation. Do not submit passwords, OTPs, PINs or sensitive account information.\n\nSarvam Mayura is an external service and processes the text under its own terms and data-retention settings. No automatic redaction is applied before sending; this is not an anonymisation guarantee. The translation uses the message exactly as submitted.\n\nScamSaathi does not store your message or translation. Translation results stay in this browser tab memory only and are cleared when you change the message, clear the form, or leave the page.\n\nTranslation only converts text between languages. It does not determine whether a message is fraudulent, verify a sender, check a link, or assign a risk classification.\n\nI understand and consent to sending this message to Sarvam Mayura for translation\nTranslate Message\nClear Translation\n\nTranslation Result\nSarvam Mayura · automated translation\nCopy translated text\nORIGINAL MESSAGE\nUnchanged — as entered\n\nSYNTHETIC TRANSLATION INPUT phase20-raw-marker-2e9c: आपका खाता रोक दिया जाएगा। एक छोटा शुल्क अदा करें और कोड 000000 साझा करें।\n\nTRANSLATED TEXT\n\nYour account will be blocked. Pay a small fee and share code 000000.\n\nDetected source language: Hindi (hi-IN)\nTarget language: English (en-IN)\nModel: mayura:v1\n\nTranslation generated by Sarvam Mayura. Automated translations may contain errors. Review the original message before taking action.\n\nTranslation is text conversion only. It does not determine whether a message is fraudulent, verify the sender, check a link, or assign a risk classification. Your original message remains unchanged.\n\nText to analyze with Sarvam 105B\nAnalyze original message\nSends your original message for AI analysis. Your original message also remains your Observed Facts.\nAnalyze translated text\nSends the Sarvam Mayura translated text for AI analysis instead. Your original message is preserved separately as Observed Facts, and analysis consent is required again.\nAI Analysis Consent\nSarvam 105B\n\nAnalyzing a message sends real data to an external AI service. When you click Analyze Message with Sarvam AI, the message text shown above is sent from your browser to the ScamSaathi backend and then forwarded to Sarvam AI (an external service) using the sarvam-105b model. Sarvam AI processes it under its own terms and data-retention settings.\n\nNo automatic redaction is applied before sending. This is not an anonymisation guarantee. Remove OTPs, passwords, PINs, card or account numbers, and other personal details you do not want processed; the analysis uses the message exactly as submitted.\n\nThe result is AI-generated analytical assistance. It may be wrong or incomplete, is not verified intelligence or proof of fraud, and does not assign a final risk classification.\n\nScamSaathi does not store your message or the AI result. They stay in this browser tab memory only and are cleared when you leave the results or reload. Attachments are metadata only and are not sent for AI analysis.\n\nMessage to be processed: 126 characters from the field above (language auto-detect). Only the message text is sent; attachments are not sent.\n\nI understand and consent to sending this message to Sarvam AI for analysis\n2. Evidence Attachments\nOptional\nScreenshots, documents, or voice recordings\n\nDrag and drop files here, or browse from your device\n\nScreenshots (PNG, JPG, WebP), Documents (PDF, TXT, EML), Audio (MP3, WAV, M4A) · Max 25 MB each\n\nBrowse files\n\nDemonstration preview: attached files stay in this browser tab and are not uploaded, stored, or analyzed.\n\nPrivacy & Data Handling\nPersonal information is handled carefully and isolated to your workspace.\nSensitive identifiers should be removed before any community sharing.\nSubmitting an investigation does not automatically publish a community report.\nPrivacy details\n\nAI-generated observations are analytical assistance only, not verified intelligence or a final risk classification.\n\nClear Form\nAnalyze Message with Sarvam AI\n\nSupported Investigation Types\n\nSubmit suspicious web URLs, SMS or WhatsApp messages, email sender addresses and headers, or unknown phone numbers for structured analysis.\n\nAccepted File Formats\n\nAttach screenshots (PNG, JPG, WebP), documents (PDF, TXT, EML), or voice recordings (MP3, WAV, M4A) up to 25 MB.\n\nHow Investigation Works\n\nIn the full product, artifacts are inspected in an isolated environment to extract technical indicators, check verified intelligence references, and summarize observable risk signals. This demonstration preview performs no external checks."
+        },
+        "upstreamUrl": "/translate",
+        "browserApiCalls": [
+          "OPTIONS http://localhost:8787/api/ai/translate-message",
+          "POST http://localhost:8787/api/ai/translate-message"
+        ]
+      }
+    },
+    "frontend: translation keeps original message unchanged, offers analysis-input choice, no auto-analysis, and no fabricated translation fallback on error": {
+      "pass": false,
+      "detail": {
+        "error": {
+          "pathname": "/investigations/new",
+          "message": "Message translation could not be completed. Please try again.",
+          "retryText": "Try Again",
+          "retryDisabled": false,
+          "hasTranslationResult": false,
+          "hasDemoTranslation": true,
+          "containsUpstreamMarker": false,
+          "containsKey": false
+        },
+        "conditions": {
+          "errorPathname": true,
+          "errorMessage": false,
+          "errorRetryText": true,
+          "errorRetryEnabled": true,
+          "errorNoResult": true,
+          "errorNoUpstreamMarker": true,
+          "errorNoKey": true,
+          "retryOriginalUnchanged": true,
+          "retryTranslatedOk": true,
+          "retryNoMarkerUrlOrHistory": true,
+          "retryNoMarkerStorage": true,
+          "snapBeforeOriginalOk": true,
+          "finalSnapOriginalOk": true,
+          "finalSnapTranslatedOk": true,
+          "finalSnapNoKeyInDom": true
+        },
+        "retry": {
+          "originalUnchanged": "SYNTHETIC TRANSLATION ERROR phase20-raw-marker-2e9c: Please share code 000000.",
+          "translatedText": "Your account will be blocked. Pay a small fee and share code 000000."
+        }
+      }
+    },
+    "frontend: malformed provider translation output produces a safe error, never renders raw upstream content, and allows manual retry": {
+      "pass": false,
+      "detail": {
+        "errorMessage": "Message translation could not be completed. Please try again.",
+        "hasRawProviderContent": false
+      }
+    },
+    "frontend regression: URL demo mode still renders a clearly labelled synthetic demo result from memory without raw artifact in history/URL/storage": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/results/INV-DEMO-5WYAAX",
+        "demoChip": "Demonstration Data"
+      }
+    },
+    "privacy: translation result and original message never enter URL/history/storage; clearing translation removes result": {
+      "pass": true,
+      "detail": {
+        "hasTranslationResult": false,
+        "hasTranslationPanel": true,
+        "messageValue": "SYNTHETIC TRANSLATION INPUT phase20-raw-marker-2e9c: आपका खाता रोक दिया जाएगा। एक छोटा शुल्क अदा करें और कोड 000000 साझा करें।",
+        "translationTarget": "English (en-IN)\nBengali (bn-IN)\nGujarati (gu-IN)\nHindi (hi-IN)\nKannada (kn-IN)\nMalayalam (ml-IN)\nMarathi (mr-IN)\nOdia (od-IN)\nPunjabi (pa-IN)\nTamil (ta-IN)\nTelugu (te-IN)",
+        "storage": {
+          "local": "{\"scamsaathi.demo-session.v1\":\"{\\\"demo\\\":true,\\\"name\\\":\\\"Ananya Kulkarni\\\",\\\"email\\\":\\\"ananya.kulkarni@demo-workspace.scamsaathi\\\",\\\"signedInAt\\\":\\\"2026-12-27T13:57:58.913Z\\\"}\"}",
+          "session": "{}",
+          "localKeys": [
+            "scamsaathi.demo-session.v1"
+          ],
+          "sessionKeys": []
+        },
+        "history": "{\"idx\":0}"
+      }
+    },
+    "privacy/security: browser never calls Sarvam directly, API key never reaches browser/bundle, live API test NOT PERFORMED, and backend logs contain no raw input/translated text or key": {
+      "pass": true,
+      "detail": {
+        "browserApiRequestCount": 7,
+        "browserApiMethodsAndPaths": [
+          "OPTIONS /api/ai/translate-message",
+          "POST /api/ai/translate-message",
+          "POST /api/ai/translate-message",
+          "POST /api/ai/translate-message",
+          "POST /api/ai/translate-message",
+          "POST /api/ai/translate-message",
+          "POST /api/ai/translate-message"
+        ],
+        "sarcomOrMockDirectRequests": [],
+        "logScan": {
+          "hasKey": false,
+          "hasRawMarker": false,
+          "hasTargetMarker": false,
+          "hasUpstreamMarker": false,
+          "hasSarvamKeyName": false,
+          "hasRequestCompleted": true,
+          "hasRetryLog": true
+        },
+        "mockUpstreamRequestCount": 8,
+        "mockUrlsValid": true,
+        "bundleScan": {
+          "checked": true,
+          "files": 1,
+          "hits": []
+        },
+        "liveApiTest": {
+          "performed": false,
+          "reason": "No live Sarvam API credentials were used. SARVAM_BASE_URL pointed to the local mock server; live Sarvam testing is NOT PERFORMED."
+        }
+      }
+    },
+    "responsive: desktop 1440x900 translation panel fits viewport with no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "panel": {
+            "left": 207,
+            "right": 1301,
+            "top": 1814,
+            "bottom": 2406,
+            "width": 1094,
+            "height": 592
+          },
+          "translateBtn": {
+            "left": 228,
+            "right": 396,
+            "top": 2349,
+            "bottom": 2385,
+            "width": 168,
+            "height": 36
+          },
+          "clearBtn": null,
+          "docScrollWidth": 1440
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: tablet 768x1024 translation panel fits without overflow and controls meet 44px touch minimum": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 768,
+          "vh": 1024,
+          "panel": {
+            "left": 49,
+            "right": 719,
+            "width": 670,
+            "height": 722
+          },
+          "translateBtn": {
+            "left": 70,
+            "right": 238,
+            "width": 168,
+            "height": 44
+          },
+          "clearBtn": null,
+          "docScrollWidth": 768
+        },
+        "overflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: tablet 768x1024 translation result fits without horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 768,
+          "vh": 1024,
+          "panel": {
+            "left": 70,
+            "right": 698,
+            "width": 628
+          },
+          "docScrollWidth": 768
+        },
+        "overflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: mobile 390x844 translation panel stacks without overflow and controls meet 44px touch minimum": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 390,
+          "vh": 844,
+          "panel": {
+            "left": 49,
+            "right": 341,
+            "width": 292,
+            "height": 1231
+          },
+          "translateBtn": {
+            "left": 66,
+            "right": 234,
+            "width": 168,
+            "height": 44
+          },
+          "clearBtn": null,
+          "docScrollWidth": 390
+        },
+        "overflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: mobile 390x844 translation result stacks without horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 390,
+          "vh": 844,
+          "panel": {
+            "left": 66,
+            "right": 324,
+            "width": 258
+          },
+          "docScrollWidth": 390
+        },
+        "overflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: mobile 390x844 translation error state fits without overflow and exposes accessible retry >=44px": {
+      "pass": false,
+      "detail": {
+        "layout": {
+          "vw": 390,
+          "panel": {
+            "left": 66,
+            "right": 324,
+            "width": 258
+          },
+          "retry": {
+            "left": 83,
+            "right": 307,
+            "width": 224,
+            "height": 44
+          },
+          "message": "Message translation could not be completed. Please try again.",
+          "role": "alert",
+          "docScrollWidth": 390
+        },
+        "overflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "production preview: built frontend on 4173 calls the backend translation endpoint through allowed CORS, renders original vs translated separately, no auto-analysis, no raw text in URL/history/storage": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/new",
+        "conditions": {
+          "prodPathnameNew": true,
+          "prodOriginalMatches": true,
+          "prodTranslatedOk": true,
+          "prodSourceLangOk": true,
+          "prodTargetLangOk": true,
+          "prodHasTranslationResult": true,
+          "prodSearchEmpty": true,
+          "prodNoMarkerUrlOrHistory": true,
+          "prodNoMarkerStorage": true,
+          "prodNoLocalMarker": true,
+          "prodNoKeyInDom": true,
+          "prodNoOverflow": true,
+          "prodDocScrollOk": true,
+          "prodBackendCall": true
+        },
+        "originalMatches": true,
+        "translatedText": "Your account will be blocked. Pay a small fee and share code 000000.",
+        "storageKeys": [
+          "scamsaathi.demo-session.v1"
+        ],
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "backendTranslationRequests": 12
+      }
+    },
+    "runtime: no unexpected console errors, no console leakage of key/raw markers, and live Sarvam API test marked NOT PERFORMED": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "rawErrorCount": 0,
+        "expectedApiFailureLogCount": 3,
+        "expectedApiFailureLogs": [
+          "Log: Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://localhost:8787/api/ai/translate-message",
+          "Log: Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://localhost:8787/api/ai/translate-message",
+          "Log: Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://localhost:8787/api/ai/translate-message"
+        ],
+        "warningCount": 2,
+        "warnings": [
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+        ],
+        "leakedMarkers": [],
+        "liveApiTest": {
+          "performed": false,
+          "reason": "No live Sarvam API credentials were used. SARVAM_BASE_URL pointed to the local mock server; live Sarvam testing is NOT PERFORMED."
+        }
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/verification/phase-20/screenshots/desktop-1440-translation-loading.png",
+      "name": "desktop-1440-translation-loading.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "docs/verification/phase-20/screenshots/desktop-1440-translation-result.png",
+      "name": "desktop-1440-translation-result.png",
+      "width": 1440,
+      "height": 3938
+    },
+    {
+      "file": "docs/verification/phase-20/screenshots/desktop-1440-translation-error.png",
+      "name": "desktop-1440-translation-error.png",
+      "width": 1440,
+      "height": 3535
+    },
+    {
+      "file": "docs/verification/phase-20/screenshots/desktop-1440-translation-consent.png",
+      "name": "desktop-1440-translation-consent.png",
+      "width": 1440,
+      "height": 3415
+    },
+    {
+      "file": "docs/verification/phase-20/screenshots/tablet-768-translation-consent.png",
+      "name": "tablet-768-translation-consent.png",
+      "width": 768,
+      "height": 3944
+    },
+    {
+      "file": "docs/verification/phase-20/screenshots/tablet-768-translation-result.png",
+      "name": "tablet-768-translation-result.png",
+      "width": 768,
+      "height": 4666
+    },
+    {
+      "file": "docs/verification/phase-20/screenshots/mobile-390-translation-consent.png",
+      "name": "mobile-390-translation-consent.png",
+      "width": 390,
+      "height": 6569
+    },
+    {
+      "file": "docs/verification/phase-20/screenshots/mobile-390-translation-result.png",
+      "name": "mobile-390-translation-result.png",
+      "width": 390,
+      "height": 7895
+    },
+    {
+      "file": "docs/verification/phase-20/screenshots/mobile-390-translation-error.png",
+      "name": "mobile-390-translation-error.png",
+      "width": 390,
+      "height": 6873
+    },
+    {
+      "file": "docs/verification/phase-20/screenshots/production-preview-translation-result.png",
+      "name": "production-preview-translation-result.png",
+      "width": 1440,
+      "height": 3938
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+  ],
+  "expectedApiFailureLogs": [
+    "Log: Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://localhost:8787/api/ai/translate-message",
+    "Log: Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://localhost:8787/api/ai/translate-message",
+    "Log: Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://localhost:8787/api/ai/translate-message"
+  ],
+  "browserApiRequests": [
+    {
+      "method": "OPTIONS",
+      "url": "http://localhost:8787/api/ai/translate-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/translate-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/translate-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/translate-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/translate-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/translate-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/translate-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/translate-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/translate-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/translate-message"
+    },
+    {
+      "method": "OPTIONS",
+      "url": "http://localhost:8787/api/ai/translate-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/translate-message"
+    }
+  ],
+  "backendLogScan": {
+    "hasKey": false,
+    "hasRawMarker": false,
+    "hasTargetMarker": false,
+    "hasUpstreamMarker": false,
+    "hasSarvamKeyName": false,
+    "hasRequestCompleted": true,
+    "hasRetryLog": true,
+    "tailLineCount": 23,
+    "hasLiveKeyPlaceholder": false,
+    "hasRawTestMarker": false
+  },
+  "mockUpstreamRequestCount": 13,
+  "summary": {
+    "total": 22,
+    "passed": 19,
+    "failed": 3
+  },
+  "finishedAt": "2026-12-27T13:58:24.241Z"
+}

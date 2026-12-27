@@ -1,0 +1,2028 @@
+{
+  "phase": "13",
+  "startedAt": "2026-12-26T07:56:37.367Z",
+  "checks": {
+    "notifications route loads with header, 8 records (4 unread / 4 read), demo chip, mark-all button, no overflow": {
+      "pass": true,
+      "detail": {
+        "snap": {
+          "pathname": "/notifications",
+          "search": "",
+          "title": "Notifications — ScamSaathi — ScamSaathi",
+          "h1": "Notifications",
+          "demoChip": "Demonstration Data",
+          "listVisible": true,
+          "rows": [
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Sandbox analysis completed for INV-2026-0418",
+              "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+              "date": "12m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "security",
+              "unread": "true",
+              "title": "Verified advisory PAT-8821 published to watchlist",
+              "description": "Utility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).",
+              "date": "25m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "community",
+              "unread": "true",
+              "title": "Community cluster SIG-3104 queued for verification",
+              "description": "Anonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.",
+              "date": "1h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Evidence summary ready for INV-2026-0415",
+              "description": "Header inspection flagged spoofed sender support@parcel-fee-track[.]com.",
+              "date": "3h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "account",
+              "unread": "false",
+              "title": "Personal Workspace session verified",
+              "description": "Signed in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.",
+              "date": "Yesterday",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "system",
+              "unread": "false",
+              "title": "Isolated URL sandbox maintenance completed",
+              "description": "Scheduled engine update completed with zero queued investigation delays.",
+              "date": "Dec 22",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "community",
+              "unread": "false",
+              "title": "PII scrubbing confirmed for INV-2026-0417",
+              "description": "Personal phone digits were hashed before pattern indexing in the community queue.",
+              "date": "Dec 21",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "security",
+              "unread": "false",
+              "title": "Domain accounts.legit-bank[.]in low evidence of risk observed",
+              "description": "Cross-referenced against verified financial institution registry in demonstration dataset.",
+              "date": "Dec 20",
+              "hasMarkReadBtn": false
+            }
+          ],
+          "emptyVisible": false,
+          "markAllBtnVisible": true,
+          "feedbackText": "8 of 8 demonstration notifications",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nNotifications\n\nApplication activity updates across investigations, community reports, security advisories, and account events.\n\nDemonstration Data\nMark all as read\nRead status: (8)\nUnread (4)\nAll Categories\nInvestigation updates\nCommunity report updates\nSecurity updates\nAccount activity\nSystem announcements\n\n8 of 8 demonstration notifications\n\nSandbox analysis completed for INV-2026-0418\ninvestigation\nUnread\n\nArtifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.\n\n12m ago\nMark read\nVerified advisory PAT-8821 published to watchlist\nsecurity\nUnread\n\nUtility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).\n\n25m ago\nMark read\nCommunity cluster SIG-3104 queued for verification\ncommunity\nUnread\n\nAnonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.\n\n1h ago\nMark read\nEvidence summary ready for INV-2026-0415\ninvestigation\nUnread\n\nHeader inspection flagged spoofed sender support@parcel-fee-track[.]com.\n\n3h ago\nMark read\nPersonal Workspace session verified\naccount\nRead\n\nSigned in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.\n\nYesterday\nIsolated URL sandbox maintenance completed\nsystem\nRead\n\nScheduled engine update completed with zero queued investigation delays.\n\nDec 22\nPII scrubbing confirmed for INV-2026-0417\ncommunity\nRead\n\nPersonal phone digits were hashed before pattern indexing in the community queue.\n\nDec 21\nDomain accounts.legit-bank[.]in low evidence of risk observed\nsecurity\nRead\n\nCross-referenced against verified financial institution registry in demonstration dataset.\n\nDec 20"
+        },
+        "risk": {
+          "forbiddenHits": [],
+          "aiHits": [],
+          "fullPhoneLeak": false,
+          "emailLeak": false,
+          "official": [],
+          "demoChip": true
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "a11y": {
+          "h1Count": 1,
+          "h1": [
+            "Notifications"
+          ],
+          "h2Count": 0,
+          "h2s": [],
+          "unnamed": [],
+          "formControls": [],
+          "dupIds": [],
+          "visible": 13
+        }
+      }
+    },
+    "trust and terminology scan clean (no forbidden risk labels, no AI/sandbox verification claims, no unmasked PII/email, no invented official sources, demonstration label present)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "emailLeak": false,
+        "official": [],
+        "demoChip": true
+      }
+    },
+    "records display category, read/unread state, title, masked description, date; mark-read button only on unread": {
+      "pass": true,
+      "detail": {
+        "rows": [
+          {
+            "category": "investigation",
+            "unread": "true",
+            "title": "Sandbox analysis completed for INV-2026-0418",
+            "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+            "date": "12m ago",
+            "hasMarkReadBtn": true
+          },
+          {
+            "category": "security",
+            "unread": "true",
+            "title": "Verified advisory PAT-8821 published to watchlist",
+            "description": "Utility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).",
+            "date": "25m ago",
+            "hasMarkReadBtn": true
+          },
+          {
+            "category": "community",
+            "unread": "true",
+            "title": "Community cluster SIG-3104 queued for verification",
+            "description": "Anonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.",
+            "date": "1h ago",
+            "hasMarkReadBtn": true
+          },
+          {
+            "category": "investigation",
+            "unread": "true",
+            "title": "Evidence summary ready for INV-2026-0415",
+            "description": "Header inspection flagged spoofed sender support@parcel-fee-track[.]com.",
+            "date": "3h ago",
+            "hasMarkReadBtn": true
+          },
+          {
+            "category": "account",
+            "unread": "false",
+            "title": "Personal Workspace session verified",
+            "description": "Signed in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.",
+            "date": "Yesterday",
+            "hasMarkReadBtn": false
+          },
+          {
+            "category": "system",
+            "unread": "false",
+            "title": "Isolated URL sandbox maintenance completed",
+            "description": "Scheduled engine update completed with zero queued investigation delays.",
+            "date": "Dec 22",
+            "hasMarkReadBtn": false
+          },
+          {
+            "category": "community",
+            "unread": "false",
+            "title": "PII scrubbing confirmed for INV-2026-0417",
+            "description": "Personal phone digits were hashed before pattern indexing in the community queue.",
+            "date": "Dec 21",
+            "hasMarkReadBtn": false
+          },
+          {
+            "category": "security",
+            "unread": "false",
+            "title": "Domain accounts.legit-bank[.]in low evidence of risk observed",
+            "description": "Cross-referenced against verified financial institution registry in demonstration dataset.",
+            "date": "Dec 20",
+            "hasMarkReadBtn": false
+          }
+        ]
+      }
+    },
+    "search via URL q param filters by investigation ID": {
+      "pass": true,
+      "detail": {
+        "searchSnap": {
+          "pathname": "/notifications",
+          "search": "?q=INV-2026-0418",
+          "title": "Notifications — ScamSaathi — ScamSaathi",
+          "h1": "Notifications",
+          "demoChip": "Demonstration Data",
+          "listVisible": true,
+          "rows": [
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Sandbox analysis completed for INV-2026-0418",
+              "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+              "date": "12m ago",
+              "hasMarkReadBtn": true
+            }
+          ],
+          "emptyVisible": false,
+          "markAllBtnVisible": true,
+          "feedbackText": "1 of 8 demonstration notifications",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nNotifications\n\nApplication activity updates across investigations, community reports, security advisories, and account events.\n\nDemonstration Data\nMark all as read\nRead status: (8)\nUnread (4)\nAll Categories\nInvestigation updates\nCommunity report updates\nSecurity updates\nAccount activity\nSystem announcements\n\n1 of 8 demonstration notifications\n\nSandbox analysis completed for INV-2026-0418\ninvestigation\nUnread\n\nArtifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.\n\n12m ago\nMark read"
+        }
+      }
+    },
+    "clearing URL query restores all 8 records": {
+      "pass": true,
+      "detail": {
+        "resetSnap": {
+          "pathname": "/notifications",
+          "search": "",
+          "title": "Notifications — ScamSaathi — ScamSaathi",
+          "h1": "Notifications",
+          "demoChip": "Demonstration Data",
+          "listVisible": true,
+          "rows": [
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Sandbox analysis completed for INV-2026-0418",
+              "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+              "date": "12m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "security",
+              "unread": "true",
+              "title": "Verified advisory PAT-8821 published to watchlist",
+              "description": "Utility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).",
+              "date": "25m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "community",
+              "unread": "true",
+              "title": "Community cluster SIG-3104 queued for verification",
+              "description": "Anonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.",
+              "date": "1h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Evidence summary ready for INV-2026-0415",
+              "description": "Header inspection flagged spoofed sender support@parcel-fee-track[.]com.",
+              "date": "3h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "account",
+              "unread": "false",
+              "title": "Personal Workspace session verified",
+              "description": "Signed in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.",
+              "date": "Yesterday",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "system",
+              "unread": "false",
+              "title": "Isolated URL sandbox maintenance completed",
+              "description": "Scheduled engine update completed with zero queued investigation delays.",
+              "date": "Dec 22",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "community",
+              "unread": "false",
+              "title": "PII scrubbing confirmed for INV-2026-0417",
+              "description": "Personal phone digits were hashed before pattern indexing in the community queue.",
+              "date": "Dec 21",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "security",
+              "unread": "false",
+              "title": "Domain accounts.legit-bank[.]in low evidence of risk observed",
+              "description": "Cross-referenced against verified financial institution registry in demonstration dataset.",
+              "date": "Dec 20",
+              "hasMarkReadBtn": false
+            }
+          ],
+          "emptyVisible": false,
+          "markAllBtnVisible": true,
+          "feedbackText": "8 of 8 demonstration notifications",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nNotifications\n\nApplication activity updates across investigations, community reports, security advisories, and account events.\n\nDemonstration Data\nMark all as read\nRead status: (8)\nUnread (4)\nAll Categories\nInvestigation updates\nCommunity report updates\nSecurity updates\nAccount activity\nSystem announcements\n\n8 of 8 demonstration notifications\n\nSandbox analysis completed for INV-2026-0418\ninvestigation\nUnread\n\nArtifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.\n\n12m ago\nMark read\nVerified advisory PAT-8821 published to watchlist\nsecurity\nUnread\n\nUtility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).\n\n25m ago\nMark read\nCommunity cluster SIG-3104 queued for verification\ncommunity\nUnread\n\nAnonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.\n\n1h ago\nMark read\nEvidence summary ready for INV-2026-0415\ninvestigation\nUnread\n\nHeader inspection flagged spoofed sender support@parcel-fee-track[.]com.\n\n3h ago\nMark read\nPersonal Workspace session verified\naccount\nRead\n\nSigned in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.\n\nYesterday\nIsolated URL sandbox maintenance completed\nsystem\nRead\n\nScheduled engine update completed with zero queued investigation delays.\n\nDec 22\nPII scrubbing confirmed for INV-2026-0417\ncommunity\nRead\n\nPersonal phone digits were hashed before pattern indexing in the community queue.\n\nDec 21\nDomain accounts.legit-bank[.]in low evidence of risk observed\nsecurity\nRead\n\nCross-referenced against verified financial institution registry in demonstration dataset.\n\nDec 20"
+        }
+      }
+    },
+    "filter by status (Unread) narrows to 4 unread records": {
+      "pass": true,
+      "detail": {
+        "statusFiltered": {
+          "pathname": "/notifications",
+          "search": "?status=unread",
+          "title": "Notifications — ScamSaathi — ScamSaathi",
+          "h1": "Notifications",
+          "demoChip": "Demonstration Data",
+          "listVisible": true,
+          "rows": [
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Sandbox analysis completed for INV-2026-0418",
+              "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+              "date": "12m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "security",
+              "unread": "true",
+              "title": "Verified advisory PAT-8821 published to watchlist",
+              "description": "Utility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).",
+              "date": "25m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "community",
+              "unread": "true",
+              "title": "Community cluster SIG-3104 queued for verification",
+              "description": "Anonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.",
+              "date": "1h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Evidence summary ready for INV-2026-0415",
+              "description": "Header inspection flagged spoofed sender support@parcel-fee-track[.]com.",
+              "date": "3h ago",
+              "hasMarkReadBtn": true
+            }
+          ],
+          "emptyVisible": false,
+          "markAllBtnVisible": true,
+          "feedbackText": "4 of 8 demonstration notifications",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nNotifications\n\nApplication activity updates across investigations, community reports, security advisories, and account events.\n\nDemonstration Data\nMark all as read\nRead status: (8)\nUnread (4)\nAll Categories\nInvestigation updates\nCommunity report updates\nSecurity updates\nAccount activity\nSystem announcements\n\n4 of 8 demonstration notifications\n\nSandbox analysis completed for INV-2026-0418\ninvestigation\nUnread\n\nArtifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.\n\n12m ago\nMark read\nVerified advisory PAT-8821 published to watchlist\nsecurity\nUnread\n\nUtility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).\n\n25m ago\nMark read\nCommunity cluster SIG-3104 queued for verification\ncommunity\nUnread\n\nAnonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.\n\n1h ago\nMark read\nEvidence summary ready for INV-2026-0415\ninvestigation\nUnread\n\nHeader inspection flagged spoofed sender support@parcel-fee-track[.]com.\n\n3h ago\nMark read"
+        }
+      }
+    },
+    "filter by category (Investigation updates) narrows to 2 investigation records": {
+      "pass": true,
+      "detail": {
+        "categoryFiltered": {
+          "pathname": "/notifications",
+          "search": "?status=unread&category=investigation",
+          "title": "Notifications — ScamSaathi — ScamSaathi",
+          "h1": "Notifications",
+          "demoChip": "Demonstration Data",
+          "listVisible": true,
+          "rows": [
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Sandbox analysis completed for INV-2026-0418",
+              "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+              "date": "12m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Evidence summary ready for INV-2026-0415",
+              "description": "Header inspection flagged spoofed sender support@parcel-fee-track[.]com.",
+              "date": "3h ago",
+              "hasMarkReadBtn": true
+            }
+          ],
+          "emptyVisible": false,
+          "markAllBtnVisible": true,
+          "feedbackText": "2 of 8 demonstration notifications",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nNotifications\n\nApplication activity updates across investigations, community reports, security advisories, and account events.\n\nDemonstration Data\nMark all as read\nRead status: (8)\nUnread (4)\nAll Categories\nInvestigation updates\nCommunity report updates\nSecurity updates\nAccount activity\nSystem announcements\n\n2 of 8 demonstration notifications\n\nSandbox analysis completed for INV-2026-0418\ninvestigation\nUnread\n\nArtifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.\n\n12m ago\nMark read\nEvidence summary ready for INV-2026-0415\ninvestigation\nUnread\n\nHeader inspection flagged spoofed sender support@parcel-fee-track[.]com.\n\n3h ago\nMark read"
+        }
+      }
+    },
+    "reset to All restores 8 records": {
+      "pass": true,
+      "detail": {
+        "allSnap": {
+          "pathname": "/notifications",
+          "search": "",
+          "title": "Notifications — ScamSaathi — ScamSaathi",
+          "h1": "Notifications",
+          "demoChip": "Demonstration Data",
+          "listVisible": true,
+          "rows": [
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Sandbox analysis completed for INV-2026-0418",
+              "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+              "date": "12m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "security",
+              "unread": "true",
+              "title": "Verified advisory PAT-8821 published to watchlist",
+              "description": "Utility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).",
+              "date": "25m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "community",
+              "unread": "true",
+              "title": "Community cluster SIG-3104 queued for verification",
+              "description": "Anonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.",
+              "date": "1h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Evidence summary ready for INV-2026-0415",
+              "description": "Header inspection flagged spoofed sender support@parcel-fee-track[.]com.",
+              "date": "3h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "account",
+              "unread": "false",
+              "title": "Personal Workspace session verified",
+              "description": "Signed in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.",
+              "date": "Yesterday",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "system",
+              "unread": "false",
+              "title": "Isolated URL sandbox maintenance completed",
+              "description": "Scheduled engine update completed with zero queued investigation delays.",
+              "date": "Dec 22",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "community",
+              "unread": "false",
+              "title": "PII scrubbing confirmed for INV-2026-0417",
+              "description": "Personal phone digits were hashed before pattern indexing in the community queue.",
+              "date": "Dec 21",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "security",
+              "unread": "false",
+              "title": "Domain accounts.legit-bank[.]in low evidence of risk observed",
+              "description": "Cross-referenced against verified financial institution registry in demonstration dataset.",
+              "date": "Dec 20",
+              "hasMarkReadBtn": false
+            }
+          ],
+          "emptyVisible": false,
+          "markAllBtnVisible": true,
+          "feedbackText": "8 of 8 demonstration notifications",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nNotifications\n\nApplication activity updates across investigations, community reports, security advisories, and account events.\n\nDemonstration Data\nMark all as read\nRead status: (8)\nUnread (4)\nAll Categories\nInvestigation updates\nCommunity report updates\nSecurity updates\nAccount activity\nSystem announcements\n\n8 of 8 demonstration notifications\n\nSandbox analysis completed for INV-2026-0418\ninvestigation\nUnread\n\nArtifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.\n\n12m ago\nMark read\nVerified advisory PAT-8821 published to watchlist\nsecurity\nUnread\n\nUtility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).\n\n25m ago\nMark read\nCommunity cluster SIG-3104 queued for verification\ncommunity\nUnread\n\nAnonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.\n\n1h ago\nMark read\nEvidence summary ready for INV-2026-0415\ninvestigation\nUnread\n\nHeader inspection flagged spoofed sender support@parcel-fee-track[.]com.\n\n3h ago\nMark read\nPersonal Workspace session verified\naccount\nRead\n\nSigned in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.\n\nYesterday\nIsolated URL sandbox maintenance completed\nsystem\nRead\n\nScheduled engine update completed with zero queued investigation delays.\n\nDec 22\nPII scrubbing confirmed for INV-2026-0417\ncommunity\nRead\n\nPersonal phone digits were hashed before pattern indexing in the community queue.\n\nDec 21\nDomain accounts.legit-bank[.]in low evidence of risk observed\nsecurity\nRead\n\nCross-referenced against verified financial institution registry in demonstration dataset.\n\nDec 20"
+        }
+      }
+    },
+    "mark all as read marks all records as read and hides mark-read buttons": {
+      "pass": true,
+      "detail": {
+        "markAllSnap": {
+          "pathname": "/notifications",
+          "search": "",
+          "title": "Notifications — ScamSaathi — ScamSaathi",
+          "h1": "Notifications",
+          "demoChip": "Demonstration Data",
+          "listVisible": true,
+          "rows": [
+            {
+              "category": "investigation",
+              "unread": "false",
+              "title": "Sandbox analysis completed for INV-2026-0418",
+              "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+              "date": "12m ago",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "security",
+              "unread": "false",
+              "title": "Verified advisory PAT-8821 published to watchlist",
+              "description": "Utility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).",
+              "date": "25m ago",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "community",
+              "unread": "false",
+              "title": "Community cluster SIG-3104 queued for verification",
+              "description": "Anonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.",
+              "date": "1h ago",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "investigation",
+              "unread": "false",
+              "title": "Evidence summary ready for INV-2026-0415",
+              "description": "Header inspection flagged spoofed sender support@parcel-fee-track[.]com.",
+              "date": "3h ago",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "account",
+              "unread": "false",
+              "title": "Personal Workspace session verified",
+              "description": "Signed in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.",
+              "date": "Yesterday",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "system",
+              "unread": "false",
+              "title": "Isolated URL sandbox maintenance completed",
+              "description": "Scheduled engine update completed with zero queued investigation delays.",
+              "date": "Dec 22",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "community",
+              "unread": "false",
+              "title": "PII scrubbing confirmed for INV-2026-0417",
+              "description": "Personal phone digits were hashed before pattern indexing in the community queue.",
+              "date": "Dec 21",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "security",
+              "unread": "false",
+              "title": "Domain accounts.legit-bank[.]in low evidence of risk observed",
+              "description": "Cross-referenced against verified financial institution registry in demonstration dataset.",
+              "date": "Dec 20",
+              "hasMarkReadBtn": false
+            }
+          ],
+          "emptyVisible": false,
+          "markAllBtnVisible": true,
+          "feedbackText": "8 of 8 demonstration notifications",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nNotifications\n\nApplication activity updates across investigations, community reports, security advisories, and account events.\n\nDemonstration Data\nMark all as read\nRead status: (8)\nUnread (0)\nAll Categories\nInvestigation updates\nCommunity report updates\nSecurity updates\nAccount activity\nSystem announcements\n\n8 of 8 demonstration notifications\n\nSandbox analysis completed for INV-2026-0418\ninvestigation\nRead\n\nArtifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.\n\n12m ago\nVerified advisory PAT-8821 published to watchlist\nsecurity\nRead\n\nUtility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).\n\n25m ago\nCommunity cluster SIG-3104 queued for verification\ncommunity\nRead\n\nAnonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.\n\n1h ago\nEvidence summary ready for INV-2026-0415\ninvestigation\nRead\n\nHeader inspection flagged spoofed sender support@parcel-fee-track[.]com.\n\n3h ago\nPersonal Workspace session verified\naccount\nRead\n\nSigned in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.\n\nYesterday\nIsolated URL sandbox maintenance completed\nsystem\nRead\n\nScheduled engine update completed with zero queued investigation delays.\n\nDec 22\nPII scrubbing confirmed for INV-2026-0417\ncommunity\nRead\n\nPersonal phone digits were hashed before pattern indexing in the community queue.\n\nDec 21\nDomain accounts.legit-bank[.]in low evidence of risk observed\nsecurity\nRead\n\nCross-referenced against verified financial institution registry in demonstration dataset.\n\nDec 20\nAll notifications marked as read in this preview."
+        }
+      }
+    },
+    "toast confirms mark all as read (demonstration only, local preview)": {
+      "pass": true,
+      "detail": [
+        "All notifications marked as read in this preview."
+      ]
+    },
+    "read state resets on reload (local-only, no persistence): back to 4 unread / 4 read": {
+      "pass": true,
+      "detail": {
+        "reloadSnap": {
+          "pathname": "/notifications",
+          "search": "",
+          "title": "Notifications — ScamSaathi — ScamSaathi",
+          "h1": "Notifications",
+          "demoChip": "Demonstration Data",
+          "listVisible": true,
+          "rows": [
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Sandbox analysis completed for INV-2026-0418",
+              "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+              "date": "12m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "security",
+              "unread": "true",
+              "title": "Verified advisory PAT-8821 published to watchlist",
+              "description": "Utility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).",
+              "date": "25m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "community",
+              "unread": "true",
+              "title": "Community cluster SIG-3104 queued for verification",
+              "description": "Anonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.",
+              "date": "1h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Evidence summary ready for INV-2026-0415",
+              "description": "Header inspection flagged spoofed sender support@parcel-fee-track[.]com.",
+              "date": "3h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "account",
+              "unread": "false",
+              "title": "Personal Workspace session verified",
+              "description": "Signed in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.",
+              "date": "Yesterday",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "system",
+              "unread": "false",
+              "title": "Isolated URL sandbox maintenance completed",
+              "description": "Scheduled engine update completed with zero queued investigation delays.",
+              "date": "Dec 22",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "community",
+              "unread": "false",
+              "title": "PII scrubbing confirmed for INV-2026-0417",
+              "description": "Personal phone digits were hashed before pattern indexing in the community queue.",
+              "date": "Dec 21",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "security",
+              "unread": "false",
+              "title": "Domain accounts.legit-bank[.]in low evidence of risk observed",
+              "description": "Cross-referenced against verified financial institution registry in demonstration dataset.",
+              "date": "Dec 20",
+              "hasMarkReadBtn": false
+            }
+          ],
+          "emptyVisible": false,
+          "markAllBtnVisible": true,
+          "feedbackText": "8 of 8 demonstration notifications",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nNotifications\n\nApplication activity updates across investigations, community reports, security advisories, and account events.\n\nDemonstration Data\nMark all as read\nRead status: (8)\nUnread (4)\nAll Categories\nInvestigation updates\nCommunity report updates\nSecurity updates\nAccount activity\nSystem announcements\n\n8 of 8 demonstration notifications\n\nSandbox analysis completed for INV-2026-0418\ninvestigation\nUnread\n\nArtifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.\n\n12m ago\nMark read\nVerified advisory PAT-8821 published to watchlist\nsecurity\nUnread\n\nUtility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).\n\n25m ago\nMark read\nCommunity cluster SIG-3104 queued for verification\ncommunity\nUnread\n\nAnonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.\n\n1h ago\nMark read\nEvidence summary ready for INV-2026-0415\ninvestigation\nUnread\n\nHeader inspection flagged spoofed sender support@parcel-fee-track[.]com.\n\n3h ago\nMark read\nPersonal Workspace session verified\naccount\nRead\n\nSigned in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.\n\nYesterday\nIsolated URL sandbox maintenance completed\nsystem\nRead\n\nScheduled engine update completed with zero queued investigation delays.\n\nDec 22\nPII scrubbing confirmed for INV-2026-0417\ncommunity\nRead\n\nPersonal phone digits were hashed before pattern indexing in the community queue.\n\nDec 21\nDomain accounts.legit-bank[.]in low evidence of risk observed\nsecurity\nRead\n\nCross-referenced against verified financial institution registry in demonstration dataset.\n\nDec 20"
+        }
+      }
+    },
+    "mark individual as read works (3 unread remain)": {
+      "pass": true,
+      "detail": {
+        "afterMarkRead": {
+          "pathname": "/notifications",
+          "search": "",
+          "title": "Notifications — ScamSaathi — ScamSaathi",
+          "h1": "Notifications",
+          "demoChip": "Demonstration Data",
+          "listVisible": true,
+          "rows": [
+            {
+              "category": "investigation",
+              "unread": "false",
+              "title": "Sandbox analysis completed for INV-2026-0418",
+              "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+              "date": "12m ago",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "security",
+              "unread": "true",
+              "title": "Verified advisory PAT-8821 published to watchlist",
+              "description": "Utility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).",
+              "date": "25m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "community",
+              "unread": "true",
+              "title": "Community cluster SIG-3104 queued for verification",
+              "description": "Anonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.",
+              "date": "1h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Evidence summary ready for INV-2026-0415",
+              "description": "Header inspection flagged spoofed sender support@parcel-fee-track[.]com.",
+              "date": "3h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "account",
+              "unread": "false",
+              "title": "Personal Workspace session verified",
+              "description": "Signed in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.",
+              "date": "Yesterday",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "system",
+              "unread": "false",
+              "title": "Isolated URL sandbox maintenance completed",
+              "description": "Scheduled engine update completed with zero queued investigation delays.",
+              "date": "Dec 22",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "community",
+              "unread": "false",
+              "title": "PII scrubbing confirmed for INV-2026-0417",
+              "description": "Personal phone digits were hashed before pattern indexing in the community queue.",
+              "date": "Dec 21",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "security",
+              "unread": "false",
+              "title": "Domain accounts.legit-bank[.]in low evidence of risk observed",
+              "description": "Cross-referenced against verified financial institution registry in demonstration dataset.",
+              "date": "Dec 20",
+              "hasMarkReadBtn": false
+            }
+          ],
+          "emptyVisible": false,
+          "markAllBtnVisible": true,
+          "feedbackText": "8 of 8 demonstration notifications",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nNotifications\n\nApplication activity updates across investigations, community reports, security advisories, and account events.\n\nDemonstration Data\nMark all as read\nRead status: (8)\nUnread (3)\nAll Categories\nInvestigation updates\nCommunity report updates\nSecurity updates\nAccount activity\nSystem announcements\n\n8 of 8 demonstration notifications\n\nSandbox analysis completed for INV-2026-0418\ninvestigation\nRead\n\nArtifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.\n\n12m ago\nVerified advisory PAT-8821 published to watchlist\nsecurity\nUnread\n\nUtility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).\n\n25m ago\nMark read\nCommunity cluster SIG-3104 queued for verification\ncommunity\nUnread\n\nAnonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.\n\n1h ago\nMark read\nEvidence summary ready for INV-2026-0415\ninvestigation\nUnread\n\nHeader inspection flagged spoofed sender support@parcel-fee-track[.]com.\n\n3h ago\nMark read\nPersonal Workspace session verified\naccount\nRead\n\nSigned in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.\n\nYesterday\nIsolated URL sandbox maintenance completed\nsystem\nRead\n\nScheduled engine update completed with zero queued investigation delays.\n\nDec 22\nPII scrubbing confirmed for INV-2026-0417\ncommunity\nRead\n\nPersonal phone digits were hashed before pattern indexing in the community queue.\n\nDec 21\nDomain accounts.legit-bank[.]in low evidence of risk observed\nsecurity\nRead\n\nCross-referenced against verified financial institution registry in demonstration dataset.\n\nDec 20\nNOT-2026-0418 marked as read in this preview."
+        }
+      }
+    },
+    "filters reflected in URL query params (status + category)": {
+      "pass": true,
+      "detail": {
+        "urlState": {
+          "pathname": "/notifications",
+          "search": "?status=unread&category=investigation"
+        },
+        "urlFiltered": {
+          "pathname": "/notifications",
+          "search": "?status=unread&category=investigation",
+          "title": "Notifications — ScamSaathi — ScamSaathi",
+          "h1": "Notifications",
+          "demoChip": "Demonstration Data",
+          "listVisible": true,
+          "rows": [
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Sandbox analysis completed for INV-2026-0418",
+              "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+              "date": "12m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Evidence summary ready for INV-2026-0415",
+              "description": "Header inspection flagged spoofed sender support@parcel-fee-track[.]com.",
+              "date": "3h ago",
+              "hasMarkReadBtn": true
+            }
+          ],
+          "emptyVisible": false,
+          "markAllBtnVisible": true,
+          "feedbackText": "2 of 8 demonstration notifications",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nNotifications\n\nApplication activity updates across investigations, community reports, security advisories, and account events.\n\nDemonstration Data\nMark all as read\nRead status: (8)\nUnread (4)\nAll Categories\nInvestigation updates\nCommunity report updates\nSecurity updates\nAccount activity\nSystem announcements\n\n2 of 8 demonstration notifications\n\nSandbox analysis completed for INV-2026-0418\ninvestigation\nUnread\n\nArtifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.\n\n12m ago\nMark read\nEvidence summary ready for INV-2026-0415\ninvestigation\nUnread\n\nHeader inspection flagged spoofed sender support@parcel-fee-track[.]com.\n\n3h ago\nMark read"
+        }
+      }
+    },
+    "browser Back/Forward restores filtered state via URL": {
+      "pass": true,
+      "detail": {
+        "backForwardSnap": {
+          "pathname": "/notifications",
+          "search": "?status=unread&category=investigation",
+          "title": "Notifications — ScamSaathi — ScamSaathi",
+          "h1": "Notifications",
+          "demoChip": "Demonstration Data",
+          "listVisible": true,
+          "rows": [
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Sandbox analysis completed for INV-2026-0418",
+              "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+              "date": "12m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Evidence summary ready for INV-2026-0415",
+              "description": "Header inspection flagged spoofed sender support@parcel-fee-track[.]com.",
+              "date": "3h ago",
+              "hasMarkReadBtn": true
+            }
+          ],
+          "emptyVisible": false,
+          "markAllBtnVisible": true,
+          "feedbackText": "2 of 8 demonstration notifications",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nNotifications\n\nApplication activity updates across investigations, community reports, security advisories, and account events.\n\nDemonstration Data\nMark all as read\nRead status: (8)\nUnread (4)\nAll Categories\nInvestigation updates\nCommunity report updates\nSecurity updates\nAccount activity\nSystem announcements\n\n2 of 8 demonstration notifications\n\nSandbox analysis completed for INV-2026-0418\ninvestigation\nUnread\n\nArtifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.\n\n12m ago\nMark read\nEvidence summary ready for INV-2026-0415\ninvestigation\nUnread\n\nHeader inspection flagged spoofed sender support@parcel-fee-track[.]com.\n\n3h ago\nMark read"
+        }
+      }
+    },
+    "invalid status param does not break page (shows all 8 records)": {
+      "pass": true,
+      "detail": {
+        "invalidStateSnap": {
+          "pathname": "/notifications",
+          "search": "?status=invalid",
+          "title": "Notifications — ScamSaathi — ScamSaathi",
+          "h1": "Notifications",
+          "demoChip": "Demonstration Data",
+          "listVisible": true,
+          "rows": [
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Sandbox analysis completed for INV-2026-0418",
+              "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+              "date": "12m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "security",
+              "unread": "true",
+              "title": "Verified advisory PAT-8821 published to watchlist",
+              "description": "Utility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).",
+              "date": "25m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "community",
+              "unread": "true",
+              "title": "Community cluster SIG-3104 queued for verification",
+              "description": "Anonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.",
+              "date": "1h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Evidence summary ready for INV-2026-0415",
+              "description": "Header inspection flagged spoofed sender support@parcel-fee-track[.]com.",
+              "date": "3h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "account",
+              "unread": "false",
+              "title": "Personal Workspace session verified",
+              "description": "Signed in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.",
+              "date": "Yesterday",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "system",
+              "unread": "false",
+              "title": "Isolated URL sandbox maintenance completed",
+              "description": "Scheduled engine update completed with zero queued investigation delays.",
+              "date": "Dec 22",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "community",
+              "unread": "false",
+              "title": "PII scrubbing confirmed for INV-2026-0417",
+              "description": "Personal phone digits were hashed before pattern indexing in the community queue.",
+              "date": "Dec 21",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "security",
+              "unread": "false",
+              "title": "Domain accounts.legit-bank[.]in low evidence of risk observed",
+              "description": "Cross-referenced against verified financial institution registry in demonstration dataset.",
+              "date": "Dec 20",
+              "hasMarkReadBtn": false
+            }
+          ],
+          "emptyVisible": false,
+          "markAllBtnVisible": true,
+          "feedbackText": "8 of 8 demonstration notifications",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nNotifications\n\nApplication activity updates across investigations, community reports, security advisories, and account events.\n\nDemonstration Data\nMark all as read\nRead status: (8)\nUnread (4)\nAll Categories\nInvestigation updates\nCommunity report updates\nSecurity updates\nAccount activity\nSystem announcements\n\n8 of 8 demonstration notifications\n\nSandbox analysis completed for INV-2026-0418\ninvestigation\nUnread\n\nArtifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.\n\n12m ago\nMark read\nVerified advisory PAT-8821 published to watchlist\nsecurity\nUnread\n\nUtility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).\n\n25m ago\nMark read\nCommunity cluster SIG-3104 queued for verification\ncommunity\nUnread\n\nAnonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.\n\n1h ago\nMark read\nEvidence summary ready for INV-2026-0415\ninvestigation\nUnread\n\nHeader inspection flagged spoofed sender support@parcel-fee-track[.]com.\n\n3h ago\nMark read\nPersonal Workspace session verified\naccount\nRead\n\nSigned in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.\n\nYesterday\nIsolated URL sandbox maintenance completed\nsystem\nRead\n\nScheduled engine update completed with zero queued investigation delays.\n\nDec 22\nPII scrubbing confirmed for INV-2026-0417\ncommunity\nRead\n\nPersonal phone digits were hashed before pattern indexing in the community queue.\n\nDec 21\nDomain accounts.legit-bank[.]in low evidence of risk observed\nsecurity\nRead\n\nCross-referenced against verified financial institution registry in demonstration dataset.\n\nDec 20"
+        }
+      }
+    },
+    "runtime: zero fetch/XHR/beacon calls, no new resource entries, no download events": {
+      "pass": true,
+      "detail": {
+        "runtimeSpy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 168,
+          "resourceAfter": 168
+        },
+        "downloadEvents": []
+      }
+    },
+    "no console errors during verification": {
+      "pass": true,
+      "detail": []
+    },
+    "tablet 768x1024: no horizontal overflow, 8 records, wrapper fits viewport": {
+      "pass": true,
+      "detail": {
+        "tabletLayout": {
+          "vw": 768,
+          "vh": 1024,
+          "docScrollWidth": 768,
+          "bodyScrollWidth": 768,
+          "mainScrollWidth": 768,
+          "mainClientWidth": 768,
+          "wrapper": {
+            "left": 24,
+            "right": 744,
+            "top": 80,
+            "bottom": 1030,
+            "width": 720,
+            "height": 950
+          },
+          "list": {
+            "left": 24,
+            "right": 744,
+            "top": 351,
+            "bottom": 1006,
+            "width": 720,
+            "height": 655
+          },
+          "rows": [
+            {
+              "left": 16,
+              "right": 752,
+              "width": 736,
+              "height": 92
+            },
+            {
+              "left": 16,
+              "right": 752,
+              "width": 736,
+              "height": 93
+            },
+            {
+              "left": 16,
+              "right": 752,
+              "width": 736,
+              "height": 93
+            },
+            {
+              "left": 16,
+              "right": 752,
+              "width": 736,
+              "height": 75
+            },
+            {
+              "left": 16,
+              "right": 752,
+              "width": 736,
+              "height": 75
+            },
+            {
+              "left": 16,
+              "right": 752,
+              "width": 736,
+              "height": 75
+            },
+            {
+              "left": 16,
+              "right": 752,
+              "width": 736,
+              "height": 75
+            },
+            {
+              "left": 16,
+              "right": 752,
+              "width": 736,
+              "height": 75
+            }
+          ],
+          "controls": [
+            {
+              "tag": "button",
+              "id": "mark-all-read-btn",
+              "label": "Mark all as read",
+              "w": 143,
+              "h": 36,
+              "left": 601,
+              "right": 744,
+              "top": 126,
+              "bottom": 162,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Read status: (8)",
+              "w": 118,
+              "h": 30,
+              "left": 24,
+              "right": 142,
+              "top": 195,
+              "bottom": 225,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Unread (4)",
+              "w": 89,
+              "h": 30,
+              "left": 146,
+              "right": 235,
+              "top": 195,
+              "bottom": 225,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "All Categories",
+              "w": 108,
+              "h": 30,
+              "left": 24,
+              "right": 132,
+              "top": 237,
+              "bottom": 267,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Investigation updates",
+              "w": 151,
+              "h": 30,
+              "left": 136,
+              "right": 287,
+              "top": 237,
+              "bottom": 267,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Community report updates",
+              "w": 182,
+              "h": 30,
+              "left": 291,
+              "right": 473,
+              "top": 237,
+              "bottom": 267,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Security updates",
+              "w": 125,
+              "h": 30,
+              "left": 477,
+              "right": 602,
+              "top": 237,
+              "bottom": 267,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Account activity",
+              "w": 121,
+              "h": 30,
+              "left": 606,
+              "right": 727,
+              "top": 237,
+              "bottom": 267,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "System announcements",
+              "w": 166,
+              "h": 30,
+              "left": 24,
+              "right": 190,
+              "top": 271,
+              "bottom": 301,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Mark read",
+              "w": 88,
+              "h": 32,
+              "left": 656,
+              "right": 744,
+              "top": 382,
+              "bottom": 414,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Mark read",
+              "w": 88,
+              "h": 32,
+              "left": 656,
+              "right": 744,
+              "top": 475,
+              "bottom": 507,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Mark read",
+              "w": 88,
+              "h": 32,
+              "left": 656,
+              "right": 744,
+              "top": 568,
+              "bottom": 600,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Mark read",
+              "w": 88,
+              "h": 32,
+              "left": 656,
+              "right": 744,
+              "top": 652,
+              "bottom": 684,
+              "insideWrapperX": true
+            }
+          ],
+          "controlsOutsideWrapper": [],
+          "clippedText": [],
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "tabletRisk": {
+          "forbiddenHits": [],
+          "aiHits": [],
+          "fullPhoneLeak": false,
+          "emailLeak": false,
+          "official": [],
+          "demoChip": true
+        },
+        "tabletOverflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 80,
+          "offenders": [
+            {
+              "tag": "aside",
+              "id": "app-sidebar",
+              "text": "",
+              "left": -264,
+              "right": 0
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "text": "",
+              "left": -264,
+              "right": -1
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "text": "",
+              "left": -264,
+              "right": -1
+            },
+            {
+              "tag": "a",
+              "id": null,
+              "text": "",
+              "left": -248,
+              "right": -129
+            },
+            {
+              "tag": "svg",
+              "id": null,
+              "text": "",
+              "left": -244,
+              "right": -216
+            },
+            {
+              "tag": "rect",
+              "id": null,
+              "text": "",
+              "left": -243,
+              "right": -217
+            },
+            {
+              "tag": "path",
+              "id": null,
+              "text": "",
+              "left": -236,
+              "right": -224
+            },
+            {
+              "tag": "circle",
+              "id": null,
+              "text": "",
+              "left": -232,
+              "right": -228
+            }
+          ]
+        }
+      }
+    },
+    "mobile 390x844: no horizontal overflow, 8 records, wrapper fits viewport": {
+      "pass": true,
+      "detail": {
+        "mobileLayout": {
+          "vw": 390,
+          "vh": 844,
+          "docScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "mainScrollWidth": 390,
+          "mainClientWidth": 390,
+          "wrapper": {
+            "left": 24,
+            "right": 366,
+            "top": 80,
+            "bottom": 1838,
+            "width": 342,
+            "height": 1758
+          },
+          "list": {
+            "left": 24,
+            "right": 366,
+            "top": 461,
+            "bottom": 1814,
+            "width": 342,
+            "height": 1353
+          },
+          "rows": [
+            {
+              "left": 16,
+              "right": 374,
+              "width": 358,
+              "height": 192
+            },
+            {
+              "left": 16,
+              "right": 374,
+              "width": 358,
+              "height": 175
+            },
+            {
+              "left": 16,
+              "right": 374,
+              "width": 358,
+              "height": 193
+            },
+            {
+              "left": 16,
+              "right": 374,
+              "width": 358,
+              "height": 175
+            },
+            {
+              "left": 16,
+              "right": 374,
+              "width": 358,
+              "height": 151
+            },
+            {
+              "left": 16,
+              "right": 374,
+              "width": 358,
+              "height": 149
+            },
+            {
+              "left": 16,
+              "right": 374,
+              "width": 358,
+              "height": 149
+            },
+            {
+              "left": 16,
+              "right": 374,
+              "width": 358,
+              "height": 167
+            }
+          ],
+          "controls": [
+            {
+              "tag": "button",
+              "id": "mark-all-read-btn",
+              "label": "Mark all as read",
+              "w": 143,
+              "h": 44,
+              "left": 166,
+              "right": 309,
+              "top": 194,
+              "bottom": 238,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Read status: (8)",
+              "w": 118,
+              "h": 30,
+              "left": 24,
+              "right": 142,
+              "top": 271,
+              "bottom": 301,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Unread (4)",
+              "w": 89,
+              "h": 30,
+              "left": 146,
+              "right": 235,
+              "top": 271,
+              "bottom": 301,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "All Categories",
+              "w": 108,
+              "h": 30,
+              "left": 24,
+              "right": 132,
+              "top": 313,
+              "bottom": 343,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Investigation updates",
+              "w": 151,
+              "h": 30,
+              "left": 136,
+              "right": 287,
+              "top": 313,
+              "bottom": 343,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Community report updates",
+              "w": 182,
+              "h": 30,
+              "left": 24,
+              "right": 206,
+              "top": 347,
+              "bottom": 377,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Security updates",
+              "w": 125,
+              "h": 30,
+              "left": 210,
+              "right": 335,
+              "top": 347,
+              "bottom": 377,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Account activity",
+              "w": 121,
+              "h": 30,
+              "left": 24,
+              "right": 145,
+              "top": 381,
+              "bottom": 411,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "System announcements",
+              "w": 166,
+              "h": 30,
+              "left": 149,
+              "right": 315,
+              "top": 381,
+              "bottom": 411,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Mark read",
+              "w": 88,
+              "h": 44,
+              "left": 107,
+              "right": 195,
+              "top": 594,
+              "bottom": 638,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Mark read",
+              "w": 88,
+              "h": 44,
+              "left": 107,
+              "right": 195,
+              "top": 769,
+              "bottom": 813,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Mark read",
+              "w": 88,
+              "h": 44,
+              "left": 95,
+              "right": 183,
+              "top": 962,
+              "bottom": 1006,
+              "insideWrapperX": true
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "label": "Mark read",
+              "w": 88,
+              "h": 44,
+              "left": 95,
+              "right": 183,
+              "top": 1137,
+              "bottom": 1181,
+              "insideWrapperX": true
+            }
+          ],
+          "controlsOutsideWrapper": [],
+          "clippedText": [],
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "mobileRisk": {
+          "forbiddenHits": [],
+          "aiHits": [],
+          "fullPhoneLeak": false,
+          "emailLeak": false,
+          "official": [],
+          "demoChip": true
+        },
+        "mobileOverflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 80,
+          "offenders": [
+            {
+              "tag": "aside",
+              "id": "app-sidebar",
+              "text": "",
+              "left": -264,
+              "right": 0
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "text": "",
+              "left": -264,
+              "right": -1
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "text": "",
+              "left": -264,
+              "right": -1
+            },
+            {
+              "tag": "a",
+              "id": null,
+              "text": "",
+              "left": -248,
+              "right": -129
+            },
+            {
+              "tag": "svg",
+              "id": null,
+              "text": "",
+              "left": -244,
+              "right": -216
+            },
+            {
+              "tag": "rect",
+              "id": null,
+              "text": "",
+              "left": -243,
+              "right": -217
+            },
+            {
+              "tag": "path",
+              "id": null,
+              "text": "",
+              "left": -236,
+              "right": -224
+            },
+            {
+              "tag": "circle",
+              "id": null,
+              "text": "",
+              "left": -232,
+              "right": -228
+            }
+          ]
+        }
+      }
+    },
+    "mobile 390x844: primary action buttons meet 44x44px minimum touch target (filter buttons are the documented 30px cosmetic exception, consistent with Phase 12)": {
+      "pass": true,
+      "detail": {
+        "count": 13,
+        "smallTargets": [
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Read status: (8)",
+            "w": 118,
+            "h": 30,
+            "left": 24,
+            "right": 142,
+            "top": 271,
+            "bottom": 301,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Unread (4)",
+            "w": 89,
+            "h": 30,
+            "left": 146,
+            "right": 235,
+            "top": 271,
+            "bottom": 301,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "All Categories",
+            "w": 108,
+            "h": 30,
+            "left": 24,
+            "right": 132,
+            "top": 313,
+            "bottom": 343,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Investigation updates",
+            "w": 151,
+            "h": 30,
+            "left": 136,
+            "right": 287,
+            "top": 313,
+            "bottom": 343,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Community report updates",
+            "w": 182,
+            "h": 30,
+            "left": 24,
+            "right": 206,
+            "top": 347,
+            "bottom": 377,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Security updates",
+            "w": 125,
+            "h": 30,
+            "left": 210,
+            "right": 335,
+            "top": 347,
+            "bottom": 377,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Account activity",
+            "w": 121,
+            "h": 30,
+            "left": 24,
+            "right": 145,
+            "top": 381,
+            "bottom": 411,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "System announcements",
+            "w": 166,
+            "h": 30,
+            "left": 149,
+            "right": 315,
+            "top": 381,
+            "bottom": 411,
+            "insideWrapperX": true
+          }
+        ],
+        "controls": [
+          {
+            "tag": "button",
+            "id": "mark-all-read-btn",
+            "label": "Mark all as read",
+            "w": 143,
+            "h": 44,
+            "left": 166,
+            "right": 309,
+            "top": 194,
+            "bottom": 238,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Read status: (8)",
+            "w": 118,
+            "h": 30,
+            "left": 24,
+            "right": 142,
+            "top": 271,
+            "bottom": 301,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Unread (4)",
+            "w": 89,
+            "h": 30,
+            "left": 146,
+            "right": 235,
+            "top": 271,
+            "bottom": 301,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "All Categories",
+            "w": 108,
+            "h": 30,
+            "left": 24,
+            "right": 132,
+            "top": 313,
+            "bottom": 343,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Investigation updates",
+            "w": 151,
+            "h": 30,
+            "left": 136,
+            "right": 287,
+            "top": 313,
+            "bottom": 343,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Community report updates",
+            "w": 182,
+            "h": 30,
+            "left": 24,
+            "right": 206,
+            "top": 347,
+            "bottom": 377,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Security updates",
+            "w": 125,
+            "h": 30,
+            "left": 210,
+            "right": 335,
+            "top": 347,
+            "bottom": 377,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Account activity",
+            "w": 121,
+            "h": 30,
+            "left": 24,
+            "right": 145,
+            "top": 381,
+            "bottom": 411,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "System announcements",
+            "w": 166,
+            "h": 30,
+            "left": 149,
+            "right": 315,
+            "top": 381,
+            "bottom": 411,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark read",
+            "w": 88,
+            "h": 44,
+            "left": 107,
+            "right": 195,
+            "top": 594,
+            "bottom": 638,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark read",
+            "w": 88,
+            "h": 44,
+            "left": 107,
+            "right": 195,
+            "top": 769,
+            "bottom": 813,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark read",
+            "w": 88,
+            "h": 44,
+            "left": 95,
+            "right": 183,
+            "top": 962,
+            "bottom": 1006,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark read",
+            "w": 88,
+            "h": 44,
+            "left": 95,
+            "right": 183,
+            "top": 1137,
+            "bottom": 1181,
+            "insideWrapperX": true
+          }
+        ]
+      }
+    },
+    "mobile 390x844 empty state visible, fits viewport": {
+      "pass": true,
+      "detail": {
+        "emptyVisible": true,
+        "offenders": 0,
+        "docScrollWidth": 390,
+        "vw": 390
+      }
+    },
+    "production build: unauthenticated /notifications redirects to /login remembering the path": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "from": "/notifications"
+      }
+    },
+    "production build: demo login opens Notifications with 8 records, demo chip, clean trust scan, no overflow": {
+      "pass": true,
+      "detail": {
+        "prodSnap": {
+          "pathname": "/notifications",
+          "search": "",
+          "title": "Notifications — ScamSaathi — ScamSaathi",
+          "h1": "Notifications",
+          "demoChip": "Demonstration Data",
+          "listVisible": true,
+          "rows": [
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Sandbox analysis completed for INV-2026-0418",
+              "description": "Artifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.",
+              "date": "12m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "security",
+              "unread": "true",
+              "title": "Verified advisory PAT-8821 published to watchlist",
+              "description": "Utility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).",
+              "date": "25m ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "community",
+              "unread": "true",
+              "title": "Community cluster SIG-3104 queued for verification",
+              "description": "Anonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.",
+              "date": "1h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "investigation",
+              "unread": "true",
+              "title": "Evidence summary ready for INV-2026-0415",
+              "description": "Header inspection flagged spoofed sender support@parcel-fee-track[.]com.",
+              "date": "3h ago",
+              "hasMarkReadBtn": true
+            },
+            {
+              "category": "account",
+              "unread": "false",
+              "title": "Personal Workspace session verified",
+              "description": "Signed in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.",
+              "date": "Yesterday",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "system",
+              "unread": "false",
+              "title": "Isolated URL sandbox maintenance completed",
+              "description": "Scheduled engine update completed with zero queued investigation delays.",
+              "date": "Dec 22",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "community",
+              "unread": "false",
+              "title": "PII scrubbing confirmed for INV-2026-0417",
+              "description": "Personal phone digits were hashed before pattern indexing in the community queue.",
+              "date": "Dec 21",
+              "hasMarkReadBtn": false
+            },
+            {
+              "category": "security",
+              "unread": "false",
+              "title": "Domain accounts.legit-bank[.]in low evidence of risk observed",
+              "description": "Cross-referenced against verified financial institution registry in demonstration dataset.",
+              "date": "Dec 20",
+              "hasMarkReadBtn": false
+            }
+          ],
+          "emptyVisible": false,
+          "markAllBtnVisible": true,
+          "feedbackText": "8 of 8 demonstration notifications",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nNotifications\n\nApplication activity updates across investigations, community reports, security advisories, and account events.\n\nDemonstration Data\nMark all as read\nRead status: (8)\nUnread (4)\nAll Categories\nInvestigation updates\nCommunity report updates\nSecurity updates\nAccount activity\nSystem announcements\n\n8 of 8 demonstration notifications\n\nSandbox analysis completed for INV-2026-0418\ninvestigation\nUnread\n\nArtifact https://pay-verify-billing[.]net/login matched a corroborated utility-billing phishing pattern in demonstration data.\n\n12m ago\nMark read\nVerified advisory PAT-8821 published to watchlist\nsecurity\nUnread\n\nUtility disconnection SMS indicator ruleset updated with 4 new lookalike domain signatures (demo).\n\n25m ago\nMark read\nCommunity cluster SIG-3104 queued for verification\ncommunity\nUnread\n\nAnonymized marketplace QR refund reports remain marked Unverified until analyst corroboration.\n\n1h ago\nMark read\nEvidence summary ready for INV-2026-0415\ninvestigation\nUnread\n\nHeader inspection flagged spoofed sender support@parcel-fee-track[.]com.\n\n3h ago\nMark read\nPersonal Workspace session verified\naccount\nRead\n\nSigned in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.\n\nYesterday\nIsolated URL sandbox maintenance completed\nsystem\nRead\n\nScheduled engine update completed with zero queued investigation delays.\n\nDec 22\nPII scrubbing confirmed for INV-2026-0417\ncommunity\nRead\n\nPersonal phone digits were hashed before pattern indexing in the community queue.\n\nDec 21\nDomain accounts.legit-bank[.]in low evidence of risk observed\nsecurity\nRead\n\nCross-referenced against verified financial institution registry in demonstration dataset.\n\nDec 20"
+        },
+        "prodRisk": {
+          "forbiddenHits": [],
+          "aiHits": [],
+          "fullPhoneLeak": false,
+          "emailLeak": false,
+          "official": [],
+          "demoChip": true
+        },
+        "prodOverflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "production build: search + mark read work with zero network requests": {
+      "pass": false,
+      "detail": {
+        "error": "Timeout waiting for notifications page"
+      }
+    },
+    "runtime: no uncaught exceptions or console errors during verification": {
+      "pass": true,
+      "detail": []
+    }
+  },
+  "screenshots": [
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-13\\screenshots\\notifications-tablet-768.png",
+      "name": "notifications-tablet-768.png",
+      "width": 768,
+      "height": 1054
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-13\\screenshots\\notifications-tablet-768-viewport.png",
+      "name": "notifications-tablet-768-viewport.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-13\\screenshots\\notifications-mobile-390.png",
+      "name": "notifications-mobile-390.png",
+      "width": 390,
+      "height": 1862
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-13\\screenshots\\notifications-mobile-390-viewport.png",
+      "name": "notifications-mobile-390-viewport.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-13\\screenshots\\notifications-production-preview.png",
+      "name": "notifications-production-preview.png",
+      "width": 1440,
+      "height": 904
+    }
+  ],
+  "consoleErrors": [
+    "[vite] connecting...",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold"
+  ],
+  "finishedAt": "2026-12-26T07:57:16.498Z",
+  "summary": {
+    "total": 25,
+    "passed": 24,
+    "failed": 1
+  }
+}

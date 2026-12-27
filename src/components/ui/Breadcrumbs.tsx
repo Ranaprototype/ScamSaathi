@@ -13,7 +13,7 @@ export interface BreadcrumbsProps {
 }
 
 const linkClass =
-  'transition-colors duration-state-change hover:text-on-surface max-sm:inline-flex max-sm:min-h-11 max-sm:items-center';
+  'transition-colors duration-state-change hover:text-on-surface max-lg:inline-flex max-lg:min-h-11 max-lg:items-center';
 
 export function Breadcrumbs({ items, ariaLabel = 'Breadcrumb', className }: BreadcrumbsProps) {
   if (items.length === 0) return null;

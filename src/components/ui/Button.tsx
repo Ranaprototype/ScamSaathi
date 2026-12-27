@@ -23,7 +23,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-  'inline-flex items-center justify-center gap-gutter-sm whitespace-nowrap rounded font-label transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40 max-sm:min-h-11';
+  'inline-flex items-center justify-center gap-gutter-sm whitespace-nowrap max-sm:whitespace-normal rounded font-label transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40 max-sm:min-h-11';
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'border border-primary bg-primary text-on-primary hover:border-primary-hover hover:bg-primary-hover',

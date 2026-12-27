@@ -46,10 +46,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
   const padding = LeadingIcon
     ? endAdornment
-      ? 'pl-9 pr-11'
+      ? 'pl-9 pr-12'
       : 'pl-9 pr-3'
     : endAdornment
-      ? 'pl-3 pr-11'
+      ? 'pl-3 pr-12'
       : 'px-3';
 
   const sizeClass = inputSize === 'sm' ? 'h-9' : 'h-10';

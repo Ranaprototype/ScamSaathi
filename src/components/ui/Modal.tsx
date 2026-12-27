@@ -67,6 +67,17 @@ export function Modal({
   const panelRef = useRef<HTMLDivElement | null>(null);
   const backdropPressRef = useRef(false);
   const onCloseRef = useRef(onClose);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+
+  // Capture the trigger while the dialog opens. This must happen during render rather than in
+  // the passive effect below, because an `autoFocus` control inside the dialog (e.g. the
+  // ConfirmDialog Cancel button) already receives focus during commit.
+  if (open && !wasOpenRef.current) {
+    previouslyFocusedRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  }
+  wasOpenRef.current = open;
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -79,8 +90,7 @@ export function Modal({
     if (!panel) return;
     backdropPressRef.current = false;
 
-    const previouslyFocused =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previouslyFocused = previouslyFocusedRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -195,6 +205,7 @@ export function Modal({
                 variant="ghost"
                 size="sm"
                 onClick={() => onCloseRef.current()}
+                className="max-lg:min-h-11 max-lg:min-w-11"
               />
             ) : null}
           </div>

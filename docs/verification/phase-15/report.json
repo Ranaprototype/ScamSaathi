@@ -1,0 +1,1720 @@
+{
+  "phase": "15",
+  "startedAt": "2026-12-26T13:27:25.663Z",
+  "environment": {
+    "appUrl": "http://localhost:5173",
+    "prodUrl": "http://localhost:4173",
+    "cdpPort": 9368,
+    "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "devServer": "started by harness on 5173",
+    "previewServer": "started by harness on 4173",
+    "chromeVersion": "Chrome/159.0.8154.113"
+  },
+  "checks": {
+    "harness: dev server, preview server, headless Chrome and CDP connected": {
+      "pass": true,
+      "detail": {
+        "devServer": "started by harness on 5173",
+        "previewServer": "started by harness on 4173",
+        "chrome": "Chrome/159.0.8154.113"
+      }
+    },
+    "route guard: unauthenticated /settings redirects to /login remembering /settings": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "from": "/settings",
+        "hasLoginHeading": true,
+        "hasEmail": true
+      }
+    },
+    "settings route loads with header, demonstration chip, breadcrumb, description, demo notice and active sidebar entry": {
+      "pass": true,
+      "detail": {
+        "pathname": "/settings",
+        "title": "Settings — ScamSaathi",
+        "h1": "Settings",
+        "chip": "Demonstration Workspace",
+        "description": "Manage your account, security, privacy, and workspace preferences.",
+        "breadcrumbText": "Overview / Settings",
+        "overviewHref": "/overview",
+        "demoNotice": "Demonstration settings. All profile details and preferences are synthetic demonstration data. Changes stay local to this page session and reset on reload; nothing is sent to a server.",
+        "hasShellTopbar": true,
+        "hasSidebar": true,
+        "sidebarSettingsCurrent": "page",
+        "sidebarSettingsActiveClass": true,
+        "activeNavLabel": "Settings",
+        "unsavedHidden": true,
+        "noPlaceholder": true
+      }
+    },
+    "all Stitch sections and controls render with expected default content": {
+      "pass": true,
+      "detail": {
+        "h2s": [
+          "Profile",
+          "Account Preferences",
+          "Security",
+          "Privacy & Data",
+          "Notification Preferences",
+          "Connected Services",
+          "Account Actions"
+        ],
+        "avatar": "AK",
+        "summaryFullName": "Ananya Kulkarni",
+        "summaryDisplayName": "Ananya K.",
+        "summaryEmail": "ananya.kulkarni@demo-workspace.scamsaathi",
+        "profileSummary": "Full Name Ananya Kulkarni Display Name Ananya K. Email Address ananya.kulkarni@demo-workspace.scamsaathi Account Type Personal Workspace (Demo) Account Created Oct 14, 2026",
+        "editProfileBtn": "Edit Profile",
+        "selects": [
+          {
+            "id": "pref-language",
+            "value": "English",
+            "options": [
+              "English",
+              "Hindi",
+              "Marathi",
+              "Tamil"
+            ]
+          },
+          {
+            "id": "pref-time-zone",
+            "value": "UTC+05:30 (Asia/Kolkata)",
+            "options": [
+              "UTC+05:30 (Asia/Kolkata)",
+              "UTC+00:00 (UTC)",
+              "UTC-08:00 (America/Los_Angeles)",
+              "UTC+01:00 (Europe/Berlin)"
+            ]
+          },
+          {
+            "id": "pref-date-format",
+            "value": "MMM DD, YYYY (Dec 24, 2026)",
+            "options": [
+              "MMM DD, YYYY (Dec 24, 2026)",
+              "DD/MM/YYYY (24/12/2026)",
+              "YYYY-MM-DD (2026-12-24)"
+            ]
+          },
+          {
+            "id": "pref-input-mode",
+            "value": "URL / Website",
+            "options": [
+              "URL / Website",
+              "Text / Message",
+              "Phone Number",
+              "Payment / QR"
+            ]
+          },
+          {
+            "id": "pref-density",
+            "value": "Standard (Recommended for 1440×900)",
+            "options": [
+              "Standard (Recommended for 1440×900)",
+              "Compact (Dense tables and feeds)"
+            ]
+          }
+        ],
+        "languageOptions": [
+          "English",
+          "Hindi",
+          "Marathi",
+          "Tamil"
+        ],
+        "timeZoneOptions": [
+          "UTC+05:30 (Asia/Kolkata)",
+          "UTC+00:00 (UTC)",
+          "UTC-08:00 (America/Los_Angeles)",
+          "UTC+01:00 (Europe/Berlin)"
+        ],
+        "dateFormatOptions": [
+          "MMM DD, YYYY (Dec 24, 2026)",
+          "DD/MM/YYYY (24/12/2026)",
+          "YYYY-MM-DD (2026-12-24)"
+        ],
+        "inputModeOptions": [
+          "URL / Website",
+          "Text / Message",
+          "Phone Number",
+          "Payment / QR"
+        ],
+        "densityOptions": [
+          "Standard (Recommended for 1440×900)",
+          "Compact (Dense tables and feeds)"
+        ],
+        "passwordInputs": [
+          {
+            "id": "current-password",
+            "type": "password",
+            "autocomplete": "current-password"
+          },
+          {
+            "id": "new-password",
+            "type": "password",
+            "autocomplete": "new-password"
+          },
+          {
+            "id": "confirm-password",
+            "type": "password",
+            "autocomplete": "new-password"
+          }
+        ],
+        "passwordToggleLabels": [
+          "Show password",
+          "Show password",
+          "Show password",
+          null
+        ],
+        "requirements": "Requirements: at least 12 characters, including uppercase, lowercase, and a number.",
+        "updatePasswordBtn": "Update Password",
+        "twoFaBadge": "Disabled (Demo State)",
+        "twoFaBtn": "Enable 2FA",
+        "sessions": [
+          "Chrome 131 on macOS · Current Session Last active: Just now Active",
+          "Safari on iOS Last active: 2 hours ago Session (Demo)"
+        ],
+        "signOutOtherBtn": "Sign Out Other Sessions",
+        "privacyPolicyBtn": "Privacy Policy (Placeholder)",
+        "guarantees": [
+          "Investigation Data Retention Investigation records remain private to your worksp",
+          "Personal Information Handling Phone numbers, account IDs, and personal details a",
+          "Evidence Upload Privacy Uploaded screenshots, headers, and artifacts never autom",
+          "Community Sharing Consent Community report sharing requires explicit user consen"
+        ],
+        "checkboxes": [
+          {
+            "id": "privacy-community-opt-in",
+            "checked": false
+          },
+          {
+            "id": "privacy-strict-redaction",
+            "checked": true
+          },
+          {
+            "id": "notif-high-priority-alerts",
+            "checked": true
+          },
+          {
+            "id": "notif-investigation-completion",
+            "checked": true
+          },
+          {
+            "id": "notif-community-report-updates",
+            "checked": true
+          },
+          {
+            "id": "notif-security-notifications",
+            "checked": true
+          },
+          {
+            "id": "notif-product-announcements",
+            "checked": false
+          }
+        ],
+        "downloadBtn": "Download My Data",
+        "privacyDeleteBtn": "Delete Account...",
+        "saveNotifBtn": "Save Preferences",
+        "services": [
+          "Sarvam AI Integration Not Connected (Demo State) Multilingual scam message translation and regional language indicator extraction. Configure",
+          "External Threat Feed Sync Not Connected (Demo State) Optional API connector for verified external cyber-threat advisory feeds. Manage"
+        ],
+        "serviceButtons": [
+          {
+            "text": "Configure",
+            "id": "service-sarvam-btn"
+          },
+          {
+            "text": "Manage",
+            "id": "service-threat-feed-btn"
+          }
+        ],
+        "signOutBtn": "Sign Out",
+        "dangerDeleteBtn": "Delete Account",
+        "actionRows": "Account Actions Sign out of your current session or permanently delete your workspace account. Sign out of ScamSaathi Ends your current active session on this browser. Sign Out Delete Account Permanently removes your profile, investigation history, and workspace preferences. This cannot be undone. Delete Account"
+      }
+    },
+    "accessibility: single h1, no skipped heading levels, labelled controls/sections, unique ids, focus-visible CSS present": {
+      "pass": true,
+      "detail": {
+        "h1Count": 1,
+        "h1": [
+          "Settings"
+        ],
+        "headings": [
+          {
+            "level": 1,
+            "text": "Settings",
+            "id": null
+          },
+          {
+            "level": 2,
+            "text": "Profile",
+            "id": "heading-profile"
+          },
+          {
+            "level": 2,
+            "text": "Account Preferences",
+            "id": "heading-account"
+          },
+          {
+            "level": 2,
+            "text": "Security",
+            "id": "heading-security"
+          },
+          {
+            "level": 3,
+            "text": "Change Password",
+            "id": null
+          },
+          {
+            "level": 3,
+            "text": "Two-Factor Authentication (2FA)",
+            "id": null
+          },
+          {
+            "level": 3,
+            "text": "Active Sessions (Demo)",
+            "id": null
+          },
+          {
+            "level": 2,
+            "text": "Privacy & Data",
+            "id": "heading-privacy"
+          },
+          {
+            "level": 2,
+            "text": "Notification Preferences",
+            "id": "heading-notifications"
+          },
+          {
+            "level": 2,
+            "text": "Connected Services",
+            "id": "heading-services"
+          },
+          {
+            "level": 2,
+            "text": "Account Actions",
+            "id": "heading-danger"
+          }
+        ],
+        "skips": [],
+        "dupIds": [],
+        "unnamed": [],
+        "unlabeled": [],
+        "controls": 37,
+        "sections": [
+          {
+            "id": "sec-profile",
+            "label": "heading-profile"
+          },
+          {
+            "id": "sec-account",
+            "label": "heading-account"
+          },
+          {
+            "id": "sec-security",
+            "label": "heading-security"
+          },
+          {
+            "id": "sec-privacy",
+            "label": "heading-privacy"
+          },
+          {
+            "id": "sec-notifications",
+            "label": "heading-notifications"
+          },
+          {
+            "id": "sec-services",
+            "label": "heading-services"
+          },
+          {
+            "id": "sec-account-actions",
+            "label": "heading-danger"
+          }
+        ],
+        "unlabeledSections": [],
+        "focusRule": true
+      }
+    },
+    "trust scan: approved risk vocabulary only, no AI/LLM claims beyond the Stitch service name, no real-time timestamps, no fabricated external sources or false completion claims": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "aiHits": [],
+        "realtimeHits": [],
+        "external": [],
+        "falseClaimHits": [],
+        "note": "The literal Stitch name \"Sarvam AI Integration\" is excluded from the generic AI-term scan as a product label, not a claim."
+      }
+    },
+    "profile data is synthetic demonstration data with no unmasked real PII (no phone/real IDs, reserved demo domain only)": {
+      "pass": true,
+      "detail": {
+        "emails": [
+          "ananya.kulkarni@demo-workspace.scamsaathi"
+        ],
+        "phones": [],
+        "idNumbers": [],
+        "hasDemoBadge": true,
+        "avatar": "AK"
+      }
+    },
+    "desktop 1440x900 layout: no horizontal overflow/offenders, sticky left nav visible, tablet tabs and mobile select hidden, two-column layout": {
+      "pass": true,
+      "detail": {
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "nav": {
+          "navs": [
+            {
+              "visible": false,
+              "links": 0,
+              "select": true,
+              "position": "static",
+              "rect": {
+                "left": 0,
+                "right": 0,
+                "top": 0,
+                "width": 0,
+                "height": 0
+              }
+            },
+            {
+              "visible": false,
+              "links": 6,
+              "select": false,
+              "position": "static",
+              "rect": {
+                "left": 0,
+                "right": 0,
+                "top": 0,
+                "width": 0,
+                "height": 0
+              }
+            },
+            {
+              "visible": true,
+              "links": 6,
+              "select": false,
+              "position": "sticky",
+              "rect": {
+                "left": 114,
+                "right": 354,
+                "top": 296,
+                "width": 240,
+                "height": 212
+              }
+            }
+          ],
+          "links": [
+            {
+              "sec": "sec-profile",
+              "current": "true",
+              "visible": false,
+              "height": 0,
+              "inScrollable": true
+            },
+            {
+              "sec": "sec-account",
+              "current": null,
+              "visible": false,
+              "height": 0,
+              "inScrollable": true
+            },
+            {
+              "sec": "sec-security",
+              "current": null,
+              "visible": false,
+              "height": 0,
+              "inScrollable": true
+            },
+            {
+              "sec": "sec-privacy",
+              "current": null,
+              "visible": false,
+              "height": 0,
+              "inScrollable": true
+            },
+            {
+              "sec": "sec-notifications",
+              "current": null,
+              "visible": false,
+              "height": 0,
+              "inScrollable": true
+            },
+            {
+              "sec": "sec-services",
+              "current": null,
+              "visible": false,
+              "height": 0,
+              "inScrollable": true
+            },
+            {
+              "sec": "sec-profile",
+              "current": "true",
+              "visible": true,
+              "height": 32,
+              "inScrollable": false
+            },
+            {
+              "sec": "sec-account",
+              "current": null,
+              "visible": true,
+              "height": 32,
+              "inScrollable": false
+            },
+            {
+              "sec": "sec-security",
+              "current": null,
+              "visible": true,
+              "height": 32,
+              "inScrollable": false
+            },
+            {
+              "sec": "sec-privacy",
+              "current": null,
+              "visible": true,
+              "height": 32,
+              "inScrollable": false
+            },
+            {
+              "sec": "sec-notifications",
+              "current": null,
+              "visible": true,
+              "height": 32,
+              "inScrollable": false
+            },
+            {
+              "sec": "sec-services",
+              "current": null,
+              "visible": true,
+              "height": 32,
+              "inScrollable": false
+            }
+          ],
+          "selectVisible": false,
+          "selectValue": "sec-profile",
+          "selectRect": {
+            "w": 0,
+            "h": 0
+          },
+          "selectInHiddenNav": true,
+          "sidebarSettingsCurrent": "page",
+          "sidebarSettingsActiveClass": true,
+          "location": {
+            "pathname": "/settings",
+            "hash": "",
+            "search": ""
+          }
+        },
+        "geometry": {
+          "scrollW": 1440,
+          "sticky": "sticky",
+          "navRight": 354,
+          "contentLeft": 386,
+          "navWidth": 240,
+          "sameRow": true,
+          "h1AboveNav": true
+        }
+      }
+    },
+    "internal section nav: clicking Security moves active state and hash, scrolls section into view; keyboard Enter on nav link works; scroll-spy updates active section": {
+      "pass": true,
+      "detail": {
+        "afterClick": {
+          "hash": "#sec-security",
+          "currentDesktop": "true",
+          "securityTop": 80,
+          "scrollY": 980,
+          "linkCurrent": "true"
+        },
+        "afterKey": {
+          "hash": "#sec-privacy",
+          "privacyTop": 80,
+          "linkCurrent": "true",
+          "scrollY": 1604
+        },
+        "afterScroll": {
+          "hash": "#sec-privacy",
+          "linkCurrent": "true",
+          "scrollY": 2166
+        },
+        "backAtTop": "true"
+      }
+    },
+    "profile: Edit Profile opens inline form, pre-fills synthetic values, moves focus to Full Name": {
+      "pass": true,
+      "detail": {
+        "formOpen": true,
+        "summaryHidden": true,
+        "editBtnHidden": true,
+        "fullName": "Ananya Kulkarni",
+        "displayName": "Ananya K.",
+        "email": "ananya.kulkarni@demo-workspace.scamsaathi",
+        "focusId": "profile-full-name",
+        "formNoValidate": true,
+        "cancelLabel": "Cancel",
+        "saveLabel": "Save Changes"
+      }
+    },
+    "profile validation: short full name and invalid email show error box + field messages and block save; empty email shows required message": {
+      "pass": true,
+      "detail": {
+        "first": {
+          "errorBox": "Please enter a valid full name and email address before saving.",
+          "fullNameError": "Enter a full name of at least 2 characters.",
+          "emailError": "Enter a valid email address.",
+          "fullNameInvalid": "true",
+          "emailInvalid": "true",
+          "formOpen": true,
+          "focusId": "profile-full-name"
+        },
+        "second": {
+          "errorBox": "Please enter a valid full name and email address before saving.",
+          "emailError": "Email address is required.",
+          "fullNameInvalid": null,
+          "emailInvalid": "true",
+          "formOpen": true,
+          "focusId": "profile-email"
+        }
+      }
+    },
+    "profile save: valid edit updates local summary + avatar initials (blank display name falls back to full name), shows honest local-only success box and toast": {
+      "pass": true,
+      "detail": {
+        "after": {
+          "formOpen": false,
+          "fullName": "Rohan Mehta",
+          "displayName": "Rohan Mehta",
+          "email": "rohan.mehta@demo-workspace.scamsaathi",
+          "avatar": "RM",
+          "success": "Profile details updated for this demonstration workspace (local session only). Changes are local to this page session and reset on reload.",
+          "editBtnBack": true
+        },
+        "toastOk": true
+      }
+    },
+    "profile Cancel discards typed changes and restores saved summary (no store update)": {
+      "pass": true,
+      "detail": {
+        "formOpen": false,
+        "fullName": "Rohan Mehta",
+        "displayName": "Rohan Mehta",
+        "email": "rohan.mehta@demo-workspace.scamsaathi",
+        "avatar": "RM",
+        "successHidden": true
+      }
+    },
+    "account preferences: changing a select shows the Unsaved changes banner; Discard restores saved value, hides banner and toasts": {
+      "pass": true,
+      "detail": {
+        "dirtyState": {
+          "banner": true,
+          "bannerText": "Unsaved changes Discard Save",
+          "language": "Hindi",
+          "hasDiscard": true,
+          "hasSave": true
+        },
+        "discarded": {
+          "bannerHidden": true,
+          "language": "English",
+          "timeZone": "UTC+05:30 (Asia/Kolkata)"
+        },
+        "toastOk": true
+      }
+    },
+    "account preferences + privacy draft: header Save persists draft locally, hides banner and shows honest local-only toast; Discard after a new edit reverts to saved draft": {
+      "pass": true,
+      "detail": {
+        "draftState": {
+          "banner": true,
+          "language": "Hindi",
+          "timeZone": "UTC+00:00 (UTC)",
+          "inputMode": "Payment / QR",
+          "dateFormat": "MMM DD, YYYY (Dec 24, 2026)",
+          "density": "Standard (Recommended for 1440×900)",
+          "strictRedaction": false,
+          "optIn": false
+        },
+        "saved": {
+          "bannerHidden": true,
+          "language": "Hindi",
+          "timeZone": "UTC+00:00 (UTC)",
+          "inputMode": "Payment / QR",
+          "strictRedaction": false
+        },
+        "toastOk": true,
+        "dirtyAgain": true,
+        "discarded": {
+          "bannerHidden": true,
+          "dateFormat": "MMM DD, YYYY (Dec 24, 2026)",
+          "language": "Hindi",
+          "strictRedaction": false
+        }
+      }
+    },
+    "security: password visibility toggles switch type and aria-label": {
+      "pass": true,
+      "detail": {
+        "before": {
+          "type": "password",
+          "newType": "password"
+        },
+        "shown": {
+          "type": "text",
+          "newType": "password",
+          "label": "Hide password",
+          "pressed": "true"
+        },
+        "hidden": {
+          "type": "password",
+          "label": "Show password"
+        }
+      }
+    },
+    "security: change-password validation rejects empty fields, short password, missing uppercase/number, and mismatched confirmation": {
+      "pass": true,
+      "detail": {
+        "empty": {
+          "errorBox": "Check the highlighted password fields and try again.",
+          "current": "Current password is required.",
+          "next": "New password is required.",
+          "confirm": "Re-enter the new password.",
+          "focusId": "current-password",
+          "demoStatus": false
+        },
+        "short": {
+          "errorBox": "Check the highlighted password fields and try again.",
+          "next": "New password must be at least 12 characters and include an uppercase letter, a lowercase letter, and a number.",
+          "confirm": null,
+          "focusId": "new-password"
+        },
+        "weak": {
+          "next": "New password must be at least 12 characters and include an uppercase letter, a lowercase letter, and a number.",
+          "focusId": "new-password"
+        },
+        "mismatch": {
+          "errorBox": "Check the highlighted password fields and try again.",
+          "next": null,
+          "confirm": "Passwords do not match.",
+          "focusId": "confirm-password",
+          "demoStatus": false
+        },
+        "stillNoDemoClaim": true,
+        "reqOk": true
+      }
+    },
+    "security: valid password form submission resets fields and shows honest demo status/toast (no password changed) with zero network calls": {
+      "pass": true,
+      "detail": {
+        "after": {
+          "status": "Validation passed, but no password was changed or sent. Password updates are not connected in this demonstration.",
+          "current": "",
+          "next": "",
+          "confirm": "",
+          "type": "password",
+          "errorBox": false
+        },
+        "toastOk": true,
+        "spyBefore": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "urls": [],
+          "resources": 194,
+          "localStorageKeys": [
+            "scamsaathi.demo-session.v1"
+          ],
+          "sessionStorageKeys": []
+        },
+        "spyAfter": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "urls": [],
+          "resources": 194,
+          "localStorageKeys": [
+            "scamsaathi.demo-session.v1"
+          ],
+          "sessionStorageKeys": []
+        }
+      }
+    },
+    "security: 2FA confirm dialog is accessible (aria-modal, initial focus, Tab trap, Escape closes and restores focus) and Cancel makes no change": {
+      "pass": true,
+      "detail": {
+        "openInfo": {
+          "title": "Enable Two-Factor Authentication?",
+          "description": "This updates the local interface preview to 2FA Enabled. No authenticator app or backend enrollment is connected.",
+          "text": "Enable Two-Factor Authentication? This updates the local interface preview to 2FA Enabled. No authenticator app or backend enrollment is connected. Cancel Confirm",
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeTag": "button",
+          "activeLabel": "Cancel",
+          "width": 448,
+          "height": 184,
+          "buttons": [
+            {
+              "text": "",
+              "label": "Close dialog",
+              "disabled": false
+            },
+            {
+              "text": "Cancel",
+              "label": null,
+              "disabled": false
+            },
+            {
+              "text": "Confirm",
+              "label": null,
+              "disabled": false
+            }
+          ]
+        },
+        "focusTrail": [
+          "Confirm",
+          "Close dialog",
+          "Cancel",
+          "Confirm",
+          "Close dialog",
+          "Cancel"
+        ],
+        "trapOk": true,
+        "shiftTabInside": true,
+        "closed": {
+          "dialogGone": true,
+          "focusId": "toggle-twofa-btn",
+          "badge": "Disabled (Demo State)",
+          "button": "Enable 2FA"
+        }
+      }
+    },
+    "security: 2FA enable/disable confirmations toggle the demo state badge and show honest preview toasts": {
+      "pass": true,
+      "detail": {
+        "enabled": {
+          "dialogGone": true,
+          "badge": "Enabled (Demo State)",
+          "button": "Disable 2FA"
+        },
+        "enabledToast": true,
+        "disableInfo": {
+          "title": "Disable Two-Factor Authentication?",
+          "description": "This updates the local interface preview to 2FA Disabled. No authenticator app or backend enrollment is connected.",
+          "text": "Disable Two-Factor Authentication? This updates the local interface preview to 2FA Disabled. No authenticator app or backend enrollment is connected. Cancel Confirm",
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeTag": "button",
+          "activeLabel": "Cancel",
+          "width": 448,
+          "height": 184,
+          "buttons": [
+            {
+              "text": "",
+              "label": "Close dialog",
+              "disabled": false
+            },
+            {
+              "text": "Cancel",
+              "label": null,
+              "disabled": false
+            },
+            {
+              "text": "Confirm",
+              "label": null,
+              "disabled": false
+            }
+          ]
+        },
+        "disabled": {
+          "dialogGone": true,
+          "badge": "Disabled (Demo State)",
+          "button": "Enable 2FA"
+        },
+        "disabledToast": true
+      }
+    },
+    "security: Sign Out Other Sessions requires confirmation, removes the secondary demo session, toasts honestly, and reports when none remain": {
+      "pass": true,
+      "detail": {
+        "info": {
+          "title": "Sign out all other sessions?",
+          "description": "This clears the secondary demonstration session from this preview only. No real browser or mobile session is terminated.",
+          "text": "Sign out all other sessions? This clears the secondary demonstration session from this preview only. No real browser or mobile session is terminated. Cancel Confirm",
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeTag": "button",
+          "activeLabel": "Cancel",
+          "width": 448,
+          "height": 184,
+          "buttons": [
+            {
+              "text": "",
+              "label": "Close dialog",
+              "disabled": false
+            },
+            {
+              "text": "Cancel",
+              "label": null,
+              "disabled": false
+            },
+            {
+              "text": "Confirm",
+              "label": null,
+              "disabled": false
+            }
+          ]
+        },
+        "afterCancel": {
+          "dialogGone": true,
+          "rows": 2
+        },
+        "afterConfirm": {
+          "dialogGone": true,
+          "rows": 1,
+          "secondary": false,
+          "current": "Chrome 131 on macOS · Current Session Last active: Just now Active"
+        },
+        "confirmToast": true,
+        "noneDialog": false,
+        "noneToast": true
+      }
+    },
+    "privacy: Privacy Policy (Placeholder) opens an honest placeholder modal, focus stays inside, Escape closes and restores focus": {
+      "pass": true,
+      "detail": {
+        "info": {
+          "title": "Privacy Policy (Placeholder)",
+          "description": "Placeholder notice",
+          "text": "Privacy Policy (Placeholder) Placeholder notice This is a placeholder for a future privacy policy. This demonstration does not publish a legal privacy policy, and no personal data is collected, transmitted, or sold. Profile details shown here are synthetic. Close",
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeTag": "button",
+          "activeLabel": "Close dialog",
+          "width": 448,
+          "height": 265,
+          "buttons": [
+            {
+              "text": "",
+              "label": "Close dialog",
+              "disabled": false
+            },
+            {
+              "text": "Close",
+              "label": null,
+              "disabled": false
+            }
+          ]
+        },
+        "closed": {
+          "dialogGone": true,
+          "focusId": "privacy-policy-link"
+        }
+      }
+    },
+    "privacy: clicking the checkbox rows toggles both draft privacy consents, shows Unsaved changes banner, and Discard restores saved values": {
+      "pass": true,
+      "detail": {
+        "before": {
+          "optIn": false,
+          "strict": false,
+          "optInRowH": 68,
+          "strictRowH": 69
+        },
+        "changed": {
+          "optIn": true,
+          "strict": true,
+          "banner": true
+        },
+        "restored": {
+          "optIn": false,
+          "strict": false,
+          "bannerHidden": true
+        }
+      }
+    },
+    "privacy: Download My Data shows demonstration progress state, then honest toast (no file created/downloaded) with zero network calls": {
+      "pass": true,
+      "detail": {
+        "during": {
+          "progress": "Preparing personal workspace archive (demonstration export)...",
+          "disabled": true,
+          "ariaBusy": "true"
+        },
+        "toastOk": true,
+        "after": {
+          "progressGone": true,
+          "disabled": false,
+          "ariaBusy": null
+        },
+        "spyBefore": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "urls": [],
+          "resources": 194,
+          "localStorageKeys": [
+            "scamsaathi.demo-session.v1"
+          ],
+          "sessionStorageKeys": []
+        },
+        "spyAfter": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "urls": [],
+          "resources": 194,
+          "localStorageKeys": [
+            "scamsaathi.demo-session.v1"
+          ],
+          "sessionStorageKeys": []
+        },
+        "downloads": 0
+      }
+    },
+    "privacy/account actions: Delete Account dialog requires typed DELETE, keeps confirm disabled otherwise, Cancel makes no change, and confirming shows honest no-data-removed toast with profile intact": {
+      "pass": true,
+      "detail": {
+        "info": {
+          "title": "Delete your ScamSaathi account?",
+          "description": "This permanently deletes your personal workspace, saved investigation history, and uploaded evidence. Anonymized community patterns already published cannot be un-aggregated.",
+          "text": "Delete your ScamSaathi account? This permanently deletes your personal workspace, saved investigation history, and uploaded evidence. Anonymized community patterns already published cannot be un-aggregated. Demonstration preview: account deletion is not connected. Confirming will not delete your profile or any data. Type DELETE to confirm Cancel Delete Account",
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeTag": "input",
+          "activeLabel": "delete-confirm-input",
+          "width": 448,
+          "height": 372,
+          "buttons": [
+            {
+              "text": "Cancel",
+              "label": null,
+              "disabled": false
+            },
+            {
+              "text": "Delete Account",
+              "label": null,
+              "disabled": true
+            }
+          ]
+        },
+        "initial": {
+          "confirmDisabled": true,
+          "inputValue": "",
+          "notice": "Demonstration preview: account deletion is not connected. Confirming will not delete your profile or any data.",
+          "inputLabelled": true,
+          "labelText": "Type DELETE to confirm",
+          "dialogRect": {
+            "left": 496,
+            "right": 944,
+            "top": 264,
+            "bottom": 636
+          }
+        },
+        "lower": {
+          "value": "delete",
+          "confirmDisabled": true
+        },
+        "upper": {
+          "value": "DELETE",
+          "confirmDisabled": false
+        },
+        "afterCancel": {
+          "dialogGone": true,
+          "noDeleteToast": true,
+          "profileName": "Rohan Mehta"
+        },
+        "reopened": {
+          "inputValue": "",
+          "confirmDisabled": true
+        },
+        "toastOk": true,
+        "afterConfirm": {
+          "dialogGone": true,
+          "pathname": "/settings",
+          "fullName": "Rohan Mehta",
+          "displayName": "Rohan Mehta",
+          "email": "rohan.mehta@demo-workspace.scamsaathi",
+          "avatar": "RM",
+          "twoFa": "Disabled (Demo State)",
+          "sessionsRows": 1,
+          "language": "Hindi"
+        }
+      }
+    },
+    "notifications: five checkbox rows toggle via row labels, Save Preferences shows honest local-only toast/status and keeps values": {
+      "pass": true,
+      "detail": {
+        "initial": {
+          "states": {
+            "notif-high-priority-alerts": true,
+            "notif-investigation-completion": true,
+            "notif-community-report-updates": true,
+            "notif-security-notifications": true,
+            "notif-product-announcements": false
+          },
+          "rowHeights": [
+            68,
+            69,
+            69,
+            69,
+            69
+          ],
+          "status": "Changes stay local to this demonstration and do not affect real delivery."
+        },
+        "changed": {
+          "states": {
+            "notif-high-priority-alerts": false,
+            "notif-investigation-completion": true,
+            "notif-community-report-updates": true,
+            "notif-security-notifications": true,
+            "notif-product-announcements": true
+          },
+          "status": "Unsaved changes — select Save Preferences to keep them for this demonstration."
+        },
+        "saved": {
+          "states": {
+            "notif-high-priority-alerts": false,
+            "notif-investigation-completion": true,
+            "notif-community-report-updates": true,
+            "notif-security-notifications": true,
+            "notif-product-announcements": true
+          },
+          "status": "Saved locally for this demonstration only. No email or push notifications are delivered."
+        },
+        "toastOk": true
+      }
+    },
+    "connected services: Configure and Manage open honest demonstration-preview modals, Escape/Close dismiss and restore focus, statuses stay Not Connected": {
+      "pass": true,
+      "detail": {
+        "info1": {
+          "title": "Sarvam AI Integration — Demonstration Preview",
+          "description": "Not Connected (Demo State)",
+          "text": "Sarvam AI Integration — Demonstration Preview Not Connected (Demo State) This integration is a demonstration placeholder. No external account, API key, or translation service is connected, and no message data leaves this browser. Close",
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeTag": "button",
+          "activeLabel": "Close dialog",
+          "width": 448,
+          "height": 243,
+          "buttons": [
+            {
+              "text": "",
+              "label": "Close dialog",
+              "disabled": false
+            },
+            {
+              "text": "Close",
+              "label": null,
+              "disabled": false
+            }
+          ]
+        },
+        "closed1": {
+          "dialogGone": true,
+          "focusId": "service-sarvam-btn"
+        },
+        "info2": {
+          "title": "External Threat Feed Sync — Demonstration Preview",
+          "description": "Not Connected (Demo State)",
+          "text": "External Threat Feed Sync — Demonstration Preview Not Connected (Demo State) This connector is a demonstration placeholder. No external advisory feed is queried, no credentials are stored, and no intelligence is fetched. Close",
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeTag": "button",
+          "activeLabel": "Close dialog",
+          "width": 448,
+          "height": 265,
+          "buttons": [
+            {
+              "text": "",
+              "label": "Close dialog",
+              "disabled": false
+            },
+            {
+              "text": "Close",
+              "label": null,
+              "disabled": false
+            }
+          ]
+        },
+        "closed2": {
+          "dialogGone": true,
+          "focusId": "service-threat-feed-btn",
+          "servicesText": "Connected Services External analysis and intelligence integrations (demonstration states only; no live external accounts connected). Sarvam AI Integration Not Connected (Demo State) Multilingual scam message translation and regional language indicator extraction. Configure External Threat Feed Sync Not Connected (Demo State) Optional API connector for verified external cyber-threat advisory feeds. Manage"
+        }
+      }
+    },
+    "account actions: Sign Out confirm dialog Cancel keeps session and /settings; confirming ends the real local demo session, clears storage and returns to /login with honest toast": {
+      "pass": true,
+      "detail": {
+        "info": {
+          "title": "Sign out of ScamSaathi?",
+          "description": "You will be returned to the sign-in screen. This ends the local demonstration session on this browser.",
+          "text": "Sign out of ScamSaathi? You will be returned to the sign-in screen. This ends the local demonstration session on this browser. Cancel Sign Out",
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeTag": "button",
+          "activeLabel": "Cancel",
+          "width": 448,
+          "height": 166,
+          "buttons": [
+            {
+              "text": "",
+              "label": "Close dialog",
+              "disabled": false
+            },
+            {
+              "text": "Cancel",
+              "label": null,
+              "disabled": false
+            },
+            {
+              "text": "Sign Out",
+              "label": null,
+              "disabled": false
+            }
+          ]
+        },
+        "afterCancel": {
+          "dialogGone": true,
+          "pathname": "/settings",
+          "sessionPresent": true
+        },
+        "afterConfirm": {
+          "pathname": "/login",
+          "loginEmailField": true,
+          "sessionValue": null,
+          "storageKeys": []
+        },
+        "toastOk": true
+      }
+    },
+    "runtime: zero fetch/XHR/beacon calls, zero new resource entries and zero downloads during desktop interactions; only the demo session key in localStorage (no settings persistence)": {
+      "pass": true,
+      "detail": {
+        "delta": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resources": 0
+        },
+        "downloads": 0,
+        "start": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "urls": [],
+          "resources": 194,
+          "localStorageKeys": [
+            "scamsaathi.demo-session.v1"
+          ],
+          "sessionStorageKeys": []
+        },
+        "end": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "urls": [],
+          "resources": 194,
+          "localStorageKeys": [
+            "scamsaathi.demo-session.v1"
+          ],
+          "sessionStorageKeys": []
+        }
+      }
+    },
+    "other app routes still work with the shell/sidebar, and clicking Settings in the sidebar returns to /settings with fresh in-memory defaults (reset on reload)": {
+      "pass": true,
+      "detail": {
+        "visited": [
+          {
+            "pathname": "/overview",
+            "h1": "Overview",
+            "title": "Overview — ScamSaathi",
+            "hasSidebar": true,
+            "settingsActive": false,
+            "hasTopbar": true
+          },
+          {
+            "pathname": "/investigations/new",
+            "h1": "New Investigation",
+            "title": "New Investigation — ScamSaathi",
+            "hasSidebar": true,
+            "settingsActive": false,
+            "hasTopbar": true
+          },
+          {
+            "pathname": "/scam-alerts",
+            "h1": "Scam Alerts",
+            "title": "Scam Alerts — ScamSaathi",
+            "hasSidebar": true,
+            "settingsActive": false,
+            "hasTopbar": true
+          },
+          {
+            "pathname": "/analytics",
+            "h1": "Analytics",
+            "title": "Analytics — ScamSaathi",
+            "hasSidebar": true,
+            "settingsActive": false,
+            "hasTopbar": true
+          },
+          {
+            "pathname": "/notifications",
+            "h1": "Notifications",
+            "title": "Notifications — ScamSaathi — ScamSaathi",
+            "hasSidebar": true,
+            "settingsActive": false,
+            "hasTopbar": true
+          }
+        ],
+        "otherRoutesOk": true,
+        "fresh": {
+          "pathname": "/settings",
+          "h1": "Settings",
+          "fullName": "Ananya Kulkarni",
+          "displayName": "Ananya K.",
+          "email": "ananya.kulkarni@demo-workspace.scamsaathi",
+          "avatar": "AK",
+          "twoFa": "Disabled (Demo State)",
+          "language": "English",
+          "timeZone": "UTC+05:30 (Asia/Kolkata)",
+          "strictRedaction": true,
+          "sessionsRows": 2,
+          "notifProduct": false,
+          "notifHigh": true,
+          "banner": false,
+          "settingsActive": true
+        }
+      }
+    },
+    "tablet 768x1024: no page overflow, horizontal scrollable section tabs replace the side nav, selects hidden, 44px touch targets": {
+      "pass": true,
+      "detail": {
+        "overflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "visibleNavs": [
+          {
+            "visible": true,
+            "links": 6,
+            "select": false,
+            "position": "static",
+            "rect": {
+              "left": 24,
+              "right": 744,
+              "top": 347,
+              "width": 720,
+              "height": 52
+            }
+          }
+        ],
+        "visibleLinks": [
+          {
+            "sec": "sec-profile",
+            "current": "true",
+            "visible": true,
+            "height": 44,
+            "inScrollable": true
+          },
+          {
+            "sec": "sec-account",
+            "current": null,
+            "visible": true,
+            "height": 44,
+            "inScrollable": true
+          },
+          {
+            "sec": "sec-security",
+            "current": null,
+            "visible": true,
+            "height": 44,
+            "inScrollable": true
+          },
+          {
+            "sec": "sec-privacy",
+            "current": null,
+            "visible": true,
+            "height": 44,
+            "inScrollable": true
+          },
+          {
+            "sec": "sec-notifications",
+            "current": null,
+            "visible": true,
+            "height": 44,
+            "inScrollable": true
+          },
+          {
+            "sec": "sec-services",
+            "current": null,
+            "visible": true,
+            "height": 44,
+            "inScrollable": true
+          }
+        ],
+        "tabletGeom": {
+          "navVisible": true,
+          "overflowX": "auto",
+          "ulScrollWidth": 762,
+          "ulClientWidth": 724,
+          "navBottom": 399,
+          "secTop": 431,
+          "navLeft": 24,
+          "navRight": 744,
+          "firstLinkHeight": 44,
+          "lastLinkHeight": 44,
+          "tabLabels": [
+            "Profile",
+            "Account Preferences",
+            "Security",
+            "Privacy & Data",
+            "Notifications",
+            "Connected Services"
+          ]
+        },
+        "small": [],
+        "totalControls": 37,
+        "checkboxRows": [
+          {
+            "id": "privacy-community-opt-in",
+            "w": 668,
+            "h": 68,
+            "effective": true
+          },
+          {
+            "id": "privacy-strict-redaction",
+            "w": 668,
+            "h": 69,
+            "effective": true
+          },
+          {
+            "id": "notif-high-priority-alerts",
+            "w": 668,
+            "h": 68,
+            "effective": true
+          },
+          {
+            "id": "notif-investigation-completion",
+            "w": 668,
+            "h": 69,
+            "effective": true
+          },
+          {
+            "id": "notif-community-report-updates",
+            "w": 668,
+            "h": 69,
+            "effective": true
+          },
+          {
+            "id": "notif-security-notifications",
+            "w": 668,
+            "h": 69,
+            "effective": true
+          },
+          {
+            "id": "notif-product-announcements",
+            "w": 668,
+            "h": 69,
+            "effective": true
+          }
+        ]
+      }
+    },
+    "mobile 390x844: no page overflow, \"Settings Section\" select replaces tabs/side nav, labelled with 6 options, 44px touch targets": {
+      "pass": true,
+      "detail": {
+        "overflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "visibleNavs": [
+          {
+            "visible": true,
+            "links": 0,
+            "select": true,
+            "position": "static",
+            "rect": {
+              "left": 24,
+              "right": 366,
+              "top": 431,
+              "width": 342,
+              "height": 64
+            }
+          }
+        ],
+        "visibleLinks": [],
+        "mobileGeom": {
+          "selectVisible": true,
+          "selectHeight": 44,
+          "selectWidth": 342,
+          "left": 24,
+          "right": 366,
+          "labelText": "Settings Section",
+          "options": [
+            "sec-profile",
+            "sec-account",
+            "sec-security",
+            "sec-privacy",
+            "sec-notifications",
+            "sec-services"
+          ],
+          "optionLabels": [
+            "Profile",
+            "Account Preferences",
+            "Security",
+            "Privacy & Data",
+            "Notifications",
+            "Connected Services"
+          ],
+          "selected": "sec-profile"
+        },
+        "small": [],
+        "totalControls": 32,
+        "checkboxRows": [
+          {
+            "id": "privacy-community-opt-in",
+            "w": 290,
+            "h": 120,
+            "effective": true
+          },
+          {
+            "id": "privacy-strict-redaction",
+            "w": 290,
+            "h": 105,
+            "effective": true
+          },
+          {
+            "id": "notif-high-priority-alerts",
+            "w": 290,
+            "h": 86,
+            "effective": true
+          },
+          {
+            "id": "notif-investigation-completion",
+            "w": 290,
+            "h": 105,
+            "effective": true
+          },
+          {
+            "id": "notif-community-report-updates",
+            "w": 290,
+            "h": 105,
+            "effective": true
+          },
+          {
+            "id": "notif-security-notifications",
+            "w": 290,
+            "h": 87,
+            "effective": true
+          },
+          {
+            "id": "notif-product-announcements",
+            "w": 290,
+            "h": 87,
+            "effective": true
+          }
+        ]
+      }
+    },
+    "mobile: Settings Section select navigates to a section (scroll + hash + active state sync)": {
+      "pass": true,
+      "detail": {
+        "hash": "#sec-notifications",
+        "selectValue": "sec-notifications",
+        "secTop": 80,
+        "scrollY": 3765,
+        "tabletAriaCurrent": "true",
+        "activeLinks": 2
+      }
+    },
+    "mobile: Delete Account modal fits the 390px viewport, keeps focus inside, has 44px controls, and Escape closes it": {
+      "pass": true,
+      "detail": {
+        "info": {
+          "title": "Delete your ScamSaathi account?",
+          "description": "This permanently deletes your personal workspace, saved investigation history, and uploaded evidence. Anonymized community patterns already published cannot be un-aggregated.",
+          "text": "Delete your ScamSaathi account? This permanently deletes your personal workspace, saved investigation history, and uploaded evidence. Anonymized community patterns already published cannot be un-aggregated. Demonstration preview: account deletion is not connected. Confirming will not delete your profile or any data. Type DELETE to confirm Cancel Delete Account",
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeTag": "input",
+          "activeLabel": "delete-confirm-input",
+          "width": 358,
+          "height": 420,
+          "buttons": [
+            {
+              "text": "Cancel",
+              "label": null,
+              "disabled": false
+            },
+            {
+              "text": "Delete Account",
+              "label": null,
+              "disabled": true
+            }
+          ]
+        },
+        "rect": {
+          "left": 16,
+          "right": 374,
+          "top": 212,
+          "bottom": 632,
+          "w": 358
+        },
+        "dialogTouch": {
+          "total": 35,
+          "smallCount": 0,
+          "small": []
+        },
+        "buttonHeights": [
+          {
+            "text": "Cancel",
+            "h": 44,
+            "w": 76
+          },
+          {
+            "text": "Delete Account",
+            "h": 44,
+            "w": 128
+          }
+        ],
+        "closed": {
+          "dialogGone": true,
+          "bodyOverflow": "",
+          "docScrollWidth": 390
+        }
+      }
+    },
+    "production build: unauthenticated /settings redirects to /login remembering /settings": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "from": "/settings",
+        "hasEmail": true,
+        "hasPassword": true
+      }
+    },
+    "production build: demo login opens /settings with all sections, clean trust scan and no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "snap": {
+          "pathname": "/settings",
+          "title": "Settings — ScamSaathi",
+          "h1": "Settings",
+          "chip": "Demonstration Workspace",
+          "fullName": "Ananya Kulkarni",
+          "sectionCount": 7,
+          "hasSidebar": true,
+          "settingsActive": true,
+          "placeholder": false
+        },
+        "scan": {
+          "forbiddenHits": [],
+          "aiHits": [],
+          "realtimeHits": [],
+          "external": [],
+          "falseClaimHits": []
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "runtime: no uncaught exceptions or unexpected console errors during verification": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "rawCount": 0,
+        "warnings": [
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+        ]
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/verification/phase-15/screenshots/settings-desktop-1440-full.png",
+      "name": "settings-desktop-1440-full.png",
+      "width": 1440,
+      "height": 3421
+    },
+    {
+      "file": "docs/verification/phase-15/screenshots/settings-desktop-1440-viewport.png",
+      "name": "settings-desktop-1440-viewport.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "docs/verification/phase-15/screenshots/settings-tablet-768-full.png",
+      "name": "settings-tablet-768-full.png",
+      "width": 768,
+      "height": 3710
+    },
+    {
+      "file": "docs/verification/phase-15/screenshots/settings-tablet-768-viewport.png",
+      "name": "settings-tablet-768-viewport.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "docs/verification/phase-15/screenshots/settings-mobile-390-full.png",
+      "name": "settings-mobile-390-full.png",
+      "width": 390,
+      "height": 5680
+    },
+    {
+      "file": "docs/verification/phase-15/screenshots/settings-mobile-390-viewport.png",
+      "name": "settings-mobile-390-viewport.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/verification/phase-15/screenshots/settings-production-preview.png",
+      "name": "settings-production-preview.png",
+      "width": 1440,
+      "height": 3421
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+  ],
+  "downloads": [],
+  "serverLog": [
+    "[dev] VITE v7.3.8  ready in 586 ms",
+    "[dev] ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose",
+    "[preview] ➜  Local:   http://localhost:4173/",
+    "[preview] ➜  Network: use --host to expose"
+  ],
+  "preExistingWarnings": {
+    "note": "Pre-existing environment/build warnings observed during Phase 15 verification; unrelated to Phase 15 changes and not counted as verification failures.",
+    "build": [
+      "Rollup annotation warnings from node_modules/zod/v4/core/regexes.js and util.js (pre-existing dependency comments)."
+    ]
+  },
+  "finishedAt": "2026-12-26T13:28:43.967Z",
+  "summary": {
+    "total": 37,
+    "passed": 37,
+    "failed": 0
+  }
+}

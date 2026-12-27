@@ -4,6 +4,7 @@ import {
   ChartColumn,
   History,
   LayoutDashboard,
+  LockKeyhole,
   Settings,
   Shield,
   ShieldPlus,
@@ -19,7 +20,7 @@ export interface NavItem {
   end?: boolean;
 }
 
-/** Primary sidebar navigation. Admin Moderation is intentionally not listed. */
+/** Primary sidebar navigation. */
 export const primaryNavItems: NavItem[] = [
   { label: 'Overview', to: '/overview', icon: LayoutDashboard, end: true },
   { label: 'New Investigation', to: '/investigations/new', icon: ShieldPlus, end: true },
@@ -32,5 +33,6 @@ export const primaryNavItems: NavItem[] = [
 ];
 
 export const secondaryNavItems: NavItem[] = [
+  { label: 'Admin Moderation', to: '/admin/moderation', icon: LockKeyhole, end: true },
   { label: 'Settings', to: '/settings', icon: Settings, end: true },
 ];

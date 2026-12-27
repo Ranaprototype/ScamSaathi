@@ -1,0 +1,2770 @@
+{
+  "phase": "17",
+  "startedAt": "2026-12-27T13:59:09.473Z",
+  "environment": {
+    "appUrl": "http://localhost:5173",
+    "prodUrl": "http://localhost:4173",
+    "cdpPort": 9370,
+    "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "devServer": "reused existing server on 5173",
+    "previewServer": "started by harness on 4173",
+    "chromeVersion": "Chrome/159.0.8154.113"
+  },
+  "checks": {
+    "harness: dev server, preview server, headless Chrome and CDP connected": {
+      "pass": true,
+      "detail": {
+        "devServer": "reused existing server on 5173",
+        "previewServer": "started by harness on 4173",
+        "chrome": "Chrome/159.0.8154.113"
+      }
+    },
+    "routing: unauthenticated /admin/moderation redirects to /login remembering the requested URL": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "from": "/admin/moderation",
+        "hasLoginHeading": true,
+        "hasEmail": true,
+        "hasPassword": true
+      }
+    },
+    "routing: /admin/moderation loads the Admin Moderation screen (no placeholder), title, chips and active sidebar item": {
+      "pass": true,
+      "detail": {
+        "pathname": "/admin/moderation",
+        "title": "Admin Moderation — ScamSaathi",
+        "h1": "Admin Moderation",
+        "chips": [
+          "Demonstration Data"
+        ],
+        "snapshot": "Synthetic snapshot · 8 fixture records",
+        "sidebar": {
+          "present": true,
+          "current": "page",
+          "active": true,
+          "href": "/admin/moderation"
+        },
+        "hasPlaceholder": false
+      }
+    },
+    "routing: breadcrumb hierarchy and header actions link to existing Community Reports routes": {
+      "pass": true,
+      "detail": {
+        "crumbs": [
+          {
+            "text": "Overview",
+            "href": "/overview",
+            "current": false
+          },
+          {
+            "text": "Community Reports",
+            "href": "/community-reports",
+            "current": false
+          },
+          {
+            "text": "Admin Moderation",
+            "href": null,
+            "current": true
+          }
+        ],
+        "publicFeed": [
+          "Public Community Feed",
+          "/community-reports"
+        ],
+        "detailLink": [
+          "Open Community Report Detail",
+          "/community-reports/CR-2026-0842"
+        ]
+      }
+    },
+    "routing: Public Community Feed link navigates to the existing Community Reports list and Back returns to moderation": {
+      "pass": true,
+      "detail": {
+        "onList": {
+          "pathname": "/community-reports",
+          "h1": "Community Reports",
+          "hasList": true,
+          "hasModeration": false
+        }
+      }
+    },
+    "routing: Open Community Report Detail navigates to the matching fixture detail page and Back restores moderation selection": {
+      "pass": true,
+      "detail": {
+        "detail": {
+          "pathname": "/community-reports/CR-2026-0835",
+          "h1": "Community Report Detail",
+          "summaryId": "CR-2026-0835",
+          "hasMissing": false
+        },
+        "restored": {
+          "search": "?report=CR-2026-0835",
+          "panelId": "CR-2026-0835",
+          "status": "Corroborated"
+        }
+      }
+    },
+    "routing: existing Community Reports list route remains functional with both Community Reports and Admin Moderation sidebar items present": {
+      "pass": true,
+      "detail": {
+        "h1": "Community Reports",
+        "hasRecords": true,
+        "crCurrent": "page",
+        "adminCurrent": null,
+        "adminHref": "/admin/moderation",
+        "adminHeight": 40
+      }
+    },
+    "routing: unknown ?report= ID falls back gracefully to the default synthetic report with a redacted notice": {
+      "pass": true,
+      "detail": {
+        "invalidNotice": "Requested report ID was not found in the synthetic dataset: CR-2026-9999. Showing the default synthetic report instead.",
+        "panelId": "CR-2026-0842",
+        "search": "?report=CR-2026-9999"
+      }
+    },
+    "routing: empty or unknown filter values are ignored and direct deep links restore filters, report selection and panel": {
+      "pass": true,
+      "detail": {
+        "deep": {
+          "filters": {
+            "q": "parcel",
+            "placeholder": "Search by Report ID, category, or indicator...",
+            "category": "Delivery Scams",
+            "evidence": "Partial",
+            "status": "Corroborated",
+            "categoryOptions": [
+              {
+                "value": "all",
+                "label": "Category: All"
+              },
+              {
+                "value": "Financial Fraud",
+                "label": "Financial Fraud"
+              },
+              {
+                "value": "Job Scams",
+                "label": "Job Scams"
+              },
+              {
+                "value": "Delivery Scams",
+                "label": "Delivery Scams"
+              },
+              {
+                "value": "Phishing",
+                "label": "Phishing"
+              },
+              {
+                "value": "Impersonation",
+                "label": "Impersonation"
+              },
+              {
+                "value": "Investment Scams",
+                "label": "Investment Scams"
+              },
+              {
+                "value": "Other",
+                "label": "Other"
+              }
+            ],
+            "evidenceOptions": [
+              "Evidence: All",
+              "Complete",
+              "Partial",
+              "Insufficient"
+            ],
+            "statusOptions": [
+              "Status: All",
+              "Pending",
+              "Under Review",
+              "Corroborated",
+              "Rejected"
+            ],
+            "count": "Showing 1 of 8 synthetic reports",
+            "clearVisible": true,
+            "notice": "Category: All Financial Fraud Job Scams Delivery Scams Phishing Impersonation Investment Scams Other Evidence: All Complete Partial Insufficient Status: All Pending Under Review Corroborated Rejected Internal moderation queue — approving a community report does not automatically promote it to verified Threat Intelligence. Evidence status is demo-derived from synthetic fixture fields; it is not a real evidence assessment. Showing 1 of 8 synthetic reports Clear filters"
+          },
+          "rows": [
+            "CR-2026-0835"
+          ],
+          "panel": "CR-2026-0835"
+        },
+        "fallback": {
+          "filters": {
+            "q": "",
+            "placeholder": "Search by Report ID, category, or indicator...",
+            "category": "all",
+            "evidence": "all",
+            "status": "all",
+            "categoryOptions": [
+              {
+                "value": "all",
+                "label": "Category: All"
+              },
+              {
+                "value": "Financial Fraud",
+                "label": "Financial Fraud"
+              },
+              {
+                "value": "Job Scams",
+                "label": "Job Scams"
+              },
+              {
+                "value": "Delivery Scams",
+                "label": "Delivery Scams"
+              },
+              {
+                "value": "Phishing",
+                "label": "Phishing"
+              },
+              {
+                "value": "Impersonation",
+                "label": "Impersonation"
+              },
+              {
+                "value": "Investment Scams",
+                "label": "Investment Scams"
+              },
+              {
+                "value": "Other",
+                "label": "Other"
+              }
+            ],
+            "evidenceOptions": [
+              "Evidence: All",
+              "Complete",
+              "Partial",
+              "Insufficient"
+            ],
+            "statusOptions": [
+              "Status: All",
+              "Pending",
+              "Under Review",
+              "Corroborated",
+              "Rejected"
+            ],
+            "count": "Showing 8 of 8 synthetic reports",
+            "clearVisible": false,
+            "notice": "Category: All Financial Fraud Job Scams Delivery Scams Phishing Impersonation Investment Scams Other Evidence: All Complete Partial Insufficient Status: All Pending Under Review Corroborated Rejected Internal moderation queue — approving a community report does not automatically promote it to verified Threat Intelligence. Evidence status is demo-derived from synthetic fixture fields; it is not a real evidence assessment. Showing 8 of 8 synthetic reports"
+          },
+          "rowCount": 8,
+          "panel": "CR-2026-0842",
+          "invalidNotice": null
+        }
+      }
+    },
+    "data: summary cards show fixture-derived counts 3 / 2 / 2 / 1 with honest captions and demo tags": {
+      "pass": true,
+      "detail": {
+        "pending": {
+          "value": "3",
+          "text": "Pending Reports Queue 3 Fixture status: Unverified",
+          "tag": "Queue"
+        },
+        "underReview": {
+          "value": "2",
+          "text": "Under Review Active 2 Fixture status: Under Review",
+          "tag": "Active"
+        },
+        "corroborated": {
+          "value": "2",
+          "text": "Corroborated Demo 2 Separate from verified intelligence",
+          "tag": "Demo"
+        },
+        "rejected": {
+          "value": "1",
+          "text": "Rejected Closed 1 Fixture status: Rejected",
+          "tag": "Closed"
+        }
+      }
+    },
+    "data: queue table renders all 8 synthetic fixtures with matching ID, category, date, evidence and mapped moderation status": {
+      "pass": true,
+      "detail": {
+        "rows": [
+          {
+            "id": "CR-2026-0842",
+            "category": "Job Scams",
+            "date": "Dec 24, 2026",
+            "evidence": "Complete",
+            "status": "Pending",
+            "action": "Reviewing",
+            "selected": true,
+            "rowId": "CR-2026-0842"
+          },
+          {
+            "id": "CR-2026-0835",
+            "category": "Delivery Scams",
+            "date": "Dec 23, 2026",
+            "evidence": "Partial",
+            "status": "Corroborated",
+            "action": "Review",
+            "selected": false,
+            "rowId": "CR-2026-0835"
+          },
+          {
+            "id": "CR-2026-0829",
+            "category": "Impersonation",
+            "date": "Dec 22, 2026",
+            "evidence": "Partial",
+            "status": "Under Review",
+            "action": "Review",
+            "selected": false,
+            "rowId": "CR-2026-0829"
+          },
+          {
+            "id": "CR-2026-0821",
+            "category": "Financial Fraud",
+            "date": "Dec 21, 2026",
+            "evidence": "Partial",
+            "status": "Pending",
+            "action": "Review",
+            "selected": false,
+            "rowId": "CR-2026-0821"
+          },
+          {
+            "id": "CR-2026-0814",
+            "category": "Phishing",
+            "date": "Dec 20, 2026",
+            "evidence": "Partial",
+            "status": "Corroborated",
+            "action": "Review",
+            "selected": false,
+            "rowId": "CR-2026-0814"
+          },
+          {
+            "id": "CR-2026-0802",
+            "category": "Investment Scams",
+            "date": "Dec 17, 2026",
+            "evidence": "Partial",
+            "status": "Under Review",
+            "action": "Review",
+            "selected": false,
+            "rowId": "CR-2026-0802"
+          },
+          {
+            "id": "CR-2026-0791",
+            "category": "Other",
+            "date": "Dec 12, 2026",
+            "evidence": "Insufficient",
+            "status": "Rejected",
+            "action": "Review",
+            "selected": false,
+            "rowId": "CR-2026-0791"
+          },
+          {
+            "id": "CR-2026-0780",
+            "category": "Impersonation",
+            "date": "Dec 08, 2026",
+            "evidence": "Partial",
+            "status": "Pending",
+            "action": "Review",
+            "selected": false,
+            "rowId": "CR-2026-0780"
+          }
+        ],
+        "count": "Showing 8 of 8 synthetic reports",
+        "queueHeading": "Moderation Queue",
+        "queueCount": "8 reports"
+      }
+    },
+    "data: evidence statuses are demo-derived from fixture fields and labelled as non-assessment": {
+      "pass": true,
+      "detail": {
+        "derived": [
+          {
+            "id": "CR-2026-0842",
+            "evidence": "Complete",
+            "status": "Pending"
+          },
+          {
+            "id": "CR-2026-0835",
+            "evidence": "Partial",
+            "status": "Corroborated"
+          },
+          {
+            "id": "CR-2026-0829",
+            "evidence": "Partial",
+            "status": "Under Review"
+          },
+          {
+            "id": "CR-2026-0821",
+            "evidence": "Partial",
+            "status": "Pending"
+          },
+          {
+            "id": "CR-2026-0814",
+            "evidence": "Partial",
+            "status": "Corroborated"
+          },
+          {
+            "id": "CR-2026-0802",
+            "evidence": "Partial",
+            "status": "Under Review"
+          },
+          {
+            "id": "CR-2026-0791",
+            "evidence": "Insufficient",
+            "status": "Rejected"
+          },
+          {
+            "id": "CR-2026-0780",
+            "evidence": "Partial",
+            "status": "Pending"
+          }
+        ],
+        "expected": [
+          {
+            "id": "CR-2026-0842",
+            "evidence": "Complete",
+            "status": "Pending"
+          },
+          {
+            "id": "CR-2026-0835",
+            "evidence": "Partial",
+            "status": "Corroborated"
+          },
+          {
+            "id": "CR-2026-0829",
+            "evidence": "Partial",
+            "status": "Under Review"
+          },
+          {
+            "id": "CR-2026-0821",
+            "evidence": "Partial",
+            "status": "Pending"
+          },
+          {
+            "id": "CR-2026-0814",
+            "evidence": "Partial",
+            "status": "Corroborated"
+          },
+          {
+            "id": "CR-2026-0802",
+            "evidence": "Partial",
+            "status": "Under Review"
+          },
+          {
+            "id": "CR-2026-0791",
+            "evidence": "Insufficient",
+            "status": "Rejected"
+          },
+          {
+            "id": "CR-2026-0780",
+            "evidence": "Partial",
+            "status": "Pending"
+          }
+        ]
+      }
+    },
+    "data: review panel defaults to CR-2026-0842 with matching fixture evidence, metadata, masked preview and lanes": {
+      "pass": true,
+      "detail": {
+        "id": "CR-2026-0842",
+        "heading": "Report Review Panel",
+        "status": "Pending",
+        "statusAria": "Fixture moderation status: Pending",
+        "demoStatus": null,
+        "viewLabel": "Demonstration Review View · Evidence Inspection Required",
+        "evidenceSummary": "Synthetic evidence summary: a redacted excerpt mentions an upfront onboarding deposit; personal contact details and identifiers are masked in this fixture.",
+        "metadata": [
+          {
+            "label": "Category",
+            "value": "Job Scams"
+          },
+          {
+            "label": "Submission Type",
+            "value": "WhatsApp"
+          },
+          {
+            "label": "Submitted (fixture)",
+            "value": "Dec 24, 2026"
+          },
+          {
+            "label": "Region",
+            "value": "Maharashtra"
+          },
+          {
+            "label": "Language",
+            "value": "English"
+          },
+          {
+            "label": "Similar reports (fixture)",
+            "value": "14"
+          }
+        ],
+        "lanes": [
+          {
+            "key": "observed-facts",
+            "label": "Observed Facts",
+            "body": "No independently observed facts are attached to this synthetic community record. Only the submitter-entered, masked metadata shown above is present."
+          },
+          {
+            "key": "analytical-observations",
+            "label": "Analytical Observations",
+            "body": "Synthetic demonstration observation only. No automated or human analysis was performed on this record."
+          },
+          {
+            "key": "external-intelligence",
+            "label": "External Verified Intelligence",
+            "body": "Not checked. Community reports are never treated as verified external intelligence, and no advisory, registry, or feed was queried."
+          },
+          {
+            "key": "community-claims",
+            "label": "Unverified Community Claims",
+            "body": "Unverified community claim: \"a WhatsApp message asked for a refundable onboarding deposit before task work\" Indicators supplied: +91-98***-**82, task-onboarding-pay[.]xyz. Not confirmed and not proof of fraud."
+          }
+        ],
+        "inspectedChecked": false,
+        "blockedMessage": null,
+        "piiHeading": "PII Redaction Preview (Public Display)",
+        "redactedText": "“Synthetic submission: a WhatsApp message offered daily payouts for simple product-review work after a refundable onboarding deposit was paid via a UPI handle.”",
+        "maskedIndicators": "Masked indicators: +91-98***-**82 · task-onboarding-pay[.]xyz",
+        "privacyNotice": "Preview generated in-browser from synthetic fixture fields. Masking is best-effort and is not a guarantee of complete anonymisation.",
+        "audit": [
+          {
+            "title": "Fixture moderation note (synthetic dataset)",
+            "detail": "Awaiting synthetic moderator review in this demonstration dataset.",
+            "text": "Fixture moderation note (synthetic dataset) Awaiting synthetic moderator review in this demonstration dataset."
+          },
+          {
+            "title": "PII redaction preview generated in browser",
+            "detail": "Masked fields are re-redacted from synthetic fixture values before display. No automated moderation pass, moderator identity, or audit log exists.",
+            "text": "PII redaction preview generated in browser Masked fields are re-redacted from synthetic fixture values before display. No automated moderation pass, moderator identity, or audit log exists."
+          }
+        ],
+        "auditNotice": "No real audit log exists. Entries describe the synthetic fixture and local demo actions only.",
+        "decisions": [
+          {
+            "id": "decision-approve-btn",
+            "decision": "Approve for Community Feed",
+            "text": "Approve (Publish Anonymized Report)"
+          },
+          {
+            "id": "decision-review-btn",
+            "decision": "Request Further Review",
+            "text": "Request Further Review"
+          },
+          {
+            "id": "decision-reject-btn",
+            "decision": "Reject Submission",
+            "text": "Reject"
+          }
+        ],
+        "demoAction": null,
+        "notesValue": "",
+        "notesLabel": "Internal Moderation Notes",
+        "noteStatus": "Local demo only — not saved, submitted, or visible to anyone.",
+        "noteError": null,
+        "openDetailHref": "/community-reports/CR-2026-0842",
+        "openDetailText": "Open Community Report Detail",
+        "panelRect": {
+          "left": 114,
+          "right": 1394,
+          "top": 1231,
+          "bottom": 2288,
+          "width": 1280
+        }
+      }
+    },
+    "trust: moderation status and verification status remain separate with honest demonstration wording": {
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "statusAria": "Fixture moderation status: Pending"
+      }
+    },
+    "trust: four evidence lanes stay separate and external intelligence is explicitly not checked": {
+      "pass": true,
+      "detail": [
+        {
+          "key": "observed-facts",
+          "label": "Observed Facts",
+          "body": "No independently observed facts are attached to this synthetic community record. Only the submitter-entered, masked metadata shown above is present."
+        },
+        {
+          "key": "analytical-observations",
+          "label": "Analytical Observations",
+          "body": "Synthetic demonstration observation only. No automated or human analysis was performed on this record."
+        },
+        {
+          "key": "external-intelligence",
+          "label": "External Verified Intelligence",
+          "body": "Not checked. Community reports are never treated as verified external intelligence, and no advisory, registry, or feed was queried."
+        },
+        {
+          "key": "community-claims",
+          "label": "Unverified Community Claims",
+          "body": "Unverified community claim: \"a WhatsApp message asked for a refundable onboarding deposit before task work\" Indicators supplied: +91-98***-**82, task-onboarding-pay[.]xyz. Not confirmed and not proof of fraud."
+        }
+      ]
+    },
+    "trust: risk vocabulary is limited to approved labels and no fabricated analyst/verification claims appear": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "aiHits": [],
+        "realtimeHits": [],
+        "fabricatedHits": [],
+        "externalNames": []
+      }
+    },
+    "data: category filter exposes every fixture category (including Investment Scams and Other) with no unreachable records": {
+      "pass": true,
+      "detail": {
+        "categoryOptions": [
+          {
+            "value": "all",
+            "label": "Category: All"
+          },
+          {
+            "value": "Financial Fraud",
+            "label": "Financial Fraud"
+          },
+          {
+            "value": "Job Scams",
+            "label": "Job Scams"
+          },
+          {
+            "value": "Delivery Scams",
+            "label": "Delivery Scams"
+          },
+          {
+            "value": "Phishing",
+            "label": "Phishing"
+          },
+          {
+            "value": "Impersonation",
+            "label": "Impersonation"
+          },
+          {
+            "value": "Investment Scams",
+            "label": "Investment Scams"
+          },
+          {
+            "value": "Other",
+            "label": "Other"
+          }
+        ],
+        "evidenceOptions": [
+          "Evidence: All",
+          "Complete",
+          "Partial",
+          "Insufficient"
+        ],
+        "statusOptions": [
+          "Status: All",
+          "Pending",
+          "Under Review",
+          "Corroborated",
+          "Rejected"
+        ]
+      }
+    },
+    "privacy: rendered page masks phones/emails/domains and strips query tokens before display": {
+      "pass": true,
+      "detail": {
+        "initialPii": {
+          "emailHits": [],
+          "longDigitHits": [],
+          "rawPhoneHits": [],
+          "rawDomainHits": [],
+          "queryTokenHits": [],
+          "queryMarkHits": false,
+          "defangedHosts": [
+            "task-onboarding-pay[.]xyz"
+          ],
+          "panelRedactedText": "“Synthetic submission: a WhatsApp message offered daily payouts for simple product-review work after a refundable onboarding deposit was paid via a UPI handle.”",
+          "panelIndicators": "Masked indicators: +91-98***-**82 · task-onboarding-pay[.]xyz",
+          "privacyNotice": "Preview generated in-browser from synthetic fixture fields. Masking is best-effort and is not a guarantee of complete anonymisation.",
+          "reviewHtmlRawDomainHits": [],
+          "reviewHtmlEmailHits": []
+        },
+        "helper": {
+          "urlQuery": "https://evil-pay[.]example/track",
+          "defangedUrlQuery": "https://parcel-fee-redelivery[.]com/track",
+          "defangedDomainQuery": "task-onboarding-pay[.]xyz/pay",
+          "bareDomainQuery": "pay[.]example[.]com/pay",
+          "email": "contact r***@example[.]com",
+          "phone": "call +91-98***-**10 now",
+          "idempotentDomain": "sub[.]evil-pay[.]xyz",
+          "maskedPhoneStable": "+91-98***-**82",
+          "fixtures": 8,
+          "invalidEmail": "r***@example[.]com",
+          "invalidPhone": "+91-98***-**10",
+          "invalidUnknown": "CR-2026-9999"
+        }
+      }
+    },
+    "privacy: redaction helper is idempotent and strips query/fragments across all synthetic fixture indicators": {
+      "pass": true,
+      "detail": {
+        "urlQuery": "https://evil-pay[.]example/track",
+        "defangedUrlQuery": "https://parcel-fee-redelivery[.]com/track",
+        "defangedDomainQuery": "task-onboarding-pay[.]xyz/pay",
+        "bareDomainQuery": "pay[.]example[.]com/pay",
+        "fixtureOk": true,
+        "fixtures": [
+          {
+            "id": "CR-2026-0842",
+            "indicators": [
+              "+91-98***-**82",
+              "task-onboarding-pay[.]xyz"
+            ]
+          },
+          {
+            "id": "CR-2026-0835",
+            "indicators": [
+              "https://parcel-fee-redelivery[.]com/track"
+            ]
+          },
+          {
+            "id": "CR-2026-0829",
+            "indicators": [
+              "https://kyc-update-alert[.]info/verify"
+            ]
+          },
+          {
+            "id": "CR-2026-0821",
+            "indicators": [
+              "QR-Payload-Hash: 8f2a…91c4"
+            ]
+          },
+          {
+            "id": "CR-2026-0814",
+            "indicators": [
+              "pay-verify-billing[.]net"
+            ]
+          },
+          {
+            "id": "CR-2026-0802",
+            "indicators": [
+              "prime-yield-vault[.]xyz"
+            ]
+          },
+          {
+            "id": "CR-2026-0791",
+            "indicators": [
+              "rewards-official-example[.]com"
+            ]
+          },
+          {
+            "id": "CR-2026-0780",
+            "indicators": [
+              "+1-80*-***-**94"
+            ]
+          }
+        ]
+      }
+    },
+    "privacy: review panel DOM contains only redacted copies (no hidden raw values or CSS-only masking)": {
+      "pass": true,
+      "detail": {
+        "privacyNotice": "Preview generated in-browser from synthetic fixture fields. Masking is best-effort and is not a guarantee of complete anonymisation.",
+        "redactedText": "“Synthetic submission: a WhatsApp message offered daily payouts for simple product-review work after a refundable onboarding deposit was paid via a UPI handle.”",
+        "rawPresent": false
+      }
+    },
+    "privacy: PII in invalid report IDs is redacted in the visible notice and never rendered raw": {
+      "pass": true,
+      "detail": {
+        "emailNotice": "Requested report ID was not found in the synthetic dataset: r***@example[.]com. Showing the default synthetic report instead.",
+        "phoneNotice": "Requested report ID was not found in the synthetic dataset: +91-98***-**10. Showing the default synthetic report instead.",
+        "emailHits": [],
+        "longDigitHits": []
+      }
+    },
+    "data: each of the 8 synthetic fixtures renders its own metadata, status badge, evidence summary, redacted description and masked indicators": {
+      "pass": true,
+      "detail": {
+        "checked": 8,
+        "mismatches": []
+      }
+    },
+    "interactions: Demonstration Data chip opens the moderation info dialog with honest synthetic-only content, and Escape closes it restoring focus": {
+      "pass": true,
+      "detail": {
+        "info": {
+          "title": "About this demonstration moderation queue",
+          "description": "How synthetic records, moderation statuses, evidence lanes, and demo-only actions work on this screen.",
+          "text": "About this demonstration moderation queue How synthetic records, moderation statuses, evidence lanes, and demo-only actions work on this screen. Synthetic records only Every report, category, moderation status, evidence summary, indicator, and count is a synthetic frontend fixture from the demonstration dataset. No real community submission, moderator, or moderation activity exists. Moderation status is not verification Queue statuses (Pending, Under Review, Corroborated, Rejected) are fixture moderation labels. They are not risk classifications, not proof that an allegation is true, and never promote a community report to verified Threat Intelligence. Corroboration only means the synthetic fixture is labelled Corroborated in the demo dataset. Evidence status is demo-derived Complete, Partial, and Insufficient evidence labels are derived deterministically from synthetic fixture fields. They are not a real evidence assessment or quality score. Evidence lanes stay separate Observed Facts, Analytical Observations, External Verified Intelligence, and Unverified Community Claims are shown separately. External intelligence is not queried or connected; community reports are never treated as verified intelligence. No real moderation actions or audit log Previewing a decision or saving a note only updates local browser memory. Nothing is submitted, saved, published, persisted, or logged. There are no moderator identities, timestamps, escalation records, or automated PII passes. Best-effort PII redaction Descriptions and indicators are re-redacted in the browser before display. Masking is best-effort and is not a guarantee of complete anonymisation. Frontend-only session Access relies on the demonstration sign-in stored in this browser. No real admin authentication or role-based access control exists. Close",
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeTag": "button",
+          "activeId": null,
+          "activeLabel": "Close dialog",
+          "width": 672,
+          "height": 811,
+          "buttons": [
+            {
+              "text": "",
+              "label": "Close dialog",
+              "disabled": false
+            },
+            {
+              "text": "Close",
+              "label": null,
+              "disabled": false
+            }
+          ]
+        },
+        "content": {
+          "headings": [
+            "Synthetic records only",
+            "Moderation status is not verification",
+            "Evidence status is demo-derived",
+            "Evidence lanes stay separate",
+            "No real moderation actions or audit log",
+            "Best-effort PII redaction",
+            "Frontend-only session"
+          ],
+          "h2": [
+            "About this demonstration moderation queue"
+          ],
+          "text": "About this demonstration moderation queue How synthetic records, moderation statuses, evidence lanes, and demo-only actions work on this screen. Synthetic records only Every report, category, moderation status, evidence summary, indicator, and count is a synthetic frontend fixture from the demonstration dataset. No real community submission, moderator, or moderation activity exists. Moderation status is not verification Queue statuses (Pending, Under Review, Corroborated, Rejected) are fixture moderation labels. They are not risk classifications, not proof that an allegation is true, and never promote a community report to verified Threat Intelligence. Corroboration only means the synthetic fixture is labelled Corroborated in the demo dataset. Evidence status is demo-derived Complete, Partial, and Insufficient evidence labels are derived deterministically from synthetic fixture fields. They are not a real evidence assessment or quality score. Evidence lanes stay separate Observed Facts, Analytical Observations, External Verified Intelligence, and Unverified Community Claims are shown separately. External intelligence is not queried or connected; community reports are never treated as verified intelligence. No real moderation actions or audit log Previewing a decision or saving a note only updates local browser memory. Nothing is submitted, saved, published, persisted, or logged. There are no moderator identities, timestamps, escalation records, or automated PII passes. Best-effort PII redaction Descriptions and indicators are re-redacted in the browser before display. Masking is best-effort and is not a guarantee of complete anonymisation. Frontend-only session Access relies on the demonstration sign-in stored in this browser. No real admin authentication or role-based access control exists. Close",
+          "labelledByResolves": true,
+          "describedByResolves": true,
+          "bodyLocked": true,
+          "triggerPopup": "dialog"
+        },
+        "missing": [],
+        "restored": {
+          "id": "moderation-demo-chip",
+          "bodyOverflow": ""
+        }
+      }
+    },
+    "interactions: search filters the queue and URL, replaces history state, updates count/panel and exposes Clear filters": {
+      "pass": true,
+      "detail": {
+        "search": "?q=parcel",
+        "rows": [
+          {
+            "id": "CR-2026-0835",
+            "category": "Delivery Scams",
+            "date": "Dec 23, 2026",
+            "evidence": "Partial",
+            "status": "Corroborated",
+            "action": "Reviewing",
+            "selected": true,
+            "rowId": "CR-2026-0835"
+          }
+        ],
+        "cards": [
+          "CR-2026-0835"
+        ],
+        "count": "Showing 1 of 8 synthetic reports",
+        "clearVisible": true,
+        "beforeLen": 21,
+        "afterLen": 21
+      }
+    },
+    "interactions: Category, Evidence and Status filters combine, show a labelled empty state with Reset, and restore the full queue": {
+      "pass": true,
+      "detail": {
+        "category": {
+          "search": "?category=Impersonation",
+          "rows": [
+            "CR-2026-0829",
+            "CR-2026-0780"
+          ],
+          "panel": "CR-2026-0829"
+        },
+        "evidence": {
+          "search": "?category=Impersonation&evidence=Partial",
+          "rows": 2
+        },
+        "combined": {
+          "search": "?category=Impersonation&evidence=Partial&status=Pending",
+          "rows": [
+            {
+              "id": "CR-2026-0780",
+              "category": "Impersonation",
+              "date": "Dec 08, 2026",
+              "evidence": "Partial",
+              "status": "Pending",
+              "action": "Reviewing",
+              "selected": true,
+              "rowId": "CR-2026-0780"
+            }
+          ]
+        },
+        "empty": {
+          "emptyState": "No synthetic reports match these filters No demonstration records match the current search and filters. Reset the filters to view the full synthetic queue. Reset filters",
+          "count": "Showing 0 of 8 synthetic reports",
+          "panel": "CR-2026-0842"
+        },
+        "reset": {
+          "filter": {
+            "q": "",
+            "placeholder": "Search by Report ID, category, or indicator...",
+            "category": "all",
+            "evidence": "all",
+            "status": "all",
+            "categoryOptions": [
+              {
+                "value": "all",
+                "label": "Category: All"
+              },
+              {
+                "value": "Financial Fraud",
+                "label": "Financial Fraud"
+              },
+              {
+                "value": "Job Scams",
+                "label": "Job Scams"
+              },
+              {
+                "value": "Delivery Scams",
+                "label": "Delivery Scams"
+              },
+              {
+                "value": "Phishing",
+                "label": "Phishing"
+              },
+              {
+                "value": "Impersonation",
+                "label": "Impersonation"
+              },
+              {
+                "value": "Investment Scams",
+                "label": "Investment Scams"
+              },
+              {
+                "value": "Other",
+                "label": "Other"
+              }
+            ],
+            "evidenceOptions": [
+              "Evidence: All",
+              "Complete",
+              "Partial",
+              "Insufficient"
+            ],
+            "statusOptions": [
+              "Status: All",
+              "Pending",
+              "Under Review",
+              "Corroborated",
+              "Rejected"
+            ],
+            "count": "Showing 8 of 8 synthetic reports",
+            "clearVisible": false,
+            "notice": "Category: All Financial Fraud Job Scams Delivery Scams Phishing Impersonation Investment Scams Other Evidence: All Complete Partial Insufficient Status: All Pending Under Review Corroborated Rejected Internal moderation queue — approving a community report does not automatically promote it to verified Threat Intelligence. Evidence status is demo-derived from synthetic fixture fields; it is not a real evidence assessment. Showing 8 of 8 synthetic reports"
+          },
+          "rows": 8,
+          "search": ""
+        }
+      }
+    },
+    "interactions: selecting a queue row updates URL/panel, moves focus to the review heading, and Space activates a focused row button": {
+      "pass": true,
+      "detail": {
+        "focused": "CR-2026-0814",
+        "click": {
+          "search": "?report=CR-2026-0835",
+          "panel": "CR-2026-0835",
+          "activeId": "review-panel-heading",
+          "indicators": "Masked indicators: https://parcel-fee-redelivery[.]com/track"
+        },
+        "space": {
+          "search": "?report=CR-2026-0814",
+          "panel": "CR-2026-0814",
+          "activeId": "review-panel-heading"
+        },
+        "baseLen": 21,
+        "lenAfter": 23
+      }
+    },
+    "interactions: browser Back and Forward restore previous report selections and the default selection": {
+      "pass": true,
+      "detail": {
+        "back1": "CR-2026-0835",
+        "back2": "CR-2026-0842",
+        "fwd1": "CR-2026-0835",
+        "fwd2": "CR-2026-0814"
+      }
+    },
+    "interactions: moderation decisions require the evidence inspection checkbox; a blocked attempt shows an alert and focuses the checkbox": {
+      "pass": true,
+      "detail": {
+        "blocked": {
+          "dialogOpen": false,
+          "blockedText": "Confirm that you have reviewed the synthetic fixture and masked PII preview before previewing a demo action.",
+          "alertRole": "alert",
+          "activeId": "evidence-inspected-chk",
+          "describedBy": "decision-blocked-msg",
+          "inspected": false
+        },
+        "afterCheck": {
+          "inspected": true,
+          "blockedMessage": null
+        }
+      }
+    },
+    "interactions: a decision opens the confirmation dialog first; Cancel and Escape close it without recording any demo action and restore focus": {
+      "pass": true,
+      "detail": {
+        "info": {
+          "title": "Confirm Moderation Action",
+          "description": "Apply \"Request Further Review\" to CR-2026-0842? This is a demonstration-only action: no moderation decision is submitted, saved, or persisted, no audit record is created, and no report is published or verified.",
+          "focusOnCancel": "Cancel",
+          "buttons": [
+            {
+              "text": "",
+              "label": "Close dialog",
+              "disabled": false
+            },
+            {
+              "text": "Cancel",
+              "label": null,
+              "disabled": false
+            },
+            {
+              "text": "Confirm",
+              "label": null,
+              "disabled": false
+            }
+          ]
+        },
+        "descExpected": "Apply \"Request Further Review\" to CR-2026-0842? This is a demonstration-only action: no moderation decision is submitted, saved, or persisted, no audit record is created, and no report is published or verified.",
+        "afterCancel": {
+          "activeId": "decision-review-btn",
+          "audit": 2
+        },
+        "info2": {
+          "description": "Apply \"Approve for Community Feed\" to CR-2026-0842? This is a demonstration-only action: no moderation decision is submitted, saved, or persisted, no audit record is created, and no report is published or verified."
+        },
+        "afterEscape": {
+          "activeId": "decision-approve-btn",
+          "demoAction": null
+        }
+      }
+    },
+    "interactions: confirming previews a local-only demo action in status, panel, audit and toast while keeping fixture moderation status separate": {
+      "pass": true,
+      "detail": {
+        "status": "Pending",
+        "demoStatus": "Demo preview: Approved (Community, Demo)",
+        "demoAction": "Demo action (local only): Approved (Community, Demo) Not submitted, saved, or persisted; resets on reload.",
+        "audit": [
+          {
+            "title": "Demo action selected: Approve for Community Feed",
+            "detail": "Local browser state only — not submitted, saved, or logged. Resets on reload.",
+            "text": "Demo action selected: Approve for Community Feed Local browser state only — not submitted, saved, or logged. Resets on reload."
+          },
+          {
+            "title": "Fixture moderation note (synthetic dataset)",
+            "detail": "Awaiting synthetic moderator review in this demonstration dataset.",
+            "text": "Fixture moderation note (synthetic dataset) Awaiting synthetic moderator review in this demonstration dataset."
+          },
+          {
+            "title": "PII redaction preview generated in browser",
+            "detail": "Masked fields are re-redacted from synthetic fixture values before display. No automated moderation pass, moderator identity, or audit log exists.",
+            "text": "PII redaction preview generated in browser Masked fields are re-redacted from synthetic fixture values before display. No automated moderation pass, moderator identity, or audit log exists."
+          }
+        ],
+        "toast": "Demo action recorded in this browser session only — not submitted or saved.",
+        "activeId": "decision-approve-btn"
+      }
+    },
+    "interactions: a later demo decision replaces the previous local action in place, and demo state stays isolated per report": {
+      "pass": true,
+      "detail": {
+        "secondDialog": "Apply \"Reject Submission\" to CR-2026-0842? This is a demonstration-only action: no moderation decision is submitted, saved, or persisted, no audit record is created, and no report is published or verified.",
+        "snap": {
+          "demoStatus": "Demo preview: Rejected (Demo)",
+          "demoAction": "Demo action (local only): Rejected (Demo) Not submitted, saved, or persisted; resets on reload.",
+          "audit": [
+            {
+              "title": "Demo action selected: Reject Submission",
+              "detail": "Local browser state only — not submitted, saved, or logged. Resets on reload.",
+              "text": "Demo action selected: Reject Submission Local browser state only — not submitted, saved, or logged. Resets on reload."
+            },
+            {
+              "title": "Fixture moderation note (synthetic dataset)",
+              "detail": "Awaiting synthetic moderator review in this demonstration dataset.",
+              "text": "Fixture moderation note (synthetic dataset) Awaiting synthetic moderator review in this demonstration dataset."
+            },
+            {
+              "title": "PII redaction preview generated in browser",
+              "detail": "Masked fields are re-redacted from synthetic fixture values before display. No automated moderation pass, moderator identity, or audit log exists.",
+              "text": "PII redaction preview generated in browser Masked fields are re-redacted from synthetic fixture values before display. No automated moderation pass, moderator identity, or audit log exists."
+            }
+          ]
+        },
+        "other": {
+          "id": "CR-2026-0835",
+          "demoStatus": null,
+          "audit": 2,
+          "inspected": false
+        },
+        "back": {
+          "demoStatus": "Demo preview: Rejected (Demo)",
+          "audit": 3,
+          "inspected": true
+        }
+      }
+    },
+    "interactions: saving an empty note shows an accessible error; saving a note appends a redacted audit entry, updates status, clears the draft and shows a demo-only toast": {
+      "pass": true,
+      "detail": {
+        "invalid": {
+          "error": "Enter a demo note before saving.",
+          "describedBy": "mod-notes-error",
+          "invalidAttr": "true",
+          "alertText": "Enter a demo note before saving.",
+          "alertRole": "alert",
+          "auditLength": 3,
+          "status": "Local demo only — not saved, submitted, or visible to anyone."
+        },
+        "toast": "Demo action recorded in this browser session only — not submitted or saved. | Demo note saved in this browser session only — not persisted or submitted.",
+        "notesValue": "",
+        "noteStatus": "Saved locally (demo) for this report. Not persisted.",
+        "audit": [
+          {
+            "title": "Demo action selected: Reject Submission",
+            "detail": "Local browser state only — not submitted, saved, or logged. Resets on reload.",
+            "text": "Demo action selected: Reject Submission Local browser state only — not submitted, saved, or logged. Resets on reload."
+          },
+          {
+            "title": "Demo note saved locally (not persisted)",
+            "detail": "Call +91-98***-**10 or email r***@example[.]com with demo reference ABC-123",
+            "text": "Demo note saved locally (not persisted) Call +91-98***-**10 or email r***@example[.]com with demo reference ABC-123"
+          },
+          {
+            "title": "Fixture moderation note (synthetic dataset)",
+            "detail": "Awaiting synthetic moderator review in this demonstration dataset.",
+            "text": "Fixture moderation note (synthetic dataset) Awaiting synthetic moderator review in this demonstration dataset."
+          },
+          {
+            "title": "PII redaction preview generated in browser",
+            "detail": "Masked fields are re-redacted from synthetic fixture values before display. No automated moderation pass, moderator identity, or audit log exists.",
+            "text": "PII redaction preview generated in browser Masked fields are re-redacted from synthetic fixture values before display. No automated moderation pass, moderator identity, or audit log exists."
+          }
+        ]
+      }
+    },
+    "privacy: demo notes containing contact PII are redacted inside the DOM/audit list and never rendered raw": {
+      "pass": true,
+      "detail": {
+        "pii": {
+          "emailHits": [],
+          "rawPhoneHits": [],
+          "longDigitHits": [],
+          "reviewHtmlEmailHits": []
+        },
+        "hasRedactedEmail": true,
+        "hasRedactedPhone": true
+      }
+    },
+    "interactions: saved demo notes stay per-report, drafts survive switching, note status resets, and reloading clears all local demo state": {
+      "pass": true,
+      "detail": {
+        "other": {
+          "audit": 2,
+          "noteStatus": "Local demo only — not saved, submitted, or visible to anyone.",
+          "notesValue": ""
+        },
+        "back": {
+          "demoStatus": "Demo preview: Rejected (Demo)",
+          "audit": 4,
+          "noteStatus": "Local demo only — not saved, submitted, or visible to anyone."
+        },
+        "draftBack": {
+          "id": "CR-2026-0835",
+          "notesValue": "Unsaved demo draft"
+        },
+        "reloaded": {
+          "id": "CR-2026-0835",
+          "demoStatus": null,
+          "demoAction": null,
+          "audit": 2,
+          "notesValue": "",
+          "inspected": false,
+          "search": "?report=CR-2026-0835"
+        },
+        "spy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "localStorageKeys": [
+            "scamsaathi.demo-session.v1"
+          ]
+        }
+      }
+    },
+    "responsive: desktop 1440×900 shows 4 summary columns, the full queue table, and the two-column panel with Evidence/PII/Audit left and Decision/Notes right without horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "summaryColumns": 4,
+        "tableVisible": true,
+        "cardsVisible": false,
+        "tableRowCount": 8,
+        "tableWrap": {
+          "clientWidth": 1278,
+          "scrollWidth": 1278,
+          "overflowX": "auto",
+          "box": {
+            "visible": true,
+            "left": 114,
+            "right": 1394,
+            "top": 675,
+            "bottom": 1203,
+            "width": 1280,
+            "height": 528
+          }
+        },
+        "filters": {
+          "searchAndCategorySameRow": true,
+          "selectRowAlignedThree": true
+        },
+        "blocks": {
+          "evidence": {
+            "visible": true,
+            "left": 139,
+            "right": 847,
+            "top": 1321,
+            "bottom": 1815,
+            "width": 708,
+            "height": 493
+          },
+          "pii": {
+            "visible": true,
+            "left": 139,
+            "right": 847,
+            "top": 1839,
+            "bottom": 2051,
+            "width": 708,
+            "height": 212
+          },
+          "decision": {
+            "visible": true,
+            "left": 871,
+            "right": 1369,
+            "top": 1321,
+            "bottom": 1815,
+            "width": 499,
+            "height": 493
+          },
+          "notes": {
+            "visible": true,
+            "left": 871,
+            "right": 1369,
+            "top": 1839,
+            "bottom": 2051,
+            "width": 499,
+            "height": 212
+          },
+          "audit": {
+            "visible": true,
+            "left": 139,
+            "right": 847,
+            "top": 2075,
+            "bottom": 2263,
+            "width": 708,
+            "height": 188
+          }
+        },
+        "flags": {
+          "sameColLeft": true,
+          "sameColRight": true,
+          "rightOf": true,
+          "topAligned": true,
+          "piiBelowEvidence": true,
+          "notesBelowDecision": true,
+          "auditBelowPii": true
+        },
+        "reviewPanel": {
+          "visible": true,
+          "left": 114,
+          "right": 1394,
+          "top": 1231,
+          "bottom": 2288,
+          "width": 1280,
+          "height": 1056
+        },
+        "piiSuffixVisible": true,
+        "queueHeading": {
+          "text": "Moderation Queue",
+          "visible": false,
+          "srOnly": true
+        },
+        "sidebarInView": true,
+        "hasHorizontalScroll": false,
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: tablet 768×1024 shows 2×2 summary, a fully visible queue table without clipping, Search above three selects, and single-column Evidence → PII → Audit → Decision → Notes order without page overflow": {
+      "pass": true,
+      "detail": {
+        "summaryColumns": 2,
+        "tableVisible": true,
+        "tableRowCount": 8,
+        "tableWrap": {
+          "clientWidth": 718,
+          "scrollWidth": 718,
+          "overflowX": "auto",
+          "box": {
+            "visible": true,
+            "left": 24,
+            "right": 744,
+            "top": 993,
+            "bottom": 1617,
+            "width": 720,
+            "height": 624
+          }
+        },
+        "filters": {
+          "searchAboveCategory": true,
+          "selectRowAlignedThree": true,
+          "searchFullWidth": true,
+          "search": {
+            "visible": true,
+            "left": 41,
+            "right": 727,
+            "top": 744,
+            "bottom": 788,
+            "width": 686,
+            "height": 44
+          },
+          "filterCard": {
+            "visible": true,
+            "left": 24,
+            "right": 744,
+            "top": 727,
+            "bottom": 935,
+            "width": 720,
+            "height": 208
+          }
+        },
+        "blocks": {
+          "evidence": {
+            "visible": true,
+            "left": 45,
+            "right": 723,
+            "top": 1775,
+            "bottom": 2287,
+            "width": 678,
+            "height": 511
+          },
+          "pii": {
+            "visible": true,
+            "left": 45,
+            "right": 723,
+            "top": 2307,
+            "bottom": 2504,
+            "width": 678,
+            "height": 197
+          },
+          "decision": {
+            "visible": true,
+            "left": 45,
+            "right": 723,
+            "top": 2732,
+            "bottom": 3014,
+            "width": 678,
+            "height": 282
+          },
+          "notes": {
+            "visible": true,
+            "left": 45,
+            "right": 723,
+            "top": 3034,
+            "bottom": 3232,
+            "width": 678,
+            "height": 198
+          },
+          "audit": {
+            "visible": true,
+            "left": 45,
+            "right": 723,
+            "top": 2524,
+            "bottom": 2712,
+            "width": 678,
+            "height": 188
+          }
+        },
+        "orderOk": true,
+        "leftAligned": true,
+        "piiSuffixVisible": true,
+        "queueHeading": {
+          "text": "Moderation Queue",
+          "visible": false,
+          "srOnly": true
+        },
+        "reviewPanel": {
+          "visible": true,
+          "left": 24,
+          "right": 744,
+          "top": 1645,
+          "bottom": 3253,
+          "width": 720,
+          "height": 1607
+        },
+        "sidebarInView": false,
+        "hasHorizontalScroll": false,
+        "overflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: tablet detail selection updates the review panel and keeps the layout inside the viewport without overflow": {
+      "pass": true,
+      "detail": {
+        "search": "?report=CR-2026-0835",
+        "panel": "CR-2026-0835",
+        "status": "Corroborated",
+        "tableWrap": {
+          "clientWidth": 718,
+          "scrollWidth": 718,
+          "overflowX": "auto",
+          "box": {
+            "visible": true,
+            "left": 24,
+            "right": 744,
+            "top": 993,
+            "bottom": 1617,
+            "width": 720,
+            "height": 624
+          }
+        },
+        "orderOk": true,
+        "hasHorizontalScroll": false,
+        "overflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: all visible tablet controls, including the open info dialog, meet the 44×44 touch target minimum": {
+      "pass": true,
+      "detail": {
+        "touch": {
+          "total": 25,
+          "smallCount": 0,
+          "small": []
+        },
+        "dialog": {
+          "width": 672,
+          "height": 819
+        },
+        "overflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: mobile 390×844 shows the stacked Moderation Queue cards, compact Search above Category and Evidence/Status, and Evidence → PII → Decision → Notes → Audit order without overflow": {
+      "pass": true,
+      "detail": {
+        "summaryColumns": 2,
+        "tableVisible": false,
+        "cardsVisible": true,
+        "cardIds": [
+          "CR-2026-0842",
+          "CR-2026-0835",
+          "CR-2026-0829",
+          "CR-2026-0821",
+          "CR-2026-0814",
+          "CR-2026-0802",
+          "CR-2026-0791",
+          "CR-2026-0780"
+        ],
+        "queueHeading": {
+          "text": "Moderation Queue",
+          "visible": true,
+          "srOnly": false
+        },
+        "queueCount": "8 reports",
+        "filters": {
+          "searchAboveCategory": true,
+          "categoryOwnRow": true,
+          "evidenceStatusSameRow": true,
+          "searchFullWidth": true,
+          "selectRowAlignedThree": false,
+          "placeholder": "Search Report ID, category, indicator...",
+          "search": {
+            "visible": true,
+            "left": 41,
+            "right": 349,
+            "top": 897,
+            "bottom": 941,
+            "width": 308,
+            "height": 44
+          },
+          "filterCard": {
+            "visible": true,
+            "left": 24,
+            "right": 366,
+            "top": 880,
+            "bottom": 1178,
+            "width": 342,
+            "height": 298
+          }
+        },
+        "piiSuffixVisible": false,
+        "piiHeadingMobile": "PII Redaction Preview",
+        "blocks": {
+          "evidence": {
+            "visible": true,
+            "left": 41,
+            "right": 349,
+            "top": 2740,
+            "bottom": 3459,
+            "width": 308,
+            "height": 720
+          },
+          "pii": {
+            "visible": true,
+            "left": 41,
+            "right": 349,
+            "top": 3479,
+            "bottom": 3789,
+            "width": 308,
+            "height": 310
+          },
+          "decision": {
+            "visible": true,
+            "left": 41,
+            "right": 349,
+            "top": 3809,
+            "bottom": 4145,
+            "width": 308,
+            "height": 336
+          },
+          "notes": {
+            "visible": true,
+            "left": 41,
+            "right": 349,
+            "top": 4165,
+            "bottom": 4407,
+            "width": 308,
+            "height": 242
+          },
+          "audit": {
+            "visible": true,
+            "left": 41,
+            "right": 349,
+            "top": 4427,
+            "bottom": 4715,
+            "width": 308,
+            "height": 288
+          }
+        },
+        "orderOk": true,
+        "leftAligned": true,
+        "reviewPanel": {
+          "visible": true,
+          "left": 24,
+          "right": 366,
+          "top": 2550,
+          "bottom": 4732,
+          "width": 342,
+          "height": 2182
+        },
+        "sidebarInView": false,
+        "hasHorizontalScroll": false,
+        "overflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: mobile search filters cards and keeps the URL state; selecting a mobile card updates the panel and moves focus to the review heading": {
+      "pass": true,
+      "detail": {
+        "mobileFiltered": {
+          "search": "?q=parcel",
+          "cards": [
+            "CR-2026-0835"
+          ],
+          "rows": 1,
+          "panel": "CR-2026-0835",
+          "count": "Showing 1 of 8 synthetic reports"
+        },
+        "selected": {
+          "search": "?report=CR-2026-0829",
+          "panel": "CR-2026-0829",
+          "status": "Under Review",
+          "activeId": "review-panel-heading"
+        },
+        "cardPressed": [
+          {
+            "id": "CR-2026-0842",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0842",
+            "controls": "review-panel"
+          },
+          {
+            "id": "CR-2026-0835",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0835",
+            "controls": "review-panel"
+          },
+          {
+            "id": "CR-2026-0829",
+            "pressed": "true",
+            "label": "Review synthetic report CR-2026-0829",
+            "controls": "review-panel"
+          },
+          {
+            "id": "CR-2026-0821",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0821",
+            "controls": "review-panel"
+          },
+          {
+            "id": "CR-2026-0814",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0814",
+            "controls": "review-panel"
+          },
+          {
+            "id": "CR-2026-0802",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0802",
+            "controls": "review-panel"
+          },
+          {
+            "id": "CR-2026-0791",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0791",
+            "controls": "review-panel"
+          },
+          {
+            "id": "CR-2026-0780",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0780",
+            "controls": "review-panel"
+          }
+        ],
+        "hasHorizontalScroll": false,
+        "overflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: on mobile, the info dialog fits the viewport, restores focus, and all visible main and dialog controls meet the 44×44 touch target minimum": {
+      "pass": true,
+      "detail": {
+        "dialog": {
+          "width": 358,
+          "height": 812,
+          "focusInside": true,
+          "ariaModal": "true"
+        },
+        "touch": {
+          "total": 25,
+          "smallCount": 0,
+          "small": []
+        },
+        "overflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "focusRestored": "moderation-demo-chip"
+      }
+    },
+    "responsive: on mobile, the decision confirmation dialog fits the viewport and all visible main and dialog controls meet the 44×44 touch target minimum": {
+      "pass": true,
+      "detail": {
+        "dialog": {
+          "title": "Confirm Moderation Action",
+          "width": 358,
+          "height": 246,
+          "activeLabel": "Cancel"
+        },
+        "touch": {
+          "total": 26,
+          "smallCount": 0,
+          "small": []
+        },
+        "state": {
+          "dialogOpen": false,
+          "activeId": "decision-approve-btn",
+          "demoAction": null,
+          "inspected": true
+        }
+      }
+    },
+    "responsive: long invalid report IDs wrap inside the status notice on mobile without horizontal overflow and stay redacted": {
+      "pass": true,
+      "detail": {
+        "longNotice": {
+          "text": "Requested report ID was not found in the synthetic dataset: r***@example[.]com-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA…. Showing the default synthetic report instead.",
+          "rect": {
+            "left": 24,
+            "right": 366,
+            "width": 342,
+            "height": 98
+          },
+          "pScrollWidth": 313,
+          "pClientWidth": 313,
+          "role": "status",
+          "rawEmailInDoc": false,
+          "redactedEmail": true
+        },
+        "longOverflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "a11y: desktop default page has a single h1, ordered headings, labelled sections and controls, unique ids, valid tabindex and visible focus styling": {
+      "pass": true,
+      "detail": {
+        "h1": [
+          "Admin Moderation"
+        ],
+        "headings": [
+          {
+            "level": 1,
+            "text": "Admin Moderation",
+            "id": "admin-moderation-title"
+          },
+          {
+            "level": 2,
+            "text": "Moderation Queue",
+            "id": "moderation-queue-heading"
+          },
+          {
+            "level": 2,
+            "text": "Report Review Panel",
+            "id": "review-panel-heading"
+          },
+          {
+            "level": 3,
+            "text": "Evidence Inspection",
+            "id": null
+          },
+          {
+            "level": 4,
+            "text": "Evidence lanes (synthetic fixture)",
+            "id": null
+          },
+          {
+            "level": 3,
+            "text": "Moderation Decision",
+            "id": null
+          },
+          {
+            "level": 3,
+            "text": "Audit History",
+            "id": null
+          }
+        ],
+        "skips": [],
+        "dupIds": [],
+        "unnamed": [],
+        "unlabeled": [],
+        "tabIndexInvalid": [],
+        "sections": [
+          {
+            "id": "",
+            "label": "Moderation queue summary"
+          },
+          {
+            "id": "",
+            "label": "Filter moderation queue"
+          },
+          {
+            "id": "moderation-queue",
+            "label": "Moderation reports queue"
+          },
+          {
+            "id": "review-panel",
+            "label": "Report Review Panel"
+          }
+        ],
+        "unlabeledSections": [],
+        "controls": 23,
+        "focusRule": true,
+        "ariaLiveRegions": [
+          {
+            "id": "moderation-count-label",
+            "role": "status",
+            "live": "polite"
+          },
+          {
+            "id": "moderation-note-status",
+            "role": "status",
+            "live": "polite"
+          }
+        ]
+      }
+    },
+    "a11y: moderation table exposes a caption, scoped column headers, accessible row review buttons and an associated review panel": {
+      "pass": true,
+      "detail": {
+        "tableAriaLabel": "Moderation reports table",
+        "caption": "Synthetic community reports in the demonstration moderation queue",
+        "captionClass": "sr-only",
+        "headers": [
+          {
+            "text": "report id",
+            "scope": "col"
+          },
+          {
+            "text": "category",
+            "scope": "col"
+          },
+          {
+            "text": "submission date",
+            "scope": "col"
+          },
+          {
+            "text": "evidence status",
+            "scope": "col"
+          },
+          {
+            "text": "moderation status",
+            "scope": "col"
+          },
+          {
+            "text": "action",
+            "scope": "col"
+          }
+        ],
+        "bodyRows": 8,
+        "reviewButtons": [
+          {
+            "id": "CR-2026-0842",
+            "controls": "review-panel",
+            "pressed": "true",
+            "label": "Review synthetic report CR-2026-0842",
+            "text": "Reviewing"
+          },
+          {
+            "id": "CR-2026-0835",
+            "controls": "review-panel",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0835",
+            "text": "Review"
+          },
+          {
+            "id": "CR-2026-0829",
+            "controls": "review-panel",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0829",
+            "text": "Review"
+          },
+          {
+            "id": "CR-2026-0821",
+            "controls": "review-panel",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0821",
+            "text": "Review"
+          },
+          {
+            "id": "CR-2026-0814",
+            "controls": "review-panel",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0814",
+            "text": "Review"
+          },
+          {
+            "id": "CR-2026-0802",
+            "controls": "review-panel",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0802",
+            "text": "Review"
+          },
+          {
+            "id": "CR-2026-0791",
+            "controls": "review-panel",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0791",
+            "text": "Review"
+          },
+          {
+            "id": "CR-2026-0780",
+            "controls": "review-panel",
+            "pressed": "false",
+            "label": "Review synthetic report CR-2026-0780",
+            "text": "Review"
+          }
+        ],
+        "cardsListCount": 8,
+        "cardsHidden": true
+      }
+    },
+    "a11y: search, filters, notes, inspection checkbox, demo chip, decision buttons and navigation links all have meaningful accessible names and relationships": {
+      "pass": true,
+      "detail": {
+        "search": {
+          "ariaLabel": "Search moderation queue by report ID, category, or indicator",
+          "type": "search",
+          "autocomplete": "off",
+          "placeholder": "Search by Report ID, category, or indicator..."
+        },
+        "category": "Filter by category",
+        "evidence": "Filter by evidence status",
+        "status": "Filter by moderation status",
+        "textareaLabel": "Internal Moderation Notes",
+        "textareaDescribedBy": "moderation-note-status",
+        "textareaPlaceholder": "Record internal review observations, redaction checks, or corroboration rationale...",
+        "checkboxLabelCount": 1,
+        "checkboxLabelText": "I have reviewed the synthetic fixture and masked PII preview before previewing a demo action",
+        "checkboxDescribedBy": null,
+        "chipAriaLabel": "About demonstration moderation data",
+        "chipPopup": "dialog",
+        "decisionButtons": [
+          {
+            "id": "decision-approve-btn",
+            "text": "Approve (Publish Anonymized Report)"
+          },
+          {
+            "id": "decision-review-btn",
+            "text": "Request Further Review"
+          },
+          {
+            "id": "decision-reject-btn",
+            "text": "Reject"
+          }
+        ],
+        "detailLink": {
+          "text": "Open Community Report Detail",
+          "href": "/community-reports/CR-2026-0842"
+        },
+        "publicFeed": {
+          "text": "Public Community Feed",
+          "href": "/community-reports"
+        }
+      }
+    },
+    "a11y: live regions announce filter counts and note status, while blocked decisions and empty notes expose alert messages": {
+      "pass": true,
+      "detail": {
+        "liveAttributes": {
+          "count": {
+            "text": "Showing 1 of 8 synthetic reports",
+            "role": "status",
+            "live": "polite",
+            "atomic": "true"
+          },
+          "noteStatus": {
+            "text": "Local demo only — not saved, submitted, or visible to anyone.",
+            "role": "status",
+            "live": "polite"
+          },
+          "detailsPresent": true
+        },
+        "blockedAlert": {
+          "text": "Confirm that you have reviewed the synthetic fixture and masked PII preview before previewing a demo action.",
+          "role": "alert",
+          "activeId": "evidence-inspected-chk"
+        },
+        "noteAlert": {
+          "text": "Enter a demo note before saving.",
+          "role": "alert",
+          "visibleErrorId": true,
+          "invalid": "true"
+        }
+      }
+    },
+    "a11y: keyboard Tab order moves logically from Search through filters, queue rows and review controls with no hidden stops, visible focus styling and Shift+Tab reversal": {
+      "pass": true,
+      "detail": {
+        "tabSequence": [
+          "mod-search",
+          "filter-category",
+          "filter-evidence",
+          "filter-status",
+          "review:CR-2026-0842",
+          "review:CR-2026-0835",
+          "review:CR-2026-0829",
+          "review:CR-2026-0821",
+          "review:CR-2026-0814",
+          "review:CR-2026-0802",
+          "review:CR-2026-0791",
+          "review:CR-2026-0780",
+          "open-report-detail-link",
+          "evidence-inspected-chk",
+          "decision-approve-btn",
+          "decision-review-btn",
+          "decision-reject-btn",
+          "mod-notes",
+          "save-note-btn"
+        ],
+        "expectedTabs": [
+          "mod-search",
+          "filter-category",
+          "filter-evidence",
+          "filter-status",
+          "review:CR-2026-0842",
+          "review:CR-2026-0835",
+          "review:CR-2026-0829",
+          "review:CR-2026-0821",
+          "review:CR-2026-0814",
+          "review:CR-2026-0802",
+          "review:CR-2026-0791",
+          "review:CR-2026-0780",
+          "open-report-detail-link",
+          "evidence-inspected-chk",
+          "decision-approve-btn",
+          "decision-review-btn",
+          "decision-reject-btn",
+          "mod-notes",
+          "save-note-btn"
+        ],
+        "shiftTabBack": "mod-notes",
+        "searchFocusStyle": {
+          "outlineStyle": "solid",
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(17, 17, 17) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "borderColor": "rgb(234, 234, 234)"
+        }
+      }
+    },
+    "a11y: the info dialog opened from the keyboard is a labelled modal that traps focus, closes on Escape, restores focus and unlocks body scroll": {
+      "pass": true,
+      "detail": {
+        "infoA11y": {
+          "title": "About this demonstration moderation queue",
+          "description": "How synthetic records, moderation statuses, evidence lanes, and demo-only actions work on this screen.",
+          "text": "About this demonstration moderation queue How synthetic records, moderation statuses, evidence lanes, and demo-only actions work on this screen. Synthetic records only Every report, category, moderation status, evidence summary, indicator, and count is a synthetic frontend fixture from the demonstration dataset. No real community submission, moderator, or moderation activity exists. Moderation status is not verification Queue statuses (Pending, Under Review, Corroborated, Rejected) are fixture moderation labels. They are not risk classifications, not proof that an allegation is true, and never promote a community report to verified Threat Intelligence. Corroboration only means the synthetic fixture is labelled Corroborated in the demo dataset. Evidence status is demo-derived Complete, Partial, and Insufficient evidence labels are derived deterministically from synthetic fixture fields. They are not a real evidence assessment or quality score. Evidence lanes stay separate Observed Facts, Analytical Observations, External Verified Intelligence, and Unverified Community Claims are shown separately. External intelligence is not queried or connected; community reports are never treated as verified intelligence. No real moderation actions or audit log Previewing a decision or saving a note only updates local browser memory. Nothing is submitted, saved, published, persisted, or logged. There are no moderator identities, timestamps, escalation records, or automated PII passes. Best-effort PII redaction Descriptions and indicators are re-redacted in the browser before display. Masking is best-effort and is not a guarantee of complete anonymisation. Frontend-only session Access relies on the demonstration sign-in stored in this browser. No real admin authentication or role-based access control exists. Close",
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeTag": "button",
+          "activeId": null,
+          "activeLabel": "Close dialog",
+          "width": 672,
+          "height": 811,
+          "buttons": [
+            {
+              "text": "",
+              "label": "Close dialog",
+              "disabled": false
+            },
+            {
+              "text": "Close",
+              "label": null,
+              "disabled": false
+            }
+          ]
+        },
+        "infoResolved": {
+          "title": "About this demonstration moderation queue",
+          "desc": "How synthetic records, moderation statuses, evidence lanes, and demo-only actions work on this screen.",
+          "bodyOverflow": "hidden"
+        },
+        "infoCycle": [
+          "Close dialog",
+          "Close",
+          "Close dialog",
+          "Close"
+        ],
+        "infoStillInside": true,
+        "infoFocusRestored": {
+          "id": "moderation-demo-chip",
+          "bodyOverflow": ""
+        }
+      }
+    },
+    "a11y: the confirmation dialog is labelled, starts focus on Cancel, traps Tab focus, closes on Escape without recording and restores focus to its trigger": {
+      "pass": true,
+      "detail": {
+        "confirmA11y": {
+          "title": "Confirm Moderation Action",
+          "description": "Apply \"Approve for Community Feed\" to CR-2026-0842? This is a demonstration-only action: no moderation decision is submitted, saved, or persisted, no audit record is created, and no report is published or verified.",
+          "text": "Confirm Moderation Action Apply \"Approve for Community Feed\" to CR-2026-0842? This is a demonstration-only action: no moderation decision is submitted, saved, or persisted, no audit record is created, and no report is published or verified. Cancel Confirm",
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeTag": "button",
+          "activeId": null,
+          "activeLabel": "Cancel",
+          "width": 448,
+          "height": 202,
+          "buttons": [
+            {
+              "text": "",
+              "label": "Close dialog",
+              "disabled": false
+            },
+            {
+              "text": "Cancel",
+              "label": null,
+              "disabled": false
+            },
+            {
+              "text": "Confirm",
+              "label": null,
+              "disabled": false
+            }
+          ]
+        },
+        "confirmResolved": {
+          "title": "Confirm Moderation Action",
+          "desc": "Apply \"Approve for Community Feed\" to CR-2026-0842? This is a demonstration-only action: no moderation decision is submitted, saved, or persisted, no audit record is created, and no report is published or verified."
+        },
+        "confirmCycle": [
+          "Cancel",
+          "Confirm",
+          "Close dialog",
+          "Cancel"
+        ],
+        "confirmStillInside": true,
+        "confirmAfter": {
+          "activeId": "decision-approve-btn",
+          "demoAction": null,
+          "demoStatus": null,
+          "bodyOverflow": ""
+        }
+      }
+    },
+    "a11y: on mobile the card queue uses list/article structure under a real h2 heading, and the page keeps one h1, ordered headings, labelled sections and controls, unique ids and no unnamed controls": {
+      "pass": true,
+      "detail": {
+        "h1": [
+          "Admin Moderation"
+        ],
+        "headings": [
+          {
+            "level": 1,
+            "text": "Admin Moderation",
+            "id": "admin-moderation-title"
+          },
+          {
+            "level": 2,
+            "text": "Moderation Queue",
+            "id": "moderation-queue-heading"
+          },
+          {
+            "level": 2,
+            "text": "Report Review Panel",
+            "id": "review-panel-heading"
+          },
+          {
+            "level": 3,
+            "text": "Evidence Inspection",
+            "id": null
+          },
+          {
+            "level": 4,
+            "text": "Evidence lanes (synthetic fixture)",
+            "id": null
+          },
+          {
+            "level": 3,
+            "text": "Moderation Decision",
+            "id": null
+          },
+          {
+            "level": 3,
+            "text": "Audit History",
+            "id": null
+          }
+        ],
+        "skips": [],
+        "dupIds": [],
+        "unnamed": [],
+        "unlabeled": [],
+        "sections": [
+          {
+            "id": "",
+            "label": "Moderation queue summary"
+          },
+          {
+            "id": "",
+            "label": "Filter moderation queue"
+          },
+          {
+            "id": "moderation-queue",
+            "label": "Moderation reports queue"
+          },
+          {
+            "id": "review-panel",
+            "label": "Report Review Panel"
+          }
+        ],
+        "unlabeledSections": [],
+        "mobileStructure": {
+          "cardArticles": 8,
+          "eachCardHasButton": true,
+          "eachCardHasText": true,
+          "cardsVisible": true,
+          "tableHidden": true,
+          "queueHeadingLevel": "H2",
+          "queueHeadingText": "Moderation Queue"
+        }
+      }
+    },
+    "a11y: the empty queue state and invalid-report notice keep valid heading order, labelled sections and status semantics with a reachable Reset control that meets touch size on mobile": {
+      "pass": true,
+      "detail": {
+        "emptyStructure": {
+          "headingText": "No synthetic reports match these filters",
+          "headingTag": "H2",
+          "resetText": "Reset filters",
+          "resetHeight": 32,
+          "queueSectionLabel": "Moderation reports queue",
+          "countText": "Showing 0 of 8 synthetic reports",
+          "countRole": "status"
+        },
+        "mobileReset": {
+          "visible": true,
+          "width": 104,
+          "height": 44,
+          "left": 143,
+          "right": 247
+        },
+        "mobileEmptyOverflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "emptyHeadings": [
+          {
+            "level": 1,
+            "text": "Admin Moderation",
+            "id": "admin-moderation-title"
+          },
+          {
+            "level": 2,
+            "text": "No synthetic reports match these filters",
+            "id": null
+          },
+          {
+            "level": 2,
+            "text": "Report Review Panel",
+            "id": "review-panel-heading"
+          },
+          {
+            "level": 3,
+            "text": "Evidence Inspection",
+            "id": null
+          },
+          {
+            "level": 4,
+            "text": "Evidence lanes (synthetic fixture)",
+            "id": null
+          },
+          {
+            "level": 3,
+            "text": "Moderation Decision",
+            "id": null
+          },
+          {
+            "level": 3,
+            "text": "Audit History",
+            "id": null
+          }
+        ],
+        "emptySkips": [],
+        "emptyDupIds": [],
+        "emptyUnlabeledSections": [],
+        "invalidStructure": {
+          "role": "status",
+          "text": "Requested report ID was not found in the synthetic dataset: CR-2026-9999. Showing the default synthetic report instead."
+        },
+        "invalidHeadings": [
+          {
+            "level": 1,
+            "text": "Admin Moderation",
+            "id": "admin-moderation-title"
+          },
+          {
+            "level": 2,
+            "text": "Moderation Queue",
+            "id": "moderation-queue-heading"
+          },
+          {
+            "level": 2,
+            "text": "Report Review Panel",
+            "id": "review-panel-heading"
+          },
+          {
+            "level": 3,
+            "text": "Evidence Inspection",
+            "id": null
+          },
+          {
+            "level": 4,
+            "text": "Evidence lanes (synthetic fixture)",
+            "id": null
+          },
+          {
+            "level": 3,
+            "text": "Moderation Decision",
+            "id": null
+          },
+          {
+            "level": 3,
+            "text": "Audit History",
+            "id": null
+          }
+        ]
+      }
+    },
+    "security: moderation filters, selection, dialogs, decisions and notes trigger no fetch/XHR/beacon calls, no storage writes, and no downloads": {
+      "pass": true,
+      "detail": {
+        "baseline": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "localStorageKeys": [
+            "scamsaathi.demo-session.v1"
+          ],
+          "sessionStorageKeys": [],
+          "downloads": 0
+        },
+        "after": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "urls": [],
+          "localStorageKeys": [
+            "scamsaathi.demo-session.v1"
+          ],
+          "sessionStorageKeys": [],
+          "downloads": 0
+        },
+        "storageUnchanged": true
+      }
+    },
+    "honesty: default, info dialog, confirmed demo action and saved note states keep clean honesty scans with no fabricated identities, timestamps, verification or AI claims": {
+      "pass": true,
+      "detail": {
+        "clean": {
+          "default": true,
+          "dialog": true,
+          "confirm": true,
+          "action": true,
+          "note": true
+        },
+        "hits": {
+          "default": {
+            "forbiddenHits": [],
+            "aiHits": [],
+            "realtimeHits": [],
+            "fabricatedHits": [],
+            "externalNames": []
+          },
+          "dialog": {
+            "forbiddenHits": [],
+            "aiHits": [],
+            "realtimeHits": [],
+            "fabricatedHits": [],
+            "externalNames": []
+          },
+          "confirm": {
+            "forbiddenHits": [],
+            "aiHits": [],
+            "realtimeHits": [],
+            "fabricatedHits": [],
+            "externalNames": []
+          },
+          "action": {
+            "forbiddenHits": [],
+            "aiHits": [],
+            "realtimeHits": [],
+            "fabricatedHits": [],
+            "externalNames": []
+          },
+          "note": {
+            "forbiddenHits": [],
+            "aiHits": [],
+            "realtimeHits": [],
+            "fabricatedHits": [],
+            "externalNames": []
+          }
+        }
+      }
+    },
+    "trust: visible copy states demo-only simulation, non-persistence and the boundary between moderation, verification and external intelligence": {
+      "pass": true,
+      "detail": {
+        "notice": "Demonstration only. All reports, moderation statuses, evidence summaries, and actions on this screen are synthetic frontend fixtures. No real moderation action is submitted, saved, or persisted; no moderator identity, audit log, or external intelligence check exists.",
+        "decision": "Moderation Decision In this demonstration, approving would preview publishing the anonymized report to the public community feed. Corroboration requires separate analyst verification and never happens automatically. No action here is submitted, saved, or published. Approve (Publish Anonymized Report) Request Further Review Reject",
+        "notesBlock": "Internal Moderation Notes Local demo only — not saved, submitted, or visible to anyone. Save Note",
+        "auditBlock": "Audit History Fixture moderation note (synthetic dataset) Awaiting synthetic moderator review in this demonstration dataset. PII redaction preview generated in browser Masked fields are re-redacted from synthetic fixture values before display. No automated moderation pass, moderator identity, or audit log exists. No real audit log exists. Entries describe the synthetic fixture and local demo actions only.",
+        "demoActionPresent": false,
+        "badRoleCopy": false,
+        "confirmText": "Apply \"Approve for Community Feed\" to CR-2026-0842? This is a demonstration-only action: no moderation decision is submitted, saved, or persisted, no audit record is created, and no report is published or verified.",
+        "missingInfo": []
+      }
+    },
+    "security: Phase 17 source files contain no network, storage, clock/random, console or raw-HTML APIs and no fabricated Stitch literals or forbidden risk labels": {
+      "pass": true,
+      "detail": {
+        "scannedFiles": 10,
+        "matches": [],
+        "reuseOk": true,
+        "reusesFixtures": true
+      }
+    },
+    "runtime: the moderation page exposes only working, honestly labelled controls with no placeholder navigation, TODO copy or fabricated internal-role controls": {
+      "pass": true,
+      "detail": {
+        "anchors": [
+          {
+            "href": "/overview",
+            "text": "Overview",
+            "visible": true
+          },
+          {
+            "href": "/community-reports",
+            "text": "Community Reports",
+            "visible": true
+          },
+          {
+            "href": "/community-reports",
+            "text": "Public Community Feed",
+            "visible": true
+          },
+          {
+            "href": "/community-reports/CR-2026-0842",
+            "text": "Open Community Report Detail",
+            "visible": true
+          }
+        ],
+        "badAnchors": [],
+        "buttons": [
+          {
+            "id": "moderation-demo-chip",
+            "review": null,
+            "text": "Demonstration Data"
+          },
+          {
+            "id": null,
+            "review": "CR-2026-0842",
+            "text": "Reviewing"
+          },
+          {
+            "id": null,
+            "review": "CR-2026-0835",
+            "text": "Review"
+          },
+          {
+            "id": null,
+            "review": "CR-2026-0829",
+            "text": "Review"
+          },
+          {
+            "id": null,
+            "review": "CR-2026-0821",
+            "text": "Review"
+          },
+          {
+            "id": null,
+            "review": "CR-2026-0814",
+            "text": "Review"
+          },
+          {
+            "id": null,
+            "review": "CR-2026-0802",
+            "text": "Review"
+          },
+          {
+            "id": null,
+            "review": "CR-2026-0791",
+            "text": "Review"
+          },
+          {
+            "id": null,
+            "review": "CR-2026-0780",
+            "text": "Review"
+          },
+          {
+            "id": "decision-approve-btn",
+            "review": null,
+            "text": "Approve (Publish Anonymized Report)"
+          },
+          {
+            "id": "decision-review-btn",
+            "review": null,
+            "text": "Request Further Review"
+          },
+          {
+            "id": "decision-reject-btn",
+            "review": null,
+            "text": "Reject"
+          },
+          {
+            "id": "save-note-btn",
+            "review": null,
+            "text": "Save Note"
+          }
+        ],
+        "unknownButtons": [],
+        "todoHits": false,
+        "placeholderEl": false,
+        "badRoleControls": false,
+        "dialogButtons": [
+          {
+            "id": null,
+            "label": "Close dialog",
+            "text": ""
+          },
+          {
+            "id": null,
+            "label": null,
+            "text": "Close"
+          }
+        ]
+      }
+    },
+    "production preview: deep-linked /admin/moderation renders fixture CR-2026-0835 with fixture-derived data, demo labels, redacted PII, valid a11y scan, clean honesty scan and no overflow": {
+      "pass": true,
+      "detail": {
+        "pathname": "/admin/moderation",
+        "title": "Admin Moderation — ScamSaathi",
+        "h1": "Admin Moderation",
+        "descriptionMatches": true,
+        "snapshot": "Synthetic snapshot · 8 fixture records",
+        "stats": {
+          "pending": {
+            "value": "3",
+            "text": "Pending Reports Queue 3 Fixture status: Unverified",
+            "tag": "Queue"
+          },
+          "underReview": {
+            "value": "2",
+            "text": "Under Review Active 2 Fixture status: Under Review",
+            "tag": "Active"
+          },
+          "corroborated": {
+            "value": "2",
+            "text": "Corroborated Demo 2 Separate from verified intelligence",
+            "tag": "Demo"
+          },
+          "rejected": {
+            "value": "1",
+            "text": "Rejected Closed 1 Fixture status: Rejected",
+            "tag": "Closed"
+          }
+        },
+        "rows": [
+          "CR-2026-0842:Pending",
+          "CR-2026-0835:Corroborated",
+          "CR-2026-0829:Under Review",
+          "CR-2026-0821:Pending",
+          "CR-2026-0814:Corroborated",
+          "CR-2026-0802:Under Review",
+          "CR-2026-0791:Rejected",
+          "CR-2026-0780:Pending"
+        ],
+        "panel": {
+          "id": "CR-2026-0835",
+          "status": "Corroborated",
+          "statusAria": "Fixture moderation status: Corroborated",
+          "openDetailHref": "/community-reports/CR-2026-0835",
+          "lanes": [
+            "Observed Facts",
+            "Analytical Observations",
+            "External Verified Intelligence",
+            "Unverified Community Claims"
+          ],
+          "maskedIndicators": "Masked indicators: https://parcel-fee-redelivery[.]com/track"
+        },
+        "sidebar": {
+          "present": true,
+          "current": "page",
+          "active": true,
+          "href": "/admin/moderation"
+        },
+        "a11y": {
+          "h1Count": 1,
+          "skips": [],
+          "dupIds": [],
+          "unnamed": [],
+          "unlabeled": [],
+          "unlabeledSections": [],
+          "focusRule": true
+        },
+        "pii": {
+          "emailHits": [],
+          "rawPhoneHits": [],
+          "longDigitHits": [],
+          "rawDomainHits": [],
+          "queryTokenHits": [],
+          "queryMarkHits": false,
+          "reviewHtmlEmailHits": [],
+          "reviewHtmlRawDomainHits": [],
+          "defangedHosts": [
+            "parcel-fee-redelivery[.]com"
+          ]
+        },
+        "scan": {
+          "forbiddenHits": [],
+          "aiHits": [],
+          "realtimeHits": [],
+          "fabricatedHits": [],
+          "externalNames": []
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "layout": {
+          "summaryColumns": 4,
+          "tableVisible": true,
+          "cardsVisible": false,
+          "sidebarInView": true,
+          "hasHorizontalScroll": false
+        }
+      }
+    },
+    "runtime: no uncaught exceptions or unexpected console errors occurred during verification": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "rawCount": 0,
+        "warningCount": 2,
+        "warnings": [
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+        ],
+        "downloads": []
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/verification/phase-17/screenshots/desktop-1440-default.png",
+      "name": "desktop-1440-default.png",
+      "width": 1440,
+      "height": 2360
+    },
+    {
+      "file": "docs/verification/phase-17/screenshots/desktop-1440-default-viewport.png",
+      "name": "desktop-1440-default-viewport.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "docs/verification/phase-17/screenshots/desktop-1440-dialog.png",
+      "name": "desktop-1440-dialog.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "docs/verification/phase-17/screenshots/desktop-1440-search.png",
+      "name": "desktop-1440-search.png",
+      "width": 1440,
+      "height": 1947
+    },
+    {
+      "file": "docs/verification/phase-17/screenshots/desktop-1440-filtered.png",
+      "name": "desktop-1440-filtered.png",
+      "width": 1440,
+      "height": 1907
+    },
+    {
+      "file": "docs/verification/phase-17/screenshots/desktop-1440-detail.png",
+      "name": "desktop-1440-detail.png",
+      "width": 1440,
+      "height": 2360
+    },
+    {
+      "file": "docs/verification/phase-17/screenshots/desktop-1440-confirmation.png",
+      "name": "desktop-1440-confirmation.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "docs/verification/phase-17/screenshots/tablet-768-default.png",
+      "name": "tablet-768-default.png",
+      "width": 768,
+      "height": 3325
+    },
+    {
+      "file": "docs/verification/phase-17/screenshots/tablet-768-detail.png",
+      "name": "tablet-768-detail.png",
+      "width": 768,
+      "height": 3325
+    },
+    {
+      "file": "docs/verification/phase-17/screenshots/mobile-390-default.png",
+      "name": "mobile-390-default.png",
+      "width": 390,
+      "height": 4804
+    },
+    {
+      "file": "docs/verification/phase-17/screenshots/mobile-390-filtered.png",
+      "name": "mobile-390-filtered.png",
+      "width": 390,
+      "height": 3741
+    },
+    {
+      "file": "docs/verification/phase-17/screenshots/mobile-390-dialog.png",
+      "name": "mobile-390-dialog.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/verification/phase-17/screenshots/mobile-390-confirmation.png",
+      "name": "mobile-390-confirmation.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/verification/phase-17/screenshots/production-preview.png",
+      "name": "production-preview.png",
+      "width": 1440,
+      "height": 2360
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+  ],
+  "downloads": [],
+  "serverLog": [
+    "[preview] ➜  Local:   http://localhost:4173/",
+    "[preview] ➜  Network: use --host to expose"
+  ],
+  "preExistingWarnings": {
+    "note": "Pre-existing environment/build warnings observed during Phase 17 verification; unrelated to Phase 17 changes and not counted as verification failures.",
+    "build": [
+      "Rollup annotation warnings from node_modules/zod/v4/core/regexes.js and util.js (pre-existing dependency comments).",
+      "Vite chunk-size recommendation notice (>500 kB) from the existing application bundle."
+    ],
+    "browser": [
+      "External Google Fonts stylesheet failures and favicon requests are recorded as warnings when offline/blocked; counted separately from app runtime errors."
+    ]
+  },
+  "finishedAt": "2026-12-27T14:00:42.063Z",
+  "summary": {
+    "total": 59,
+    "passed": 59,
+    "failed": 0
+  }
+}

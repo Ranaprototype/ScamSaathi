@@ -1,0 +1,4862 @@
+{
+  "phase": "11",
+  "startedAt": "2026-12-26T05:17:34.291Z",
+  "checks": {
+    "unauthenticated /scam-alerts redirects to /login (remembering the path) and does not render alerts": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "hasSession": false,
+        "from": "/scam-alerts",
+        "hasFeed": false
+      }
+    },
+    "demo login returns to /scam-alerts inside the shell with the Scam Alerts sidebar item active": {
+      "pass": true,
+      "detail": {
+        "pathname": "/scam-alerts",
+        "h1": "Scam Alerts",
+        "hasSidebar": true,
+        "hasTopbar": true,
+        "activeNav": "Scam Alerts",
+        "title": "Scam Alerts — ScamSaathi"
+      }
+    },
+    "existing approved routes remain functional from the sidebar: Overview, Threat Intelligence, Community Reports, and back to Scam Alerts": {
+      "pass": true,
+      "detail": {
+        "routeOverview": "Overview",
+        "routeIntel": "Threat Intelligence",
+        "routeCommunity": "Community Reports",
+        "routeBack": "Scam Alerts"
+      }
+    },
+    "header: Overview / Scam Alerts breadcrumb, h1 + Demonstration Data chip, Stitch description, demo snapshot time, Alert Preferences + Mark All as Read": {
+      "pass": true,
+      "detail": {
+        "h1": [
+          "Scam Alerts"
+        ],
+        "crumbs": [
+          {
+            "text": "Overview",
+            "href": "/overview",
+            "current": false
+          },
+          {
+            "text": "Scam Alerts",
+            "href": null,
+            "current": true
+          }
+        ],
+        "demoChip": "Demonstration Data",
+        "description": "Stay informed about important scam warnings, emerging fraud patterns, and protective security advisories.",
+        "snapshot": "Demo snapshot: Dec 24, 2026 · 14:45 UTC",
+        "preferences": "Alert Preferences",
+        "markAll": "Mark All as Read"
+      }
+    },
+    "demonstration notice: role=note banner states every alert/priority/status/source/timestamp is synthetic, no real-time feeds or official notices, nothing is a real-world warning": {
+      "pass": true,
+      "detail": {
+        "role": "note",
+        "text": "Demonstration preview. Every alert, priority, status, source, and timestamp on this screen is a synthetic frontend fixture. No real-time feeds, government notices, or official advisories are connected, no verification or analysis was performed, and nothing here is a real-world warning."
+      }
+    },
+    "alert overview: computed stats match fixture (6 total, 3 unread, 2 high priority, 2 recently updated) with honest demo tags/captions": {
+      "pass": true,
+      "detail": [
+        {
+          "id": "total",
+          "title": "Total Alerts",
+          "tag": "Demo",
+          "value": "6",
+          "caption": "Synthetic demonstration alerts"
+        },
+        {
+          "id": "unread",
+          "title": "Unread Alerts",
+          "tag": "Demo",
+          "value": "3",
+          "caption": "Unread in this preview"
+        },
+        {
+          "id": "high-priority",
+          "title": "High Priority",
+          "tag": "Demo",
+          "value": "2",
+          "caption": "High-priority fixture alerts"
+        },
+        {
+          "id": "updated",
+          "title": "Recently Updated",
+          "tag": "Demo",
+          "value": "2",
+          "caption": "Marked Updated in this fixture"
+        }
+      ]
+    },
+    "categories, search & filters: 8 accessible category toggles, labelled search, 6 labelled selects with Stitch options and honest synthetic sources, sort control, live count, no Clear filters initially": {
+      "pass": true,
+      "detail": {
+        "pillGroup": {
+          "role": "group",
+          "label": "Alert categories"
+        },
+        "pills": [
+          {
+            "value": "all",
+            "label": "All Alerts",
+            "pressed": "true"
+          },
+          {
+            "value": "Financial Scams",
+            "label": "Financial Scams",
+            "pressed": "false"
+          },
+          {
+            "value": "Job Scams",
+            "label": "Job Scams",
+            "pressed": "false"
+          },
+          {
+            "value": "Delivery Scams",
+            "label": "Delivery Scams",
+            "pressed": "false"
+          },
+          {
+            "value": "Phishing",
+            "label": "Phishing",
+            "pressed": "false"
+          },
+          {
+            "value": "Impersonation",
+            "label": "Impersonation",
+            "pressed": "false"
+          },
+          {
+            "value": "Investment Scams",
+            "label": "Investment Scams",
+            "pressed": "false"
+          },
+          {
+            "value": "Other Threats",
+            "label": "Other Threats",
+            "pressed": "false"
+          }
+        ],
+        "searchField": {
+          "value": "",
+          "ariaLabel": "Search scam alerts",
+          "placeholder": "Search alert ID, warning title, indicator, or advisory...",
+          "h": 36
+        },
+        "selects": [
+          {
+            "id": "filter-priority",
+            "value": "all",
+            "ariaLabel": "Filter by priority",
+            "options": [
+              "all",
+              "High",
+              "Medium",
+              "Informational"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-source",
+            "value": "all",
+            "ariaLabel": "Filter by source",
+            "options": [
+              "all",
+              "Synthetic Advisory Fixture",
+              "Synthetic Pattern Fixture",
+              "Synthetic Workspace Note"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-read",
+            "value": "all",
+            "ariaLabel": "Filter by read status",
+            "options": [
+              "all",
+              "unread",
+              "read"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-date",
+            "value": "all",
+            "ariaLabel": "Filter by date range",
+            "options": [
+              "all",
+              "7d",
+              "30d"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-region",
+            "value": "all",
+            "ariaLabel": "Filter by region",
+            "options": [
+              "all",
+              "India",
+              "Global",
+              "North America",
+              "Europe"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-status",
+            "value": "all",
+            "ariaLabel": "Filter by alert status",
+            "options": [
+              "all",
+              "Active",
+              "Updated",
+              "Resolved",
+              "Expired"
+            ],
+            "h": 36,
+            "w": 199
+          }
+        ],
+        "sort": {
+          "value": "newest",
+          "ariaLabel": "Sort scam alerts",
+          "options": [
+            "newest",
+            "oldest"
+          ],
+          "label": "Sort:"
+        },
+        "countLabel": "Showing 6 of 6 alerts"
+      }
+    },
+    "alerts feed: 6 synthetic alerts in Stitch default order with unread dot, ID, priority/status/category badges, Demo badge, title h2, summary, source provenance, dates, read state, and View Details / Mark Read / Dismiss actions": {
+      "pass": true,
+      "detail": {
+        "articles": [
+          {
+            "id": "SA-2026-0118",
+            "priority": "High",
+            "status": "Active",
+            "category": "Job Scams",
+            "unread": "true",
+            "badgeTexts": [
+              "SA-2026-0118",
+              "High",
+              "Active",
+              "Job Scams",
+              "Demo"
+            ],
+            "title": "Fake recruitment registration fee requests",
+            "description": "Reviewed synthetic submissions describe remote data-entry offers requesting upfront registration or equipment fees through messaging apps.",
+            "meta": "Source: Synthetic Pattern Fixture (Demo Snapshot) Published: Dec 22, 2026 Updated: Dec 24, 2026 Unread",
+            "detail": {
+              "text": "View Details",
+              "aria": "View details for alert SA-2026-0118",
+              "expanded": "false",
+              "controls": "alert-detail-panel"
+            },
+            "read": {
+              "text": "Mark Read",
+              "aria": "Mark alert read: SA-2026-0118"
+            },
+            "dismiss": {
+              "text": "Dismiss",
+              "aria": "Dismiss alert SA-2026-0118"
+            },
+            "rowClass": "flex flex-col justify-between gap-4 p-5 transition-colors duration-state-change lg:flex-row lg:items-start bg-surface-elevated/60 hover:bg-surface-elevated"
+          },
+          {
+            "id": "SA-2026-0117",
+            "priority": "High",
+            "status": "Updated",
+            "category": "Delivery Scams",
+            "unread": "true",
+            "badgeTexts": [
+              "SA-2026-0117",
+              "High",
+              "Updated",
+              "Delivery Scams",
+              "Demo"
+            ],
+            "title": "Parcel delivery payment verification messages",
+            "description": "SMS lures claiming a held shipment requires a small customs or redelivery fee through an external lookalike payment link.",
+            "meta": "Source: Synthetic Advisory Fixture (Demo Snapshot) Published: Dec 20, 2026 Updated: Dec 24, 2026 Unread",
+            "detail": {
+              "text": "View Details",
+              "aria": "View details for alert SA-2026-0117",
+              "expanded": "false",
+              "controls": "alert-detail-panel"
+            },
+            "read": {
+              "text": "Mark Read",
+              "aria": "Mark alert read: SA-2026-0117"
+            },
+            "dismiss": {
+              "text": "Dismiss",
+              "aria": "Dismiss alert SA-2026-0117"
+            },
+            "rowClass": "flex flex-col justify-between gap-4 p-5 transition-colors duration-state-change lg:flex-row lg:items-start bg-surface-elevated/60 hover:bg-surface-elevated"
+          },
+          {
+            "id": "SA-2026-0115",
+            "priority": "Medium",
+            "status": "Active",
+            "category": "Impersonation",
+            "unread": "true",
+            "badgeTexts": [
+              "SA-2026-0115",
+              "Medium",
+              "Active",
+              "Impersonation",
+              "Demo"
+            ],
+            "title": "Bank impersonation and credential collection attempts",
+            "description": "Phone calls and SMS alerts warning of urgent KYC expiry or card suspension unless verified via an external form.",
+            "meta": "Source: Synthetic Advisory Fixture (Demo Snapshot) Published: Dec 19, 2026 Updated: Dec 22, 2026 Unread",
+            "detail": {
+              "text": "View Details",
+              "aria": "View details for alert SA-2026-0115",
+              "expanded": "false",
+              "controls": "alert-detail-panel"
+            },
+            "read": {
+              "text": "Mark Read",
+              "aria": "Mark alert read: SA-2026-0115"
+            },
+            "dismiss": {
+              "text": "Dismiss",
+              "aria": "Dismiss alert SA-2026-0115"
+            },
+            "rowClass": "flex flex-col justify-between gap-4 p-5 transition-colors duration-state-change lg:flex-row lg:items-start bg-surface-elevated/60 hover:bg-surface-elevated"
+          },
+          {
+            "id": "SA-2026-0112",
+            "priority": "Medium",
+            "status": "Updated",
+            "category": "Financial Scams",
+            "unread": "false",
+            "badgeTexts": [
+              "SA-2026-0112",
+              "Medium",
+              "Updated",
+              "Financial Scams",
+              "Demo"
+            ],
+            "title": "QR-code refund impersonation schemes",
+            "description": "Marketplace buyers asked to scan a payment QR code and enter a UPI PIN under the pretense of receiving a refund.",
+            "meta": "Source: Synthetic Pattern Fixture (Demo Snapshot) Published: Dec 15, 2026 Updated: Dec 21, 2026 Read",
+            "detail": {
+              "text": "View Details",
+              "aria": "View details for alert SA-2026-0112",
+              "expanded": "false",
+              "controls": "alert-detail-panel"
+            },
+            "read": {
+              "text": "Mark Unread",
+              "aria": "Mark alert unread: SA-2026-0112"
+            },
+            "dismiss": {
+              "text": "Dismiss",
+              "aria": "Dismiss alert SA-2026-0112"
+            },
+            "rowClass": "flex flex-col justify-between gap-4 p-5 transition-colors duration-state-change lg:flex-row lg:items-start bg-surface hover:bg-surface-elevated"
+          },
+          {
+            "id": "SA-2026-0108",
+            "priority": "Informational",
+            "status": "Resolved",
+            "category": "Investment Scams",
+            "unread": "false",
+            "badgeTexts": [
+              "SA-2026-0108",
+              "Informational",
+              "Resolved",
+              "Investment Scams",
+              "Demo"
+            ],
+            "title": "Suspicious investment return promises",
+            "description": "Messaging groups advertising guaranteed weekly returns through unverified digital asset or trading pools.",
+            "meta": "Source: Synthetic Advisory Fixture (Demo Snapshot) Published: Dec 08, 2026 Updated: Dec 18, 2026 Read",
+            "detail": {
+              "text": "View Details",
+              "aria": "View details for alert SA-2026-0108",
+              "expanded": "false",
+              "controls": "alert-detail-panel"
+            },
+            "read": {
+              "text": "Mark Unread",
+              "aria": "Mark alert unread: SA-2026-0108"
+            },
+            "dismiss": {
+              "text": "Dismiss",
+              "aria": "Dismiss alert SA-2026-0108"
+            },
+            "rowClass": "flex flex-col justify-between gap-4 p-5 transition-colors duration-state-change lg:flex-row lg:items-start bg-surface hover:bg-surface-elevated"
+          },
+          {
+            "id": "SA-2026-0094",
+            "priority": "Informational",
+            "status": "Expired",
+            "category": "Phishing",
+            "unread": "false",
+            "badgeTexts": [
+              "SA-2026-0094",
+              "Informational",
+              "Expired",
+              "Phishing",
+              "Demo"
+            ],
+            "title": "Seasonal tax portal lookalike domain campaign",
+            "description": "Email notices referencing tax rebate deadlines that link to expired lookalike filing domains.",
+            "meta": "Source: Synthetic Workspace Note (Demo Snapshot) Published: Nov 28, 2026 Updated: Dec 10, 2026 Read",
+            "detail": {
+              "text": "View Details",
+              "aria": "View details for alert SA-2026-0094",
+              "expanded": "false",
+              "controls": "alert-detail-panel"
+            },
+            "read": {
+              "text": "Mark Unread",
+              "aria": "Mark alert unread: SA-2026-0094"
+            },
+            "dismiss": {
+              "text": "Dismiss",
+              "aria": "Dismiss alert SA-2026-0094"
+            },
+            "rowClass": "flex flex-col justify-between gap-4 p-5 transition-colors duration-state-change lg:flex-row lg:items-start bg-surface hover:bg-surface-elevated"
+          }
+        ]
+      }
+    },
+    "alert provenance & separation standards: Stitch heading and four honest statements (2-column grid on desktop/tablet)": {
+      "pass": true,
+      "detail": {
+        "heading": "Alert Provenance & Separation Standards",
+        "items": [
+          "Security warnings only — account activity and system updates stay in Notifications.",
+          "Unverified Community Claims (Not confirmed, never proof of fraud).",
+          "Priority indicates protective urgency in this fixture, separate from source provenance.",
+          "Active, Updated, Resolved, and Expired states track each advisory lifecycle."
+        ]
+      }
+    },
+    "trust and terminology scan (default screen): no forbidden risk labels, no invented official sources/verification claims, no AI/sandbox claims, no unmasked phone, synthetic labels visible, dev switcher omitted": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "demoLabels": {
+          "demoChip": true,
+          "demoNotice": true,
+          "demoBadge": true,
+          "demoSnapshot": true
+        },
+        "hasSyntheticWord": true,
+        "hasUnverifiedLane": true,
+        "riskApprovedMentioned": [
+          "Suspicious"
+        ],
+        "devSwitcher": false
+      }
+    },
+    "desktop 1440×900: no horizontal overflow, clipped text/controls, or overlapping interactive elements": {
+      "pass": true,
+      "detail": {
+        "vw": 1440,
+        "vh": 900,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainScrollWidth": 1360,
+        "mainClientWidth": 1360,
+        "wrapper": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 1845,
+          "width": 1280,
+          "height": 1765
+        },
+        "header": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 219,
+          "width": 1280,
+          "height": 139
+        },
+        "overview": {
+          "gridColumns": 4,
+          "cells": [
+            {
+              "left": 115,
+              "right": 435,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 435,
+              "right": 754,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 754,
+              "right": 1074,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 1074,
+              "right": 1393,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            }
+          ]
+        },
+        "pills": {
+          "box": {
+            "left": 131,
+            "right": 1377,
+            "top": 520,
+            "bottom": 548,
+            "width": 1246,
+            "height": 28
+          },
+          "buttons": [
+            {
+              "left": 131,
+              "right": 212,
+              "top": 521,
+              "bottom": 547,
+              "width": 81,
+              "height": 26
+            },
+            {
+              "left": 218,
+              "right": 344,
+              "top": 520,
+              "bottom": 548,
+              "width": 126,
+              "height": 28
+            },
+            {
+              "left": 350,
+              "right": 443,
+              "top": 520,
+              "bottom": 548,
+              "width": 94,
+              "height": 28
+            },
+            {
+              "left": 449,
+              "right": 571,
+              "top": 520,
+              "bottom": 548,
+              "width": 122,
+              "height": 28
+            },
+            {
+              "left": 577,
+              "right": 657,
+              "top": 520,
+              "bottom": 548,
+              "width": 79,
+              "height": 28
+            },
+            {
+              "left": 663,
+              "right": 777,
+              "top": 520,
+              "bottom": 548,
+              "width": 115,
+              "height": 28
+            },
+            {
+              "left": 783,
+              "right": 923,
+              "top": 520,
+              "bottom": 548,
+              "width": 139,
+              "height": 28
+            },
+            {
+              "left": 929,
+              "right": 1040,
+              "top": 520,
+              "bottom": 548,
+              "width": 112,
+              "height": 28
+            }
+          ]
+        },
+        "filters": {
+          "searchBox": {
+            "left": 131,
+            "right": 1377,
+            "top": 562,
+            "bottom": 598,
+            "width": 1246,
+            "height": 36
+          },
+          "selectColumns": 6,
+          "selectBoxes": [
+            {
+              "left": 131,
+              "right": 330,
+              "top": 612,
+              "bottom": 648,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 340,
+              "right": 540,
+              "top": 612,
+              "bottom": 648,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 550,
+              "right": 749,
+              "top": 612,
+              "bottom": 648,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 759,
+              "right": 958,
+              "top": 612,
+              "bottom": 648,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 968,
+              "right": 1168,
+              "top": 612,
+              "bottom": 648,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 1178,
+              "right": 1377,
+              "top": 612,
+              "bottom": 648,
+              "width": 199,
+              "height": 36
+            }
+          ]
+        },
+        "feed": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 745,
+            "bottom": 1610,
+            "width": 1280,
+            "height": 865
+          },
+          "articleCount": 6,
+          "articles": [
+            {
+              "id": "SA-2026-0118",
+              "left": 115,
+              "right": 1393,
+              "width": 1278,
+              "height": 158,
+              "actionsRight": 1373,
+              "actionsTop": 766,
+              "textTop": 794
+            },
+            {
+              "id": "SA-2026-0117",
+              "left": 115,
+              "right": 1393,
+              "width": 1278,
+              "height": 141,
+              "actionsRight": 1373,
+              "actionsTop": 925,
+              "textTop": 953
+            },
+            {
+              "id": "SA-2026-0115",
+              "left": 115,
+              "right": 1393,
+              "width": 1278,
+              "height": 141,
+              "actionsRight": 1373,
+              "actionsTop": 1066,
+              "textTop": 1094
+            },
+            {
+              "id": "SA-2026-0112",
+              "left": 115,
+              "right": 1393,
+              "width": 1278,
+              "height": 141,
+              "actionsRight": 1373,
+              "actionsTop": 1207,
+              "textTop": 1235
+            },
+            {
+              "id": "SA-2026-0108",
+              "left": 115,
+              "right": 1393,
+              "width": 1278,
+              "height": 141,
+              "actionsRight": 1373,
+              "actionsTop": 1348,
+              "textTop": 1376
+            },
+            {
+              "id": "SA-2026-0094",
+              "left": 115,
+              "right": 1393,
+              "width": 1278,
+              "height": 141,
+              "actionsRight": 1373,
+              "actionsTop": 1489,
+              "textTop": 1517
+            }
+          ]
+        },
+        "panel": {
+          "visible": false,
+          "box": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "standards": {
+          "left": 114,
+          "right": 1394,
+          "top": 1642,
+          "bottom": 1797,
+          "width": 1280,
+          "height": 155
+        },
+        "controlsOutsideWrapper": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "desktop 1440×900: trust and terminology scan clean (no forbidden labels, no invented official sources/verification claims, no AI/sandbox claims, no unmasked phone, synthetic labels visible, dev switcher omitted)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "demoLabels": {
+          "demoChip": true,
+          "demoNotice": true,
+          "demoBadge": true,
+          "demoSnapshot": true
+        },
+        "hasSyntheticWord": true,
+        "hasUnverifiedLane": true,
+        "riskApprovedMentioned": [
+          "Suspicious"
+        ],
+        "devSwitcher": false
+      }
+    },
+    "desktop 1440×900: accessibility structure (single h1, heading hierarchy, 4 labelled sections, named form controls, unique ids, no unnamed controls, no hidden focusables)": {
+      "pass": true,
+      "detail": {
+        "h1": "Scam Alerts",
+        "h1Count": 1,
+        "h2s": [
+          "Fake recruitment registration fee requests",
+          "Parcel delivery payment verification messages",
+          "Bank impersonation and credential collection attempts",
+          "QR-code refund impersonation schemes",
+          "Suspicious investment return promises",
+          "Seasonal tax portal lookalike domain campaign",
+          "Alert Provenance & Separation Standards"
+        ],
+        "h3Count": 0,
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "alert-search",
+            "tag": "input",
+            "name": "Search scam alerts"
+          },
+          {
+            "id": "filter-priority",
+            "tag": "select",
+            "name": "Filter by priority"
+          },
+          {
+            "id": "filter-source",
+            "tag": "select",
+            "name": "Filter by source"
+          },
+          {
+            "id": "filter-read",
+            "tag": "select",
+            "name": "Filter by read status"
+          },
+          {
+            "id": "filter-date",
+            "tag": "select",
+            "name": "Filter by date range"
+          },
+          {
+            "id": "filter-region",
+            "tag": "select",
+            "name": "Filter by region"
+          },
+          {
+            "id": "filter-status",
+            "tag": "select",
+            "name": "Filter by alert status"
+          },
+          {
+            "id": "alert-sort",
+            "tag": "select",
+            "name": "Sort scam alerts"
+          }
+        ],
+        "dupIds": [],
+        "sections": [
+          {
+            "ariaLabel": "Alert overview"
+          },
+          {
+            "ariaLabel": "Search and filter scam alerts"
+          },
+          {
+            "ariaLabel": "Scam alerts feed"
+          },
+          {
+            "ariaLabel": "Alert verification and separation standards"
+          }
+        ],
+        "live": [
+          {
+            "id": "results-count",
+            "live": "polite",
+            "atomic": "true"
+          }
+        ],
+        "hiddenFocusable": 0,
+        "panelHidden": true,
+        "detailButtons": [
+          {
+            "id": "SA-2026-0118",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0117",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0115",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0112",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0108",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0094",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          }
+        ],
+        "pillGroup": {
+          "role": "group",
+          "label": "Alert categories",
+          "count": 8
+        }
+      }
+    },
+    "desktop 1440×900: 1280px column; 4 stats in one row; 6 filters in one row; feed articles span the column with action buttons at the right; standards notice present": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 1845,
+          "width": 1280,
+          "height": 1765
+        },
+        "overview": {
+          "gridColumns": 4,
+          "cells": [
+            {
+              "left": 115,
+              "right": 435,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 435,
+              "right": 754,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 754,
+              "right": 1074,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 1074,
+              "right": 1393,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            }
+          ]
+        },
+        "pills": {
+          "box": {
+            "left": 131,
+            "right": 1377,
+            "top": 520,
+            "bottom": 548,
+            "width": 1246,
+            "height": 28
+          },
+          "buttons": [
+            {
+              "left": 131,
+              "right": 212,
+              "top": 521,
+              "bottom": 547,
+              "width": 81,
+              "height": 26
+            },
+            {
+              "left": 218,
+              "right": 344,
+              "top": 520,
+              "bottom": 548,
+              "width": 126,
+              "height": 28
+            },
+            {
+              "left": 350,
+              "right": 443,
+              "top": 520,
+              "bottom": 548,
+              "width": 94,
+              "height": 28
+            },
+            {
+              "left": 449,
+              "right": 571,
+              "top": 520,
+              "bottom": 548,
+              "width": 122,
+              "height": 28
+            },
+            {
+              "left": 577,
+              "right": 657,
+              "top": 520,
+              "bottom": 548,
+              "width": 79,
+              "height": 28
+            },
+            {
+              "left": 663,
+              "right": 777,
+              "top": 520,
+              "bottom": 548,
+              "width": 115,
+              "height": 28
+            },
+            {
+              "left": 783,
+              "right": 923,
+              "top": 520,
+              "bottom": 548,
+              "width": 139,
+              "height": 28
+            },
+            {
+              "left": 929,
+              "right": 1040,
+              "top": 520,
+              "bottom": 548,
+              "width": 112,
+              "height": 28
+            }
+          ]
+        },
+        "filters": {
+          "searchBox": {
+            "left": 131,
+            "right": 1377,
+            "top": 562,
+            "bottom": 598,
+            "width": 1246,
+            "height": 36
+          },
+          "selectColumns": 6,
+          "selectBoxes": [
+            {
+              "left": 131,
+              "right": 330,
+              "top": 612,
+              "bottom": 648,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 340,
+              "right": 540,
+              "top": 612,
+              "bottom": 648,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 550,
+              "right": 749,
+              "top": 612,
+              "bottom": 648,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 759,
+              "right": 958,
+              "top": 612,
+              "bottom": 648,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 968,
+              "right": 1168,
+              "top": 612,
+              "bottom": 648,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 1178,
+              "right": 1377,
+              "top": 612,
+              "bottom": 648,
+              "width": 199,
+              "height": 36
+            }
+          ]
+        },
+        "feed": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 745,
+            "bottom": 1610,
+            "width": 1280,
+            "height": 865
+          },
+          "articleCount": 6,
+          "articles": [
+            {
+              "id": "SA-2026-0118",
+              "left": 115,
+              "right": 1393,
+              "width": 1278,
+              "height": 158,
+              "actionsRight": 1373,
+              "actionsTop": 766,
+              "textTop": 794
+            },
+            {
+              "id": "SA-2026-0117",
+              "left": 115,
+              "right": 1393,
+              "width": 1278,
+              "height": 141,
+              "actionsRight": 1373,
+              "actionsTop": 925,
+              "textTop": 953
+            },
+            {
+              "id": "SA-2026-0115",
+              "left": 115,
+              "right": 1393,
+              "width": 1278,
+              "height": 141,
+              "actionsRight": 1373,
+              "actionsTop": 1066,
+              "textTop": 1094
+            },
+            {
+              "id": "SA-2026-0112",
+              "left": 115,
+              "right": 1393,
+              "width": 1278,
+              "height": 141,
+              "actionsRight": 1373,
+              "actionsTop": 1207,
+              "textTop": 1235
+            },
+            {
+              "id": "SA-2026-0108",
+              "left": 115,
+              "right": 1393,
+              "width": 1278,
+              "height": 141,
+              "actionsRight": 1373,
+              "actionsTop": 1348,
+              "textTop": 1376
+            },
+            {
+              "id": "SA-2026-0094",
+              "left": 115,
+              "right": 1393,
+              "width": 1278,
+              "height": 141,
+              "actionsRight": 1373,
+              "actionsTop": 1489,
+              "textTop": 1517
+            }
+          ]
+        },
+        "standards": {
+          "left": 114,
+          "right": 1394,
+          "top": 1642,
+          "bottom": 1797,
+          "width": 1280,
+          "height": 155
+        }
+      }
+    },
+    "Mark Read / Mark Unread toggles a row locally: badge row and meta text update, stat unread count changes, button label/aria swap, and honest toast is shown": {
+      "pass": true,
+      "detail": {
+        "markedRead": {
+          "id": "SA-2026-0118",
+          "unread": "false",
+          "readBtn": {
+            "text": "Mark Unread",
+            "aria": "Mark alert unread: SA-2026-0118"
+          },
+          "stat": {
+            "id": "unread",
+            "title": "Unread Alerts",
+            "tag": "Demo",
+            "value": "2",
+            "caption": "Unread in this preview"
+          },
+          "toasts": [
+            "SA-2026-0118 marked as read in this preview."
+          ]
+        },
+        "markedUnread": {
+          "id": "SA-2026-0112",
+          "unread": "true",
+          "readBtn": {
+            "text": "Mark Read",
+            "aria": "Mark alert read: SA-2026-0112"
+          },
+          "stat": {
+            "id": "unread",
+            "title": "Unread Alerts",
+            "tag": "Demo",
+            "value": "4",
+            "caption": "Unread in this preview"
+          },
+          "toasts": [
+            "SA-2026-0112 marked as unread in this preview."
+          ]
+        }
+      }
+    },
+    "Mark All as Read marks every alert read (unread stat 0, all rows show Read/Mark Unread) with an honest toast, and a second click reports they are already read": {
+      "pass": true,
+      "detail": {
+        "unreadStat": {
+          "id": "unread",
+          "title": "Unread Alerts",
+          "tag": "Demo",
+          "value": "0",
+          "caption": "Unread in this preview"
+        },
+        "allReadToasts": [
+          "All scam alerts marked as read in this preview."
+        ],
+        "allReadAgain": [
+          "All scam alerts marked as read in this preview.",
+          "All scam alerts in this preview are already marked as read."
+        ]
+      }
+    },
+    "no backend persistence: reloading /scam-alerts restores the fixture (6 alerts, 3 unread, 2 high priority, 2 updated)": {
+      "pass": true,
+      "detail": {
+        "ids": [
+          "SA-2026-0118",
+          "SA-2026-0117",
+          "SA-2026-0115",
+          "SA-2026-0112",
+          "SA-2026-0108",
+          "SA-2026-0094"
+        ],
+        "stats": [
+          "total:6",
+          "unread:3",
+          "high-priority:2",
+          "updated:2"
+        ]
+      }
+    },
+    "search: \"parcel\" matches SA-2026-0117, masked indicator fragment \"tax-rebate\" matches SA-2026-0094, an unmatched query shows the empty state (0 of 6) with Reset All Filters while preserving q in the URL": {
+      "pass": true,
+      "detail": {
+        "searchParcel": {
+          "ids": [
+            "SA-2026-0117"
+          ],
+          "count": "Showing 1 of 6 alerts",
+          "search": "?q=parcel"
+        },
+        "searchIndicator": {
+          "ids": [
+            "SA-2026-0094"
+          ],
+          "count": "Showing 1 of 6 alerts"
+        },
+        "emptyState": {
+          "empty": {
+            "visible": true,
+            "heading": "No scam alerts match your filters",
+            "body": "Try adjusting your category, priority, source, or alert status filters to view available demonstration advisories.",
+            "resetLabel": "Reset All Filters"
+          },
+          "count": "Showing 0 of 6 alerts",
+          "search": "?q=zzzz-no-such-alert"
+        }
+      }
+    },
+    "empty state Reset All Filters restores all 6 alerts, clears the search input and URL params, hides Clear filters, and re-selects All Alerts": {
+      "pass": true,
+      "detail": {
+        "ids": [
+          "SA-2026-0118",
+          "SA-2026-0117",
+          "SA-2026-0115",
+          "SA-2026-0112",
+          "SA-2026-0108",
+          "SA-2026-0094"
+        ],
+        "search": "",
+        "count": "Showing 6 of 6 alerts",
+        "link": {
+          "value": "all",
+          "label": "All Alerts",
+          "pressed": "true"
+        }
+      }
+    },
+    "filters: Job Scams pill shows SA-2026-0118; adding Priority=High keeps it; adding Status=Expired yields the empty state; Clear filters resets every control and the URL": {
+      "pass": true,
+      "detail": {
+        "pillJob": [
+          "SA-2026-0118"
+        ],
+        "combined": {
+          "ids": [
+            "SA-2026-0118"
+          ],
+          "search": "?category=Job+Scams&priority=High"
+        },
+        "combinedEmpty": {
+          "count": "Showing 0 of 6 alerts",
+          "search": "?category=Job+Scams&priority=High&status=Expired"
+        },
+        "afterClear": {
+          "ids": [
+            "SA-2026-0118",
+            "SA-2026-0117",
+            "SA-2026-0115",
+            "SA-2026-0112",
+            "SA-2026-0108",
+            "SA-2026-0094"
+          ],
+          "search": "",
+          "selects": [
+            "filter-priority:all",
+            "filter-source:all",
+            "filter-read:all",
+            "filter-date:all",
+            "filter-region:all",
+            "filter-status:all"
+          ]
+        }
+      }
+    },
+    "category pills: each of the seven category toggles filters the feed to its exact alert IDs; Other Threats shows the empty state; All Alerts restores all six": {
+      "pass": true,
+      "detail": {
+        "Financial Scams": {
+          "ids": [
+            "SA-2026-0112"
+          ],
+          "empty": false,
+          "expected": "SA-2026-0112"
+        },
+        "Job Scams": {
+          "ids": [
+            "SA-2026-0118"
+          ],
+          "empty": false,
+          "expected": "SA-2026-0118"
+        },
+        "Delivery Scams": {
+          "ids": [
+            "SA-2026-0117"
+          ],
+          "empty": false,
+          "expected": "SA-2026-0117"
+        },
+        "Phishing": {
+          "ids": [
+            "SA-2026-0094"
+          ],
+          "empty": false,
+          "expected": "SA-2026-0094"
+        },
+        "Impersonation": {
+          "ids": [
+            "SA-2026-0115"
+          ],
+          "empty": false,
+          "expected": "SA-2026-0115"
+        },
+        "Investment Scams": {
+          "ids": [
+            "SA-2026-0108"
+          ],
+          "empty": false,
+          "expected": "SA-2026-0108"
+        },
+        "Other Threats": {
+          "ids": [],
+          "empty": true,
+          "expected": ""
+        }
+      }
+    },
+    "filter matrix: Priority (High 2, Medium 2, Informational 2), Source (Advisory 3, Pattern 2, Workspace Note 1), Read state (unread 3, read 3), Date (7d 5, 30d 6), Region (India 3, Global 1, North America 1, Europe 1) and Status (Active 2, Updated 2, Resolved 1, Expired 1) return the exact expected IDs": {
+      "pass": true,
+      "detail": {
+        "priorityHigh": [
+          "SA-2026-0118",
+          "SA-2026-0117"
+        ],
+        "priorityMedium": [
+          "SA-2026-0115",
+          "SA-2026-0112"
+        ],
+        "priorityInfo": [
+          "SA-2026-0108",
+          "SA-2026-0094"
+        ],
+        "sourceAdvisory": [
+          "SA-2026-0117",
+          "SA-2026-0115",
+          "SA-2026-0108"
+        ],
+        "sourcePattern": [
+          "SA-2026-0118",
+          "SA-2026-0112"
+        ],
+        "sourceNote": [
+          "SA-2026-0094"
+        ],
+        "unread": [
+          "SA-2026-0118",
+          "SA-2026-0117",
+          "SA-2026-0115"
+        ],
+        "read": [
+          "SA-2026-0112",
+          "SA-2026-0108",
+          "SA-2026-0094"
+        ],
+        "date7d": [
+          "SA-2026-0118",
+          "SA-2026-0117",
+          "SA-2026-0115",
+          "SA-2026-0112",
+          "SA-2026-0108"
+        ],
+        "date30d": [
+          "SA-2026-0118",
+          "SA-2026-0117",
+          "SA-2026-0115",
+          "SA-2026-0112",
+          "SA-2026-0108",
+          "SA-2026-0094"
+        ],
+        "regionIndia": [
+          "SA-2026-0118",
+          "SA-2026-0115",
+          "SA-2026-0112"
+        ],
+        "regionGlobal": [
+          "SA-2026-0117"
+        ],
+        "regionNorthAmerica": [
+          "SA-2026-0108"
+        ],
+        "regionEurope": [
+          "SA-2026-0094"
+        ],
+        "statusActive": [
+          "SA-2026-0118",
+          "SA-2026-0115"
+        ],
+        "statusUpdated": [
+          "SA-2026-0117",
+          "SA-2026-0112"
+        ],
+        "statusResolved": [
+          "SA-2026-0108"
+        ],
+        "statusExpired": [
+          "SA-2026-0094"
+        ]
+      }
+    },
+    "sorting: Sort select \"Oldest first\" reorders the feed (0094 → 0118) and syncs sort=oldest in the URL; \"Newest first\" restores the Stitch default order and removes the param": {
+      "pass": true,
+      "detail": {
+        "oldest": [
+          "SA-2026-0094",
+          "SA-2026-0108",
+          "SA-2026-0112",
+          "SA-2026-0115",
+          "SA-2026-0117",
+          "SA-2026-0118"
+        ],
+        "oldestSearch": "?sort=oldest",
+        "newest": [
+          "SA-2026-0118",
+          "SA-2026-0117",
+          "SA-2026-0115",
+          "SA-2026-0112",
+          "SA-2026-0108",
+          "SA-2026-0094"
+        ],
+        "newestSearch": ""
+      }
+    },
+    "deep link: ?category=Delivery+Scams&priority=High&sort=oldest&alert=SA-2026-0117 restores the category toggle, priority filter, oldest sort, single filtered row, and the open detail panel": {
+      "pass": true,
+      "detail": {
+        "search": "?category=Delivery+Scams&priority=High&sort=oldest&alert=SA-2026-0117",
+        "ids": [
+          "SA-2026-0117"
+        ],
+        "title": "Parcel delivery payment verification messages"
+      }
+    },
+    "invalid URL params: bogus alert ID, category, priority, status, date, read and sort fall back gracefully — panel hidden, all 6 alerts in default order, All Alerts selected, selects All, newest sort": {
+      "pass": true,
+      "detail": {
+        "panelVisible": false,
+        "ids": [
+          "SA-2026-0118",
+          "SA-2026-0117",
+          "SA-2026-0115",
+          "SA-2026-0112",
+          "SA-2026-0108",
+          "SA-2026-0094"
+        ],
+        "selects": [
+          "filter-priority:all",
+          "filter-source:all",
+          "filter-read:all",
+          "filter-date:all",
+          "filter-region:all",
+          "filter-status:all"
+        ],
+        "sort": "newest"
+      }
+    },
+    "View Details (SA-2026-0117): opens the detail panel, sets alert param, marks the row Viewing + read (auto mark-as-read), aria-expanded=true, and moves focus to the panel heading": {
+      "pass": true,
+      "detail": {
+        "search": "?alert=SA-2026-0117",
+        "row": {
+          "id": "SA-2026-0117",
+          "priority": "High",
+          "status": "Updated",
+          "category": "Delivery Scams",
+          "unread": "false",
+          "badgeTexts": [
+            "SA-2026-0117",
+            "High",
+            "Updated",
+            "Delivery Scams",
+            "Demo"
+          ],
+          "title": "Parcel delivery payment verification messages",
+          "description": "SMS lures claiming a held shipment requires a small customs or redelivery fee through an external lookalike payment link.",
+          "meta": "Source: Synthetic Advisory Fixture (Demo Snapshot) Published: Dec 20, 2026 Updated: Dec 24, 2026 Read",
+          "detail": {
+            "text": "Viewing",
+            "aria": "View details for alert SA-2026-0117",
+            "expanded": "true",
+            "controls": "alert-detail-panel"
+          },
+          "read": {
+            "text": "Mark Unread",
+            "aria": "Mark alert unread: SA-2026-0117"
+          },
+          "dismiss": {
+            "text": "Dismiss",
+            "aria": "Dismiss alert SA-2026-0117"
+          },
+          "rowClass": "flex flex-col justify-between gap-4 p-5 transition-colors duration-state-change lg:flex-row lg:items-start bg-surface ring-1 ring-inset ring-primary hover:bg-surface-elevated"
+        },
+        "unreadStat": {
+          "id": "unread",
+          "title": "Unread Alerts",
+          "tag": "Demo",
+          "value": "2",
+          "caption": "Unread in this preview"
+        },
+        "focusAfterOpen": {
+          "id": "detail-title",
+          "tag": "H2"
+        }
+      }
+    },
+    "detail panel header: ID chip, \"High Priority\" chip, status pill, approved Risk classification chip, Demonstration Data chip, h2 title, provenance meta line, labelled close button": {
+      "pass": true,
+      "detail": {
+        "id": "SA-2026-0117",
+        "priority": "High Priority",
+        "status": "Updated",
+        "risk": "Risk classification: High Risk",
+        "title": "Parcel delivery payment verification messages",
+        "meta": "Delivery Scams · Source: Synthetic Advisory Fixture (Demo Snapshot) · Published Dec 20, 2026 · Updated Dec 24, 2026 · Region: Global",
+        "closeAria": "Close alert detail panel"
+      }
+    },
+    "detail panel body: Alert Description, four separate evidence lanes (Observed Facts, Analytical Observations (Synthetic), External Verified Intelligence, Unverified Community Claims), evidence list, redacted indicators, protective actions": {
+      "pass": true,
+      "detail": {
+        "id": "SA-2026-0117",
+        "priority": "High Priority",
+        "status": "Updated",
+        "risk": "Risk classification: High Risk",
+        "riskValue": "High Risk",
+        "demoChip": true,
+        "title": "Parcel delivery payment verification messages",
+        "titleTag": "H2",
+        "meta": "Delivery Scams · Source: Synthetic Advisory Fixture (Demo Snapshot) · Published Dec 20, 2026 · Updated Dec 24, 2026 · Region: Global",
+        "description": "Synthetic demonstration alert illustrating SMS messages impersonating courier services, instructing recipients to pay a minor redelivery fee to prevent parcel return. No real courier, message, or link was contacted.",
+        "lanes": [
+          {
+            "key": "observed",
+            "heading": "Observed Facts",
+            "body": "Fixture fields only: a defanged lookalike tracking URL sample and a synthetic pattern reference. No page was opened, redirected, or inspected.",
+            "dashed": false
+          },
+          {
+            "key": "analytical",
+            "heading": "Analytical Observations (Synthetic)",
+            "body": "Synthetic illustration only: a small fee request paired with a tracking-style link is a common delivery-lure pattern. No analysis was performed.",
+            "dashed": false
+          },
+          {
+            "key": "external",
+            "heading": "External Verified Intelligence",
+            "body": "Not queried. No external advisory catalog, registry, feed, or official notice was contacted or matched for this record.",
+            "dashed": false
+          },
+          {
+            "key": "community",
+            "heading": "Unverified Community Claims",
+            "body": "Unverified community-style claims: synthetic submissions describe receiving the SMS without an active order. Unconfirmed and not proof of fraud.",
+            "dashed": true
+          }
+        ],
+        "evidence": [
+          "Synthetic fixture note: sample URL uses a hyphenated tracking-style path.",
+          "Synthetic fixture note: sample lure requests card details for a nominal fee. No form was retrieved."
+        ],
+        "indicators": [
+          "track-parcel-[redacted].example",
+          "PAT-C02 (Synthetic Pattern Fixture)"
+        ],
+        "actions": [
+          "Check shipment status directly inside the official merchant or courier app.",
+          "Avoid entering card or OTP details from SMS links."
+        ],
+        "relatedLinks": [
+          {
+            "text": "Community Pattern PAT-C02 (Demo cluster)",
+            "href": "/community-reports?category=Delivery+Scams"
+          },
+          {
+            "text": "Threat Intelligence catalog",
+            "href": "/threat-intelligence"
+          }
+        ],
+        "relatedFallback": "",
+        "readBtn": "Mark as Unread",
+        "saveBtn": "Save Alert",
+        "savePressed": "false",
+        "dismissBtn": "Dismiss Alert",
+        "caseLink": {
+          "text": "Related Case",
+          "href": "/investigations/INV-2026-0394",
+          "aria": "Open related investigation INV-2026-0394",
+          "title": "Synthetic courier-fee demonstration record"
+        },
+        "closeAria": "Close alert detail panel",
+        "headings": [
+          "H2:Parcel delivery payment verification messages",
+          "H3:Alert Description",
+          "H3:Supporting Evidence",
+          "H3:Related Indicators (Redacted Demo)",
+          "H3:Recommended Protective Actions",
+          "H3:Related Advisories & Patterns",
+          "H3:Alert Management"
+        ],
+        "body": "SA-2026-0117 High Priority Updated Risk classification: High Risk Demonstration Data Parcel delivery payment verification messages Delivery Scams · Source: Synthetic Advisory Fixture (Demo Snapshot) · Published Dec 20, 2026 · Updated Dec 24, 2026 · Region: Global Alert Description Synthetic demonstration alert illustrating SMS messages impersonating courier services, instructing recipients to pay a minor redelivery fee to prevent parcel return. No real courier, message, or link was contacted. Observed Facts Fixture fields only: a defanged lookalike tracking URL sample and a synthetic pattern reference. No page was opened, redirected, or inspected. Analytical Observations (Synthetic) Synthetic illustration only: a small fee request paired with a tracking-style link is a common delivery-lure pattern. No analysis was performed. External Verified Intelligence Not queried. No external advisory catalog, registry, feed, or official notice was contacted or matched for this record. Unverified Community Claims Unverified community-style claims: synthetic submissions describe receiving the SMS without an active order. Unconfirmed and not proof of fraud. Supporting Evidence Synthetic fixture note: sample URL uses a hyphenated tracking-style path. Synthetic fixture note: sample lure requests card details for a nominal fee. No form was retrieved. Related Indicators (Redacted Demo) track-parcel-[redacted].example PAT-C02 (Synthetic Pattern Fixture) Recommended Protective Actions Check shipment status directly inside the official merchant or courier app. Avoid entering card or OTP details from SMS links. Related Advisories & Patterns Community Pattern PAT-C02 (Demo cluster) Threat Intelligence catalog Alert Management Mark as Unread Save Alert Related Case Dismiss Alert"
+      }
+    },
+    "detail panel trust scan: approved risk vocabulary only, no forbidden labels, no invented official sources/verification claims, no AI/sandbox claims, four lanes labelled, synthetic labels visible": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "demoLabels": {
+          "demoChip": true,
+          "demoNotice": true,
+          "demoBadge": true,
+          "demoSnapshot": true
+        },
+        "hasSyntheticWord": true,
+        "hasUnverifiedLane": true,
+        "riskApprovedMentioned": [
+          "High Risk",
+          "Suspicious"
+        ],
+        "devSwitcher": false
+      }
+    },
+    "detail panel related links & case navigation: Community Pattern PAT-C02 → /community-reports?category=Delivery+Scams, Threat Intelligence catalog → /threat-intelligence, Related Case → /investigations/INV-2026-0394 with honest note": {
+      "pass": true,
+      "detail": {
+        "relatedLinks": [
+          {
+            "text": "Community Pattern PAT-C02 (Demo cluster)",
+            "href": "/community-reports?category=Delivery+Scams"
+          },
+          {
+            "text": "Threat Intelligence catalog",
+            "href": "/threat-intelligence"
+          }
+        ],
+        "caseLink": {
+          "text": "Related Case",
+          "href": "/investigations/INV-2026-0394",
+          "aria": "Open related investigation INV-2026-0394",
+          "title": "Synthetic courier-fee demonstration record"
+        },
+        "readBtn": "Mark as Unread",
+        "saveBtn": "Save Alert",
+        "dismissBtn": "Dismiss Alert"
+      }
+    },
+    "detail panel management: Mark as Unread re-flags the alert, Save Alert toggles aria-pressed and Saved label; each action shows an honest preview-only toast": {
+      "pass": true,
+      "detail": {
+        "markedUnread": {
+          "readBtn": "Mark as Read",
+          "unread": "true",
+          "toasts": [
+            "SA-2026-0117 marked as unread in this preview."
+          ]
+        },
+        "saved": {
+          "saveBtn": "Saved",
+          "pressed": "true",
+          "toasts": [
+            "SA-2026-0117 marked as unread in this preview.",
+            "SA-2026-0117 saved in this preview only — nothing is stored."
+          ]
+        },
+        "unsaved": {
+          "saveBtn": "Save Alert",
+          "pressed": "false",
+          "toasts": [
+            "SA-2026-0117 marked as unread in this preview.",
+            "SA-2026-0117 saved in this preview only — nothing is stored.",
+            "SA-2026-0117 removed from saved alerts in this preview."
+          ]
+        }
+      }
+    },
+    "close button: hides the panel, removes the alert param, restores row View Details state and aria-expanded=false, and returns focus to the View Details trigger": {
+      "pass": true,
+      "detail": {
+        "search": "",
+        "panelVisible": false,
+        "focusAfterClose": {
+          "attr": "SA-2026-0117",
+          "action": "details"
+        }
+      }
+    },
+    "keyboard: Enter on a focused View Details button opens the panel and focuses its heading; Escape inside the panel closes it and restores focus to the trigger": {
+      "pass": true,
+      "detail": {
+        "kbOpenFocus": {
+          "id": "detail-title",
+          "alertId": "SA-2026-0115"
+        },
+        "kbAfterEscape": {
+          "panelHidden": true,
+          "focusAttr": "SA-2026-0115",
+          "search": ""
+        }
+      }
+    },
+    "deep link panel (SA-2026-0118): shows \"High Priority\" + \"High Risk\", no Related Case link (none mapped), Threat Intelligence and Community Pattern PAT-C01 links, and four lanes": {
+      "pass": true,
+      "detail": {
+        "panel": {
+          "id": "SA-2026-0118",
+          "priority": "High Priority",
+          "riskValue": "High Risk",
+          "caseLink": null,
+          "relatedLinks": [
+            {
+              "text": "Community Pattern PAT-C01 (Demo cluster)",
+              "href": "/community-reports?category=Job+Scams"
+            },
+            {
+              "text": "Threat Intelligence catalog",
+              "href": "/threat-intelligence"
+            }
+          ]
+        }
+      }
+    },
+    "related investigation navigation: Related Case opens /investigations/INV-2026-0394; browser Back restores Scam Alerts with the alert/filters from the URL, and Forward/Back repeat cleanly": {
+      "pass": true,
+      "detail": {
+        "relatedCasePage": {
+          "pathname": "/investigations/INV-2026-0394",
+          "h1": "Investigation Detail",
+          "idChip": "INV-2026-0394"
+        },
+        "restoredFromCase": {
+          "search": "?alert=SA-2026-0117",
+          "panelTitle": "Parcel delivery payment verification messages"
+        },
+        "forwardPage": {
+          "pathname": "/investigations/INV-2026-0394",
+          "h1": "Investigation Detail",
+          "idChip": "INV-2026-0394"
+        },
+        "restoredAgain": {
+          "search": "?alert=SA-2026-0117",
+          "panelTitle": "Parcel delivery payment verification messages"
+        }
+      }
+    },
+    "related pattern navigation: the Community Pattern link opens /community-reports with the Delivery Scams filter pre-applied, and Back restores the Scam Alerts detail panel": {
+      "pass": true,
+      "detail": {
+        "relatedPatternPage": {
+          "pathname": "/community-reports",
+          "search": "?category=Delivery+Scams",
+          "h1": "Community Reports",
+          "category": "Delivery Scams"
+        },
+        "restoredFromCommunity": {
+          "search": "?alert=SA-2026-0117",
+          "panelId": "SA-2026-0117"
+        }
+      }
+    },
+    "related Threat Intelligence link opens the existing /threat-intelligence screen and Back restores the Scam Alerts detail panel": {
+      "pass": true,
+      "detail": {
+        "relatedThreatPage": {
+          "pathname": "/threat-intelligence",
+          "h1": "Threat Intelligence"
+        },
+        "restoredFromThreat": {
+          "pathname": "/scam-alerts",
+          "panelVisible": true,
+          "search": "?alert=SA-2026-0117"
+        }
+      }
+    },
+    "Dismiss dialog: opens from the row Dismiss action with Stitch title/body plus an honest local-only note, Cancel closes it and returns focus to the Dismiss trigger without removing the alert": {
+      "pass": true,
+      "detail": {
+        "dismissDialog": {
+          "ariaModal": "true",
+          "title": "Dismiss this scam alert?",
+          "paragraphs": [
+            "Dismissing removes this warning from your active Scam Alerts feed. You can still review related advisories in Threat Intelligence.",
+            "Dismissing SA-2026-0108 (Suspicious investment return promises)",
+            "Demonstration preview: dismissing only hides the alert locally in this view — nothing is stored or deleted."
+          ],
+          "buttons": [
+            "Close dialog",
+            "Cancel",
+            "Dismiss Alert"
+          ],
+          "fitsViewport": true,
+          "bodyOverflow": "hidden",
+          "focusInside": true
+        },
+        "afterDismissCancel": {
+          "dialog": false,
+          "focusAria": "Dismiss alert SA-2026-0108",
+          "alerts": 6,
+          "bodyOverflow": ""
+        }
+      }
+    },
+    "Dismiss confirms locally: the alert is hidden from this preview only, its open detail panel closes, the alert param is cleared, stats/count update to 5, and an honest toast explains nothing was stored": {
+      "pass": true,
+      "detail": {
+        "articles": [
+          "SA-2026-0118",
+          "SA-2026-0117",
+          "SA-2026-0115",
+          "SA-2026-0112",
+          "SA-2026-0094"
+        ],
+        "stats": [
+          "total:5",
+          "unread:3",
+          "high-priority:2",
+          "updated:2"
+        ],
+        "count": "Showing 5 of 5 alerts",
+        "dismissToasts": [
+          "SA-2026-0108 hidden from this preview only — nothing is stored."
+        ],
+        "afterDismissFocus": {
+          "dialog": false,
+          "bodyOverflow": "",
+          "panelHidden": true
+        }
+      }
+    },
+    "dismissal is not persisted: reloading restores SA-2026-0108 and the full 6-alert fixture": {
+      "pass": true,
+      "detail": {
+        "ids": [
+          "SA-2026-0118",
+          "SA-2026-0117",
+          "SA-2026-0115",
+          "SA-2026-0112",
+          "SA-2026-0108",
+          "SA-2026-0094"
+        ]
+      }
+    },
+    "Alert Preferences modal: Stitch title/description, local-only note, master toggle, 3 priority toggles, 7 category toggles, language + region selects, 2 delivery toggles (email explicitly not connected), Cancel + Save": {
+      "pass": true,
+      "detail": {
+        "ariaModal": "true",
+        "title": "Alert Preferences",
+        "description": "Configure which security warnings appear in your Scam Alerts workspace.",
+        "localOnly": "Demonstration preview: preferences are kept in this view only. Nothing is sent, stored, or synced, and no email or push delivery takes place.",
+        "checkboxes": [
+          {
+            "id": "pref-enabled",
+            "checked": true
+          },
+          {
+            "id": "pref-high",
+            "checked": true
+          },
+          {
+            "id": "pref-medium",
+            "checked": true
+          },
+          {
+            "id": "pref-info",
+            "checked": true
+          },
+          {
+            "id": "pref-category-financial-scams",
+            "checked": true
+          },
+          {
+            "id": "pref-category-job-scams",
+            "checked": true
+          },
+          {
+            "id": "pref-category-delivery-scams",
+            "checked": true
+          },
+          {
+            "id": "pref-category-phishing",
+            "checked": true
+          },
+          {
+            "id": "pref-category-impersonation",
+            "checked": true
+          },
+          {
+            "id": "pref-category-investment-scams",
+            "checked": true
+          },
+          {
+            "id": "pref-category-other-threats",
+            "checked": true
+          },
+          {
+            "id": "pref-inapp",
+            "checked": true
+          },
+          {
+            "id": "pref-email",
+            "checked": false
+          }
+        ],
+        "selects": [
+          {
+            "id": "pref-language",
+            "value": "English"
+          },
+          {
+            "id": "pref-region",
+            "value": "India"
+          }
+        ],
+        "buttons": [
+          "Close dialog",
+          "Cancel",
+          "Save Preferences"
+        ],
+        "fitsViewport": true,
+        "bodyOverflow": "hidden",
+        "focusInside": true,
+        "legends": [
+          "Priority Levels",
+          "Scam Category Preferences",
+          "Delivery Channels"
+        ]
+      }
+    },
+    "preferences save/cancel: Save closes the modal, shows an honest preview-only toast, and re-opening shows the applied values; Escape closes and returns focus to Alert Preferences": {
+      "pass": true,
+      "detail": {
+        "prefsAfterSave": {
+          "dialog": false,
+          "focusId": "open-preferences-btn",
+          "bodyOverflow": ""
+        },
+        "prefsSaveToasts": [
+          "Alert preferences saved for this preview only — nothing is stored."
+        ],
+        "prefsReopened": {
+          "email": true,
+          "language": "Hindi"
+        },
+        "prefsAfterEscape": {
+          "dialog": false,
+          "focusId": "open-preferences-btn"
+        }
+      }
+    },
+    "runtime: zero fetch/XHR/beacon calls, no new resource entries, and no download events across read state, filters, sort, detail panel, dismiss, preferences, and navigation": {
+      "pass": true,
+      "detail": {
+        "runtimeSpy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 161,
+          "resourceAfter": 161
+        },
+        "runtimeSpyAfter": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 161,
+          "resourceAfter": 161
+        },
+        "downloadEvents": []
+      }
+    },
+    "tablet 768×1024: no horizontal overflow, clipped text/controls, or overlapping interactive elements": {
+      "pass": true,
+      "detail": {
+        "vw": 768,
+        "vh": 1024,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "mainScrollWidth": 768,
+        "mainClientWidth": 768,
+        "wrapper": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 2645,
+          "width": 720,
+          "height": 2565
+        },
+        "header": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 271,
+          "width": 720,
+          "height": 191
+        },
+        "overview": {
+          "gridColumns": 2,
+          "cells": [
+            {
+              "left": 25,
+              "right": 384,
+              "top": 425,
+              "bottom": 543,
+              "width": 359,
+              "height": 118
+            },
+            {
+              "left": 384,
+              "right": 743,
+              "top": 425,
+              "bottom": 543,
+              "width": 359,
+              "height": 118
+            },
+            {
+              "left": 25,
+              "right": 384,
+              "top": 543,
+              "bottom": 662,
+              "width": 359,
+              "height": 119
+            },
+            {
+              "left": 384,
+              "right": 743,
+              "top": 543,
+              "bottom": 662,
+              "width": 359,
+              "height": 119
+            }
+          ]
+        },
+        "pills": {
+          "box": {
+            "left": 41,
+            "right": 727,
+            "top": 712,
+            "bottom": 774,
+            "width": 686,
+            "height": 62
+          },
+          "buttons": [
+            {
+              "left": 41,
+              "right": 122,
+              "top": 713,
+              "bottom": 739,
+              "width": 81,
+              "height": 26
+            },
+            {
+              "left": 128,
+              "right": 254,
+              "top": 712,
+              "bottom": 740,
+              "width": 126,
+              "height": 28
+            },
+            {
+              "left": 260,
+              "right": 353,
+              "top": 712,
+              "bottom": 740,
+              "width": 94,
+              "height": 28
+            },
+            {
+              "left": 359,
+              "right": 481,
+              "top": 712,
+              "bottom": 740,
+              "width": 122,
+              "height": 28
+            },
+            {
+              "left": 487,
+              "right": 567,
+              "top": 712,
+              "bottom": 740,
+              "width": 79,
+              "height": 28
+            },
+            {
+              "left": 573,
+              "right": 687,
+              "top": 712,
+              "bottom": 740,
+              "width": 115,
+              "height": 28
+            },
+            {
+              "left": 41,
+              "right": 180,
+              "top": 746,
+              "bottom": 774,
+              "width": 139,
+              "height": 28
+            },
+            {
+              "left": 186,
+              "right": 298,
+              "top": 746,
+              "bottom": 774,
+              "width": 112,
+              "height": 28
+            }
+          ]
+        },
+        "filters": {
+          "searchBox": {
+            "left": 41,
+            "right": 727,
+            "top": 788,
+            "bottom": 824,
+            "width": 686,
+            "height": 36
+          },
+          "selectColumns": 3,
+          "selectBoxes": [
+            {
+              "left": 41,
+              "right": 263,
+              "top": 838,
+              "bottom": 874,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 273,
+              "right": 495,
+              "top": 838,
+              "bottom": 874,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 505,
+              "right": 727,
+              "top": 838,
+              "bottom": 874,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 41,
+              "right": 263,
+              "top": 884,
+              "bottom": 920,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 273,
+              "right": 495,
+              "top": 884,
+              "bottom": 920,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 505,
+              "right": 727,
+              "top": 884,
+              "bottom": 920,
+              "width": 222,
+              "height": 36
+            }
+          ]
+        },
+        "feed": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 1035,
+            "bottom": 2374,
+            "width": 720,
+            "height": 1339
+          },
+          "articleCount": 6,
+          "articles": [
+            {
+              "id": "SA-2026-0118",
+              "left": 25,
+              "right": 743,
+              "width": 718,
+              "height": 228,
+              "actionsRight": 723,
+              "actionsTop": 1212,
+              "textTop": 1084
+            },
+            {
+              "id": "SA-2026-0117",
+              "left": 25,
+              "right": 743,
+              "width": 718,
+              "height": 229,
+              "actionsRight": 723,
+              "actionsTop": 1441,
+              "textTop": 1313
+            },
+            {
+              "id": "SA-2026-0115",
+              "left": 25,
+              "right": 743,
+              "width": 718,
+              "height": 229,
+              "actionsRight": 723,
+              "actionsTop": 1670,
+              "textTop": 1542
+            },
+            {
+              "id": "SA-2026-0112",
+              "left": 25,
+              "right": 743,
+              "width": 718,
+              "height": 229,
+              "actionsRight": 723,
+              "actionsTop": 1899,
+              "textTop": 1771
+            },
+            {
+              "id": "SA-2026-0108",
+              "left": 25,
+              "right": 743,
+              "width": 718,
+              "height": 211,
+              "actionsRight": 723,
+              "actionsTop": 2110,
+              "textTop": 2000
+            },
+            {
+              "id": "SA-2026-0094",
+              "left": 25,
+              "right": 743,
+              "width": 718,
+              "height": 211,
+              "actionsRight": 723,
+              "actionsTop": 2321,
+              "textTop": 2211
+            }
+          ]
+        },
+        "panel": {
+          "visible": false,
+          "box": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "standards": {
+          "left": 24,
+          "right": 744,
+          "top": 2406,
+          "bottom": 2597,
+          "width": 720,
+          "height": 191
+        },
+        "controlsOutsideWrapper": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "tablet 768×1024: trust and terminology scan clean (no forbidden labels, no invented official sources/verification claims, no AI/sandbox claims, no unmasked phone, synthetic labels visible, dev switcher omitted)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "demoLabels": {
+          "demoChip": true,
+          "demoNotice": true,
+          "demoBadge": true,
+          "demoSnapshot": true
+        },
+        "hasSyntheticWord": true,
+        "hasUnverifiedLane": true,
+        "riskApprovedMentioned": [
+          "Suspicious"
+        ],
+        "devSwitcher": false
+      }
+    },
+    "tablet 768×1024: accessibility structure (single h1, heading hierarchy, 4 labelled sections, named form controls, unique ids, no unnamed controls, no hidden focusables)": {
+      "pass": true,
+      "detail": {
+        "h1": "Scam Alerts",
+        "h1Count": 1,
+        "h2s": [
+          "Fake recruitment registration fee requests",
+          "Parcel delivery payment verification messages",
+          "Bank impersonation and credential collection attempts",
+          "QR-code refund impersonation schemes",
+          "Suspicious investment return promises",
+          "Seasonal tax portal lookalike domain campaign",
+          "Alert Provenance & Separation Standards"
+        ],
+        "h3Count": 0,
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "alert-search",
+            "tag": "input",
+            "name": "Search scam alerts"
+          },
+          {
+            "id": "filter-priority",
+            "tag": "select",
+            "name": "Filter by priority"
+          },
+          {
+            "id": "filter-source",
+            "tag": "select",
+            "name": "Filter by source"
+          },
+          {
+            "id": "filter-read",
+            "tag": "select",
+            "name": "Filter by read status"
+          },
+          {
+            "id": "filter-date",
+            "tag": "select",
+            "name": "Filter by date range"
+          },
+          {
+            "id": "filter-region",
+            "tag": "select",
+            "name": "Filter by region"
+          },
+          {
+            "id": "filter-status",
+            "tag": "select",
+            "name": "Filter by alert status"
+          },
+          {
+            "id": "alert-sort",
+            "tag": "select",
+            "name": "Sort scam alerts"
+          }
+        ],
+        "dupIds": [],
+        "sections": [
+          {
+            "ariaLabel": "Alert overview"
+          },
+          {
+            "ariaLabel": "Search and filter scam alerts"
+          },
+          {
+            "ariaLabel": "Scam alerts feed"
+          },
+          {
+            "ariaLabel": "Alert verification and separation standards"
+          }
+        ],
+        "live": [
+          {
+            "id": "results-count",
+            "live": "polite",
+            "atomic": "true"
+          }
+        ],
+        "hiddenFocusable": 0,
+        "panelHidden": true,
+        "detailButtons": [
+          {
+            "id": "SA-2026-0118",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0117",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0115",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0112",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0108",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0094",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          }
+        ],
+        "pillGroup": {
+          "role": "group",
+          "label": "Alert categories",
+          "count": 8
+        }
+      }
+    },
+    "tablet 768×1024: 720px column; 2×2 stat grid; 3-column filter grid; category pills wrap; feed articles stack actions below content; standards notice shows 2 columns": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 2645,
+          "width": 720,
+          "height": 2565
+        },
+        "overview": {
+          "gridColumns": 2,
+          "cells": [
+            {
+              "left": 25,
+              "right": 384,
+              "top": 425,
+              "bottom": 543,
+              "width": 359,
+              "height": 118
+            },
+            {
+              "left": 384,
+              "right": 743,
+              "top": 425,
+              "bottom": 543,
+              "width": 359,
+              "height": 118
+            },
+            {
+              "left": 25,
+              "right": 384,
+              "top": 543,
+              "bottom": 662,
+              "width": 359,
+              "height": 119
+            },
+            {
+              "left": 384,
+              "right": 743,
+              "top": 543,
+              "bottom": 662,
+              "width": 359,
+              "height": 119
+            }
+          ]
+        },
+        "filters": {
+          "searchBox": {
+            "left": 41,
+            "right": 727,
+            "top": 788,
+            "bottom": 824,
+            "width": 686,
+            "height": 36
+          },
+          "selectColumns": 3,
+          "selectBoxes": [
+            {
+              "left": 41,
+              "right": 263,
+              "top": 838,
+              "bottom": 874,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 273,
+              "right": 495,
+              "top": 838,
+              "bottom": 874,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 505,
+              "right": 727,
+              "top": 838,
+              "bottom": 874,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 41,
+              "right": 263,
+              "top": 884,
+              "bottom": 920,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 273,
+              "right": 495,
+              "top": 884,
+              "bottom": 920,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 505,
+              "right": 727,
+              "top": 884,
+              "bottom": 920,
+              "width": 222,
+              "height": 36
+            }
+          ]
+        },
+        "feed": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 1035,
+            "bottom": 2374,
+            "width": 720,
+            "height": 1339
+          },
+          "articleCount": 6,
+          "articles": [
+            {
+              "id": "SA-2026-0118",
+              "left": 25,
+              "right": 743,
+              "width": 718,
+              "height": 228,
+              "actionsRight": 723,
+              "actionsTop": 1212,
+              "textTop": 1084
+            },
+            {
+              "id": "SA-2026-0117",
+              "left": 25,
+              "right": 743,
+              "width": 718,
+              "height": 229,
+              "actionsRight": 723,
+              "actionsTop": 1441,
+              "textTop": 1313
+            },
+            {
+              "id": "SA-2026-0115",
+              "left": 25,
+              "right": 743,
+              "width": 718,
+              "height": 229,
+              "actionsRight": 723,
+              "actionsTop": 1670,
+              "textTop": 1542
+            },
+            {
+              "id": "SA-2026-0112",
+              "left": 25,
+              "right": 743,
+              "width": 718,
+              "height": 229,
+              "actionsRight": 723,
+              "actionsTop": 1899,
+              "textTop": 1771
+            },
+            {
+              "id": "SA-2026-0108",
+              "left": 25,
+              "right": 743,
+              "width": 718,
+              "height": 211,
+              "actionsRight": 723,
+              "actionsTop": 2110,
+              "textTop": 2000
+            },
+            {
+              "id": "SA-2026-0094",
+              "left": 25,
+              "right": 743,
+              "width": 718,
+              "height": 211,
+              "actionsRight": 723,
+              "actionsTop": 2321,
+              "textTop": 2211
+            }
+          ]
+        },
+        "pills": {
+          "box": {
+            "left": 41,
+            "right": 727,
+            "top": 712,
+            "bottom": 774,
+            "width": 686,
+            "height": 62
+          },
+          "buttons": [
+            {
+              "left": 41,
+              "right": 122,
+              "top": 713,
+              "bottom": 739,
+              "width": 81,
+              "height": 26
+            },
+            {
+              "left": 128,
+              "right": 254,
+              "top": 712,
+              "bottom": 740,
+              "width": 126,
+              "height": 28
+            },
+            {
+              "left": 260,
+              "right": 353,
+              "top": 712,
+              "bottom": 740,
+              "width": 94,
+              "height": 28
+            },
+            {
+              "left": 359,
+              "right": 481,
+              "top": 712,
+              "bottom": 740,
+              "width": 122,
+              "height": 28
+            },
+            {
+              "left": 487,
+              "right": 567,
+              "top": 712,
+              "bottom": 740,
+              "width": 79,
+              "height": 28
+            },
+            {
+              "left": 573,
+              "right": 687,
+              "top": 712,
+              "bottom": 740,
+              "width": 115,
+              "height": 28
+            },
+            {
+              "left": 41,
+              "right": 180,
+              "top": 746,
+              "bottom": 774,
+              "width": 139,
+              "height": 28
+            },
+            {
+              "left": 186,
+              "right": 298,
+              "top": 746,
+              "bottom": 774,
+              "width": 112,
+              "height": 28
+            }
+          ]
+        },
+        "controls": [
+          {
+            "tag": "a",
+            "id": null,
+            "w": 58,
+            "h": 14
+          },
+          {
+            "tag": "button",
+            "id": "open-preferences-btn",
+            "w": 161,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": "mark-all-read-btn",
+            "w": 156,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 81,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 126,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 94,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 122,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 79,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 115,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 139,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 112,
+            "h": 28
+          },
+          {
+            "tag": "input",
+            "id": "alert-search",
+            "w": 686,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-priority",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-source",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-read",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-date",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-region",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-status",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "alert-sort",
+            "w": 92,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 102,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 87,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 70,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 102,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 87,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 70,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 102,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 87,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 70,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 102,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 101,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 70,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 102,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 101,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 70,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 102,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 101,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 70,
+            "h": 32
+          }
+        ]
+      }
+    },
+    "mobile 390×844: no horizontal overflow, clipped text/controls, or overlapping interactive elements": {
+      "pass": true,
+      "detail": {
+        "vw": 390,
+        "vh": 844,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "mainScrollWidth": 390,
+        "mainClientWidth": 390,
+        "wrapper": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 3910,
+          "width": 342,
+          "height": 3830
+        },
+        "header": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 357,
+          "width": 342,
+          "height": 277
+        },
+        "overview": {
+          "gridColumns": 2,
+          "cells": [
+            {
+              "left": 25,
+              "right": 195,
+              "top": 596,
+              "bottom": 732,
+              "width": 170,
+              "height": 136
+            },
+            {
+              "left": 195,
+              "right": 365,
+              "top": 596,
+              "bottom": 732,
+              "width": 170,
+              "height": 136
+            },
+            {
+              "left": 25,
+              "right": 195,
+              "top": 732,
+              "bottom": 891,
+              "width": 170,
+              "height": 159
+            },
+            {
+              "left": 195,
+              "right": 365,
+              "top": 732,
+              "bottom": 891,
+              "width": 170,
+              "height": 159
+            }
+          ]
+        },
+        "pills": {
+          "box": {
+            "left": 41,
+            "right": 349,
+            "top": 941,
+            "bottom": 1135,
+            "width": 308,
+            "height": 194
+          },
+          "buttons": [
+            {
+              "left": 41,
+              "right": 122,
+              "top": 941,
+              "bottom": 985,
+              "width": 81,
+              "height": 44
+            },
+            {
+              "left": 128,
+              "right": 254,
+              "top": 941,
+              "bottom": 985,
+              "width": 126,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 135,
+              "top": 991,
+              "bottom": 1035,
+              "width": 94,
+              "height": 44
+            },
+            {
+              "left": 141,
+              "right": 262,
+              "top": 991,
+              "bottom": 1035,
+              "width": 122,
+              "height": 44
+            },
+            {
+              "left": 268,
+              "right": 348,
+              "top": 991,
+              "bottom": 1035,
+              "width": 79,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 156,
+              "top": 1041,
+              "bottom": 1085,
+              "width": 115,
+              "height": 44
+            },
+            {
+              "left": 162,
+              "right": 301,
+              "top": 1041,
+              "bottom": 1085,
+              "width": 139,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 153,
+              "top": 1091,
+              "bottom": 1135,
+              "width": 112,
+              "height": 44
+            }
+          ]
+        },
+        "filters": {
+          "searchBox": {
+            "left": 41,
+            "right": 349,
+            "top": 1149,
+            "bottom": 1193,
+            "width": 308,
+            "height": 44
+          },
+          "selectColumns": 2,
+          "selectBoxes": [
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1207,
+              "bottom": 1251,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1207,
+              "bottom": 1251,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1261,
+              "bottom": 1305,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1261,
+              "bottom": 1305,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1315,
+              "bottom": 1359,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1315,
+              "bottom": 1359,
+              "width": 149,
+              "height": 44
+            }
+          ]
+        },
+        "feed": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 1544,
+            "bottom": 3525,
+            "width": 342,
+            "height": 1981
+          },
+          "articleCount": 6,
+          "articles": [
+            {
+              "id": "SA-2026-0118",
+              "left": 25,
+              "right": 365,
+              "width": 340,
+              "height": 344,
+              "actionsRight": 345,
+              "actionsTop": 1825,
+              "textTop": 1621
+            },
+            {
+              "id": "SA-2026-0117",
+              "left": 25,
+              "right": 365,
+              "width": 340,
+              "height": 327,
+              "actionsRight": 345,
+              "actionsTop": 2152,
+              "textTop": 1966
+            },
+            {
+              "id": "SA-2026-0115",
+              "left": 25,
+              "right": 365,
+              "width": 340,
+              "height": 345,
+              "actionsRight": 345,
+              "actionsTop": 2497,
+              "textTop": 2293
+            },
+            {
+              "id": "SA-2026-0112",
+              "left": 25,
+              "right": 365,
+              "width": 340,
+              "height": 327,
+              "actionsRight": 345,
+              "actionsTop": 2824,
+              "textTop": 2638
+            },
+            {
+              "id": "SA-2026-0108",
+              "left": 25,
+              "right": 365,
+              "width": 340,
+              "height": 327,
+              "actionsRight": 345,
+              "actionsTop": 3151,
+              "textTop": 2965
+            },
+            {
+              "id": "SA-2026-0094",
+              "left": 25,
+              "right": 365,
+              "width": 340,
+              "height": 309,
+              "actionsRight": 345,
+              "actionsTop": 3460,
+              "textTop": 3292
+            }
+          ]
+        },
+        "panel": {
+          "visible": false,
+          "box": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "standards": {
+          "left": 24,
+          "right": 366,
+          "top": 3557,
+          "bottom": 3862,
+          "width": 342,
+          "height": 305
+        },
+        "controlsOutsideWrapper": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "mobile 390×844: trust and terminology scan clean (no forbidden labels, no invented official sources/verification claims, no AI/sandbox claims, no unmasked phone, synthetic labels visible, dev switcher omitted)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "demoLabels": {
+          "demoChip": true,
+          "demoNotice": true,
+          "demoBadge": true,
+          "demoSnapshot": true
+        },
+        "hasSyntheticWord": true,
+        "hasUnverifiedLane": true,
+        "riskApprovedMentioned": [
+          "Suspicious"
+        ],
+        "devSwitcher": false
+      }
+    },
+    "mobile 390×844: accessibility structure (single h1, heading hierarchy, 4 labelled sections, named form controls, unique ids, no unnamed controls, no hidden focusables)": {
+      "pass": true,
+      "detail": {
+        "h1": "Scam Alerts",
+        "h1Count": 1,
+        "h2s": [
+          "Fake recruitment registration fee requests",
+          "Parcel delivery payment verification messages",
+          "Bank impersonation and credential collection attempts",
+          "QR-code refund impersonation schemes",
+          "Suspicious investment return promises",
+          "Seasonal tax portal lookalike domain campaign",
+          "Alert Provenance & Separation Standards"
+        ],
+        "h3Count": 0,
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "alert-search",
+            "tag": "input",
+            "name": "Search scam alerts"
+          },
+          {
+            "id": "filter-priority",
+            "tag": "select",
+            "name": "Filter by priority"
+          },
+          {
+            "id": "filter-source",
+            "tag": "select",
+            "name": "Filter by source"
+          },
+          {
+            "id": "filter-read",
+            "tag": "select",
+            "name": "Filter by read status"
+          },
+          {
+            "id": "filter-date",
+            "tag": "select",
+            "name": "Filter by date range"
+          },
+          {
+            "id": "filter-region",
+            "tag": "select",
+            "name": "Filter by region"
+          },
+          {
+            "id": "filter-status",
+            "tag": "select",
+            "name": "Filter by alert status"
+          },
+          {
+            "id": "alert-sort",
+            "tag": "select",
+            "name": "Sort scam alerts"
+          }
+        ],
+        "dupIds": [],
+        "sections": [
+          {
+            "ariaLabel": "Alert overview"
+          },
+          {
+            "ariaLabel": "Search and filter scam alerts"
+          },
+          {
+            "ariaLabel": "Scam alerts feed"
+          },
+          {
+            "ariaLabel": "Alert verification and separation standards"
+          }
+        ],
+        "live": [
+          {
+            "id": "results-count",
+            "live": "polite",
+            "atomic": "true"
+          }
+        ],
+        "hiddenFocusable": 0,
+        "panelHidden": true,
+        "detailButtons": [
+          {
+            "id": "SA-2026-0118",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0117",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0115",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0112",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0108",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          },
+          {
+            "id": "SA-2026-0094",
+            "expanded": "false",
+            "controls": "alert-detail-panel",
+            "controlsResolve": true
+          }
+        ],
+        "pillGroup": {
+          "role": "group",
+          "label": "Alert categories",
+          "count": 8
+        }
+      }
+    },
+    "mobile 390×844: 342px column; 2×2 stat grid; 2-column filter grid with 44px search/selects; 8 category pills wrap; 6 feed articles stack with wrapped text": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 3910,
+          "width": 342,
+          "height": 3830
+        },
+        "overview": {
+          "gridColumns": 2,
+          "cells": [
+            {
+              "left": 25,
+              "right": 195,
+              "top": 596,
+              "bottom": 732,
+              "width": 170,
+              "height": 136
+            },
+            {
+              "left": 195,
+              "right": 365,
+              "top": 596,
+              "bottom": 732,
+              "width": 170,
+              "height": 136
+            },
+            {
+              "left": 25,
+              "right": 195,
+              "top": 732,
+              "bottom": 891,
+              "width": 170,
+              "height": 159
+            },
+            {
+              "left": 195,
+              "right": 365,
+              "top": 732,
+              "bottom": 891,
+              "width": 170,
+              "height": 159
+            }
+          ]
+        },
+        "pills": {
+          "box": {
+            "left": 41,
+            "right": 349,
+            "top": 941,
+            "bottom": 1135,
+            "width": 308,
+            "height": 194
+          },
+          "buttons": [
+            {
+              "left": 41,
+              "right": 122,
+              "top": 941,
+              "bottom": 985,
+              "width": 81,
+              "height": 44
+            },
+            {
+              "left": 128,
+              "right": 254,
+              "top": 941,
+              "bottom": 985,
+              "width": 126,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 135,
+              "top": 991,
+              "bottom": 1035,
+              "width": 94,
+              "height": 44
+            },
+            {
+              "left": 141,
+              "right": 262,
+              "top": 991,
+              "bottom": 1035,
+              "width": 122,
+              "height": 44
+            },
+            {
+              "left": 268,
+              "right": 348,
+              "top": 991,
+              "bottom": 1035,
+              "width": 79,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 156,
+              "top": 1041,
+              "bottom": 1085,
+              "width": 115,
+              "height": 44
+            },
+            {
+              "left": 162,
+              "right": 301,
+              "top": 1041,
+              "bottom": 1085,
+              "width": 139,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 153,
+              "top": 1091,
+              "bottom": 1135,
+              "width": 112,
+              "height": 44
+            }
+          ]
+        },
+        "filters": {
+          "searchBox": {
+            "left": 41,
+            "right": 349,
+            "top": 1149,
+            "bottom": 1193,
+            "width": 308,
+            "height": 44
+          },
+          "selectColumns": 2,
+          "selectBoxes": [
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1207,
+              "bottom": 1251,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1207,
+              "bottom": 1251,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1261,
+              "bottom": 1305,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1261,
+              "bottom": 1305,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1315,
+              "bottom": 1359,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1315,
+              "bottom": 1359,
+              "width": 149,
+              "height": 44
+            }
+          ]
+        },
+        "feed": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 1544,
+            "bottom": 3525,
+            "width": 342,
+            "height": 1981
+          },
+          "articleCount": 6,
+          "articles": [
+            {
+              "id": "SA-2026-0118",
+              "left": 25,
+              "right": 365,
+              "width": 340,
+              "height": 344,
+              "actionsRight": 345,
+              "actionsTop": 1825,
+              "textTop": 1621
+            },
+            {
+              "id": "SA-2026-0117",
+              "left": 25,
+              "right": 365,
+              "width": 340,
+              "height": 327,
+              "actionsRight": 345,
+              "actionsTop": 2152,
+              "textTop": 1966
+            },
+            {
+              "id": "SA-2026-0115",
+              "left": 25,
+              "right": 365,
+              "width": 340,
+              "height": 345,
+              "actionsRight": 345,
+              "actionsTop": 2497,
+              "textTop": 2293
+            },
+            {
+              "id": "SA-2026-0112",
+              "left": 25,
+              "right": 365,
+              "width": 340,
+              "height": 327,
+              "actionsRight": 345,
+              "actionsTop": 2824,
+              "textTop": 2638
+            },
+            {
+              "id": "SA-2026-0108",
+              "left": 25,
+              "right": 365,
+              "width": 340,
+              "height": 327,
+              "actionsRight": 345,
+              "actionsTop": 3151,
+              "textTop": 2965
+            },
+            {
+              "id": "SA-2026-0094",
+              "left": 25,
+              "right": 365,
+              "width": 340,
+              "height": 309,
+              "actionsRight": 345,
+              "actionsTop": 3460,
+              "textTop": 3292
+            }
+          ]
+        },
+        "controls": [
+          {
+            "tag": "a",
+            "id": null,
+            "label": "Overview",
+            "w": 58,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "open-preferences-btn",
+            "label": "Alert Preferences",
+            "w": 161,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "mark-all-read-btn",
+            "label": "Mark All as Read",
+            "w": 156,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "All Alerts",
+            "w": 81,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Financial Scams",
+            "w": 126,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Job Scams",
+            "w": 94,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Delivery Scams",
+            "w": 122,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Phishing",
+            "w": 79,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Impersonation",
+            "w": 115,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Investment Scams",
+            "w": 139,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Other Threats",
+            "w": 112,
+            "h": 44
+          },
+          {
+            "tag": "input",
+            "id": "alert-search",
+            "label": "Search scam alerts",
+            "w": 308,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-priority",
+            "label": "Filter by priority",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-source",
+            "label": "Filter by source",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-read",
+            "label": "Filter by read status",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-date",
+            "label": "Filter by date range",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-region",
+            "label": "Filter by region",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-status",
+            "label": "Filter by alert status",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "alert-sort",
+            "label": "Sort scam alerts",
+            "w": 92,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View details for alert SA-2026-0118",
+            "w": 102,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark alert read: SA-2026-0118",
+            "w": 87,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Dismiss alert SA-2026-0118",
+            "w": 70,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View details for alert SA-2026-0117",
+            "w": 102,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark alert read: SA-2026-0117",
+            "w": 87,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Dismiss alert SA-2026-0117",
+            "w": 70,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View details for alert SA-2026-0115",
+            "w": 102,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark alert read: SA-2026-0115",
+            "w": 87,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Dismiss alert SA-2026-0115",
+            "w": 70,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View details for alert SA-2026-0112",
+            "w": 102,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark alert unread: SA-2026-0112",
+            "w": 101,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Dismiss alert SA-2026-0112",
+            "w": 70,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View details for alert SA-2026-0108",
+            "w": 102,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark alert unread: SA-2026-0108",
+            "w": 101,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Dismiss alert SA-2026-0108",
+            "w": 70,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View details for alert SA-2026-0094",
+            "w": 102,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark alert unread: SA-2026-0094",
+            "w": 101,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Dismiss alert SA-2026-0094",
+            "w": 70,
+            "h": 44
+          }
+        ]
+      }
+    },
+    "mobile 390×844: every visible interactive control in the main column meets the 44×44px minimum touch target (breadcrumb, header actions, 8 pills, search, 6 filters, sort, 18 feed buttons)": {
+      "pass": true,
+      "detail": {
+        "count": 37,
+        "smallTargets": [],
+        "controls": [
+          {
+            "tag": "a",
+            "id": null,
+            "label": "Overview",
+            "w": 58,
+            "h": 44,
+            "left": 24,
+            "right": 82,
+            "top": 80,
+            "bottom": 124,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": "open-preferences-btn",
+            "label": "Alert Preferences",
+            "w": 161,
+            "h": 44,
+            "left": 24,
+            "right": 185,
+            "top": 288,
+            "bottom": 332,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": "mark-all-read-btn",
+            "label": "Mark All as Read",
+            "w": 156,
+            "h": 44,
+            "left": 195,
+            "right": 351,
+            "top": 288,
+            "bottom": 332,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "All Alerts",
+            "w": 81,
+            "h": 44,
+            "left": 41,
+            "right": 122,
+            "top": 941,
+            "bottom": 985,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Financial Scams",
+            "w": 126,
+            "h": 44,
+            "left": 128,
+            "right": 254,
+            "top": 941,
+            "bottom": 985,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Job Scams",
+            "w": 94,
+            "h": 44,
+            "left": 41,
+            "right": 135,
+            "top": 991,
+            "bottom": 1035,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Delivery Scams",
+            "w": 122,
+            "h": 44,
+            "left": 141,
+            "right": 262,
+            "top": 991,
+            "bottom": 1035,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Phishing",
+            "w": 79,
+            "h": 44,
+            "left": 268,
+            "right": 348,
+            "top": 991,
+            "bottom": 1035,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Impersonation",
+            "w": 115,
+            "h": 44,
+            "left": 41,
+            "right": 156,
+            "top": 1041,
+            "bottom": 1085,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Investment Scams",
+            "w": 139,
+            "h": 44,
+            "left": 162,
+            "right": 301,
+            "top": 1041,
+            "bottom": 1085,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Other Threats",
+            "w": 112,
+            "h": 44,
+            "left": 41,
+            "right": 153,
+            "top": 1091,
+            "bottom": 1135,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "input",
+            "id": "alert-search",
+            "label": "Search scam alerts",
+            "w": 308,
+            "h": 44,
+            "left": 41,
+            "right": 349,
+            "top": 1149,
+            "bottom": 1193,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-priority",
+            "label": "Filter by priority",
+            "w": 149,
+            "h": 44,
+            "left": 41,
+            "right": 190,
+            "top": 1207,
+            "bottom": 1251,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-source",
+            "label": "Filter by source",
+            "w": 149,
+            "h": 44,
+            "left": 200,
+            "right": 349,
+            "top": 1207,
+            "bottom": 1251,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-read",
+            "label": "Filter by read status",
+            "w": 149,
+            "h": 44,
+            "left": 41,
+            "right": 190,
+            "top": 1261,
+            "bottom": 1305,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-date",
+            "label": "Filter by date range",
+            "w": 149,
+            "h": 44,
+            "left": 200,
+            "right": 349,
+            "top": 1261,
+            "bottom": 1305,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-region",
+            "label": "Filter by region",
+            "w": 149,
+            "h": 44,
+            "left": 41,
+            "right": 190,
+            "top": 1315,
+            "bottom": 1359,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-status",
+            "label": "Filter by alert status",
+            "w": 149,
+            "h": 44,
+            "left": 200,
+            "right": 349,
+            "top": 1315,
+            "bottom": 1359,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "alert-sort",
+            "label": "Sort scam alerts",
+            "w": 92,
+            "h": 44,
+            "left": 64,
+            "right": 156,
+            "top": 1468,
+            "bottom": 1512,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View details for alert SA-2026-0118",
+            "w": 102,
+            "h": 44,
+            "left": 45,
+            "right": 147,
+            "top": 1825,
+            "bottom": 1869,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark alert read: SA-2026-0118",
+            "w": 87,
+            "h": 44,
+            "left": 155,
+            "right": 242,
+            "top": 1825,
+            "bottom": 1869,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Dismiss alert SA-2026-0118",
+            "w": 70,
+            "h": 44,
+            "left": 250,
+            "right": 319,
+            "top": 1825,
+            "bottom": 1869,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View details for alert SA-2026-0117",
+            "w": 102,
+            "h": 44,
+            "left": 45,
+            "right": 147,
+            "top": 2152,
+            "bottom": 2196,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark alert read: SA-2026-0117",
+            "w": 87,
+            "h": 44,
+            "left": 155,
+            "right": 242,
+            "top": 2152,
+            "bottom": 2196,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Dismiss alert SA-2026-0117",
+            "w": 70,
+            "h": 44,
+            "left": 250,
+            "right": 319,
+            "top": 2152,
+            "bottom": 2196,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View details for alert SA-2026-0115",
+            "w": 102,
+            "h": 44,
+            "left": 45,
+            "right": 147,
+            "top": 2497,
+            "bottom": 2541,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark alert read: SA-2026-0115",
+            "w": 87,
+            "h": 44,
+            "left": 155,
+            "right": 242,
+            "top": 2497,
+            "bottom": 2541,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Dismiss alert SA-2026-0115",
+            "w": 70,
+            "h": 44,
+            "left": 250,
+            "right": 319,
+            "top": 2497,
+            "bottom": 2541,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View details for alert SA-2026-0112",
+            "w": 102,
+            "h": 44,
+            "left": 45,
+            "right": 147,
+            "top": 2824,
+            "bottom": 2868,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark alert unread: SA-2026-0112",
+            "w": 101,
+            "h": 44,
+            "left": 155,
+            "right": 255,
+            "top": 2824,
+            "bottom": 2868,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Dismiss alert SA-2026-0112",
+            "w": 70,
+            "h": 44,
+            "left": 263,
+            "right": 333,
+            "top": 2824,
+            "bottom": 2868,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View details for alert SA-2026-0108",
+            "w": 102,
+            "h": 44,
+            "left": 45,
+            "right": 147,
+            "top": 3151,
+            "bottom": 3195,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark alert unread: SA-2026-0108",
+            "w": 101,
+            "h": 44,
+            "left": 155,
+            "right": 255,
+            "top": 3151,
+            "bottom": 3195,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Dismiss alert SA-2026-0108",
+            "w": 70,
+            "h": 44,
+            "left": 263,
+            "right": 333,
+            "top": 3151,
+            "bottom": 3195,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View details for alert SA-2026-0094",
+            "w": 102,
+            "h": 44,
+            "left": 45,
+            "right": 147,
+            "top": 3460,
+            "bottom": 3504,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Mark alert unread: SA-2026-0094",
+            "w": 101,
+            "h": 44,
+            "left": 155,
+            "right": 255,
+            "top": 3460,
+            "bottom": 3504,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Dismiss alert SA-2026-0094",
+            "w": 70,
+            "h": 44,
+            "left": 263,
+            "right": 333,
+            "top": 3460,
+            "bottom": 3504,
+            "insideWrapperX": true
+          }
+        ]
+      }
+    },
+    "mobile 390×844 detail panel: fits the 342px column without overflow; four evidence lanes stack; close button and management buttons meet 44×44px; heading focused": {
+      "pass": true,
+      "detail": {
+        "panelVisible": true,
+        "panelRect": {
+          "left": 24,
+          "right": 366,
+          "width": 342
+        },
+        "insideWrapper": true,
+        "scrollOk": true,
+        "laneColumns": 1,
+        "laneHeads": [
+          "Observed Facts",
+          "Analytical Observations (Synthetic)",
+          "External Verified Intelligence",
+          "Unverified Community Claims"
+        ],
+        "close": {
+          "w": 44,
+          "h": 44
+        },
+        "focusId": "detail-title",
+        "smallTargets": [],
+        "offenders": 0,
+        "docScrollWidth": 390,
+        "vw": 390,
+        "search": "?alert=SA-2026-0117"
+      }
+    },
+    "mobile 390×844: Escape closes the detail panel, returns focus to the card View Details trigger, and clears the alert param": {
+      "pass": true,
+      "detail": {
+        "hidden": true,
+        "focusAttr": "SA-2026-0117",
+        "search": ""
+      }
+    },
+    "mobile 390×844 Alert Preferences modal: fits the viewport without horizontal overflow, all buttons and selects are at least 44×44px, Escape closes and restores focus": {
+      "pass": true,
+      "detail": {
+        "fits": true,
+        "dialogWidth": 358,
+        "overflowX": true,
+        "buttons": [
+          {
+            "text": "Close dialog",
+            "w": 44,
+            "h": 44,
+            "visible": true
+          },
+          {
+            "text": "Cancel",
+            "w": 76,
+            "h": 44,
+            "visible": true
+          },
+          {
+            "text": "Save Preferences",
+            "w": 141,
+            "h": 44,
+            "visible": true
+          }
+        ],
+        "controls": [
+          {
+            "id": "pref-enabled",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "id": "pref-high",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "id": "pref-medium",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "id": "pref-info",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "id": "pref-category-financial-scams",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "id": "pref-category-job-scams",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "id": "pref-category-delivery-scams",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "id": "pref-category-phishing",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "id": "pref-category-impersonation",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "id": "pref-category-investment-scams",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "id": "pref-category-other-threats",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "id": "pref-language",
+            "type": "select",
+            "w": 308,
+            "h": 44
+          },
+          {
+            "id": "pref-region",
+            "type": "select",
+            "w": 308,
+            "h": 44
+          },
+          {
+            "id": "pref-inapp",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "id": "pref-email",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          }
+        ],
+        "smallButtons": [],
+        "selects": [
+          {
+            "id": "pref-language",
+            "type": "select",
+            "w": 308,
+            "h": 44
+          },
+          {
+            "id": "pref-region",
+            "type": "select",
+            "w": 308,
+            "h": 44
+          }
+        ]
+      }
+    },
+    "mobile 390×844 Dismiss dialog fits the viewport, Cancel meets 44×44px, and closing keeps the alert in the feed": {
+      "pass": true,
+      "detail": {
+        "fits": true,
+        "buttons": [
+          {
+            "text": "Close dialog",
+            "w": 44,
+            "h": 44,
+            "visible": true
+          },
+          {
+            "text": "Cancel",
+            "w": 76,
+            "h": 44,
+            "visible": true
+          },
+          {
+            "text": "Dismiss Alert",
+            "w": 115,
+            "h": 44,
+            "visible": true
+          }
+        ],
+        "small": []
+      }
+    },
+    "mobile 390×844 empty state: Reset All Filters and Clear filters are visible, fit the viewport without overflow, and meet 44×44px": {
+      "pass": true,
+      "detail": {
+        "emptyVisible": true,
+        "reset": {
+          "w": 129,
+          "h": 44,
+          "text": "Reset All Filters"
+        },
+        "clear": {
+          "w": 81,
+          "h": 44,
+          "text": "Clear filters"
+        },
+        "offenders": 0,
+        "docScrollWidth": 390,
+        "vw": 390
+      }
+    },
+    "mobile 390×844: off-canvas navigation still opens from the top bar (Scam Alerts active, 44px links, scroll lock), closes on navigate, and history Back restores the screen": {
+      "pass": true,
+      "detail": {
+        "mobileDrawer": {
+          "open": true,
+          "expanded": "true",
+          "active": "Scam Alerts",
+          "links": [
+            {
+              "label": "ScamSaathi Overview",
+              "h": 44,
+              "left": 16,
+              "right": 135,
+              "visible": true
+            },
+            {
+              "label": "Overview",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "New Investigation",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Threat Intelligence",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Community Reports",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Scam Alerts",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Investigation History",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Analytics",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Notifications",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Settings",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            }
+          ],
+          "bodyOverflow": "hidden"
+        },
+        "mobileNavAfter": {
+          "pathname": "/overview",
+          "h1": "Overview",
+          "drawerClosed": true,
+          "bodyOverflow": ""
+        },
+        "restoredMobile": {
+          "pathname": "/scam-alerts",
+          "h1": "Scam Alerts",
+          "articles": 6
+        }
+      }
+    },
+    "production preview server reachable at http://localhost:4173": {
+      "pass": false,
+      "detail": "Start `npm run preview -- --port 4173 --strictPort` before running this script."
+    },
+    "runtime: no uncaught exceptions or console errors during verification": {
+      "pass": true,
+      "detail": []
+    }
+  },
+  "screenshots": [
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-desktop-1440.png",
+      "name": "scam-alerts-desktop-1440.png",
+      "width": 1440,
+      "height": 1869
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-desktop-1440-viewport.png",
+      "name": "scam-alerts-desktop-1440-viewport.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-full-page.png",
+      "name": "scam-alerts-full-page.png",
+      "width": 1440,
+      "height": 1869
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-overview-stats.png",
+      "name": "scam-alerts-overview-stats.png",
+      "width": 1280,
+      "height": 120
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-search-filters.png",
+      "name": "scam-alerts-search-filters.png",
+      "width": 1280,
+      "height": 210
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-feed.png",
+      "name": "scam-alerts-feed.png",
+      "width": 1280,
+      "height": 865
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-standards-notice.png",
+      "name": "scam-alerts-standards-notice.png",
+      "width": 1280,
+      "height": 155
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-empty-state.png",
+      "name": "scam-alerts-empty-state.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alert-detail-panel.png",
+      "name": "scam-alert-detail-panel.png",
+      "width": 1280,
+      "height": 606
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-desktop-detail-open.png",
+      "name": "scam-alerts-desktop-detail-open.png",
+      "width": 1440,
+      "height": 2507
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-dismiss-modal.png",
+      "name": "scam-alerts-dismiss-modal.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-preferences-modal.png",
+      "name": "scam-alerts-preferences-modal.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-tablet-768.png",
+      "name": "scam-alerts-tablet-768.png",
+      "width": 768,
+      "height": 2669
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-tablet-768-viewport.png",
+      "name": "scam-alerts-tablet-768-viewport.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-mobile-390.png",
+      "name": "scam-alerts-mobile-390.png",
+      "width": 390,
+      "height": 3934
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-mobile-390-viewport.png",
+      "name": "scam-alerts-mobile-390-viewport.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alert-detail-panel-mobile.png",
+      "name": "scam-alert-detail-panel-mobile.png",
+      "width": 342,
+      "height": 1707
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-mobile-390-detail.png",
+      "name": "scam-alerts-mobile-390-detail.png",
+      "width": 390,
+      "height": 5673
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-preferences-modal-mobile.png",
+      "name": "scam-alerts-preferences-modal-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-11\\screenshots\\scam-alerts-empty-state-mobile.png",
+      "name": "scam-alerts-empty-state-mobile.png",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "consoleErrors": [],
+  "finishedAt": "2026-12-26T05:18:45.414Z",
+  "summary": {
+    "total": 60,
+    "passed": 59,
+    "failed": 1
+  }
+}

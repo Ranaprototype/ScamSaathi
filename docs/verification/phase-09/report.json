@@ -1,0 +1,4914 @@
+{
+  "phase": "09",
+  "startedAt": "2026-12-25T16:54:02.984Z",
+  "checks": {
+    "unauthenticated /threat-intelligence redirects to /login (remembering the path) and does not render records": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "hasSession": false,
+        "from": "/threat-intelligence",
+        "hasTable": false
+      }
+    },
+    "demo login returns to /threat-intelligence inside the shell with the Threat Intelligence sidebar item active": {
+      "pass": true,
+      "detail": {
+        "pathname": "/threat-intelligence",
+        "h1": "Threat Intelligence",
+        "hasSidebar": true,
+        "hasTopbar": true,
+        "activeNav": "Threat Intelligence",
+        "title": "Threat Intelligence — ScamSaathi"
+      }
+    },
+    "header: Overview / Threat Intelligence breadcrumb, h1 + Demonstration Data chip, honest description, demo snapshot time, Refresh + Export buttons": {
+      "pass": true,
+      "detail": {
+        "h1": [
+          "Threat Intelligence"
+        ],
+        "crumbs": [
+          {
+            "text": "Overview",
+            "href": "/overview",
+            "current": false
+          },
+          {
+            "text": "Threat Intelligence",
+            "href": null,
+            "current": true
+          }
+        ],
+        "demoChip": "Demonstration Data",
+        "description": "Explore synthetic demonstration advisories, masked indicators, and documented scam-pattern examples.",
+        "snapshot": "Demo snapshot: Dec 24, 2026 · 14:30 UTC",
+        "refresh": "Refresh",
+        "export": "Export"
+      }
+    },
+    "demonstration notice: role=note banner states every advisory/indicator/status/source is synthetic, no feeds connected, no verification/analysis performed": {
+      "pass": true,
+      "detail": {
+        "role": "note",
+        "text": "Demonstration preview. Every advisory, indicator, severity, status, and source on this screen is a synthetic frontend fixture. No external feeds or advisory catalogs are connected, no verification or analysis was performed, and nothing here is a real-world threat finding."
+      }
+    },
+    "intelligence overview: four computed stat cells match fixture data (8 total, 5 Active, 3 recent within 24h, 2 pending) with honest demo captions": {
+      "pass": true,
+      "detail": [
+        {
+          "id": "total",
+          "title": "Total Advisories",
+          "tag": "Demo",
+          "value": "8",
+          "caption": "Synthetic advisory & indicator records"
+        },
+        {
+          "id": "active",
+          "title": "Active Advisories",
+          "tag": "Fixture",
+          "value": "5",
+          "caption": "Marked Active in this demo dataset"
+        },
+        {
+          "id": "recent",
+          "title": "Recently Updated",
+          "tag": "Last 24h",
+          "value": "3",
+          "caption": "Fixture updates within 24 hours"
+        },
+        {
+          "id": "pending",
+          "title": "Indicators Under Review",
+          "tag": "Pending",
+          "value": "2",
+          "caption": "Pending verification in this fixture"
+        }
+      ]
+    },
+    "search & filters: labelled search input with icon/placeholder, six labelled selects with Stitch option sets (synthetic sources, no fake feeds), honest separation notice, live results count, no Clear filters initially": {
+      "pass": true,
+      "detail": {
+        "searchField": {
+          "value": "",
+          "ariaLabel": "Search domains, URLs, phone numbers, IP addresses, and advisory IDs",
+          "placeholder": "Search domains, URLs, phone numbers, IP addresses, or advisory IDs...",
+          "h": 36
+        },
+        "selects": [
+          {
+            "id": "filter-category",
+            "value": "all",
+            "ariaLabel": "Threat Category",
+            "options": [
+              "all",
+              "Phishing",
+              "Financial Fraud",
+              "Impersonation",
+              "Job Scams",
+              "Delivery Scams",
+              "Credential Theft"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-type",
+            "value": "all",
+            "ariaLabel": "Indicator Type",
+            "options": [
+              "all",
+              "Domain",
+              "URL",
+              "Phone Number",
+              "Email",
+              "IP Address"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-severity",
+            "value": "all",
+            "ariaLabel": "Severity",
+            "options": [
+              "all",
+              "High",
+              "Elevated",
+              "Moderate",
+              "Low"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-status",
+            "value": "all",
+            "ariaLabel": "Advisory Status",
+            "options": [
+              "all",
+              "Active",
+              "Pending Verification",
+              "Outdated"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-source",
+            "value": "all",
+            "ariaLabel": "Source",
+            "options": [
+              "all",
+              "Synthetic Advisory Fixture",
+              "Synthetic Indicator Fixture",
+              "Synthetic Workspace Note",
+              "Unverified Community Claim"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-date",
+            "value": "all",
+            "ariaLabel": "Date Range",
+            "options": [
+              "all",
+              "7d",
+              "30d",
+              "90d"
+            ],
+            "h": 36,
+            "w": 199
+          }
+        ],
+        "countLabel": "Showing 8 of 8 advisories",
+        "countLive": "polite",
+        "clearExists": false
+      }
+    },
+    "verified records table (desktop): 8 synthetic rows in Stitch default order with 9 labelled headers, caption, sortable header buttons, masked phone, synthetic sources, and Inspect controls": {
+      "pass": true,
+      "detail": {
+        "tableVisible": true,
+        "tableScrollOk": true,
+        "cardsVisible": false,
+        "headers": [
+          {
+            "text": "Advisory ID",
+            "ariaSort": "none",
+            "hasButton": true,
+            "buttonLabel": "Sort by Advisory ID"
+          },
+          {
+            "text": "Threat Name",
+            "ariaSort": "none",
+            "hasButton": true,
+            "buttonLabel": "Sort by Threat Name"
+          },
+          {
+            "text": "Category",
+            "ariaSort": null,
+            "hasButton": false,
+            "buttonLabel": null
+          },
+          {
+            "text": "Indicator",
+            "ariaSort": null,
+            "hasButton": false,
+            "buttonLabel": null
+          },
+          {
+            "text": "Severity",
+            "ariaSort": "none",
+            "hasButton": true,
+            "buttonLabel": "Sort by Severity"
+          },
+          {
+            "text": "Source",
+            "ariaSort": null,
+            "hasButton": false,
+            "buttonLabel": null
+          },
+          {
+            "text": "Status",
+            "ariaSort": null,
+            "hasButton": false,
+            "buttonLabel": null
+          },
+          {
+            "text": "Updated",
+            "ariaSort": "none",
+            "hasButton": true,
+            "buttonLabel": "Sort by Updated"
+          },
+          {
+            "text": "Action",
+            "ariaSort": null,
+            "hasButton": false,
+            "buttonLabel": null
+          }
+        ],
+        "rows": [
+          {
+            "id": "ADV-2026-0412",
+            "name": "Utility Disconnection Billing Phishing",
+            "category": "Phishing",
+            "indicator": "pay-verify-billing[.]net",
+            "indicatorTitle": "pay-verify-billing[.]net",
+            "indicatorType": "Domain",
+            "severity": "High",
+            "source": "Synthetic Indicator Fixture",
+            "status": "Active",
+            "updated": "18m ago",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0412",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "ADV-2026-0409",
+            "name": "Fake Courier Customs Clearance Link",
+            "category": "Delivery Scams",
+            "indicator": "https://parcel-fee-redelivery[.]com/track",
+            "indicatorTitle": "https://parcel-fee-redelivery[.]com/track",
+            "indicatorType": "URL",
+            "severity": "High",
+            "source": "Synthetic Advisory Fixture",
+            "status": "Active",
+            "updated": "2h ago",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0409",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "ADV-2026-0405",
+            "name": "Executive Wire Transfer Impersonation",
+            "category": "Impersonation",
+            "indicator": "accounts-payable-desk[@]corp-verify-mail[.]org",
+            "indicatorTitle": "accounts-payable-desk[@]corp-verify-mail[.]org",
+            "indicatorType": "Email",
+            "severity": "Elevated",
+            "source": "Synthetic Workspace Note",
+            "status": "Active",
+            "updated": "5h ago",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0405",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "ADV-2026-0398",
+            "name": "Prepaid Task & Remote Job Deposit Fraud",
+            "category": "Job Scams",
+            "indicator": "+91-98200-****2",
+            "indicatorTitle": "+91-98200-****2",
+            "indicatorType": "Phone Number",
+            "severity": "Elevated",
+            "source": "Synthetic Advisory Fixture",
+            "status": "Active",
+            "updated": "1d ago",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0398",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "ADV-2026-0391",
+            "name": "Credential Harvesting Reverse-Proxy Host",
+            "category": "Credential Theft",
+            "indicator": "198.51.100[.]42",
+            "indicatorTitle": "198.51.100[.]42",
+            "indicatorType": "IP Address",
+            "severity": "High",
+            "source": "Synthetic Indicator Fixture",
+            "status": "Active",
+            "updated": "3d ago",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0391",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "ADV-2026-0384",
+            "name": "High-Yield Crypto Doubling Portal",
+            "category": "Financial Fraud",
+            "indicator": "prime-yield-vault[.]xyz",
+            "indicatorTitle": "prime-yield-vault[.]xyz",
+            "indicatorType": "Domain",
+            "severity": "Elevated",
+            "source": "Synthetic Workspace Note",
+            "status": "Pending Verification",
+            "updated": "6d ago",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0384",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "ADV-2026-0372",
+            "name": "KYC Expiry Bank Account Suspension SMS",
+            "category": "Phishing",
+            "indicator": "https://kyc-update-alert[.]info/verify",
+            "indicatorTitle": "https://kyc-update-alert[.]info/verify",
+            "indicatorType": "URL",
+            "severity": "Moderate",
+            "source": "Unverified Community Claim",
+            "status": "Pending Verification",
+            "updated": "12d ago",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0372",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "ADV-2026-0340",
+            "name": "Legacy Tax Refund Portal Spoof",
+            "category": "Impersonation",
+            "indicator": "tax-refund-claim-2025[.]org",
+            "indicatorTitle": "tax-refund-claim-2025[.]org",
+            "indicatorType": "Domain",
+            "severity": "Low",
+            "source": "Synthetic Advisory Fixture",
+            "status": "Outdated",
+            "updated": "48d ago",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0340",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          }
+        ],
+        "defaultIds": [
+          "ADV-2026-0412",
+          "ADV-2026-0409",
+          "ADV-2026-0405",
+          "ADV-2026-0398",
+          "ADV-2026-0391",
+          "ADV-2026-0384",
+          "ADV-2026-0372",
+          "ADV-2026-0340"
+        ]
+      }
+    },
+    "mobile/tablet card records mirror table data for all 8 advisories (ID, updated, name, indicator, type · category, badges, source, Inspect state)": {
+      "pass": true,
+      "detail": {
+        "cards": [
+          {
+            "id": "ADV-2026-0412",
+            "updated": "Updated 18m ago",
+            "name": "Utility Disconnection Billing Phishing",
+            "indicator": "pay-verify-billing[.]net",
+            "typeCategory": "Domain · Phishing",
+            "badges": [
+              "High",
+              "Active"
+            ],
+            "source": "Synthetic Indicator Fixture",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0412",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "ADV-2026-0409",
+            "updated": "Updated 2h ago",
+            "name": "Fake Courier Customs Clearance Link",
+            "indicator": "https://parcel-fee-redelivery[.]com/track",
+            "typeCategory": "URL · Delivery Scams",
+            "badges": [
+              "High",
+              "Active"
+            ],
+            "source": "Synthetic Advisory Fixture",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0409",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "ADV-2026-0405",
+            "updated": "Updated 5h ago",
+            "name": "Executive Wire Transfer Impersonation",
+            "indicator": "accounts-payable-desk[@]corp-verify-mail[.]org",
+            "typeCategory": "Email · Impersonation",
+            "badges": [
+              "Elevated",
+              "Active"
+            ],
+            "source": "Synthetic Workspace Note",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0405",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "ADV-2026-0398",
+            "updated": "Updated 1d ago",
+            "name": "Prepaid Task & Remote Job Deposit Fraud",
+            "indicator": "+91-98200-****2",
+            "typeCategory": "Phone Number · Job Scams",
+            "badges": [
+              "Elevated",
+              "Active"
+            ],
+            "source": "Synthetic Advisory Fixture",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0398",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "ADV-2026-0391",
+            "updated": "Updated 3d ago",
+            "name": "Credential Harvesting Reverse-Proxy Host",
+            "indicator": "198.51.100[.]42",
+            "typeCategory": "IP Address · Credential Theft",
+            "badges": [
+              "High",
+              "Active"
+            ],
+            "source": "Synthetic Indicator Fixture",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0391",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "ADV-2026-0384",
+            "updated": "Updated 6d ago",
+            "name": "High-Yield Crypto Doubling Portal",
+            "indicator": "prime-yield-vault[.]xyz",
+            "typeCategory": "Domain · Financial Fraud",
+            "badges": [
+              "Elevated",
+              "Pending Verification"
+            ],
+            "source": "Synthetic Workspace Note",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0384",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "ADV-2026-0372",
+            "updated": "Updated 12d ago",
+            "name": "KYC Expiry Bank Account Suspension SMS",
+            "indicator": "https://kyc-update-alert[.]info/verify",
+            "typeCategory": "URL · Phishing",
+            "badges": [
+              "Moderate",
+              "Pending Verification"
+            ],
+            "source": "Unverified Community Claim",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0372",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "ADV-2026-0340",
+            "updated": "Updated 48d ago",
+            "name": "Legacy Tax Refund Portal Spoof",
+            "indicator": "tax-refund-claim-2025[.]org",
+            "typeCategory": "Domain · Impersonation",
+            "badges": [
+              "Low",
+              "Outdated"
+            ],
+            "source": "Synthetic Advisory Fixture",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0340",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          }
+        ]
+      }
+    },
+    "intelligence sources: four evidence-lane rows (Observed Facts, Analytical Observations, External Verified Intelligence, Unverified Community Claims) honestly show Demo Snapshot / Not Connected and \"Last sync: —\" with no invented feed names": {
+      "pass": true,
+      "detail": {
+        "heading": "Intelligence Sources",
+        "subtitle": "Provenance status for the four evidence lanes in this demonstration preview.",
+        "helper": "External live feeds disabled in demo mode",
+        "sources": [
+          {
+            "id": "observed-facts",
+            "title": "Observed Facts",
+            "badge": "Synthetic Workspace Records",
+            "description": "Submitted artifact fields and masked metadata shown in these demonstration advisories; nothing was collected or observed from a live system.",
+            "status": "Demo Snapshot",
+            "sync": "Last sync: —"
+          },
+          {
+            "id": "analytical-observations",
+            "title": "Analytical Observations",
+            "badge": "Synthetic Illustration",
+            "description": "Illustrative indicators and classifications generated for this frontend demo; no automated or human analysis was performed.",
+            "status": "Demo Snapshot",
+            "sync": "Last sync: —"
+          },
+          {
+            "id": "external-verified-intelligence",
+            "title": "External Verified Intelligence",
+            "badge": "External Advisory Lane",
+            "description": "No external advisory catalog, registry, or threat feed is connected in this demo. No external verification was performed.",
+            "status": "Not Connected",
+            "sync": "Last sync: —"
+          },
+          {
+            "id": "unverified-community-claims",
+            "title": "Unverified Community Claims",
+            "badge": "Community Reports Lane",
+            "description": "Unverified community submissions remain on Community Reports and are never mixed with or treated as confirmed threats here.",
+            "status": "Not Connected",
+            "sync": "Last sync: —"
+          }
+        ]
+      }
+    },
+    "trust and terminology scan (default screen): approved vocabulary only, no forbidden labels, no invented sources/feeds/sandbox/AI/corroboration claims, masked phone, synthetic + not-connected labels visible, dev switcher omitted": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true,
+        "hasMaskedPhone": true,
+        "hasNotConnected": true
+      }
+    },
+    "desktop 1440×900: no horizontal overflow, clipped text/controls, or overlapping interactive elements": {
+      "pass": true,
+      "detail": {
+        "vw": 1440,
+        "vh": 900,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainScrollWidth": 1360,
+        "mainClientWidth": 1360,
+        "wrapper": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 1706,
+          "width": 1280,
+          "height": 1626
+        },
+        "header": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 199,
+          "width": 1280,
+          "height": 119
+        },
+        "overview": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 331,
+            "bottom": 451,
+            "width": 1280,
+            "height": 120
+          },
+          "gridColumns": 4,
+          "cells": [
+            {
+              "left": 115,
+              "right": 435,
+              "top": 332,
+              "bottom": 450,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 435,
+              "right": 754,
+              "top": 332,
+              "bottom": 450,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 754,
+              "right": 1074,
+              "top": 332,
+              "bottom": 450,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 1074,
+              "right": 1393,
+              "top": 332,
+              "bottom": 450,
+              "width": 320,
+              "height": 118
+            }
+          ]
+        },
+        "filters": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 483,
+            "bottom": 631,
+            "width": 1280,
+            "height": 148
+          },
+          "searchBox": {
+            "left": 131,
+            "right": 1377,
+            "top": 500,
+            "bottom": 536,
+            "width": 1246,
+            "height": 36
+          },
+          "selectColumns": 6,
+          "selectBoxes": [
+            {
+              "left": 131,
+              "right": 330,
+              "top": 548,
+              "bottom": 584,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 340,
+              "right": 540,
+              "top": 548,
+              "bottom": 584,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 550,
+              "right": 749,
+              "top": 548,
+              "bottom": 584,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 759,
+              "right": 958,
+              "top": 548,
+              "bottom": 584,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 968,
+              "right": 1168,
+              "top": 548,
+              "bottom": 584,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 1178,
+              "right": 1377,
+              "top": 548,
+              "bottom": 584,
+              "width": 199,
+              "height": 36
+            }
+          ],
+          "noticeBox": {
+            "left": 1230,
+            "right": 1390,
+            "top": 613,
+            "bottom": 631,
+            "width": 160,
+            "height": 18
+          }
+        },
+        "records": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 663,
+            "bottom": 1223,
+            "width": 1280,
+            "height": 560
+          },
+          "tableVisible": true,
+          "tableDisplay": "block",
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 114,
+            "right": 1394,
+            "top": 663,
+            "bottom": 1223,
+            "width": 1280,
+            "height": 560
+          },
+          "cardsVisible": false,
+          "cardsDisplay": "none",
+          "cardsBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cards": [
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          ],
+          "cardIndicators": [
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            }
+          ]
+        },
+        "sources": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 1255,
+            "bottom": 1658,
+            "width": 1280,
+            "height": 403
+          },
+          "rows": [
+            {
+              "left": 115,
+              "right": 1393,
+              "top": 1345,
+              "bottom": 1422,
+              "width": 1278,
+              "height": 77
+            },
+            {
+              "left": 115,
+              "right": 1393,
+              "top": 1422,
+              "bottom": 1501,
+              "width": 1278,
+              "height": 78
+            },
+            {
+              "left": 115,
+              "right": 1393,
+              "top": 1501,
+              "bottom": 1579,
+              "width": 1278,
+              "height": 78
+            },
+            {
+              "left": 115,
+              "right": 1393,
+              "top": 1579,
+              "bottom": 1657,
+              "width": 1278,
+              "height": 78
+            }
+          ]
+        },
+        "panel": {
+          "visible": false,
+          "box": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "controlsOutsideWrapper": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "desktop 1440×900: risk, terminology, and honesty scan clean (approved risk vocabulary, no forbidden labels, no invented sources/feeds/sandbox/AI/corroboration claims, masked phone, synthetic + not-connected labels visible)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true,
+        "hasMaskedPhone": true,
+        "hasNotConnected": true
+      }
+    },
+    "desktop 1440×900: accessibility structure (single h1, heading hierarchy, labelled sections, named form controls, table/card semantics, unique ids, no unnamed controls)": {
+      "pass": true,
+      "detail": {
+        "h1": "Threat Intelligence",
+        "h1Count": 1,
+        "h2s": [
+          "Intelligence Sources"
+        ],
+        "h3Count": 0,
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "intel-search",
+            "tag": "input",
+            "name": "Search domains, URLs, phone numbers, IP addresses, and advisory IDs"
+          },
+          {
+            "id": "filter-category",
+            "tag": "select",
+            "name": "Threat Category"
+          },
+          {
+            "id": "filter-type",
+            "tag": "select",
+            "name": "Indicator Type"
+          },
+          {
+            "id": "filter-severity",
+            "tag": "select",
+            "name": "Severity"
+          },
+          {
+            "id": "filter-status",
+            "tag": "select",
+            "name": "Advisory Status"
+          },
+          {
+            "id": "filter-source",
+            "tag": "select",
+            "name": "Source"
+          },
+          {
+            "id": "filter-date",
+            "tag": "select",
+            "name": "Date Range"
+          }
+        ],
+        "dupIds": [],
+        "tables": [
+          {
+            "id": "intel-table-wrap",
+            "caption": "Synthetic threat intelligence demonstration records",
+            "colCount": 9,
+            "thScopes": [
+              "col",
+              "col",
+              "col",
+              "col",
+              "col",
+              "col",
+              "col",
+              "col",
+              "col"
+            ],
+            "ariaSorts": [
+              "none",
+              "none",
+              null,
+              null,
+              "none",
+              null,
+              null,
+              "none",
+              null
+            ]
+          }
+        ],
+        "sortButtons": [
+          "Sort by Advisory ID",
+          "Sort by Threat Name",
+          "Sort by Severity",
+          "Sort by Updated"
+        ],
+        "inspectCount": 8,
+        "sections": [
+          {
+            "ariaLabel": "Intelligence overview"
+          },
+          {
+            "ariaLabel": "Search and filter threat intelligence"
+          },
+          {
+            "ariaLabel": "Threat intelligence records"
+          },
+          {
+            "ariaLabel": "Intelligence sources"
+          }
+        ],
+        "live": [
+          {
+            "id": "results-count-label",
+            "live": "polite",
+            "atomic": "true"
+          }
+        ],
+        "hiddenFocusable": 0,
+        "panelHidden": true
+      }
+    },
+    "desktop 1440×900: 1280px column; 4 stats in one row; 6 filters in one row; nine-column table visible without horizontal scroll (cards hidden); sources rows horizontal": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 1706,
+          "width": 1280,
+          "height": 1626
+        },
+        "overview": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 331,
+            "bottom": 451,
+            "width": 1280,
+            "height": 120
+          },
+          "gridColumns": 4,
+          "cells": [
+            {
+              "left": 115,
+              "right": 435,
+              "top": 332,
+              "bottom": 450,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 435,
+              "right": 754,
+              "top": 332,
+              "bottom": 450,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 754,
+              "right": 1074,
+              "top": 332,
+              "bottom": 450,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 1074,
+              "right": 1393,
+              "top": 332,
+              "bottom": 450,
+              "width": 320,
+              "height": 118
+            }
+          ]
+        },
+        "filters": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 483,
+            "bottom": 631,
+            "width": 1280,
+            "height": 148
+          },
+          "searchBox": {
+            "left": 131,
+            "right": 1377,
+            "top": 500,
+            "bottom": 536,
+            "width": 1246,
+            "height": 36
+          },
+          "selectColumns": 6,
+          "selectBoxes": [
+            {
+              "left": 131,
+              "right": 330,
+              "top": 548,
+              "bottom": 584,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 340,
+              "right": 540,
+              "top": 548,
+              "bottom": 584,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 550,
+              "right": 749,
+              "top": 548,
+              "bottom": 584,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 759,
+              "right": 958,
+              "top": 548,
+              "bottom": 584,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 968,
+              "right": 1168,
+              "top": 548,
+              "bottom": 584,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 1178,
+              "right": 1377,
+              "top": 548,
+              "bottom": 584,
+              "width": 199,
+              "height": 36
+            }
+          ],
+          "noticeBox": {
+            "left": 1230,
+            "right": 1390,
+            "top": 613,
+            "bottom": 631,
+            "width": 160,
+            "height": 18
+          }
+        },
+        "records": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 663,
+            "bottom": 1223,
+            "width": 1280,
+            "height": 560
+          },
+          "tableVisible": true,
+          "tableDisplay": "block",
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 114,
+            "right": 1394,
+            "top": 663,
+            "bottom": 1223,
+            "width": 1280,
+            "height": 560
+          },
+          "cardsVisible": false,
+          "cardsDisplay": "none",
+          "cardsBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cards": [
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          ],
+          "cardIndicators": [
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "scrollWidth": 0,
+              "clientWidth": 0
+            }
+          ]
+        },
+        "sources": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 1255,
+            "bottom": 1658,
+            "width": 1280,
+            "height": 403
+          },
+          "rows": [
+            {
+              "left": 115,
+              "right": 1393,
+              "top": 1345,
+              "bottom": 1422,
+              "width": 1278,
+              "height": 77
+            },
+            {
+              "left": 115,
+              "right": 1393,
+              "top": 1422,
+              "bottom": 1501,
+              "width": 1278,
+              "height": 78
+            },
+            {
+              "left": 115,
+              "right": 1393,
+              "top": 1501,
+              "bottom": 1579,
+              "width": 1278,
+              "height": 78
+            },
+            {
+              "left": 115,
+              "right": 1393,
+              "top": 1579,
+              "bottom": 1657,
+              "width": 1278,
+              "height": 78
+            }
+          ]
+        },
+        "headerButtons": {
+          "refresh": {
+            "left": 1193,
+            "right": 1292,
+            "top": 138,
+            "bottom": 174,
+            "width": 99,
+            "height": 36
+          },
+          "export": {
+            "left": 1302,
+            "right": 1394,
+            "top": 138,
+            "bottom": 174,
+            "width": 92,
+            "height": 36
+          },
+          "snapshot": {
+            "left": 892,
+            "right": 1179,
+            "top": 147,
+            "bottom": 165,
+            "width": 287,
+            "height": 18
+          }
+        }
+      }
+    },
+    "search: querying \"utility\" filters to ADV-2026-0412, updates live count to 1 of 8, reveals Clear filters, and mirrors q in the URL": {
+      "pass": true,
+      "detail": {
+        "search": "?q=utility",
+        "ids": [
+          "ADV-2026-0412"
+        ],
+        "count": "Showing 1 of 8 advisories",
+        "clearExists": true
+      }
+    },
+    "search: masked phone fragment \"98200\" matches ADV-2026-0398 and never exposes the unmasked number": {
+      "pass": true,
+      "detail": {
+        "ids": [
+          "ADV-2026-0398"
+        ],
+        "indicator": "+91-98200-****2"
+      }
+    },
+    "empty state: unmatched search hides table/cards, shows \"No matching advisories found\" with Reset filters, announces 0 of 8, and preserves the q param": {
+      "pass": true,
+      "detail": {
+        "emptyState": {
+          "visible": true,
+          "heading": "No matching advisories found",
+          "body": "Try broadening your search query or resetting one or more intelligence filters.",
+          "resetLabel": "Reset filters"
+        },
+        "count": "Showing 0 of 8 advisories",
+        "tableVisible": false,
+        "search": "?q=zzzz-no-such-advisory"
+      }
+    },
+    "empty state Reset filters restores all 8 advisories, clears the search input and URL params, and hides Clear filters": {
+      "pass": true,
+      "detail": {
+        "ids": [
+          "ADV-2026-0412",
+          "ADV-2026-0409",
+          "ADV-2026-0405",
+          "ADV-2026-0398",
+          "ADV-2026-0391",
+          "ADV-2026-0384",
+          "ADV-2026-0372",
+          "ADV-2026-0340"
+        ],
+        "search": "",
+        "count": "Showing 8 of 8 advisories",
+        "searchValue": ""
+      }
+    },
+    "filters: Category=Phishing narrows to 0412+0372; adding Type=URL, Severity=Moderate, Status=Pending Verification, Source=Unverified Community Claim, Date=30d narrows to ADV-2026-0372; narrowing to Date=7d yields the empty state": {
+      "pass": true,
+      "detail": {
+        "catPhishing": [
+          "ADV-2026-0412",
+          "ADV-2026-0372"
+        ],
+        "catType": [
+          "ADV-2026-0372"
+        ],
+        "combinedFilters": {
+          "ids": [
+            "ADV-2026-0372"
+          ],
+          "row": {
+            "id": "ADV-2026-0372",
+            "name": "KYC Expiry Bank Account Suspension SMS",
+            "category": "Phishing",
+            "indicator": "https://kyc-update-alert[.]info/verify",
+            "indicatorTitle": "https://kyc-update-alert[.]info/verify",
+            "indicatorType": "URL",
+            "severity": "Moderate",
+            "source": "Unverified Community Claim",
+            "status": "Pending Verification",
+            "updated": "12d ago",
+            "actionText": "Inspect",
+            "actionAria": "Inspect advisory ADV-2026-0372",
+            "ariaExpanded": "false",
+            "ariaControls": "advisory-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          "search": "?category=Phishing&type=URL&severity=Moderate&status=Pending+Verification&source=Unverified+Community+Claim&date=30d"
+        },
+        "combinedEmpty": {
+          "count": "Showing 0 of 8 advisories",
+          "empty": {
+            "visible": true,
+            "heading": "No matching advisories found",
+            "body": "Try broadening your search query or resetting one or more intelligence filters.",
+            "resetLabel": "Reset filters"
+          },
+          "search": "?category=Phishing&type=URL&severity=Moderate&status=Pending+Verification&source=Unverified+Community+Claim&date=7d"
+        }
+      }
+    },
+    "Clear filters reset: clears all six select filters and search, restores 8 rows, clears URL query, hides Clear filters": {
+      "pass": true,
+      "detail": {
+        "ids": [
+          "ADV-2026-0412",
+          "ADV-2026-0409",
+          "ADV-2026-0405",
+          "ADV-2026-0398",
+          "ADV-2026-0391",
+          "ADV-2026-0384",
+          "ADV-2026-0372",
+          "ADV-2026-0340"
+        ],
+        "search": "",
+        "selects": [
+          "filter-category:all",
+          "filter-type:all",
+          "filter-severity:all",
+          "filter-status:all",
+          "filter-source:all",
+          "filter-date:all"
+        ]
+      }
+    },
+    "filter matrix: Date (7d=6, 30d=7, 90d=8), Status (Active 5, Pending 2, Outdated 1), Severity (High 3, Elevated 3, Moderate 1, Low 1), Type (Domain 3, URL 2, Phone/Email/IP 1 each), and all six Categories return the exact expected IDs": {
+      "pass": true,
+      "detail": {
+        "filterCounts": {
+          "date7d": [
+            "ADV-2026-0412",
+            "ADV-2026-0409",
+            "ADV-2026-0405",
+            "ADV-2026-0398",
+            "ADV-2026-0391",
+            "ADV-2026-0384"
+          ],
+          "date30d": [
+            "ADV-2026-0412",
+            "ADV-2026-0409",
+            "ADV-2026-0405",
+            "ADV-2026-0398",
+            "ADV-2026-0391",
+            "ADV-2026-0384",
+            "ADV-2026-0372"
+          ],
+          "date90d": [
+            "ADV-2026-0412",
+            "ADV-2026-0409",
+            "ADV-2026-0405",
+            "ADV-2026-0398",
+            "ADV-2026-0391",
+            "ADV-2026-0384",
+            "ADV-2026-0372",
+            "ADV-2026-0340"
+          ],
+          "active": [
+            "ADV-2026-0412",
+            "ADV-2026-0409",
+            "ADV-2026-0405",
+            "ADV-2026-0398",
+            "ADV-2026-0391"
+          ],
+          "pending": [
+            "ADV-2026-0384",
+            "ADV-2026-0372"
+          ],
+          "outdated": [
+            "ADV-2026-0340"
+          ],
+          "severityHigh": [
+            "ADV-2026-0412",
+            "ADV-2026-0409",
+            "ADV-2026-0391"
+          ],
+          "severityElevated": [
+            "ADV-2026-0405",
+            "ADV-2026-0398",
+            "ADV-2026-0384"
+          ],
+          "severityModerate": [
+            "ADV-2026-0372"
+          ],
+          "severityLow": [
+            "ADV-2026-0340"
+          ],
+          "typeDomain": [
+            "ADV-2026-0412",
+            "ADV-2026-0384",
+            "ADV-2026-0340"
+          ],
+          "typeUrl": [
+            "ADV-2026-0409",
+            "ADV-2026-0372"
+          ],
+          "typePhone": [
+            "ADV-2026-0398"
+          ],
+          "typeEmail": [
+            "ADV-2026-0405"
+          ],
+          "typeIp": [
+            "ADV-2026-0391"
+          ]
+        },
+        "categoryMatrix": {
+          "Phishing": [
+            "ADV-2026-0412",
+            "ADV-2026-0372"
+          ],
+          "Financial Fraud": [
+            "ADV-2026-0384"
+          ],
+          "Impersonation": [
+            "ADV-2026-0405",
+            "ADV-2026-0340"
+          ],
+          "Job Scams": [
+            "ADV-2026-0398"
+          ],
+          "Delivery Scams": [
+            "ADV-2026-0409"
+          ],
+          "Credential Theft": [
+            "ADV-2026-0391"
+          ]
+        }
+      }
+    },
+    "sorting (Advisory ID): header button toggles ascending/descending, aria-sort reflects direction, URL syncs sort=id_asc/id_desc, and both table and card lists reorder": {
+      "pass": true,
+      "detail": {
+        "ascIds": [
+          "ADV-2026-0340",
+          "ADV-2026-0372",
+          "ADV-2026-0384",
+          "ADV-2026-0391",
+          "ADV-2026-0398",
+          "ADV-2026-0405",
+          "ADV-2026-0409",
+          "ADV-2026-0412"
+        ],
+        "ascAriaSort": "ascending",
+        "ascSearch": "?sort=id_asc",
+        "descIds": [
+          "ADV-2026-0412",
+          "ADV-2026-0409",
+          "ADV-2026-0405",
+          "ADV-2026-0398",
+          "ADV-2026-0391",
+          "ADV-2026-0384",
+          "ADV-2026-0372",
+          "ADV-2026-0340"
+        ],
+        "descAriaSort": "descending",
+        "descSearch": "?sort=id_desc"
+      }
+    },
+    "sorting (Updated): ascending lists oldest first (0340 → 0412) and descending lists newest first (0412 → 0340) with aria-sort updated": {
+      "pass": true,
+      "detail": {
+        "asc": [
+          "ADV-2026-0340",
+          "ADV-2026-0372",
+          "ADV-2026-0384",
+          "ADV-2026-0391",
+          "ADV-2026-0398",
+          "ADV-2026-0405",
+          "ADV-2026-0409",
+          "ADV-2026-0412"
+        ],
+        "desc": [
+          "ADV-2026-0412",
+          "ADV-2026-0409",
+          "ADV-2026-0405",
+          "ADV-2026-0398",
+          "ADV-2026-0391",
+          "ADV-2026-0384",
+          "ADV-2026-0372",
+          "ADV-2026-0340"
+        ],
+        "ascAria": "ascending"
+      }
+    },
+    "sorting (Severity): ascending places Low → High and descending places the three High rows first followed by Elevated, Moderate, Low": {
+      "pass": true,
+      "detail": {
+        "asc": [
+          "ADV-2026-0340:Low",
+          "ADV-2026-0372:Moderate",
+          "ADV-2026-0384:Elevated",
+          "ADV-2026-0398:Elevated",
+          "ADV-2026-0405:Elevated",
+          "ADV-2026-0391:High",
+          "ADV-2026-0409:High",
+          "ADV-2026-0412:High"
+        ],
+        "desc": [
+          "ADV-2026-0412:High",
+          "ADV-2026-0409:High",
+          "ADV-2026-0391:High",
+          "ADV-2026-0405:Elevated",
+          "ADV-2026-0398:Elevated",
+          "ADV-2026-0384:Elevated",
+          "ADV-2026-0372:Moderate",
+          "ADV-2026-0340:Low"
+        ]
+      }
+    },
+    "sorting (Threat Name): ascending orders names alphabetically (A → Z) and descending reverses the order": {
+      "pass": true,
+      "detail": {
+        "asc": [
+          "Credential Harvesting Reverse-Proxy Host",
+          "Executive Wire Transfer Impersonation",
+          "Fake Courier Customs Clearance Link",
+          "High-Yield Crypto Doubling Portal",
+          "KYC Expiry Bank Account Suspension SMS",
+          "Legacy Tax Refund Portal Spoof",
+          "Prepaid Task & Remote Job Deposit Fraud",
+          "Utility Disconnection Billing Phishing"
+        ],
+        "desc": [
+          "Utility Disconnection Billing Phishing",
+          "Prepaid Task & Remote Job Deposit Fraud",
+          "Legacy Tax Refund Portal Spoof",
+          "KYC Expiry Bank Account Suspension SMS",
+          "High-Yield Crypto Doubling Portal",
+          "Fake Courier Customs Clearance Link",
+          "Executive Wire Transfer Impersonation",
+          "Credential Harvesting Reverse-Proxy Host"
+        ],
+        "expected": [
+          "Credential Harvesting Reverse-Proxy Host",
+          "Executive Wire Transfer Impersonation",
+          "Fake Courier Customs Clearance Link",
+          "High-Yield Crypto Doubling Portal",
+          "KYC Expiry Bank Account Suspension SMS",
+          "Legacy Tax Refund Portal Spoof",
+          "Prepaid Task & Remote Job Deposit Fraud",
+          "Utility Disconnection Billing Phishing"
+        ]
+      }
+    },
+    "Inspect (ADV-2026-0409): opens the details panel, sets advisory param, marks row Inspecting (aria-expanded=true), and moves focus to the panel heading": {
+      "pass": true,
+      "detail": {
+        "search": "?advisory=ADV-2026-0409",
+        "row": {
+          "id": "ADV-2026-0409",
+          "name": "Fake Courier Customs Clearance Link",
+          "category": "Delivery Scams",
+          "indicator": "https://parcel-fee-redelivery[.]com/track",
+          "indicatorTitle": "https://parcel-fee-redelivery[.]com/track",
+          "indicatorType": "URL",
+          "severity": "High",
+          "source": "Synthetic Advisory Fixture",
+          "status": "Active",
+          "updated": "2h ago",
+          "actionText": "Inspecting",
+          "actionAria": "Inspect advisory ADV-2026-0409",
+          "ariaExpanded": "true",
+          "ariaControls": "advisory-detail-panel",
+          "rowClass": "bg-surface-elevated"
+        },
+        "focusAfterOpen": {
+          "id": "detail-threat-name",
+          "tag": "H2"
+        }
+      }
+    },
+    "panel header + metadata (0409): ID chip, h2 name, Active status pill, Close button, and four metadata fields with Demo Reference Time (no \"Last Verified\" claim)": {
+      "pass": true,
+      "detail": {
+        "id": "ADV-2026-0409",
+        "name": "Fake Courier Customs Clearance Link",
+        "status": "Active",
+        "meta": [
+          {
+            "label": "Threat Category",
+            "value": "Delivery Scams"
+          },
+          {
+            "label": "Severity",
+            "value": "High"
+          },
+          {
+            "label": "First Observed",
+            "value": "Dec 15, 2026 (Demo)"
+          },
+          {
+            "label": "Demo Reference Time",
+            "value": "Dec 24, 2026 · 12:30 UTC (Demo)"
+          }
+        ]
+      }
+    },
+    "panel body (0409): description, two masked indicators with Copy buttons, separate evidence lanes, synthetic source reference, related investigations, and protective actions": {
+      "pass": true,
+      "detail": {
+        "advisoryId": "ADV-2026-0409",
+        "name": "Fake Courier Customs Clearance Link",
+        "nameTag": "H2",
+        "status": "Active",
+        "statusDashed": false,
+        "closeLabel": "Close",
+        "meta": [
+          {
+            "label": "Threat Category",
+            "value": "Delivery Scams"
+          },
+          {
+            "label": "Severity",
+            "value": "High"
+          },
+          {
+            "label": "First Observed",
+            "value": "Dec 15, 2026 (Demo)"
+          },
+          {
+            "label": "Demo Reference Time",
+            "value": "Dec 24, 2026 · 12:30 UTC (Demo)"
+          }
+        ],
+        "description": "Synthetic demonstration advisory illustrating SMS notices that claim a parcel is held pending a small redelivery fee and lead to a credential-harvesting checkout page. No real message, URL, or courier was contacted.",
+        "indicators": [
+          {
+            "value": "https://parcel-fee-redelivery[.]com/track",
+            "copyText": "Copy",
+            "copyAria": "Copy indicator https://parcel-fee-redelivery[.]com/track",
+            "copyH": 22,
+            "copyW": 48
+          },
+          {
+            "value": "parcel-fee-redelivery[.]com",
+            "copyText": "Copy",
+            "copyAria": "Copy indicator parcel-fee-redelivery[.]com",
+            "copyH": 22,
+            "copyW": 48
+          }
+        ],
+        "observedFacts": "Observed fixture fields: a masked courier-fee URL sample and its public host placeholder. No page was opened, redirected, or inspected.",
+        "analytical": "Illustrative pattern only: small fee amounts can act as a low-friction pretext for payment-card entry. Demonstration content, not a finding.",
+        "supporting": "Synthetic fixture note only. No advisory bulletin, URL capture, or isolated inspection exists for this record.",
+        "external": "Not queried. No external advisory catalog, registry, feed, or verification source was contacted or matched for this record.",
+        "community": "None connected. No community reports were retrieved, and unverified claims are never treated as confirmed or as proof of fraud.",
+        "sources": "Synthetic demonstration origin: Synthetic Advisory Fixture. No real advisory source or reference identifier is cited.",
+        "actions": [
+          "Check tracking numbers directly on the official courier website.",
+          "Never pay redelivery fees through unsolicited SMS links."
+        ],
+        "related": [
+          {
+            "text": "View INV-2026-0394 · High Risk",
+            "href": "/investigations/INV-2026-0394",
+            "aria": "View related investigation INV-2026-0394",
+            "h": 32,
+            "w": 266
+          },
+          {
+            "text": "View INV-2026-0361 · High Risk",
+            "href": "/investigations/INV-2026-0361",
+            "aria": "View related investigation INV-2026-0361",
+            "h": 32,
+            "w": 263
+          }
+        ],
+        "relatedEmpty": "",
+        "headings": [
+          "Threat Description",
+          "Affected Indicators",
+          "Observed Facts",
+          "Analytical Observations (Synthetic)",
+          "Supporting Evidence",
+          "External Verified Intelligence",
+          "Unverified Community Claims",
+          "Source References",
+          "Related Investigations",
+          "Recommended Protective Actions"
+        ],
+        "body": "ADV-2026-0409 Fake Courier Customs Clearance Link Active Close Threat Category Delivery Scams Severity High First Observed Dec 15, 2026 (Demo) Demo Reference Time Dec 24, 2026 · 12:30 UTC (Demo) Threat Description Synthetic demonstration advisory illustrating SMS notices that claim a parcel is held pending a small redelivery fee and lead to a credential-harvesting checkout page. No real message, URL, or courier was contacted. Affected Indicators https://parcel-fee-redelivery[.]com/track Copy parcel-fee-redelivery[.]com Copy Observed Facts Observed fixture fields: a masked courier-fee URL sample and its public host placeholder. No page was opened, redirected, or inspected. Analytical Observations (Synthetic) Illustrative pattern only: small fee amounts can act as a low-friction pretext for payment-card entry. Demonstration content, not a finding. Supporting Evidence Synthetic fixture note only. No advisory bulletin, URL capture, or isolated inspection exists for this record. External Verified Intelligence Not queried. No external advisory catalog, registry, feed, or verification source was contacted or matched for this record. Unverified Community Claims None connected. No community reports were retrieved, and unverified claims are never treated as confirmed or as proof of fraud. Source References Synthetic demonstration origin: Synthetic Advisory Fixture. No real advisory source or reference identifier is cited. Related Investigations View INV-2026-0394 · High Risk View INV-2026-0361 · High Risk Recommended Protective Actions Check tracking numbers directly on the official courier website. Never pay redelivery fees through unsolicited SMS links."
+      }
+    },
+    "panel trust scan (0409): approved risk vocabulary only, no forbidden labels, no invented advisory/source/feed/sandbox/corroboration claims, masked identifiers, synthetic labels visible": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true,
+        "hasMaskedPhone": true,
+        "hasNotConnected": true
+      }
+    },
+    "panel Copy indicator: copies the exact masked indicator to the clipboard and announces success via toast": {
+      "pass": true,
+      "detail": {
+        "copied": [
+          "https://parcel-fee-redelivery[.]com/track"
+        ],
+        "toasts": [
+          "Masked indicator copied to clipboard."
+        ]
+      }
+    },
+    "panel switching: Inspect on another row (ADV-2026-0412) updates panel content, URL advisory param, selected row state, and heading focus": {
+      "pass": true,
+      "detail": {
+        "search": "?advisory=ADV-2026-0412",
+        "panelId": "ADV-2026-0412",
+        "related": [
+          {
+            "text": "View INV-2026-0418 · High Risk",
+            "href": "/investigations/INV-2026-0418",
+            "aria": "View related investigation INV-2026-0418",
+            "h": 32,
+            "w": 263
+          }
+        ],
+        "focusAfterSwitch": "detail-threat-name"
+      }
+    },
+    "panel Close: hides the panel, removes advisory param, restores all Inspect labels/aria-expanded=false, and returns focus to the visible Inspect trigger": {
+      "pass": true,
+      "detail": {
+        "search": "",
+        "panelVisible": false,
+        "focusAfterClose": {
+          "attr": "ADV-2026-0412",
+          "id": ""
+        }
+      }
+    },
+    "keyboard: Enter on a focused Inspect button opens the panel and focuses its heading; Escape inside the panel closes it and restores focus to the Inspect button": {
+      "pass": true,
+      "detail": {
+        "kbOpenFocus": {
+          "id": "detail-threat-name",
+          "panelId": "ADV-2026-0409"
+        },
+        "kbAfterEscape": {
+          "panelHidden": true,
+          "focusAttr": "ADV-2026-0409",
+          "search": ""
+        }
+      }
+    },
+    "unverified community record (0372): Pending Verification pill (dashed), indicative marker only in External lane, community claims explicitly unconfirmed and never proof of fraud, empty related state": {
+      "pass": true,
+      "detail": {
+        "advisoryId": "ADV-2026-0372",
+        "name": "KYC Expiry Bank Account Suspension SMS",
+        "nameTag": "H2",
+        "status": "Pending Verification",
+        "statusDashed": true,
+        "closeLabel": "Close",
+        "meta": [
+          {
+            "label": "Threat Category",
+            "value": "Phishing"
+          },
+          {
+            "label": "Severity",
+            "value": "Moderate"
+          },
+          {
+            "label": "First Observed",
+            "value": "Dec 10, 2026 (Demo)"
+          },
+          {
+            "label": "Demo Reference Time",
+            "value": "Pending verification (Demo)"
+          }
+        ],
+        "description": "Synthetic demonstration advisory illustrating a bank-KYC suspension SMS lure that directs recipients to an external web form. Seeded from an unverified community-style claim; no message, bank, or endpoint was contacted.",
+        "indicators": [
+          {
+            "value": "https://kyc-update-alert[.]info/verify",
+            "copyText": "Copy",
+            "copyAria": "Copy indicator https://kyc-update-alert[.]info/verify",
+            "copyH": 22,
+            "copyW": 48
+          }
+        ],
+        "observedFacts": "Observed fixture fields: a masked URL placeholder and an unverified community-style source label. No sender, bank relationship, or URL metadata was checked.",
+        "analytical": "Illustrative pattern only: account-suspension warnings can pressure recipients to re-submit identity details quickly. This claim remains unconfirmed.",
+        "supporting": "Synthetic fixture note only. No archived URL metadata, feed synchronization, or external evidence exists for this record.",
+        "external": "Not queried. No external advisory catalog, registry, feed, or verification source was contacted or matched for this record.",
+        "community": "Seeded from an unverified synthetic community-style claim. It is not confirmed, has not been reviewed, and is never treated as proof of fraud or used as a volume signal.",
+        "sources": "Synthetic demonstration origin: Unverified Community Claim. No real advisory source or reference identifier is cited.",
+        "actions": [
+          "Update KYC details only inside official banking apps or branch offices.",
+          "Do not open links in unexpected account-suspension messages."
+        ],
+        "related": [],
+        "relatedEmpty": "No related synthetic investigation is linked to this record.",
+        "headings": [
+          "Threat Description",
+          "Affected Indicators",
+          "Observed Facts",
+          "Analytical Observations (Synthetic)",
+          "Supporting Evidence",
+          "External Verified Intelligence",
+          "Unverified Community Claims",
+          "Source References",
+          "Related Investigations",
+          "Recommended Protective Actions"
+        ],
+        "body": "ADV-2026-0372 KYC Expiry Bank Account Suspension SMS Pending Verification Close Threat Category Phishing Severity Moderate First Observed Dec 10, 2026 (Demo) Demo Reference Time Pending verification (Demo) Threat Description Synthetic demonstration advisory illustrating a bank-KYC suspension SMS lure that directs recipients to an external web form. Seeded from an unverified community-style claim; no message, bank, or endpoint was contacted. Affected Indicators https://kyc-update-alert[.]info/verify Copy Observed Facts Observed fixture fields: a masked URL placeholder and an unverified community-style source label. No sender, bank relationship, or URL metadata was checked. Analytical Observations (Synthetic) Illustrative pattern only: account-suspension warnings can pressure recipients to re-submit identity details quickly. This claim remains unconfirmed. Supporting Evidence Synthetic fixture note only. No archived URL metadata, feed synchronization, or external evidence exists for this record. External Verified Intelligence Not queried. No external advisory catalog, registry, feed, or verification source was contacted or matched for this record. Unverified Community Claims Seeded from an unverified synthetic community-style claim. It is not confirmed, has not been reviewed, and is never treated as proof of fraud or used as a volume signal. Source References Synthetic demonstration origin: Unverified Community Claim. No real advisory source or reference identifier is cited. Related Investigations No related synthetic investigation is linked to this record. Recommended Protective Actions Update KYC details only inside official banking apps or branch offices. Do not open links in unexpected account-suspension messages."
+      }
+    },
+    "invalid URL params: bogus advisory ID, filters, date, and sort fall back gracefully — panel stays hidden, all 8 rows render, selects show All, and sort buttons report aria-sort=none": {
+      "pass": true,
+      "detail": {
+        "panelVisible": false,
+        "ids": [
+          "ADV-2026-0412",
+          "ADV-2026-0409",
+          "ADV-2026-0405",
+          "ADV-2026-0398",
+          "ADV-2026-0391",
+          "ADV-2026-0384",
+          "ADV-2026-0372",
+          "ADV-2026-0340"
+        ],
+        "selects": [
+          "filter-category:all",
+          "filter-type:all",
+          "filter-severity:all",
+          "filter-status:all",
+          "filter-source:all",
+          "filter-date:all"
+        ],
+        "sorts": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
+    },
+    "deep link: ?q=kyc&status=Pending+Verification&sort=id_asc&advisory=ADV-2026-0372 restores search text, filter value, filtered row, sort direction, and open details panel": {
+      "pass": true,
+      "detail": {
+        "search": "?q=kyc&status=Pending+Verification&sort=id_asc&advisory=ADV-2026-0372",
+        "searchValue": "kyc",
+        "ids": [
+          "ADV-2026-0372"
+        ],
+        "panelId": "ADV-2026-0372",
+        "ariaSort": "ascending"
+      }
+    },
+    "related investigation navigation: panel View INV-2026-0394 opens the existing detail record; browser Back restores Threat Intelligence with search, filter, row, and open panel from the URL, and Forward/Back repeat cleanly": {
+      "pass": true,
+      "detail": {
+        "beforeRelated": {
+          "search": "?q=courier&category=Delivery+Scams&advisory=ADV-2026-0409",
+          "ids": [
+            "ADV-2026-0409"
+          ],
+          "panelId": "ADV-2026-0409"
+        },
+        "relatedPage": {
+          "pathname": "/investigations/INV-2026-0394",
+          "h1": "Investigation Detail",
+          "idChip": "INV-2026-0394",
+          "artifact": "https://parcel-fee-redelivery[.]com/track?ref=pkg_****41"
+        },
+        "restoredFromDetail": {
+          "search": "?q=courier&category=Delivery+Scams&advisory=ADV-2026-0409",
+          "searchValue": "courier",
+          "category": "Delivery Scams",
+          "ids": [
+            "ADV-2026-0409"
+          ],
+          "panelId": "ADV-2026-0409"
+        },
+        "forwardPage": {
+          "pathname": "/investigations/INV-2026-0394",
+          "h1": "Investigation Detail",
+          "idChip": "INV-2026-0394"
+        },
+        "restoredAgain": {
+          "search": "?q=courier&category=Delivery+Scams&advisory=ADV-2026-0409",
+          "ids": [
+            "ADV-2026-0409"
+          ],
+          "panelId": "ADV-2026-0409"
+        }
+      }
+    },
+    "route integration: Phase 08 View Advisory link and Overview \"Review Advisory\" action both navigate to the real Threat Intelligence screen (8 rows, no placeholder text)": {
+      "pass": true,
+      "detail": {
+        "viaDetail": {
+          "pathname": "/threat-intelligence",
+          "h1": "Threat Intelligence",
+          "rows": 8,
+          "bodyHasPlaceholder": false
+        },
+        "viaOverview": {
+          "pathname": "/threat-intelligence",
+          "h1": "Threat Intelligence",
+          "rows": 8,
+          "title": "Threat Intelligence — ScamSaathi"
+        }
+      }
+    },
+    "header actions: Refresh explains the catalog is a static synthetic snapshot (nothing refreshed); Export explains unavailability with no file/download/network call": {
+      "pass": true,
+      "detail": {
+        "refreshToasts": [
+          "Demonstration preview: the catalog is a static synthetic snapshot, so nothing was refreshed."
+        ],
+        "exportToasts": [
+          "Demonstration preview: the catalog is a static synthetic snapshot, so nothing was refreshed.",
+          "Demonstration preview: export is unavailable, so no file was generated."
+        ],
+        "headerSpy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 128,
+          "resourceAfter": 128
+        },
+        "downloadEvents": []
+      }
+    },
+    "tablet 768×1024: no horizontal overflow, clipped text/controls, or overlapping interactive elements": {
+      "pass": true,
+      "detail": {
+        "vw": 768,
+        "vh": 1024,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "mainScrollWidth": 768,
+        "mainClientWidth": 768,
+        "wrapper": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 3016,
+          "width": 720,
+          "height": 2936
+        },
+        "header": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 251,
+          "width": 720,
+          "height": 171
+        },
+        "overview": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 404,
+            "bottom": 643,
+            "width": 720,
+            "height": 239
+          },
+          "gridColumns": 2,
+          "cells": [
+            {
+              "left": 25,
+              "right": 384,
+              "top": 405,
+              "bottom": 523,
+              "width": 359,
+              "height": 118
+            },
+            {
+              "left": 384,
+              "right": 743,
+              "top": 405,
+              "bottom": 523,
+              "width": 359,
+              "height": 118
+            },
+            {
+              "left": 25,
+              "right": 384,
+              "top": 523,
+              "bottom": 642,
+              "width": 359,
+              "height": 119
+            },
+            {
+              "left": 384,
+              "right": 743,
+              "top": 523,
+              "bottom": 642,
+              "width": 359,
+              "height": 119
+            }
+          ]
+        },
+        "filters": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 675,
+            "bottom": 887,
+            "width": 720,
+            "height": 212
+          },
+          "searchBox": {
+            "left": 41,
+            "right": 727,
+            "top": 692,
+            "bottom": 728,
+            "width": 686,
+            "height": 36
+          },
+          "selectColumns": 3,
+          "selectBoxes": [
+            {
+              "left": 41,
+              "right": 263,
+              "top": 740,
+              "bottom": 776,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 273,
+              "right": 495,
+              "top": 740,
+              "bottom": 776,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 505,
+              "right": 727,
+              "top": 740,
+              "bottom": 776,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 41,
+              "right": 263,
+              "top": 786,
+              "bottom": 822,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 273,
+              "right": 495,
+              "top": 786,
+              "bottom": 822,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 505,
+              "right": 727,
+              "top": 786,
+              "bottom": 822,
+              "width": 222,
+              "height": 36
+            }
+          ],
+          "noticeBox": {
+            "left": 580,
+            "right": 740,
+            "top": 860,
+            "bottom": 878,
+            "width": 160,
+            "height": 18
+          }
+        },
+        "records": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 919,
+            "bottom": 2397,
+            "width": 720,
+            "height": 1478
+          },
+          "tableVisible": false,
+          "tableDisplay": "none",
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cardsVisible": true,
+          "cardsDisplay": "flex",
+          "cardsBox": {
+            "left": 24,
+            "right": 744,
+            "top": 919,
+            "bottom": 2397,
+            "width": 720,
+            "height": 1478
+          },
+          "cards": [
+            {
+              "left": 24,
+              "right": 744,
+              "top": 919,
+              "bottom": 1094,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1106,
+              "bottom": 1280,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1292,
+              "bottom": 1466,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1478,
+              "bottom": 1652,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1664,
+              "bottom": 1839,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1851,
+              "bottom": 2025,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 2037,
+              "bottom": 2211,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 2223,
+              "bottom": 2397,
+              "width": 720,
+              "height": 174
+            }
+          ],
+          "cardIndicators": [
+            {
+              "left": 41,
+              "right": 727,
+              "top": 1004,
+              "bottom": 1020,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 1190,
+              "bottom": 1206,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 1376,
+              "bottom": 1392,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 1562,
+              "bottom": 1578,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 1749,
+              "bottom": 1765,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 1935,
+              "bottom": 1951,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 2121,
+              "bottom": 2137,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 2307,
+              "bottom": 2323,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            }
+          ]
+        },
+        "sources": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 2429,
+            "bottom": 2968,
+            "width": 720,
+            "height": 538
+          },
+          "rows": [
+            {
+              "left": 25,
+              "right": 743,
+              "top": 2549,
+              "bottom": 2669,
+              "width": 718,
+              "height": 119
+            },
+            {
+              "left": 25,
+              "right": 743,
+              "top": 2669,
+              "bottom": 2768,
+              "width": 718,
+              "height": 99
+            },
+            {
+              "left": 25,
+              "right": 743,
+              "top": 2768,
+              "bottom": 2867,
+              "width": 718,
+              "height": 99
+            },
+            {
+              "left": 25,
+              "right": 743,
+              "top": 2867,
+              "bottom": 2967,
+              "width": 718,
+              "height": 99
+            }
+          ]
+        },
+        "panel": {
+          "visible": false,
+          "box": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "controlsOutsideWrapper": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "tablet 768×1024: risk, terminology, and honesty scan clean (approved risk vocabulary, no forbidden labels, no invented sources/feeds/sandbox/AI/corroboration claims, masked phone, synthetic + not-connected labels visible)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true,
+        "hasMaskedPhone": true,
+        "hasNotConnected": true
+      }
+    },
+    "tablet 768×1024: accessibility structure (single h1, heading hierarchy, labelled sections, named form controls, table/card semantics, unique ids, no unnamed controls)": {
+      "pass": true,
+      "detail": {
+        "h1": "Threat Intelligence",
+        "h1Count": 1,
+        "h2s": [
+          "Intelligence Sources"
+        ],
+        "h3Count": 8,
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "intel-search",
+            "tag": "input",
+            "name": "Search domains, URLs, phone numbers, IP addresses, and advisory IDs"
+          },
+          {
+            "id": "filter-category",
+            "tag": "select",
+            "name": "Threat Category"
+          },
+          {
+            "id": "filter-type",
+            "tag": "select",
+            "name": "Indicator Type"
+          },
+          {
+            "id": "filter-severity",
+            "tag": "select",
+            "name": "Severity"
+          },
+          {
+            "id": "filter-status",
+            "tag": "select",
+            "name": "Advisory Status"
+          },
+          {
+            "id": "filter-source",
+            "tag": "select",
+            "name": "Source"
+          },
+          {
+            "id": "filter-date",
+            "tag": "select",
+            "name": "Date Range"
+          }
+        ],
+        "dupIds": [],
+        "tables": [],
+        "sortButtons": [],
+        "inspectCount": 8,
+        "sections": [
+          {
+            "ariaLabel": "Intelligence overview"
+          },
+          {
+            "ariaLabel": "Search and filter threat intelligence"
+          },
+          {
+            "ariaLabel": "Threat intelligence records"
+          },
+          {
+            "ariaLabel": "Intelligence sources"
+          }
+        ],
+        "live": [
+          {
+            "id": "results-count-label",
+            "live": "polite",
+            "atomic": "true"
+          }
+        ],
+        "hiddenFocusable": 0,
+        "panelHidden": true
+      }
+    },
+    "tablet 768×1024: 720px column; 2×2 stat grid; 3-column filter grid; desktop table hidden and all 8 advisory cards stacked in single column; sources rows wrap cleanly": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 3016,
+          "width": 720,
+          "height": 2936
+        },
+        "overview": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 404,
+            "bottom": 643,
+            "width": 720,
+            "height": 239
+          },
+          "gridColumns": 2,
+          "cells": [
+            {
+              "left": 25,
+              "right": 384,
+              "top": 405,
+              "bottom": 523,
+              "width": 359,
+              "height": 118
+            },
+            {
+              "left": 384,
+              "right": 743,
+              "top": 405,
+              "bottom": 523,
+              "width": 359,
+              "height": 118
+            },
+            {
+              "left": 25,
+              "right": 384,
+              "top": 523,
+              "bottom": 642,
+              "width": 359,
+              "height": 119
+            },
+            {
+              "left": 384,
+              "right": 743,
+              "top": 523,
+              "bottom": 642,
+              "width": 359,
+              "height": 119
+            }
+          ]
+        },
+        "filters": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 675,
+            "bottom": 887,
+            "width": 720,
+            "height": 212
+          },
+          "searchBox": {
+            "left": 41,
+            "right": 727,
+            "top": 692,
+            "bottom": 728,
+            "width": 686,
+            "height": 36
+          },
+          "selectColumns": 3,
+          "selectBoxes": [
+            {
+              "left": 41,
+              "right": 263,
+              "top": 740,
+              "bottom": 776,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 273,
+              "right": 495,
+              "top": 740,
+              "bottom": 776,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 505,
+              "right": 727,
+              "top": 740,
+              "bottom": 776,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 41,
+              "right": 263,
+              "top": 786,
+              "bottom": 822,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 273,
+              "right": 495,
+              "top": 786,
+              "bottom": 822,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 505,
+              "right": 727,
+              "top": 786,
+              "bottom": 822,
+              "width": 222,
+              "height": 36
+            }
+          ],
+          "noticeBox": {
+            "left": 580,
+            "right": 740,
+            "top": 860,
+            "bottom": 878,
+            "width": 160,
+            "height": 18
+          }
+        },
+        "records": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 919,
+            "bottom": 2397,
+            "width": 720,
+            "height": 1478
+          },
+          "tableVisible": false,
+          "tableDisplay": "none",
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cardsVisible": true,
+          "cardsDisplay": "flex",
+          "cardsBox": {
+            "left": 24,
+            "right": 744,
+            "top": 919,
+            "bottom": 2397,
+            "width": 720,
+            "height": 1478
+          },
+          "cards": [
+            {
+              "left": 24,
+              "right": 744,
+              "top": 919,
+              "bottom": 1094,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1106,
+              "bottom": 1280,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1292,
+              "bottom": 1466,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1478,
+              "bottom": 1652,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1664,
+              "bottom": 1839,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1851,
+              "bottom": 2025,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 2037,
+              "bottom": 2211,
+              "width": 720,
+              "height": 174
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 2223,
+              "bottom": 2397,
+              "width": 720,
+              "height": 174
+            }
+          ],
+          "cardIndicators": [
+            {
+              "left": 41,
+              "right": 727,
+              "top": 1004,
+              "bottom": 1020,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 1190,
+              "bottom": 1206,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 1376,
+              "bottom": 1392,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 1562,
+              "bottom": 1578,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 1749,
+              "bottom": 1765,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 1935,
+              "bottom": 1951,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 2121,
+              "bottom": 2137,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            },
+            {
+              "left": 41,
+              "right": 727,
+              "top": 2307,
+              "bottom": 2323,
+              "width": 686,
+              "height": 16,
+              "scrollWidth": 686,
+              "clientWidth": 686
+            }
+          ]
+        },
+        "sources": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 2429,
+            "bottom": 2968,
+            "width": 720,
+            "height": 538
+          },
+          "rows": [
+            {
+              "left": 25,
+              "right": 743,
+              "top": 2549,
+              "bottom": 2669,
+              "width": 718,
+              "height": 119
+            },
+            {
+              "left": 25,
+              "right": 743,
+              "top": 2669,
+              "bottom": 2768,
+              "width": 718,
+              "height": 99
+            },
+            {
+              "left": 25,
+              "right": 743,
+              "top": 2768,
+              "bottom": 2867,
+              "width": 718,
+              "height": 99
+            },
+            {
+              "left": 25,
+              "right": 743,
+              "top": 2867,
+              "bottom": 2967,
+              "width": 718,
+              "height": 99
+            }
+          ]
+        },
+        "controls": [
+          {
+            "tag": "a",
+            "id": null,
+            "w": 58,
+            "h": 14
+          },
+          {
+            "tag": "button",
+            "id": "refresh-intel-btn",
+            "w": 99,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": "export-intel-btn",
+            "w": 92,
+            "h": 36
+          },
+          {
+            "tag": "input",
+            "id": "intel-search",
+            "w": 686,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-category",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-type",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-severity",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-status",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-source",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-date",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 71,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 71,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 71,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 71,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 71,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 71,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 71,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 71,
+            "h": 36
+          }
+        ]
+      }
+    },
+    "mobile 390×844: no horizontal overflow, clipped text/controls, or overlapping interactive elements": {
+      "pass": true,
+      "detail": {
+        "vw": 390,
+        "vh": 844,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "mainScrollWidth": 390,
+        "mainClientWidth": 390,
+        "wrapper": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 3877,
+          "width": 342,
+          "height": 3797
+        },
+        "header": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 387,
+          "width": 342,
+          "height": 307
+        },
+        "overview": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 625,
+            "bottom": 958,
+            "width": 342,
+            "height": 333
+          },
+          "gridColumns": 2,
+          "cells": [
+            {
+              "left": 25,
+              "right": 195,
+              "top": 626,
+              "bottom": 784,
+              "width": 170,
+              "height": 158
+            },
+            {
+              "left": 195,
+              "right": 365,
+              "top": 626,
+              "bottom": 784,
+              "width": 170,
+              "height": 158
+            },
+            {
+              "left": 25,
+              "right": 195,
+              "top": 784,
+              "bottom": 957,
+              "width": 170,
+              "height": 173
+            },
+            {
+              "left": 195,
+              "right": 365,
+              "top": 784,
+              "bottom": 957,
+              "width": 170,
+              "height": 173
+            }
+          ]
+        },
+        "filters": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 990,
+            "bottom": 1324,
+            "width": 342,
+            "height": 334
+          },
+          "searchBox": {
+            "left": 41,
+            "right": 349,
+            "top": 1007,
+            "bottom": 1051,
+            "width": 308,
+            "height": 44
+          },
+          "selectColumns": 2,
+          "selectBoxes": [
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1063,
+              "bottom": 1107,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1063,
+              "bottom": 1107,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1117,
+              "bottom": 1161,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1117,
+              "bottom": 1161,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1171,
+              "bottom": 1215,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1171,
+              "bottom": 1215,
+              "width": 149,
+              "height": 44
+            }
+          ],
+          "noticeBox": {
+            "left": 28,
+            "right": 188,
+            "top": 1306,
+            "bottom": 1324,
+            "width": 160,
+            "height": 18
+          }
+        },
+        "records": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 1356,
+            "bottom": 2966,
+            "width": 342,
+            "height": 1610
+          },
+          "tableVisible": false,
+          "tableDisplay": "none",
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cardsVisible": true,
+          "cardsDisplay": "flex",
+          "cardsBox": {
+            "left": 24,
+            "right": 366,
+            "top": 1356,
+            "bottom": 2966,
+            "width": 342,
+            "height": 1610
+          },
+          "cards": [
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1356,
+              "bottom": 1538,
+              "width": 342,
+              "height": 182
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1550,
+              "bottom": 1732,
+              "width": 342,
+              "height": 182
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1744,
+              "bottom": 1943,
+              "width": 342,
+              "height": 198
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1955,
+              "bottom": 2137,
+              "width": 342,
+              "height": 182
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2149,
+              "bottom": 2331,
+              "width": 342,
+              "height": 182
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2343,
+              "bottom": 2551,
+              "width": 342,
+              "height": 208
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2563,
+              "bottom": 2772,
+              "width": 342,
+              "height": 208
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2784,
+              "bottom": 2966,
+              "width": 342,
+              "height": 182
+            }
+          ],
+          "cardIndicators": [
+            {
+              "left": 41,
+              "right": 349,
+              "top": 1448,
+              "bottom": 1464,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 1642,
+              "bottom": 1658,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 1837,
+              "bottom": 1869,
+              "width": 308,
+              "height": 32,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 2047,
+              "bottom": 2063,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 2241,
+              "bottom": 2257,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 2435,
+              "bottom": 2451,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 2656,
+              "bottom": 2672,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 2876,
+              "bottom": 2892,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            }
+          ]
+        },
+        "sources": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 2998,
+            "bottom": 3829,
+            "width": 342,
+            "height": 832
+          },
+          "rows": [
+            {
+              "left": 25,
+              "right": 365,
+              "top": 3136,
+              "bottom": 3315,
+              "width": 340,
+              "height": 179
+            },
+            {
+              "left": 25,
+              "right": 365,
+              "top": 3315,
+              "bottom": 3468,
+              "width": 340,
+              "height": 152
+            },
+            {
+              "left": 25,
+              "right": 365,
+              "top": 3468,
+              "bottom": 3648,
+              "width": 340,
+              "height": 180
+            },
+            {
+              "left": 25,
+              "right": 365,
+              "top": 3648,
+              "bottom": 3828,
+              "width": 340,
+              "height": 180
+            }
+          ]
+        },
+        "panel": {
+          "visible": false,
+          "box": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "controlsOutsideWrapper": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "mobile 390×844: risk, terminology, and honesty scan clean (approved risk vocabulary, no forbidden labels, no invented sources/feeds/sandbox/AI/corroboration claims, masked phone, synthetic + not-connected labels visible)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true,
+        "hasMaskedPhone": true,
+        "hasNotConnected": true
+      }
+    },
+    "mobile 390×844: accessibility structure (single h1, heading hierarchy, labelled sections, named form controls, table/card semantics, unique ids, no unnamed controls)": {
+      "pass": true,
+      "detail": {
+        "h1": "Threat Intelligence",
+        "h1Count": 1,
+        "h2s": [
+          "Intelligence Sources"
+        ],
+        "h3Count": 8,
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "intel-search",
+            "tag": "input",
+            "name": "Search domains, URLs, phone numbers, IP addresses, and advisory IDs"
+          },
+          {
+            "id": "filter-category",
+            "tag": "select",
+            "name": "Threat Category"
+          },
+          {
+            "id": "filter-type",
+            "tag": "select",
+            "name": "Indicator Type"
+          },
+          {
+            "id": "filter-severity",
+            "tag": "select",
+            "name": "Severity"
+          },
+          {
+            "id": "filter-status",
+            "tag": "select",
+            "name": "Advisory Status"
+          },
+          {
+            "id": "filter-source",
+            "tag": "select",
+            "name": "Source"
+          },
+          {
+            "id": "filter-date",
+            "tag": "select",
+            "name": "Date Range"
+          }
+        ],
+        "dupIds": [],
+        "tables": [],
+        "sortButtons": [],
+        "inspectCount": 8,
+        "sections": [
+          {
+            "ariaLabel": "Intelligence overview"
+          },
+          {
+            "ariaLabel": "Search and filter threat intelligence"
+          },
+          {
+            "ariaLabel": "Threat intelligence records"
+          },
+          {
+            "ariaLabel": "Intelligence sources"
+          }
+        ],
+        "live": [
+          {
+            "id": "results-count-label",
+            "live": "polite",
+            "atomic": "true"
+          }
+        ],
+        "hiddenFocusable": 0,
+        "panelHidden": true
+      }
+    },
+    "mobile 390×844: 342px column; 2×2 stat grid; 2-column filter grid; all 8 advisories as stacked cards (no table); long indicators wrap inside cards; sources stack cleanly": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 3877,
+          "width": 342,
+          "height": 3797
+        },
+        "overview": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 625,
+            "bottom": 958,
+            "width": 342,
+            "height": 333
+          },
+          "gridColumns": 2,
+          "cells": [
+            {
+              "left": 25,
+              "right": 195,
+              "top": 626,
+              "bottom": 784,
+              "width": 170,
+              "height": 158
+            },
+            {
+              "left": 195,
+              "right": 365,
+              "top": 626,
+              "bottom": 784,
+              "width": 170,
+              "height": 158
+            },
+            {
+              "left": 25,
+              "right": 195,
+              "top": 784,
+              "bottom": 957,
+              "width": 170,
+              "height": 173
+            },
+            {
+              "left": 195,
+              "right": 365,
+              "top": 784,
+              "bottom": 957,
+              "width": 170,
+              "height": 173
+            }
+          ]
+        },
+        "filters": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 990,
+            "bottom": 1324,
+            "width": 342,
+            "height": 334
+          },
+          "searchBox": {
+            "left": 41,
+            "right": 349,
+            "top": 1007,
+            "bottom": 1051,
+            "width": 308,
+            "height": 44
+          },
+          "selectColumns": 2,
+          "selectBoxes": [
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1063,
+              "bottom": 1107,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1063,
+              "bottom": 1107,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1117,
+              "bottom": 1161,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1117,
+              "bottom": 1161,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1171,
+              "bottom": 1215,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1171,
+              "bottom": 1215,
+              "width": 149,
+              "height": 44
+            }
+          ],
+          "noticeBox": {
+            "left": 28,
+            "right": 188,
+            "top": 1306,
+            "bottom": 1324,
+            "width": 160,
+            "height": 18
+          }
+        },
+        "records": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 1356,
+            "bottom": 2966,
+            "width": 342,
+            "height": 1610
+          },
+          "tableVisible": false,
+          "tableDisplay": "none",
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cardsVisible": true,
+          "cardsDisplay": "flex",
+          "cardsBox": {
+            "left": 24,
+            "right": 366,
+            "top": 1356,
+            "bottom": 2966,
+            "width": 342,
+            "height": 1610
+          },
+          "cards": [
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1356,
+              "bottom": 1538,
+              "width": 342,
+              "height": 182
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1550,
+              "bottom": 1732,
+              "width": 342,
+              "height": 182
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1744,
+              "bottom": 1943,
+              "width": 342,
+              "height": 198
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1955,
+              "bottom": 2137,
+              "width": 342,
+              "height": 182
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2149,
+              "bottom": 2331,
+              "width": 342,
+              "height": 182
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2343,
+              "bottom": 2551,
+              "width": 342,
+              "height": 208
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2563,
+              "bottom": 2772,
+              "width": 342,
+              "height": 208
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2784,
+              "bottom": 2966,
+              "width": 342,
+              "height": 182
+            }
+          ],
+          "cardIndicators": [
+            {
+              "left": 41,
+              "right": 349,
+              "top": 1448,
+              "bottom": 1464,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 1642,
+              "bottom": 1658,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 1837,
+              "bottom": 1869,
+              "width": 308,
+              "height": 32,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 2047,
+              "bottom": 2063,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 2241,
+              "bottom": 2257,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 2435,
+              "bottom": 2451,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 2656,
+              "bottom": 2672,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            },
+            {
+              "left": 41,
+              "right": 349,
+              "top": 2876,
+              "bottom": 2892,
+              "width": 308,
+              "height": 16,
+              "scrollWidth": 308,
+              "clientWidth": 308
+            }
+          ]
+        },
+        "sources": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 2998,
+            "bottom": 3829,
+            "width": 342,
+            "height": 832
+          },
+          "rows": [
+            {
+              "left": 25,
+              "right": 365,
+              "top": 3136,
+              "bottom": 3315,
+              "width": 340,
+              "height": 179
+            },
+            {
+              "left": 25,
+              "right": 365,
+              "top": 3315,
+              "bottom": 3468,
+              "width": 340,
+              "height": 152
+            },
+            {
+              "left": 25,
+              "right": 365,
+              "top": 3468,
+              "bottom": 3648,
+              "width": 340,
+              "height": 180
+            },
+            {
+              "left": 25,
+              "right": 365,
+              "top": 3648,
+              "bottom": 3828,
+              "width": 340,
+              "height": 180
+            }
+          ]
+        },
+        "controls": [
+          {
+            "tag": "a",
+            "id": null,
+            "label": "Overview",
+            "w": 58,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "refresh-intel-btn",
+            "label": "Refresh",
+            "w": 99,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "export-intel-btn",
+            "label": "Export",
+            "w": 92,
+            "h": 44
+          },
+          {
+            "tag": "input",
+            "id": "intel-search",
+            "label": "Search domains, URLs, phone numbers, IP ",
+            "w": 308,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-category",
+            "label": "Threat Category",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-type",
+            "label": "Indicator Type",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-severity",
+            "label": "Severity",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-status",
+            "label": "Advisory Status",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-source",
+            "label": "Source",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-date",
+            "label": "Date Range",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0412",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0409",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0405",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0398",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0391",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0384",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0372",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0340",
+            "w": 71,
+            "h": 44
+          }
+        ]
+      }
+    },
+    "mobile 390×844: every visible interactive control in the main column meets the 44×44px minimum touch target (breadcrumb, Refresh/Export, search, six filters, eight Inspect buttons)": {
+      "pass": true,
+      "detail": {
+        "count": 18,
+        "smallTargets": [],
+        "controls": [
+          {
+            "tag": "a",
+            "id": null,
+            "label": "Overview",
+            "w": 58,
+            "h": 44,
+            "left": 24,
+            "right": 82,
+            "top": 80,
+            "bottom": 124,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": "refresh-intel-btn",
+            "label": "Refresh",
+            "w": 99,
+            "h": 44,
+            "left": 24,
+            "right": 123,
+            "top": 318,
+            "bottom": 362,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": "export-intel-btn",
+            "label": "Export",
+            "w": 92,
+            "h": 44,
+            "left": 133,
+            "right": 225,
+            "top": 318,
+            "bottom": 362,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "input",
+            "id": "intel-search",
+            "label": "Search domains, URLs, phone numbers, IP ",
+            "w": 308,
+            "h": 44,
+            "left": 41,
+            "right": 349,
+            "top": 1007,
+            "bottom": 1051,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-category",
+            "label": "Threat Category",
+            "w": 149,
+            "h": 44,
+            "left": 41,
+            "right": 190,
+            "top": 1063,
+            "bottom": 1107,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-type",
+            "label": "Indicator Type",
+            "w": 149,
+            "h": 44,
+            "left": 200,
+            "right": 349,
+            "top": 1063,
+            "bottom": 1107,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-severity",
+            "label": "Severity",
+            "w": 149,
+            "h": 44,
+            "left": 41,
+            "right": 190,
+            "top": 1117,
+            "bottom": 1161,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-status",
+            "label": "Advisory Status",
+            "w": 149,
+            "h": 44,
+            "left": 200,
+            "right": 349,
+            "top": 1117,
+            "bottom": 1161,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-source",
+            "label": "Source",
+            "w": 149,
+            "h": 44,
+            "left": 41,
+            "right": 190,
+            "top": 1171,
+            "bottom": 1215,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-date",
+            "label": "Date Range",
+            "w": 149,
+            "h": 44,
+            "left": 200,
+            "right": 349,
+            "top": 1171,
+            "bottom": 1215,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0412",
+            "w": 71,
+            "h": 44,
+            "left": 278,
+            "right": 349,
+            "top": 1373,
+            "bottom": 1417,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0409",
+            "w": 71,
+            "h": 44,
+            "left": 278,
+            "right": 349,
+            "top": 1567,
+            "bottom": 1611,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0405",
+            "w": 71,
+            "h": 44,
+            "left": 278,
+            "right": 349,
+            "top": 1761,
+            "bottom": 1805,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0398",
+            "w": 71,
+            "h": 44,
+            "left": 278,
+            "right": 349,
+            "top": 1972,
+            "bottom": 2016,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0391",
+            "w": 71,
+            "h": 44,
+            "left": 278,
+            "right": 349,
+            "top": 2166,
+            "bottom": 2210,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0384",
+            "w": 71,
+            "h": 44,
+            "left": 278,
+            "right": 349,
+            "top": 2360,
+            "bottom": 2404,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0372",
+            "w": 71,
+            "h": 44,
+            "left": 278,
+            "right": 349,
+            "top": 2580,
+            "bottom": 2624,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0340",
+            "w": 71,
+            "h": 44,
+            "left": 278,
+            "right": 349,
+            "top": 2801,
+            "bottom": 2845,
+            "insideWrapperX": true
+          }
+        ]
+      }
+    },
+    "mobile 390×844: sorting applies to the stacked card layout (deep link sort=id_asc orders the 8 cards 0340 → 0412)": {
+      "pass": true,
+      "detail": {
+        "cards": [
+          "ADV-2026-0340",
+          "ADV-2026-0372",
+          "ADV-2026-0384",
+          "ADV-2026-0391",
+          "ADV-2026-0398",
+          "ADV-2026-0405",
+          "ADV-2026-0409",
+          "ADV-2026-0412"
+        ]
+      }
+    },
+    "mobile 390×844 panel: fits the 342px column without overflow; metadata 2 columns; Close, indicator Copy buttons, and related investigation links meet 44×44px; heading focused; focus returns after Close": {
+      "pass": true,
+      "detail": {
+        "panelVisible": true,
+        "panelRect": {
+          "left": 24,
+          "right": 366,
+          "width": 342
+        },
+        "insideWrapper": true,
+        "scrollOk": true,
+        "metaColumns": 2,
+        "copyBtns": [
+          {
+            "w": 48,
+            "h": 44
+          },
+          {
+            "w": 48,
+            "h": 44
+          }
+        ],
+        "close": {
+          "w": 83,
+          "h": 44
+        },
+        "related": [
+          {
+            "text": "View INV-2026-0394 · High Risk",
+            "w": 266,
+            "h": 44
+          },
+          {
+            "text": "View INV-2026-0361 · High Risk",
+            "w": 263,
+            "h": 44
+          }
+        ],
+        "focusId": "detail-threat-name",
+        "headings": [
+          "Fake Courier Customs Clearance Link",
+          "Threat Description",
+          "Affected Indicators",
+          "Observed Facts",
+          "Analytical Observations (Synthetic)",
+          "Supporting Evidence",
+          "External Verified Intelligence",
+          "Unverified Community Claims",
+          "Source References",
+          "Related Investigations",
+          "Recommended Protective Actions"
+        ],
+        "controls": [
+          {
+            "id": null,
+            "label": "Overview",
+            "w": 58,
+            "h": 44
+          },
+          {
+            "id": "refresh-intel-btn",
+            "label": "Refresh",
+            "w": 99,
+            "h": 44
+          },
+          {
+            "id": "export-intel-btn",
+            "label": "Export",
+            "w": 92,
+            "h": 44
+          },
+          {
+            "id": "intel-search",
+            "label": "Search domains, URLs, phone numbers,",
+            "w": 308,
+            "h": 44
+          },
+          {
+            "id": "filter-category",
+            "label": "Threat Category",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "id": "filter-type",
+            "label": "Indicator Type",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "id": "filter-severity",
+            "label": "Severity",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "id": "filter-status",
+            "label": "Advisory Status",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "id": "filter-source",
+            "label": "Source",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "id": "filter-date",
+            "label": "Date Range",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0412",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0409",
+            "w": 90,
+            "h": 44
+          },
+          {
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0405",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0398",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0391",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0384",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0372",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "id": null,
+            "label": "Inspect advisory ADV-2026-0340",
+            "w": 71,
+            "h": 44
+          },
+          {
+            "id": "close-detail-btn",
+            "label": "Close",
+            "w": 83,
+            "h": 44
+          },
+          {
+            "id": null,
+            "label": "Copy indicator https://parcel-fee-re",
+            "w": 48,
+            "h": 44
+          },
+          {
+            "id": null,
+            "label": "Copy indicator parcel-fee-redelivery",
+            "w": 48,
+            "h": 44
+          },
+          {
+            "id": null,
+            "label": "View related investigation INV-2026-",
+            "w": 266,
+            "h": 44
+          },
+          {
+            "id": null,
+            "label": "View related investigation INV-2026-",
+            "w": 263,
+            "h": 44
+          }
+        ],
+        "smallTargets": [],
+        "offenders": 0,
+        "docScrollWidth": 390,
+        "vw": 390,
+        "search": "?advisory=ADV-2026-0409"
+      }
+    },
+    "mobile 390×844: closing the panel returns focus to the card Inspect trigger and clears advisory param": {
+      "pass": true,
+      "detail": {
+        "hidden": true,
+        "focusAttr": "ADV-2026-0409",
+        "search": ""
+      }
+    },
+    "mobile 390×844 empty state: Reset filters and Clear filters are visible, fit the viewport with no overflow, and meet 44×44px touch targets": {
+      "pass": true,
+      "detail": {
+        "emptyVisible": true,
+        "reset": {
+          "w": 104,
+          "h": 44,
+          "text": "Reset filters"
+        },
+        "clear": {
+          "w": 81,
+          "h": 44,
+          "text": "Clear filters"
+        },
+        "offenders": 0,
+        "docScrollWidth": 390,
+        "vw": 390
+      }
+    },
+    "mobile 390×844: off-canvas navigation still opens from the top bar (Threat Intelligence active, 44px links, scroll lock), closes on navigate, and history Back restores the screen": {
+      "pass": true,
+      "detail": {
+        "mobileDrawer": {
+          "open": true,
+          "expanded": "true",
+          "active": "Threat Intelligence",
+          "links": [
+            {
+              "label": "ScamSaathi Overview",
+              "h": 44,
+              "left": 16,
+              "right": 135,
+              "visible": true
+            },
+            {
+              "label": "Overview",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "New Investigation",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Threat Intelligence",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Community Reports",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Scam Alerts",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Investigation History",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Analytics",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Notifications",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Settings",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            }
+          ],
+          "bodyOverflow": "hidden"
+        },
+        "mobileNavAfter": {
+          "pathname": "/overview",
+          "h1": "Overview",
+          "drawerClosed": true,
+          "bodyOverflow": ""
+        },
+        "restoredMobile": {
+          "pathname": "/threat-intelligence",
+          "h1": "Threat Intelligence",
+          "rows": 8
+        }
+      }
+    },
+    "production build: unauthenticated /threat-intelligence redirects to /login remembering the path": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "from": "/threat-intelligence"
+      }
+    },
+    "production build: demo login opens the built Threat Intelligence screen with 4 stats, 8 records, synthetic labels, honest Not Connected sources, clean trust scan, and no overflow": {
+      "pass": true,
+      "detail": {
+        "pathname": "/threat-intelligence",
+        "title": "Threat Intelligence — ScamSaathi",
+        "stats": [
+          "total:8",
+          "active:5",
+          "recent:3",
+          "pending:2"
+        ],
+        "rows": 8,
+        "sources": [
+          "Observed Facts:Demo Snapshot",
+          "Analytical Observations:Demo Snapshot",
+          "External Verified Intelligence:Not Connected",
+          "Unverified Community Claims:Not Connected"
+        ],
+        "riskScan": {
+          "forbiddenHits": [],
+          "badHits": [],
+          "aiHits": [],
+          "fullPhoneLeak": false,
+          "devSwitcher": false,
+          "hasDemoChip": true,
+          "hasDemoNotice": true,
+          "hasSyntheticWord": true,
+          "hasMaskedPhone": true,
+          "hasNotConnected": true
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "mainScrollWidth": 1360,
+          "mainClientWidth": 1360,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "wrapper": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 1706,
+          "width": 1280,
+          "height": 1626
+        }
+      }
+    },
+    "production build: search + Inspect + Close + Export work in the built bundle (honest export toast), with zero network requests and no downloads": {
+      "pass": true,
+      "detail": {
+        "ids": [
+          "ADV-2026-0372"
+        ],
+        "prodPanel": {
+          "id": "ADV-2026-0372",
+          "name": "KYC Expiry Bank Account Suspension SMS",
+          "community": "Seeded from an unverified synthetic community-style claim. It is not confirmed, has not been reviewed, and is never treated as proof of fraud or used as a volume signal."
+        },
+        "prodAfter": {
+          "panelHidden": true,
+          "toasts": [
+            "Demonstration preview: export is unavailable, so no file was generated."
+          ],
+          "search": "?q=kyc"
+        },
+        "prodSpy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 5,
+          "resourceAfter": 5
+        },
+        "downloadEvents": []
+      }
+    },
+    "runtime: no uncaught exceptions or console errors during verification": {
+      "pass": true,
+      "detail": []
+    }
+  },
+  "screenshots": [
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-desktop-1440.png",
+      "name": "intel-desktop-1440.png",
+      "width": 1440,
+      "height": 1730
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-full-page.png",
+      "name": "intel-full-page.png",
+      "width": 1440,
+      "height": 1730
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-desktop-1440-viewport.png",
+      "name": "intel-desktop-1440-viewport.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-overview-stats.png",
+      "name": "intel-overview-stats.png",
+      "width": 1280,
+      "height": 120
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-search-filters.png",
+      "name": "intel-search-filters.png",
+      "width": 1280,
+      "height": 148
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-records-table.png",
+      "name": "intel-records-table.png",
+      "width": 1280,
+      "height": 560
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-sources-section.png",
+      "name": "intel-sources-section.png",
+      "width": 1280,
+      "height": 403
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-empty-state.png",
+      "name": "intel-empty-state.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-advisory-panel.png",
+      "name": "intel-advisory-panel.png",
+      "width": 1280,
+      "height": 865
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-desktop-panel-open.png",
+      "name": "intel-desktop-panel-open.png",
+      "width": 1440,
+      "height": 2626
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-panel-0372-unverified.png",
+      "name": "intel-panel-0372-unverified.png",
+      "width": 1280,
+      "height": 813
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-tablet-768.png",
+      "name": "intel-tablet-768.png",
+      "width": 768,
+      "height": 3040
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-tablet-768-viewport.png",
+      "name": "intel-tablet-768-viewport.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-mobile-390.png",
+      "name": "intel-mobile-390.png",
+      "width": 390,
+      "height": 3901
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-mobile-390-viewport.png",
+      "name": "intel-mobile-390-viewport.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-advisory-panel-mobile.png",
+      "name": "intel-advisory-panel-mobile.png",
+      "width": 342,
+      "height": 1740
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-mobile-390-panel.png",
+      "name": "intel-mobile-390-panel.png",
+      "width": 390,
+      "height": 5673
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-mobile-390-empty.png",
+      "name": "intel-mobile-390-empty.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-09\\intel-production-preview.png",
+      "name": "intel-production-preview.png",
+      "width": 1440,
+      "height": 1730
+    }
+  ],
+  "consoleErrors": [],
+  "finishedAt": "2026-12-25T16:55:08.758Z",
+  "summary": {
+    "total": 57,
+    "passed": 57,
+    "failed": 0
+  }
+}

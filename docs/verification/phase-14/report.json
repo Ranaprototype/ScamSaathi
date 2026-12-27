@@ -1,0 +1,823 @@
+{
+  "phase": "14",
+  "startedAt": "2026-12-26T09:15:29.808Z",
+  "checks": {
+    "analytics route loads with header, demonstration chip, key metrics, risk/category/indicator/status distributions, no overflow": {
+      "pass": true,
+      "detail": {
+        "snap": {
+          "pathname": "/analytics",
+          "search": "",
+          "title": "Analytics — ScamSaathi",
+          "h1": "Analytics",
+          "demoChip": "Demonstration Data",
+          "totalInvestigations": "48",
+          "highRiskAssessments": "11",
+          "communityReports": "8",
+          "threatIndicatorsReviewed": "25",
+          "riskHighRisk": "11",
+          "riskSuspicious": "16",
+          "riskInconclusive": "13",
+          "riskLowEvidence": "8",
+          "riskHighRiskPct": "22.9%",
+          "riskSuspiciousPct": "33.3%",
+          "riskInconclusivePct": "27.1%",
+          "riskLowEvidencePct": "16.7%",
+          "catFinancialFraud": "10",
+          "catPhishing": "10",
+          "catJobScams": "8",
+          "catDeliveryScams": "6",
+          "catImpersonation": "5",
+          "catInvestmentScams": "3",
+          "catUncategorized": "6",
+          "indURL": "15",
+          "indPhone": "12",
+          "indEmail": "11",
+          "indPayment": "10",
+          "statusCompleted": "44",
+          "statusProcessing": "3",
+          "statusFailed": "1",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nAnalytics\nAnalytics\nDemonstration Data\n\nUnderstand investigation activity, observed scam patterns and security trends across your workspace. All metrics are synthetic demonstration data.\n\nDemo snapshot · 30d\nDate range\nLast 30 days\nLast 7 days\nLast 90 days\nAll time\nExport Report\nInvestigation type\nURL\nPhone / SMS\nEmail / Message\nPayment / QR\nRisk classification\nHigh Risk\nSuspicious\nInconclusive\nLow Evidence of Risk\nScam category\nFinancial Fraud\nPhishing\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nUncategorized\nInvestigation status\nCompleted\nProcessing\nFailed\nReset filters\n\nData source:\nWorkspace demonstration records. Community submissions and analytical risk classifications are separated from verified threat intelligence.\n\nThese analytics use synthetic demonstration data and do not represent real-world scam activity or actual platform usage.\n\nTotal Investigations\nDemo\n48\nPrior period\nAll submitted checks in selected window\nHigh-Risk Assessments\nDemo\n11\nPrior period\nElevated risk score; not confirmed fraud\nCommunity Reports\nDemo\n8\nPrior period\nAnonymized user submissions\nThreat Indicators Reviewed\nDemo\n25\nPrior period\nDomains, URLs & hashes checked\nInvestigation Activity\nDemo\n\nTotal, completed, and failed investigation runs across the selected interval.\n\nTotal\nCompleted\nFailed\n1970-12-03\n1974-01-11\n1977-02-25\n1980-04-13\n1983-05-31\n1986-07-17\n1989-09-02\n1992-10-11\n1995-11-20\n1998-12-29\n2002-02-14\n2005-04-02\n2008-05-11\n2011-06-11\n2014-07-17\n2017-09-02\n2020-10-11\n2023-11-14\n2026-12-23\n0\n1\n2\n3\n4\nAverage\nRisk Distribution\n48 Assessments (Demo)\n\nAssessment classifications reflect analytical evidence levels, not confirmed fraud statistics.\n\nHigh Risk\n11\n22.9%\nSuspicious\n16\n33.3%\nInconclusive\n13\n27.1%\nLow Evidence of Risk\n8\n16.7%\nTotal\n48\n100%\nScam Category Distribution\n48 records (Demo)\n\nCounts and share of categorized workspace investigations.\n\n0\n1\n2\n3\n4\n5\n6\n6\n3\n5\n8\n10\nFinancial Fraud\n10\n20.8%\nPhishing\n10\n20.8%\nJob Scams\n8\n16.7%\nDelivery Scams\n6\n12.5%\nImpersonation\n5\n10.4%\nInvestment Scams\n3\n6.3%\nUncategorized\n6\n12.5%\nTotal categorized\n48\n100%\nIndicator Type Breakdown\n48 Reviewed (Demo)\n\nCounts of investigation input types across the selected window.\n\n0\n1\n1\n2\n2\n3\n3\n15\n12\n11\n10\nURL\n15\n31.3%\nPhone / SMS\n12\n25%\nEmail / Message\n11\n22.9%\nPayment / QR\n10\n20.8%\nTotal indicators\n48\n100%\nInvestigation Status\n\nReview state of workspace investigations in the selected window.\n\nCompleted\n44\n91.7%\nProcessing\n3\n6.3%\nFailed\n1\n2.1%\nCommunity Report Outcomes\n\nReview outcomes for anonymized community submissions — not confirmed fraud counts.\n\nCompleted\n7\nDemo\nProcessing\n1\nDemo\n11"
+        },
+        "risk": {
+          "forbiddenHits": [],
+          "aiHits": [],
+          "realtime": false,
+          "external": []
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "a11y": {
+          "h1Count": 1,
+          "h1": [
+            "Analytics"
+          ],
+          "unnamed": [],
+          "formControls": [],
+          "dupIds": [],
+          "visible": 8
+        }
+      }
+    },
+    "trust and terminology scan clean (no prohibited risk labels, no AI/sandbox claims, no real-time timestamps, no fabricated external sources, demonstration label present)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "aiHits": [],
+        "realtime": false,
+        "external": []
+      }
+    },
+    "risk distribution totals are mathematically correct (11+16+13+8 = 48, percentages sum to 100)": {
+      "pass": true,
+      "detail": {
+        "riskTotal": 48,
+        "riskPctSum": 100,
+        "snap": {
+          "pathname": "/analytics",
+          "search": "",
+          "title": "Analytics — ScamSaathi",
+          "h1": "Analytics",
+          "demoChip": "Demonstration Data",
+          "totalInvestigations": "48",
+          "highRiskAssessments": "11",
+          "communityReports": "8",
+          "threatIndicatorsReviewed": "25",
+          "riskHighRisk": "11",
+          "riskSuspicious": "16",
+          "riskInconclusive": "13",
+          "riskLowEvidence": "8",
+          "riskHighRiskPct": "22.9%",
+          "riskSuspiciousPct": "33.3%",
+          "riskInconclusivePct": "27.1%",
+          "riskLowEvidencePct": "16.7%",
+          "catFinancialFraud": "10",
+          "catPhishing": "10",
+          "catJobScams": "8",
+          "catDeliveryScams": "6",
+          "catImpersonation": "5",
+          "catInvestmentScams": "3",
+          "catUncategorized": "6",
+          "indURL": "15",
+          "indPhone": "12",
+          "indEmail": "11",
+          "indPayment": "10",
+          "statusCompleted": "44",
+          "statusProcessing": "3",
+          "statusFailed": "1",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nAnalytics\nAnalytics\nDemonstration Data\n\nUnderstand investigation activity, observed scam patterns and security trends across your workspace. All metrics are synthetic demonstration data.\n\nDemo snapshot · 30d\nDate range\nLast 30 days\nLast 7 days\nLast 90 days\nAll time\nExport Report\nInvestigation type\nURL\nPhone / SMS\nEmail / Message\nPayment / QR\nRisk classification\nHigh Risk\nSuspicious\nInconclusive\nLow Evidence of Risk\nScam category\nFinancial Fraud\nPhishing\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nUncategorized\nInvestigation status\nCompleted\nProcessing\nFailed\nReset filters\n\nData source:\nWorkspace demonstration records. Community submissions and analytical risk classifications are separated from verified threat intelligence.\n\nThese analytics use synthetic demonstration data and do not represent real-world scam activity or actual platform usage.\n\nTotal Investigations\nDemo\n48\nPrior period\nAll submitted checks in selected window\nHigh-Risk Assessments\nDemo\n11\nPrior period\nElevated risk score; not confirmed fraud\nCommunity Reports\nDemo\n8\nPrior period\nAnonymized user submissions\nThreat Indicators Reviewed\nDemo\n25\nPrior period\nDomains, URLs & hashes checked\nInvestigation Activity\nDemo\n\nTotal, completed, and failed investigation runs across the selected interval.\n\nTotal\nCompleted\nFailed\n1970-12-03\n1974-01-11\n1977-02-25\n1980-04-13\n1983-05-31\n1986-07-17\n1989-09-02\n1992-10-11\n1995-11-20\n1998-12-29\n2002-02-14\n2005-04-02\n2008-05-11\n2011-06-11\n2014-07-17\n2017-09-02\n2020-10-11\n2023-11-14\n2026-12-23\n0\n1\n2\n3\n4\nAverage\nRisk Distribution\n48 Assessments (Demo)\n\nAssessment classifications reflect analytical evidence levels, not confirmed fraud statistics.\n\nHigh Risk\n11\n22.9%\nSuspicious\n16\n33.3%\nInconclusive\n13\n27.1%\nLow Evidence of Risk\n8\n16.7%\nTotal\n48\n100%\nScam Category Distribution\n48 records (Demo)\n\nCounts and share of categorized workspace investigations.\n\n0\n1\n2\n3\n4\n5\n6\n6\n3\n5\n8\n10\nFinancial Fraud\n10\n20.8%\nPhishing\n10\n20.8%\nJob Scams\n8\n16.7%\nDelivery Scams\n6\n12.5%\nImpersonation\n5\n10.4%\nInvestment Scams\n3\n6.3%\nUncategorized\n6\n12.5%\nTotal categorized\n48\n100%\nIndicator Type Breakdown\n48 Reviewed (Demo)\n\nCounts of investigation input types across the selected window.\n\n0\n1\n1\n2\n2\n3\n3\n15\n12\n11\n10\nURL\n15\n31.3%\nPhone / SMS\n12\n25%\nEmail / Message\n11\n22.9%\nPayment / QR\n10\n20.8%\nTotal indicators\n48\n100%\nInvestigation Status\n\nReview state of workspace investigations in the selected window.\n\nCompleted\n44\n91.7%\nProcessing\n3\n6.3%\nFailed\n1\n2.1%\nCommunity Report Outcomes\n\nReview outcomes for anonymized community submissions — not confirmed fraud counts.\n\nCompleted\n7\nDemo\nProcessing\n1\nDemo\n11"
+        }
+      }
+    },
+    "category distribution totals are consistent with the dataset (sum = 48)": {
+      "pass": true,
+      "detail": {
+        "catTotal": 48,
+        "snap": {
+          "pathname": "/analytics",
+          "search": "",
+          "title": "Analytics — ScamSaathi",
+          "h1": "Analytics",
+          "demoChip": "Demonstration Data",
+          "totalInvestigations": "48",
+          "highRiskAssessments": "11",
+          "communityReports": "8",
+          "threatIndicatorsReviewed": "25",
+          "riskHighRisk": "11",
+          "riskSuspicious": "16",
+          "riskInconclusive": "13",
+          "riskLowEvidence": "8",
+          "riskHighRiskPct": "22.9%",
+          "riskSuspiciousPct": "33.3%",
+          "riskInconclusivePct": "27.1%",
+          "riskLowEvidencePct": "16.7%",
+          "catFinancialFraud": "10",
+          "catPhishing": "10",
+          "catJobScams": "8",
+          "catDeliveryScams": "6",
+          "catImpersonation": "5",
+          "catInvestmentScams": "3",
+          "catUncategorized": "6",
+          "indURL": "15",
+          "indPhone": "12",
+          "indEmail": "11",
+          "indPayment": "10",
+          "statusCompleted": "44",
+          "statusProcessing": "3",
+          "statusFailed": "1",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nAnalytics\nAnalytics\nDemonstration Data\n\nUnderstand investigation activity, observed scam patterns and security trends across your workspace. All metrics are synthetic demonstration data.\n\nDemo snapshot · 30d\nDate range\nLast 30 days\nLast 7 days\nLast 90 days\nAll time\nExport Report\nInvestigation type\nURL\nPhone / SMS\nEmail / Message\nPayment / QR\nRisk classification\nHigh Risk\nSuspicious\nInconclusive\nLow Evidence of Risk\nScam category\nFinancial Fraud\nPhishing\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nUncategorized\nInvestigation status\nCompleted\nProcessing\nFailed\nReset filters\n\nData source:\nWorkspace demonstration records. Community submissions and analytical risk classifications are separated from verified threat intelligence.\n\nThese analytics use synthetic demonstration data and do not represent real-world scam activity or actual platform usage.\n\nTotal Investigations\nDemo\n48\nPrior period\nAll submitted checks in selected window\nHigh-Risk Assessments\nDemo\n11\nPrior period\nElevated risk score; not confirmed fraud\nCommunity Reports\nDemo\n8\nPrior period\nAnonymized user submissions\nThreat Indicators Reviewed\nDemo\n25\nPrior period\nDomains, URLs & hashes checked\nInvestigation Activity\nDemo\n\nTotal, completed, and failed investigation runs across the selected interval.\n\nTotal\nCompleted\nFailed\n1970-12-03\n1974-01-11\n1977-02-25\n1980-04-13\n1983-05-31\n1986-07-17\n1989-09-02\n1992-10-11\n1995-11-20\n1998-12-29\n2002-02-14\n2005-04-02\n2008-05-11\n2011-06-11\n2014-07-17\n2017-09-02\n2020-10-11\n2023-11-14\n2026-12-23\n0\n1\n2\n3\n4\nAverage\nRisk Distribution\n48 Assessments (Demo)\n\nAssessment classifications reflect analytical evidence levels, not confirmed fraud statistics.\n\nHigh Risk\n11\n22.9%\nSuspicious\n16\n33.3%\nInconclusive\n13\n27.1%\nLow Evidence of Risk\n8\n16.7%\nTotal\n48\n100%\nScam Category Distribution\n48 records (Demo)\n\nCounts and share of categorized workspace investigations.\n\n0\n1\n2\n3\n4\n5\n6\n6\n3\n5\n8\n10\nFinancial Fraud\n10\n20.8%\nPhishing\n10\n20.8%\nJob Scams\n8\n16.7%\nDelivery Scams\n6\n12.5%\nImpersonation\n5\n10.4%\nInvestment Scams\n3\n6.3%\nUncategorized\n6\n12.5%\nTotal categorized\n48\n100%\nIndicator Type Breakdown\n48 Reviewed (Demo)\n\nCounts of investigation input types across the selected window.\n\n0\n1\n1\n2\n2\n3\n3\n15\n12\n11\n10\nURL\n15\n31.3%\nPhone / SMS\n12\n25%\nEmail / Message\n11\n22.9%\nPayment / QR\n10\n20.8%\nTotal indicators\n48\n100%\nInvestigation Status\n\nReview state of workspace investigations in the selected window.\n\nCompleted\n44\n91.7%\nProcessing\n3\n6.3%\nFailed\n1\n2.1%\nCommunity Report Outcomes\n\nReview outcomes for anonymized community submissions — not confirmed fraud counts.\n\nCompleted\n7\nDemo\nProcessing\n1\nDemo\n11"
+        }
+      }
+    },
+    "status distribution totals are consistent (Completed 44, Processing 3, Failed 1)": {
+      "pass": true,
+      "detail": {
+        "snap": {
+          "pathname": "/analytics",
+          "search": "",
+          "title": "Analytics — ScamSaathi",
+          "h1": "Analytics",
+          "demoChip": "Demonstration Data",
+          "totalInvestigations": "48",
+          "highRiskAssessments": "11",
+          "communityReports": "8",
+          "threatIndicatorsReviewed": "25",
+          "riskHighRisk": "11",
+          "riskSuspicious": "16",
+          "riskInconclusive": "13",
+          "riskLowEvidence": "8",
+          "riskHighRiskPct": "22.9%",
+          "riskSuspiciousPct": "33.3%",
+          "riskInconclusivePct": "27.1%",
+          "riskLowEvidencePct": "16.7%",
+          "catFinancialFraud": "10",
+          "catPhishing": "10",
+          "catJobScams": "8",
+          "catDeliveryScams": "6",
+          "catImpersonation": "5",
+          "catInvestmentScams": "3",
+          "catUncategorized": "6",
+          "indURL": "15",
+          "indPhone": "12",
+          "indEmail": "11",
+          "indPayment": "10",
+          "statusCompleted": "44",
+          "statusProcessing": "3",
+          "statusFailed": "1",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nAnalytics\nAnalytics\nDemonstration Data\n\nUnderstand investigation activity, observed scam patterns and security trends across your workspace. All metrics are synthetic demonstration data.\n\nDemo snapshot · 30d\nDate range\nLast 30 days\nLast 7 days\nLast 90 days\nAll time\nExport Report\nInvestigation type\nURL\nPhone / SMS\nEmail / Message\nPayment / QR\nRisk classification\nHigh Risk\nSuspicious\nInconclusive\nLow Evidence of Risk\nScam category\nFinancial Fraud\nPhishing\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nUncategorized\nInvestigation status\nCompleted\nProcessing\nFailed\nReset filters\n\nData source:\nWorkspace demonstration records. Community submissions and analytical risk classifications are separated from verified threat intelligence.\n\nThese analytics use synthetic demonstration data and do not represent real-world scam activity or actual platform usage.\n\nTotal Investigations\nDemo\n48\nPrior period\nAll submitted checks in selected window\nHigh-Risk Assessments\nDemo\n11\nPrior period\nElevated risk score; not confirmed fraud\nCommunity Reports\nDemo\n8\nPrior period\nAnonymized user submissions\nThreat Indicators Reviewed\nDemo\n25\nPrior period\nDomains, URLs & hashes checked\nInvestigation Activity\nDemo\n\nTotal, completed, and failed investigation runs across the selected interval.\n\nTotal\nCompleted\nFailed\n1970-12-03\n1974-01-11\n1977-02-25\n1980-04-13\n1983-05-31\n1986-07-17\n1989-09-02\n1992-10-11\n1995-11-20\n1998-12-29\n2002-02-14\n2005-04-02\n2008-05-11\n2011-06-11\n2014-07-17\n2017-09-02\n2020-10-11\n2023-11-14\n2026-12-23\n0\n1\n2\n3\n4\nAverage\nRisk Distribution\n48 Assessments (Demo)\n\nAssessment classifications reflect analytical evidence levels, not confirmed fraud statistics.\n\nHigh Risk\n11\n22.9%\nSuspicious\n16\n33.3%\nInconclusive\n13\n27.1%\nLow Evidence of Risk\n8\n16.7%\nTotal\n48\n100%\nScam Category Distribution\n48 records (Demo)\n\nCounts and share of categorized workspace investigations.\n\n0\n1\n2\n3\n4\n5\n6\n6\n3\n5\n8\n10\nFinancial Fraud\n10\n20.8%\nPhishing\n10\n20.8%\nJob Scams\n8\n16.7%\nDelivery Scams\n6\n12.5%\nImpersonation\n5\n10.4%\nInvestment Scams\n3\n6.3%\nUncategorized\n6\n12.5%\nTotal categorized\n48\n100%\nIndicator Type Breakdown\n48 Reviewed (Demo)\n\nCounts of investigation input types across the selected window.\n\n0\n1\n1\n2\n2\n3\n3\n15\n12\n11\n10\nURL\n15\n31.3%\nPhone / SMS\n12\n25%\nEmail / Message\n11\n22.9%\nPayment / QR\n10\n20.8%\nTotal indicators\n48\n100%\nInvestigation Status\n\nReview state of workspace investigations in the selected window.\n\nCompleted\n44\n91.7%\nProcessing\n3\n6.3%\nFailed\n1\n2.1%\nCommunity Report Outcomes\n\nReview outcomes for anonymized community submissions — not confirmed fraud counts.\n\nCompleted\n7\nDemo\nProcessing\n1\nDemo\n11"
+        }
+      }
+    },
+    "date filter (Last 7 days) updates metrics to a subset": {
+      "pass": true,
+      "detail": {
+        "range7d": {
+          "pathname": "/analytics",
+          "search": "?range=7d&type=all&category=all&risk=all&status=all",
+          "title": "Analytics — ScamSaathi",
+          "h1": "Analytics",
+          "demoChip": "Demonstration Data",
+          "totalInvestigations": "14",
+          "highRiskAssessments": "4",
+          "communityReports": "3",
+          "threatIndicatorsReviewed": "7",
+          "riskHighRisk": "4",
+          "riskSuspicious": "3",
+          "riskInconclusive": "6",
+          "riskLowEvidence": "1",
+          "riskHighRiskPct": "28.6%",
+          "riskSuspiciousPct": "21.4%",
+          "riskInconclusivePct": "42.9%",
+          "riskLowEvidencePct": "7.1%",
+          "catFinancialFraud": "3",
+          "catPhishing": "3",
+          "catJobScams": "2",
+          "catDeliveryScams": "2",
+          "catImpersonation": "2",
+          "catInvestmentScams": "1",
+          "catUncategorized": "1",
+          "indURL": "3",
+          "indPhone": "3",
+          "indEmail": "4",
+          "indPayment": "4",
+          "statusCompleted": "13",
+          "statusProcessing": "1",
+          "statusFailed": null,
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nAnalytics\nAnalytics\nDemonstration Data\n\nUnderstand investigation activity, observed scam patterns and security trends across your workspace. All metrics are synthetic demonstration data.\n\nDemo snapshot · 7d\nDate range\nLast 30 days\nLast 7 days\nLast 90 days\nAll time\nExport Report\nInvestigation type\nURL\nPhone / SMS\nEmail / Message\nPayment / QR\nRisk classification\nHigh Risk\nSuspicious\nInconclusive\nLow Evidence of Risk\nScam category\nFinancial Fraud\nPhishing\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nUncategorized\nInvestigation status\nCompleted\nProcessing\nFailed\nReset filters\n\nData source:\nWorkspace demonstration records. Community submissions and analytical risk classifications are separated from verified threat intelligence.\n\nThese analytics use synthetic demonstration data and do not represent real-world scam activity or actual platform usage.\n\nTotal Investigations\nDemo\n14\nPrior period\nAll submitted checks in selected window\nHigh-Risk Assessments\nDemo\n4\nPrior period\nElevated risk score; not confirmed fraud\nCommunity Reports\nDemo\n3\nPrior period\nAnonymized user submissions\nThreat Indicators Reviewed\nDemo\n7\nPrior period\nDomains, URLs & hashes checked\nInvestigation Activity\nDemo\n\nTotal, completed, and failed investigation runs across the selected interval.\n\nTotal\nCompleted\nFailed\n1970-11-17\n1973-11-21\n1976-11-11\n1979-11-17\n1982-11-11\n1985-11-11\n1988-11-21\n1991-11-11\n1994-11-12\n1997-12-21\n2001-03-21\n2004-07-11\n2007-10-11\n2010-11-11\n2013-11-17\n2016-12-11\n2020-03-11\n2023-07-17\n2026-12-23\n0\n1\n2\n3\n4\nAverage\nRisk Distribution\n14 Assessments (Demo)\n\nAssessment classifications reflect analytical evidence levels, not confirmed fraud statistics.\n\nHigh Risk\n4\n28.6%\nSuspicious\n3\n21.4%\nInconclusive\n6\n42.9%\nLow Evidence of Risk\n1\n7.1%\nTotal\n14\n100%\nScam Category Distribution\n14 records (Demo)\n\nCounts and share of categorized workspace investigations.\n\n0\n1\n2\n3\n4\n5\n6\n1\n2\n3\nFinancial Fraud\n3\n21.4%\nPhishing\n3\n21.4%\nJob Scams\n2\n14.3%\nDelivery Scams\n2\n14.3%\nImpersonation\n2\n14.3%\nInvestment Scams\n1\n7.1%\nUncategorized\n1\n7.1%\nTotal categorized\n14\n100%\nIndicator Type Breakdown\n14 Reviewed (Demo)\n\nCounts of investigation input types across the selected window.\n\n0\n1\n1\n2\n2\n3\n3\n3\n4\nURL\n3\n21.4%\nEmail / Message\n4\n28.6%\nPayment / QR\n4\n28.6%\nPhone / SMS\n3\n21.4%\nTotal indicators\n14\n100%\nInvestigation Status\n\nReview state of workspace investigations in the selected window.\n\nCompleted\n13\n92.9%\nProcessing\n1\n7.1%\nCommunity Report Outcomes\n\nReview outcomes for anonymized community submissions — not confirmed fraud counts.\n\nCompleted\n3\nDemo\n4"
+        }
+      }
+    },
+    "date range reflected in URL query params": {
+      "pass": true,
+      "detail": {
+        "search": "?range=7d&type=all&category=all&risk=all&status=all"
+      }
+    },
+    "reset filters restores default range and all 48 records": {
+      "pass": true,
+      "detail": {
+        "resetSnap": {
+          "pathname": "/analytics",
+          "search": "?range=30d&type=all&category=all&risk=all&status=all",
+          "title": "Analytics — ScamSaathi",
+          "h1": "Analytics",
+          "demoChip": "Demonstration Data",
+          "totalInvestigations": "48",
+          "highRiskAssessments": "11",
+          "communityReports": "8",
+          "threatIndicatorsReviewed": "25",
+          "riskHighRisk": "11",
+          "riskSuspicious": "16",
+          "riskInconclusive": "13",
+          "riskLowEvidence": "8",
+          "riskHighRiskPct": "22.9%",
+          "riskSuspiciousPct": "33.3%",
+          "riskInconclusivePct": "27.1%",
+          "riskLowEvidencePct": "16.7%",
+          "catFinancialFraud": "10",
+          "catPhishing": "10",
+          "catJobScams": "8",
+          "catDeliveryScams": "6",
+          "catImpersonation": "5",
+          "catInvestmentScams": "3",
+          "catUncategorized": "6",
+          "indURL": "15",
+          "indPhone": "12",
+          "indEmail": "11",
+          "indPayment": "10",
+          "statusCompleted": "44",
+          "statusProcessing": "3",
+          "statusFailed": "1",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nAnalytics\nAnalytics\nDemonstration Data\n\nUnderstand investigation activity, observed scam patterns and security trends across your workspace. All metrics are synthetic demonstration data.\n\nDemo snapshot · 30d\nDate range\nLast 30 days\nLast 7 days\nLast 90 days\nAll time\nExport Report\nInvestigation type\nURL\nPhone / SMS\nEmail / Message\nPayment / QR\nRisk classification\nHigh Risk\nSuspicious\nInconclusive\nLow Evidence of Risk\nScam category\nFinancial Fraud\nPhishing\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nUncategorized\nInvestigation status\nCompleted\nProcessing\nFailed\nReset filters\n\nData source:\nWorkspace demonstration records. Community submissions and analytical risk classifications are separated from verified threat intelligence.\n\nThese analytics use synthetic demonstration data and do not represent real-world scam activity or actual platform usage.\n\nTotal Investigations\nDemo\n48\nPrior period\nAll submitted checks in selected window\nHigh-Risk Assessments\nDemo\n11\nPrior period\nElevated risk score; not confirmed fraud\nCommunity Reports\nDemo\n8\nPrior period\nAnonymized user submissions\nThreat Indicators Reviewed\nDemo\n25\nPrior period\nDomains, URLs & hashes checked\nInvestigation Activity\nDemo\n\nTotal, completed, and failed investigation runs across the selected interval.\n\nTotal\nCompleted\nFailed\n1970-11-17\n1973-11-21\n1976-11-11\n1979-11-17\n1982-11-11\n1985-11-11\n1988-11-21\n1991-11-11\n1994-11-12\n1997-12-21\n2001-03-21\n2004-07-11\n2007-10-11\n2010-11-11\n2013-11-17\n2016-12-11\n2020-03-11\n2023-07-17\n2026-12-23\n0\n1\n2\n3\n4\nAverage\nRisk Distribution\n48 Assessments (Demo)\n\nAssessment classifications reflect analytical evidence levels, not confirmed fraud statistics.\n\nHigh Risk\n11\n22.9%\nSuspicious\n16\n33.3%\nInconclusive\n13\n27.1%\nLow Evidence of Risk\n8\n16.7%\nTotal\n48\n100%\nScam Category Distribution\n48 records (Demo)\n\nCounts and share of categorized workspace investigations.\n\n0\n1\n2\n3\n4\n5\n6\n6\n3\n5\n8\n10\nFinancial Fraud\n10\n20.8%\nPhishing\n10\n20.8%\nJob Scams\n8\n16.7%\nDelivery Scams\n6\n12.5%\nImpersonation\n5\n10.4%\nInvestment Scams\n3\n6.3%\nUncategorized\n6\n12.5%\nTotal categorized\n48\n100%\nIndicator Type Breakdown\n48 Reviewed (Demo)\n\nCounts of investigation input types across the selected window.\n\n0\n1\n1\n2\n2\n3\n3\n15\n12\n11\n10\nURL\n15\n31.3%\nPhone / SMS\n12\n25%\nEmail / Message\n11\n22.9%\nPayment / QR\n10\n20.8%\nTotal indicators\n48\n100%\nInvestigation Status\n\nReview state of workspace investigations in the selected window.\n\nCompleted\n44\n91.7%\nProcessing\n3\n6.3%\nFailed\n1\n2.1%\nCommunity Report Outcomes\n\nReview outcomes for anonymized community submissions — not confirmed fraud counts.\n\nCompleted\n7\nDemo\nProcessing\n1\nDemo\n11"
+        }
+      }
+    },
+    "filter by category (Phishing) narrows to 10 records": {
+      "pass": true,
+      "detail": {
+        "catSnap": {
+          "pathname": "/analytics",
+          "search": "?range=30d&type=all&category=Phishing&risk=all&status=all",
+          "title": "Analytics — ScamSaathi",
+          "h1": "Analytics",
+          "demoChip": "Demonstration Data",
+          "totalInvestigations": "10",
+          "highRiskAssessments": "2",
+          "communityReports": "2",
+          "threatIndicatorsReviewed": "5",
+          "riskHighRisk": "2",
+          "riskSuspicious": "3",
+          "riskInconclusive": "2",
+          "riskLowEvidence": "3",
+          "riskHighRiskPct": "20%",
+          "riskSuspiciousPct": "30%",
+          "riskInconclusivePct": "20%",
+          "riskLowEvidencePct": "30%",
+          "catFinancialFraud": null,
+          "catPhishing": "10",
+          "catJobScams": null,
+          "catDeliveryScams": null,
+          "catImpersonation": null,
+          "catInvestmentScams": null,
+          "catUncategorized": null,
+          "indURL": "3",
+          "indPhone": "2",
+          "indEmail": "3",
+          "indPayment": "2",
+          "statusCompleted": "9",
+          "statusProcessing": "1",
+          "statusFailed": null,
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nAnalytics\nAnalytics\nDemonstration Data\n\nUnderstand investigation activity, observed scam patterns and security trends across your workspace. All metrics are synthetic demonstration data.\n\nDemo snapshot · 30d\nDate range\nLast 30 days\nLast 7 days\nLast 90 days\nAll time\nExport Report\nInvestigation type\nURL\nPhone / SMS\nEmail / Message\nPayment / QR\nRisk classification\nHigh Risk\nSuspicious\nInconclusive\nLow Evidence of Risk\nScam category\nFinancial Fraud\nPhishing\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nUncategorized\nInvestigation status\nCompleted\nProcessing\nFailed\nReset filters\n\nData source:\nWorkspace demonstration records. Community submissions and analytical risk classifications are separated from verified threat intelligence.\n\nThese analytics use synthetic demonstration data and do not represent real-world scam activity or actual platform usage.\n\nTotal Investigations\nDemo\n10\nPrior period\nAll submitted checks in selected window\nHigh-Risk Assessments\nDemo\n2\nPrior period\nElevated risk score; not confirmed fraud\nCommunity Reports\nDemo\n2\nPrior period\nAnonymized user submissions\nThreat Indicators Reviewed\nDemo\n5\nPrior period\nDomains, URLs & hashes checked\nInvestigation Activity\nDemo\n\nTotal, completed, and failed investigation runs across the selected interval.\n\nTotal\nCompleted\nFailed\n1970-11-17\n1973-11-21\n1976-11-11\n1979-11-17\n1982-11-11\n1985-11-11\n1988-11-21\n1991-11-11\n1994-11-12\n1997-12-21\n2001-03-21\n2004-07-11\n2007-10-11\n2010-11-11\n2013-11-17\n2016-12-11\n2020-03-17\n2023-08-17\n2026-12-21\n0\n0\n1\n1\n1\nAverage\nRisk Distribution\n10 Assessments (Demo)\n\nAssessment classifications reflect analytical evidence levels, not confirmed fraud statistics.\n\nSuspicious\n3\n30%\nHigh Risk\n2\n20%\nInconclusive\n2\n20%\nLow Evidence of Risk\n3\n30%\nTotal\n10\n100%\nScam Category Distribution\n10 records (Demo)\n\nCounts and share of categorized workspace investigations.\n\n0\n10\nPhishing\n10\n100%\nTotal categorized\n10\n100%\nIndicator Type Breakdown\n10 Reviewed (Demo)\n\nCounts of investigation input types across the selected window.\n\n0\n1\n1\n2\n2\n3\n3\n3\n2\nEmail / Message\n3\n30%\nURL\n3\n30%\nPhone / SMS\n2\n20%\nPayment / QR\n2\n20%\nTotal indicators\n10\n100%\nInvestigation Status\n\nReview state of workspace investigations in the selected window.\n\nCompleted\n9\n90%\nProcessing\n1\n10%\nCommunity Report Outcomes\n\nReview outcomes for anonymized community submissions — not confirmed fraud counts.\n\nCompleted\n2\nDemo\n3"
+        }
+      }
+    },
+    "risk filter reflected in URL query params": {
+      "pass": true,
+      "detail": {
+        "urlState": {
+          "pathname": "/analytics",
+          "search": "?range=30d&type=all&category=all&risk=High+Risk&status=all"
+        },
+        "urlFiltered": {
+          "pathname": "/analytics",
+          "search": "?range=30d&type=all&category=all&risk=High+Risk&status=all",
+          "title": "Analytics — ScamSaathi",
+          "h1": "Analytics",
+          "demoChip": "Demonstration Data",
+          "totalInvestigations": "11",
+          "highRiskAssessments": "11",
+          "communityReports": "1",
+          "threatIndicatorsReviewed": "7",
+          "riskHighRisk": "11",
+          "riskSuspicious": null,
+          "riskInconclusive": null,
+          "riskLowEvidence": null,
+          "riskHighRiskPct": "100%",
+          "riskSuspiciousPct": null,
+          "riskInconclusivePct": null,
+          "riskLowEvidencePct": null,
+          "catFinancialFraud": "2",
+          "catPhishing": "2",
+          "catJobScams": "2",
+          "catDeliveryScams": "1",
+          "catImpersonation": "1",
+          "catInvestmentScams": "1",
+          "catUncategorized": "2",
+          "indURL": "6",
+          "indPhone": "4",
+          "indEmail": null,
+          "indPayment": "1",
+          "statusCompleted": "9",
+          "statusProcessing": "1",
+          "statusFailed": "1",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nAnalytics\nAnalytics\nDemonstration Data\n\nUnderstand investigation activity, observed scam patterns and security trends across your workspace. All metrics are synthetic demonstration data.\n\nDemo snapshot · 30d\nDate range\nLast 30 days\nLast 7 days\nLast 90 days\nAll time\nExport Report\nInvestigation type\nURL\nPhone / SMS\nEmail / Message\nPayment / QR\nRisk classification\nHigh Risk\nSuspicious\nInconclusive\nLow Evidence of Risk\nScam category\nFinancial Fraud\nPhishing\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nUncategorized\nInvestigation status\nCompleted\nProcessing\nFailed\nReset filters\n\nData source:\nWorkspace demonstration records. Community submissions and analytical risk classifications are separated from verified threat intelligence.\n\nThese analytics use synthetic demonstration data and do not represent real-world scam activity or actual platform usage.\n\nTotal Investigations\nDemo\n11\nPrior period\nAll submitted checks in selected window\nHigh-Risk Assessments\nDemo\n11\nPrior period\nElevated risk score; not confirmed fraud\nCommunity Reports\nDemo\n1\nPrior period\nAnonymized user submissions\nThreat Indicators Reviewed\nDemo\n7\nPrior period\nDomains, URLs & hashes checked\nInvestigation Activity\nDemo\n\nTotal, completed, and failed investigation runs across the selected interval.\n\nTotal\nCompleted\nFailed\n1970-11-17\n1973-11-21\n1976-11-11\n1979-11-17\n1982-11-11\n1985-11-11\n1988-11-21\n1991-11-11\n1994-11-12\n1997-12-21\n2001-03-21\n2004-07-11\n2007-10-11\n2010-11-11\n2013-11-17\n2016-12-11\n2020-03-11\n2023-07-17\n2026-12-23\n0\n0\n1\n1\n1\nAverage\nRisk Distribution\n11 Assessments (Demo)\n\nAssessment classifications reflect analytical evidence levels, not confirmed fraud statistics.\n\nHigh Risk\n11\n100%\nTotal\n11\n100%\nScam Category Distribution\n11 records (Demo)\n\nCounts and share of categorized workspace investigations.\n\n0\n1\n2\n3\n4\n5\n6\n2\n1\nFinancial Fraud\n2\n18.2%\nPhishing\n2\n18.2%\nJob Scams\n2\n18.2%\nDelivery Scams\n1\n9.1%\nImpersonation\n1\n9.1%\nInvestment Scams\n1\n9.1%\nUncategorized\n2\n18.2%\nTotal categorized\n11\n100%\nIndicator Type Breakdown\n11 Reviewed (Demo)\n\nCounts of investigation input types across the selected window.\n\n0\n1\n1\n2\n2\n6\n4\n1\nURL\n6\n54.5%\nPhone / SMS\n4\n36.4%\nPayment / QR\n1\n9.1%\nTotal indicators\n11\n100%\nInvestigation Status\n\nReview state of workspace investigations in the selected window.\n\nCompleted\n9\n81.8%\nProcessing\n1\n9.1%\nFailed\n1\n9.1%\nCommunity Report Outcomes\n\nReview outcomes for anonymized community submissions — not confirmed fraud counts.\n\nProcessing\n1\nDemo\n6"
+        }
+      }
+    },
+    "empty state shows for impossible filter combination": {
+      "pass": true,
+      "detail": {
+        "emptySnap": {
+          "pathname": "/analytics",
+          "search": "?range=7d&status=Failed",
+          "title": "Analytics — ScamSaathi",
+          "h1": "Analytics",
+          "demoChip": "Demonstration Data",
+          "totalInvestigations": null,
+          "highRiskAssessments": null,
+          "communityReports": null,
+          "threatIndicatorsReviewed": null,
+          "riskHighRisk": null,
+          "riskSuspicious": null,
+          "riskInconclusive": null,
+          "riskLowEvidence": null,
+          "riskHighRiskPct": null,
+          "riskSuspiciousPct": null,
+          "riskInconclusivePct": null,
+          "riskLowEvidencePct": null,
+          "catFinancialFraud": null,
+          "catPhishing": null,
+          "catJobScams": null,
+          "catDeliveryScams": null,
+          "catImpersonation": null,
+          "catInvestmentScams": null,
+          "catUncategorized": null,
+          "indURL": null,
+          "indPhone": null,
+          "indEmail": null,
+          "indPayment": null,
+          "statusCompleted": null,
+          "statusProcessing": null,
+          "statusFailed": null,
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nAnalytics\nAnalytics\nDemonstration Data\n\nUnderstand investigation activity, observed scam patterns and security trends across your workspace. All metrics are synthetic demonstration data.\n\nDemo snapshot · 7d\nDate range\nLast 30 days\nLast 7 days\nLast 90 days\nAll time\nExport Report\nInvestigation type\nURL\nPhone / SMS\nEmail / Message\nPayment / QR\nRisk classification\nHigh Risk\nSuspicious\nInconclusive\nLow Evidence of Risk\nScam category\nFinancial Fraud\nPhishing\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nUncategorized\nInvestigation status\nCompleted\nProcessing\nFailed\nReset filters\n\nData source:\nWorkspace demonstration records. Community submissions and analytical risk classifications are separated from verified threat intelligence.\n\nThese analytics use synthetic demonstration data and do not represent real-world scam activity or actual platform usage.\n\nInsufficient data for this selection\n\nNo workspace investigation records match the selected date range and filter combination. Adjust your filters or run a new investigation.\n\nRestore Default View"
+        }
+      }
+    },
+    "browser Back/Forward restores filtered state via URL": {
+      "pass": true,
+      "detail": {
+        "backForwardSnap": {
+          "pathname": "/analytics",
+          "search": "?range=30d&type=all&category=all&risk=High+Risk&status=all",
+          "title": "Analytics — ScamSaathi",
+          "h1": "Analytics",
+          "demoChip": "Demonstration Data",
+          "totalInvestigations": "11",
+          "highRiskAssessments": "11",
+          "communityReports": "1",
+          "threatIndicatorsReviewed": "7",
+          "riskHighRisk": "11",
+          "riskSuspicious": null,
+          "riskInconclusive": null,
+          "riskLowEvidence": null,
+          "riskHighRiskPct": "100%",
+          "riskSuspiciousPct": null,
+          "riskInconclusivePct": null,
+          "riskLowEvidencePct": null,
+          "catFinancialFraud": "2",
+          "catPhishing": "2",
+          "catJobScams": "2",
+          "catDeliveryScams": "1",
+          "catImpersonation": "1",
+          "catInvestmentScams": "1",
+          "catUncategorized": "2",
+          "indURL": "6",
+          "indPhone": "4",
+          "indEmail": null,
+          "indPayment": "1",
+          "statusCompleted": "9",
+          "statusProcessing": "1",
+          "statusFailed": "1",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nAnalytics\nAnalytics\nDemonstration Data\n\nUnderstand investigation activity, observed scam patterns and security trends across your workspace. All metrics are synthetic demonstration data.\n\nDemo snapshot · 30d\nDate range\nLast 30 days\nLast 7 days\nLast 90 days\nAll time\nExport Report\nInvestigation type\nURL\nPhone / SMS\nEmail / Message\nPayment / QR\nRisk classification\nHigh Risk\nSuspicious\nInconclusive\nLow Evidence of Risk\nScam category\nFinancial Fraud\nPhishing\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nUncategorized\nInvestigation status\nCompleted\nProcessing\nFailed\nReset filters\n\nData source:\nWorkspace demonstration records. Community submissions and analytical risk classifications are separated from verified threat intelligence.\n\nThese analytics use synthetic demonstration data and do not represent real-world scam activity or actual platform usage.\n\nTotal Investigations\nDemo\n11\nPrior period\nAll submitted checks in selected window\nHigh-Risk Assessments\nDemo\n11\nPrior period\nElevated risk score; not confirmed fraud\nCommunity Reports\nDemo\n1\nPrior period\nAnonymized user submissions\nThreat Indicators Reviewed\nDemo\n7\nPrior period\nDomains, URLs & hashes checked\nInvestigation Activity\nDemo\n\nTotal, completed, and failed investigation runs across the selected interval.\n\nTotal\nCompleted\nFailed\n1970-11-17\n1973-11-21\n1976-11-11\n1979-11-17\n1982-11-11\n1985-11-11\n1988-11-21\n1991-11-11\n1994-11-12\n1997-12-21\n2001-03-21\n2004-07-11\n2007-10-11\n2010-11-11\n2013-11-17\n2016-12-11\n2020-03-11\n2023-07-17\n2026-12-23\n0\n0\n1\n1\n1\nAverage\nRisk Distribution\n11 Assessments (Demo)\n\nAssessment classifications reflect analytical evidence levels, not confirmed fraud statistics.\n\nHigh Risk\n11\n100%\nTotal\n11\n100%\nScam Category Distribution\n11 records (Demo)\n\nCounts and share of categorized workspace investigations.\n\n0\n1\n2\n3\n4\n5\n6\n2\n1\nFinancial Fraud\n2\n18.2%\nPhishing\n2\n18.2%\nJob Scams\n2\n18.2%\nDelivery Scams\n1\n9.1%\nImpersonation\n1\n9.1%\nInvestment Scams\n1\n9.1%\nUncategorized\n2\n18.2%\nTotal categorized\n11\n100%\nIndicator Type Breakdown\n11 Reviewed (Demo)\n\nCounts of investigation input types across the selected window.\n\n0\n1\n1\n2\n2\n6\n4\n1\nURL\n6\n54.5%\nPhone / SMS\n4\n36.4%\nPayment / QR\n1\n9.1%\nTotal indicators\n11\n100%\nInvestigation Status\n\nReview state of workspace investigations in the selected window.\n\nCompleted\n9\n81.8%\nProcessing\n1\n9.1%\nFailed\n1\n9.1%\nCommunity Report Outcomes\n\nReview outcomes for anonymized community submissions — not confirmed fraud counts.\n\nProcessing\n1\nDemo\n6"
+        }
+      }
+    },
+    "invalid status param does not break page (shows all 48 records)": {
+      "pass": true,
+      "detail": {
+        "invalidStateSnap": {
+          "pathname": "/analytics",
+          "search": "?status=invalid",
+          "title": "Analytics — ScamSaathi",
+          "h1": "Analytics",
+          "demoChip": "Demonstration Data",
+          "totalInvestigations": "48",
+          "highRiskAssessments": "11",
+          "communityReports": "8",
+          "threatIndicatorsReviewed": "25",
+          "riskHighRisk": "11",
+          "riskSuspicious": "16",
+          "riskInconclusive": "13",
+          "riskLowEvidence": "8",
+          "riskHighRiskPct": "22.9%",
+          "riskSuspiciousPct": "33.3%",
+          "riskInconclusivePct": "27.1%",
+          "riskLowEvidencePct": "16.7%",
+          "catFinancialFraud": "10",
+          "catPhishing": "10",
+          "catJobScams": "8",
+          "catDeliveryScams": "6",
+          "catImpersonation": "5",
+          "catInvestmentScams": "3",
+          "catUncategorized": "6",
+          "indURL": "15",
+          "indPhone": "12",
+          "indEmail": "11",
+          "indPayment": "10",
+          "statusCompleted": "44",
+          "statusProcessing": "3",
+          "statusFailed": "1",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nAnalytics\nAnalytics\nDemonstration Data\n\nUnderstand investigation activity, observed scam patterns and security trends across your workspace. All metrics are synthetic demonstration data.\n\nDemo snapshot · 30d\nDate range\nLast 30 days\nLast 7 days\nLast 90 days\nAll time\nExport Report\nInvestigation type\nURL\nPhone / SMS\nEmail / Message\nPayment / QR\nRisk classification\nHigh Risk\nSuspicious\nInconclusive\nLow Evidence of Risk\nScam category\nFinancial Fraud\nPhishing\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nUncategorized\nInvestigation status\nCompleted\nProcessing\nFailed\nReset filters\n\nData source:\nWorkspace demonstration records. Community submissions and analytical risk classifications are separated from verified threat intelligence.\n\nThese analytics use synthetic demonstration data and do not represent real-world scam activity or actual platform usage.\n\nTotal Investigations\nDemo\n48\nPrior period\nAll submitted checks in selected window\nHigh-Risk Assessments\nDemo\n11\nPrior period\nElevated risk score; not confirmed fraud\nCommunity Reports\nDemo\n8\nPrior period\nAnonymized user submissions\nThreat Indicators Reviewed\nDemo\n25\nPrior period\nDomains, URLs & hashes checked\nInvestigation Activity\nDemo\n\nTotal, completed, and failed investigation runs across the selected interval.\n\nTotal\nCompleted\nFailed\n1970-11-17\n1973-11-21\n1976-11-11\n1979-11-17\n1982-11-11\n1985-11-11\n1988-11-21\n1991-11-11\n1994-11-12\n1997-12-21\n2001-03-21\n2004-07-11\n2007-10-11\n2010-11-11\n2013-11-17\n2016-12-11\n2020-03-11\n2023-07-17\n2026-12-23\n0\n1\n2\n3\n4\nAverage\nRisk Distribution\n48 Assessments (Demo)\n\nAssessment classifications reflect analytical evidence levels, not confirmed fraud statistics.\n\nHigh Risk\n11\n22.9%\nSuspicious\n16\n33.3%\nInconclusive\n13\n27.1%\nLow Evidence of Risk\n8\n16.7%\nTotal\n48\n100%\nScam Category Distribution\n48 records (Demo)\n\nCounts and share of categorized workspace investigations.\n\n0\n1\n2\n3\n4\n5\n6\n6\n3\n5\n8\n10\nFinancial Fraud\n10\n20.8%\nPhishing\n10\n20.8%\nJob Scams\n8\n16.7%\nDelivery Scams\n6\n12.5%\nImpersonation\n5\n10.4%\nInvestment Scams\n3\n6.3%\nUncategorized\n6\n12.5%\nTotal categorized\n48\n100%\nIndicator Type Breakdown\n48 Reviewed (Demo)\n\nCounts of investigation input types across the selected window.\n\n0\n1\n1\n2\n2\n3\n3\n15\n12\n11\n10\nURL\n15\n31.3%\nPhone / SMS\n12\n25%\nEmail / Message\n11\n22.9%\nPayment / QR\n10\n20.8%\nTotal indicators\n48\n100%\nInvestigation Status\n\nReview state of workspace investigations in the selected window.\n\nCompleted\n44\n91.7%\nProcessing\n3\n6.3%\nFailed\n1\n2.1%\nCommunity Report Outcomes\n\nReview outcomes for anonymized community submissions — not confirmed fraud counts.\n\nCompleted\n7\nDemo\nProcessing\n1\nDemo\n11"
+        }
+      }
+    },
+    "runtime: zero fetch/XHR/beacon calls, no new resource entries, no download events": {
+      "pass": true,
+      "detail": {
+        "runtimeSpy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 181,
+          "resourceAfter": 181
+        },
+        "runtimeSpyAfter": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 181,
+          "resourceAfter": 181
+        },
+        "downloadEvents": []
+      }
+    },
+    "no console errors during verification": {
+      "pass": true,
+      "detail": []
+    },
+    "tablet 768x1024: no horizontal overflow, analytics loads": {
+      "pass": true,
+      "detail": {
+        "tabletLayout": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": [],
+          "controls": 8,
+          "smallTargets": 8,
+          "h1": "Analytics"
+        },
+        "tabletRisk": {
+          "forbiddenHits": [],
+          "aiHits": [],
+          "realtime": false,
+          "external": []
+        },
+        "tabletOverflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "bodyScrollWidth": 768,
+          "offenderCount": 80,
+          "offenders": [
+            {
+              "tag": "aside",
+              "id": "app-sidebar",
+              "text": "",
+              "left": -264,
+              "right": 0
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "text": "",
+              "left": -264,
+              "right": -1
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "text": "",
+              "left": -264,
+              "right": -1
+            },
+            {
+              "tag": "a",
+              "id": null,
+              "text": "",
+              "left": -248,
+              "right": -129
+            },
+            {
+              "tag": "svg",
+              "id": null,
+              "text": "",
+              "left": -244,
+              "right": -216
+            },
+            {
+              "tag": "rect",
+              "id": null,
+              "text": "",
+              "left": -243,
+              "right": -217
+            },
+            {
+              "tag": "path",
+              "id": null,
+              "text": "",
+              "left": -236,
+              "right": -224
+            },
+            {
+              "tag": "circle",
+              "id": null,
+              "text": "",
+              "left": -232,
+              "right": -228
+            }
+          ]
+        }
+      }
+    },
+    "mobile 390x844: no horizontal overflow, analytics loads": {
+      "pass": true,
+      "detail": {
+        "mobileLayout": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": [],
+          "controls": 8,
+          "smallTargets": 0,
+          "h1": "Analytics"
+        },
+        "mobileRisk": {
+          "forbiddenHits": [],
+          "aiHits": [],
+          "realtime": false,
+          "external": []
+        },
+        "mobileOverflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "offenderCount": 80,
+          "offenders": [
+            {
+              "tag": "aside",
+              "id": "app-sidebar",
+              "text": "",
+              "left": -264,
+              "right": 0
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "text": "",
+              "left": -264,
+              "right": -1
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "text": "",
+              "left": -264,
+              "right": -1
+            },
+            {
+              "tag": "a",
+              "id": null,
+              "text": "",
+              "left": -248,
+              "right": -129
+            },
+            {
+              "tag": "svg",
+              "id": null,
+              "text": "",
+              "left": -244,
+              "right": -216
+            },
+            {
+              "tag": "rect",
+              "id": null,
+              "text": "",
+              "left": -243,
+              "right": -217
+            },
+            {
+              "tag": "path",
+              "id": null,
+              "text": "",
+              "left": -236,
+              "right": -224
+            },
+            {
+              "tag": "circle",
+              "id": null,
+              "text": "",
+              "left": -232,
+              "right": -228
+            }
+          ]
+        }
+      }
+    },
+    "production build: unauthenticated /analytics redirects to /login remembering the path": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "from": "/analytics"
+      }
+    },
+    "production build: demo login opens Analytics with 48 records, demo chip, clean trust scan, no overflow": {
+      "pass": true,
+      "detail": {
+        "prodSnap": {
+          "pathname": "/analytics",
+          "search": "",
+          "title": "Analytics — ScamSaathi",
+          "h1": "Analytics",
+          "demoChip": "Demonstration Data",
+          "totalInvestigations": "48",
+          "highRiskAssessments": "11",
+          "communityReports": "8",
+          "threatIndicatorsReviewed": "25",
+          "riskHighRisk": "11",
+          "riskSuspicious": "16",
+          "riskInconclusive": "13",
+          "riskLowEvidence": "8",
+          "riskHighRiskPct": "22.9%",
+          "riskSuspiciousPct": "33.3%",
+          "riskInconclusivePct": "27.1%",
+          "riskLowEvidencePct": "16.7%",
+          "catFinancialFraud": "10",
+          "catPhishing": "10",
+          "catJobScams": "8",
+          "catDeliveryScams": "6",
+          "catImpersonation": "5",
+          "catInvestmentScams": "3",
+          "catUncategorized": "6",
+          "indURL": "15",
+          "indPhone": "12",
+          "indEmail": "11",
+          "indPayment": "10",
+          "statusCompleted": "44",
+          "statusProcessing": "3",
+          "statusFailed": "1",
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nAnalytics\nAnalytics\nDemonstration Data\n\nUnderstand investigation activity, observed scam patterns and security trends across your workspace. All metrics are synthetic demonstration data.\n\nDemo snapshot · 30d\nDate range\nLast 30 days\nLast 7 days\nLast 90 days\nAll time\nExport Report\nInvestigation type\nURL\nPhone / SMS\nEmail / Message\nPayment / QR\nRisk classification\nHigh Risk\nSuspicious\nInconclusive\nLow Evidence of Risk\nScam category\nFinancial Fraud\nPhishing\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nUncategorized\nInvestigation status\nCompleted\nProcessing\nFailed\nReset filters\n\nData source:\nWorkspace demonstration records. Community submissions and analytical risk classifications are separated from verified threat intelligence.\n\nThese analytics use synthetic demonstration data and do not represent real-world scam activity or actual platform usage.\n\nTotal Investigations\nDemo\n48\nPrior period\nAll submitted checks in selected window\nHigh-Risk Assessments\nDemo\n11\nPrior period\nElevated risk score; not confirmed fraud\nCommunity Reports\nDemo\n8\nPrior period\nAnonymized user submissions\nThreat Indicators Reviewed\nDemo\n25\nPrior period\nDomains, URLs & hashes checked\nInvestigation Activity\nDemo\n\nTotal, completed, and failed investigation runs across the selected interval.\n\nTotal\nCompleted\nFailed\n1970-11-17\n1973-11-21\n1976-11-11\n1979-11-17\n1982-11-11\n1985-11-11\n1988-11-21\n1991-11-11\n1994-11-12\n1997-12-21\n2001-03-21\n2004-07-11\n2007-10-11\n2010-11-11\n2013-11-17\n2016-12-11\n2020-03-11\n2023-07-17\n2026-12-23\n0\n1\n2\n3\n4\nAverage\nRisk Distribution\n48 Assessments (Demo)\n\nAssessment classifications reflect analytical evidence levels, not confirmed fraud statistics.\n\nHigh Risk\n11\n22.9%\nSuspicious\n16\n33.3%\nInconclusive\n13\n27.1%\nLow Evidence of Risk\n8\n16.7%\nTotal\n48\n100%\nScam Category Distribution\n48 records (Demo)\n\nCounts and share of categorized workspace investigations.\n\n0\n1\n2\n3\n4\n5\n6\n6\n3\n5\n8\n10\nFinancial Fraud\n10\n20.8%\nPhishing\n10\n20.8%\nJob Scams\n8\n16.7%\nDelivery Scams\n6\n12.5%\nImpersonation\n5\n10.4%\nInvestment Scams\n3\n6.3%\nUncategorized\n6\n12.5%\nTotal categorized\n48\n100%\nIndicator Type Breakdown\n48 Reviewed (Demo)\n\nCounts of investigation input types across the selected window.\n\n0\n1\n1\n2\n2\n3\n3\n15\n12\n11\n10\nURL\n15\n31.3%\nPhone / SMS\n12\n25%\nEmail / Message\n11\n22.9%\nPayment / QR\n10\n20.8%\nTotal indicators\n48\n100%\nInvestigation Status\n\nReview state of workspace investigations in the selected window.\n\nCompleted\n44\n91.7%\nProcessing\n3\n6.3%\nFailed\n1\n2.1%\nCommunity Report Outcomes\n\nReview outcomes for anonymized community submissions — not confirmed fraud counts.\n\nCompleted\n7\nDemo\nProcessing\n1\nDemo\n11"
+        },
+        "prodRisk": {
+          "forbiddenHits": [],
+          "aiHits": [],
+          "realtime": false,
+          "external": []
+        },
+        "prodOverflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "runtime: no uncaught exceptions or console errors during verification": {
+      "pass": true,
+      "detail": []
+    }
+  },
+  "screenshots": [
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-14\\screenshots\\analytics-tablet-768.png",
+      "name": "analytics-tablet-768.png",
+      "width": 768,
+      "height": 3630
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-14\\screenshots\\analytics-tablet-768-viewport.png",
+      "name": "analytics-tablet-768-viewport.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-14\\screenshots\\analytics-mobile-390.png",
+      "name": "analytics-mobile-390.png",
+      "width": 390,
+      "height": 4406
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-14\\screenshots\\analytics-mobile-390-viewport.png",
+      "name": "analytics-mobile-390-viewport.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-14\\screenshots\\analytics-production-preview.png",
+      "name": "analytics-production-preview.png",
+      "width": 1440,
+      "height": 2467
+    }
+  ],
+  "consoleErrors": [
+    "[vite] connecting...",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+    "font-weight:bold"
+  ],
+  "finishedAt": "2026-12-26T09:21:18.277Z",
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0
+  }
+}

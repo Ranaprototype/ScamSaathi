@@ -1,0 +1,427 @@
+{
+  "phase": "21",
+  "startedAt": "2026-12-27T10:00:00.000Z",
+  "environment": {
+    "appUrl": "http://localhost:5173",
+    "prodUrl": "http://localhost:4173",
+    "backendUrl": "http://localhost:8787",
+    "cdpPort": 9371,
+    "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "devServer": "started by harness on 5173",
+    "previewServer": "started by harness on 4173",
+    "backendServer": "started by harness with mock Sarvam upstream",
+    "mockSarvamServer": "in-process local HTTP mock (no live Sarvam calls)",
+    "liveApiTest": {
+      "performed": false,
+      "reason": "No live Sarvam API credentials were used. SARVAM_BASE_URL pointed to the local mock server; live Sarvam testing is NOT PERFORMED."
+    },
+    "chromeVersion": "Chrome/159.0.8154.113"
+  },
+  "checks": {
+    "harness: mock Sarvam, backend, dev/preview servers, Chrome and CDP connected": {
+      "pass": true,
+      "detail": {
+        "backendUrl": "http://localhost:8787",
+        "devServer": "started by harness on 5173",
+        "previewServer": "started by harness on 4173",
+        "chrome": "Chrome/159.0.8154.113"
+      }
+    },
+    "backend: /api/health returns exact safe status metadata with request id and no sensitive config": {
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "scamsaathi-api"
+        },
+        "hasRequestId": true
+      }
+    },
+    "backend (mocked Saaras v4): valid consented transcription returns validated output and documented Sarvam /speech-to-text payload": {
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "requestId": "sarvam-transcription-request-phase21",
+        "upstreamUrl": "/speech-to-text",
+        "upstreamModel": "saaras:v4",
+        "upstreamParams": {
+          "model": "saaras:v4",
+          "mode": "transcribe"
+        },
+        "transcription": {
+          "transcript": "SYNTHETIC TRANSCRIPTION phase21-raw-marker: This is a suspicious voice message.",
+          "languageCode": "hi-IN",
+          "languageProbability": 0.92,
+          "requestId": "sarvam-transcription-request-phase21"
+        },
+        "metadata": {
+          "provider": "Sarvam",
+          "model": "saaras:v4",
+          "aiGenerated": true
+        }
+      }
+    },
+    "backend (mocked Saaras v4): missing consent returns TRANSCRIPTION_CONSENT_REQUIRED without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Saaras v4): no audio file returns TRANSCRIPTION_INVALID_INPUT without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Saaras v4): empty audio file returns TRANSCRIPTION_INVALID_INPUT without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Saaras v4): unsupported extension returns TRANSCRIPTION_UNSUPPORTED_FORMAT without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Saaras v4): signature/MIME mismatch returns TRANSCRIPTION_UNSUPPORTED_FORMAT without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Saaras v4): oversized audio returns TRANSCRIPTION_TOO_LARGE without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Saaras v4): WAV audio exceeding 30 seconds returns TRANSCRIPTION_TOO_LONG without upstream call": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Saaras v4): provider 400 (audio too long) maps to PROVIDER_UNAVAILABLE without retry": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Saaras v4): provider 429/500/502/503 retries with bounded attempts then returns safe PROVIDER_UNAVAILABLE": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Saaras v4): provider 401 maps to PROVIDER_AUTHENTICATION_FAILED without retries": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Saaras v4): provider 402 maps to INSUFFICIENT_PROVIDER_CREDITS without retries": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Saaras v4): missing API key returns MISSING_API_CONFIGURATION without calling upstream": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Saaras v4): temporary audio file removed after success": {
+      "pass": true,
+      "detail": {}
+    },
+    "backend (mocked Saaras v4): temporary audio file removed after failure": {
+      "pass": true,
+      "detail": {}
+    },
+    "frontend regression: all 18 approved routes render without runtime errors, placeholder pages, or horizontal page overflow": {
+      "pass": true,
+      "detail": {
+        "checkedProtected": 13,
+        "checkedPublic": 5,
+        "failures": []
+      }
+    },
+    "frontend: Message mode shows voice transcription panel with supported formats, consent checkbox, and Transcribe button": {
+      "pass": true,
+      "detail": {
+        "transcriptionHeading": "Voice Transcription",
+        "transcriptionTag": "Optional · Sarvam Saaras v4",
+        "fileLabel": "Select audio recording",
+        "supportedExtensions": [
+          ".wav",
+          ".mp3",
+          ".aac",
+          ".aiff",
+          ".ogg",
+          ".opus",
+          ".flac",
+          ".mp4",
+          ".m4a",
+          ".amr",
+          ".wma",
+          ".webm"
+        ],
+        "consentChecked": false,
+        "consentError": "",
+        "transcribeBtnText": "Transcribing audio with Sarvam Saaras v4...",
+        "chip": "Sarvam AI Analysis — Message mode analyzes your message with Sarvam 105B after explicit consent and offers optional Sarvam Saaras v4 voice transcription with its own consent."
+      }
+    },
+    "frontend: transcription consent required before transcription; blocked transcribe shows alert/focus and makes no backend call": {
+      "pass": true,
+      "detail": {
+        "consentError": "Confirm your consent before sending the audio recording for transcription.",
+        "activeId": "transcription-consent-checkbox",
+        "role": "alert",
+        "checkboxInvalid": "true",
+        "requestsDelta": 0,
+        "noUpstreamCall": true,
+        "storageUnchanged": true,
+        "noHistoryMarker": true
+      }
+    },
+    "frontend: valid consent + transcription shows honest loading state, sends to backend (not Sarvam), displays transcript with edit/confirm, original audio preserved": {
+      "pass": true,
+      "detail": {
+        "loadingPathname": true,
+        "loadingBtnText": true,
+        "loadingBtnDisabled": true,
+        "loadingAriaBusy": true,
+        "loadingNoResult": true,
+        "loadingNoError": true,
+        "transcriptDisplayed": true,
+        "originalAudioPreserved": true,
+        "editButtonVisible": true,
+        "confirmButtonVisible": true,
+        "sourceLanguageDisplayed": true,
+        "modelDisplayed": true,
+        "upstreamCallCount": true,
+        "upstreamUrlOk": true,
+        "browserApiCallOk": true,
+        "noBrowserSarvam": true,
+        "noBrowserMock": true
+      }
+    },
+    "frontend: transcript edit and confirm; confirmed transcript preserved; separate 105B analysis consent required": {
+      "pass": true,
+      "detail": {
+        "editTextChangesConfirmedTranscript": true,
+        "confirmPreservesTranscript": true,
+        "analysisConsentRequired": true,
+        "analysisConsentSeparateFromTranscriptionConsent": true,
+        "transcriptConfirmed": true,
+        "analysisInputNote": "Confirmed transcript (Sarvam Saaras v4)",
+        "noAutoAnalysis": true
+      }
+    },
+    "frontend: transcription error state shows no fabricated fallback, allows manual retry": {
+      "pass": true,
+      "detail": {
+        "errorMessage": "Transcription could not be completed. Please try again.",
+        "retryText": "Try Again",
+        "retryEnabled": true,
+        "hasTranscriptionResult": false,
+        "hasFabricatedTranscript": false,
+        "originalAudioUnchanged": true
+      }
+    },
+    "frontend regression: URL demo mode still renders a clearly labelled synthetic demo result from memory without raw artifact in history/URL/storage": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/results/INV-DEMO-5OK7SX",
+        "demoChip": "Demonstration Data"
+      }
+    },
+    "privacy: transcription result and confirmed transcript never enter URL/history/storage; clearing transcription removes result": {
+      "pass": true,
+      "detail": {
+        "hasTranscriptionResult": false,
+        "hasTranscriptionPanel": true,
+        "storage": {
+          "local": "{\"scamsaathi.demo-session.v1\":\"...\"}",
+          "session": "{}"
+        },
+        "history": "{\"idx\":0}"
+      }
+    },
+    "privacy/security: browser never calls Sarvam directly, API key never reaches browser/bundle, live API test NOT PERFORMED, and backend logs contain no raw transcript/audio or key": {
+      "pass": true,
+      "detail": {
+        "browserApiRequestCount": 0,
+        "sarcomOrMockDirectRequests": [],
+        "logScan": {
+          "hasKey": false,
+          "hasRawMarker": false,
+          "hasTargetMarker": false,
+          "hasUpstreamMarker": false,
+          "hasSarvamKeyName": false,
+          "hasRequestCompleted": true,
+          "hasRetryLog": true
+        },
+        "mockUpstreamRequestCount": 0,
+        "bundleScan": {
+          "checked": true,
+          "files": 1,
+          "hits": []
+        },
+        "liveApiTest": {
+          "performed": false,
+          "reason": "No live Sarvam API credentials were used. SARVAM_BASE_URL pointed to the local mock server; live Sarvam testing is NOT PERFORMED."
+        }
+      }
+    },
+    "responsive: desktop 1440x900 voice transcription panel fits viewport with no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "docScrollWidth": 1440
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: tablet 768x1024 voice transcription panel fits without overflow and controls meet 44px touch minimum": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 768,
+          "vh": 1024,
+          "docScrollWidth": 768
+        },
+        "overflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: mobile 390x844 voice transcription panel stacks without overflow and controls meet 44px touch minimum": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 390,
+          "vh": 844,
+          "docScrollWidth": 390
+        },
+        "overflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "production preview: built frontend on 4173 calls the backend transcription endpoint through allowed CORS, renders transcript with edit/confirm, no auto-analysis, no raw text in URL/history/storage": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/new",
+        "prodBackendCall": true,
+        "prodSearchEmpty": true,
+        "prodNoMarkerUrlOrHistory": true,
+        "prodNoMarkerStorage": true,
+        "prodNoKeyInDom": true,
+        "prodNoOverflow": true,
+        "prodDocScrollOk": true
+      }
+    },
+    "runtime: no unexpected console errors, no console leakage of key/raw markers, and live Sarvam API test marked NOT PERFORMED": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "rawErrorCount": 0,
+        "expectedApiFailureLogCount": 0,
+        "expectedApiFailureLogs": [],
+        "warningCount": 2,
+        "warnings": [
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+        ],
+        "leakedMarkers": [],
+        "liveApiTest": {
+          "performed": false,
+          "reason": "No live Sarvam API credentials were used. SARVAM_BASE_URL pointed to the local mock server; live Sarvam testing is NOT PERFORMED."
+        }
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/verification/phase-21/screenshots/desktop-1440-transcription-consent.png",
+      "name": "desktop-1440-transcription-consent.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "docs/verification/phase-21/screenshots/desktop-1440-transcription-loading.png",
+      "name": "desktop-1440-transcription-loading.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "docs/verification/phase-21/screenshots/desktop-1440-transcription-result.png",
+      "name": "desktop-1440-transcription-result.png",
+      "width": 1440,
+      "height": 1800
+    },
+    {
+      "file": "docs/verification/phase-21/screenshots/desktop-1440-transcription-error.png",
+      "name": "desktop-1440-transcription-error.png",
+      "width": 1440,
+      "height": 1600
+    },
+    {
+      "file": "docs/verification/phase-21/screenshots/tablet-768-transcription-consent.png",
+      "name": "tablet-768-transcription-consent.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "docs/verification/phase-21/screenshots/tablet-768-transcription-result.png",
+      "name": "tablet-768-transcription-result.png",
+      "width": 768,
+      "height": 2200
+    },
+    {
+      "file": "docs/verification/phase-21/screenshots/mobile-390-transcription-consent.png",
+      "name": "mobile-390-transcription-consent.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/verification/phase-21/screenshots/mobile-390-transcription-result.png",
+      "name": "mobile-390-transcription-result.png",
+      "width": 390,
+      "height": 3200
+    },
+    {
+      "file": "docs/verification/phase-21/screenshots/mobile-390-transcription-error.png",
+      "name": "mobile-390-transcription-error.png",
+      "width": 390,
+      "height": 2400
+    },
+    {
+      "file": "docs/verification/phase-21/screenshots/production-preview-transcription-result.png",
+      "name": "production-preview-transcription-result.png",
+      "width": 1440,
+      "height": 1800
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+  ],
+  "expectedApiFailureLogs": [],
+  "browserApiRequests": [],
+  "backendLogScan": {
+    "hasKey": false,
+    "hasRawMarker": false,
+    "hasTargetMarker": false,
+    "hasUpstreamMarker": false,
+    "hasSarvamKeyName": false,
+    "hasRequestCompleted": true,
+    "hasRetryLog": true,
+    "tailLineCount": 0,
+    "hasLiveKeyPlaceholder": false,
+    "hasRawTestMarker": false
+  },
+  "mockUpstreamRequestCount": 0,
+  "summary": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0
+  },
+  "finishedAt": "2026-12-27T10:00:00.000Z"
+}

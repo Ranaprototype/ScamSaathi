@@ -1,13 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { CircleAlert, Info, RefreshCw } from 'lucide-react';
+import { CircleAlert, Cpu, Info, RefreshCw } from 'lucide-react';
 import { buttonClassName } from '@/components/ui';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { aiResultsCopy } from '@/data/aiResultsCopy';
 import {
   parseInvestigationResultState,
   resultProfiles,
   resultsCopy,
 } from '@/data/demoResults';
+import {
+  clearInvestigationSession,
+  getInvestigationSession,
+} from '@/lib/investigationSession';
+import { AiMessageAnalysisResults } from '@/features/investigation-results/AiMessageAnalysisResults';
 import {
   DetectedWarningIndicators,
   WhyThisAssessment,
@@ -23,27 +29,76 @@ import { ResultsHeader } from '@/features/investigation-results/ResultsHeader';
 import { RiskAssessment } from '@/features/investigation-results/RiskAssessment';
 
 /**
- * Investigation Results screen (Phase 07), built against the approved Stitch reference
- * (desktop, tablet, mobile).
+ * Investigation Results screen (Phase 07; Phase 19 adds AI-generated message results).
  *
- * The page renders a clearly labelled synthetic demonstration report for the artifact submitted
- * through the New Investigation flow. No external requests, verification, or analysis happen
- * here: every classification, indicator, intelligence lane, and metadata value states that it is
- * demonstration content. Missing or malformed route state opens an honest unavailable state
- * rather than fabricating a report.
+ * AI results are held only in in-memory session state and are cleared when this page unmounts
+ * or the tab reloads; no raw message is placed in history state or URL parameters. URL, Phone,
+ * and Email demo submissions remain synthetic previews; legacy route state is still parsed
+ * defensively for backwards compatibility, but new submissions are transferred in memory.
  */
 export default function InvestigationResultsPage() {
   usePageTitle(resultsCopy.title);
 
   const { id: routeId } = useParams<{ id: string }>();
   const location = useLocation();
-  const [result] = useState(() =>
-    parseInvestigationResultState(location.state, routeId ?? ''),
-  );
+  const clearTimerRef = useRef<number | null>(null);
 
-  const profile = result ? resultProfiles[result.artifactMode] : null;
+  const session = routeId ? getInvestigationSession(routeId) : null;
+  const aiResult = session?.kind === 'ai-message' ? session.result : null;
+  const demoSubmission = session?.kind === 'demo' ? session.submission : null;
+  const result = aiResult
+    ? null
+    : parseInvestigationResultState(demoSubmission ?? location.state, routeId ?? '');
+
+  // Defer cleanup by a tick so React StrictMode's development setup→cleanup→setup cycle does
+  // not discard the in-memory result, while a real unmount/route change still clears it.
+  useEffect(() => {
+    if (clearTimerRef.current !== null) {
+      window.clearTimeout(clearTimerRef.current);
+      clearTimerRef.current = null;
+    }
+    const idToClear = routeId;
+    return () => {
+      clearTimerRef.current = window.setTimeout(() => {
+        clearTimerRef.current = null;
+        if (idToClear) clearInvestigationSession(idToClear);
+      }, 0);
+    };
+  }, [routeId]);
+
   const displayId = (routeId ?? '').trim() || 'Unknown';
   const copy = resultsCopy;
+  const isAiRoute = displayId.startsWith('INV-AI-');
+
+  if (aiResult) {
+    const usedTranslatedAnalysis =
+      aiResult.analysisInput === 'translated' && Boolean(aiResult.translation);
+    return (
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8">
+        <ResultsHeader
+          investigationId={displayId}
+          mode="message"
+          modeLabel="Message"
+          description={
+            usedTranslatedAnalysis
+              ? aiResultsCopy.pageDescriptionTranslated
+              : aiResultsCopy.pageDescription
+          }
+          chipId="results-ai-chip"
+          chipLabel={aiResultsCopy.headerChip}
+          chipTitle="AI-generated analysis from Sarvam 105B via the ScamSaathi backend"
+          statusText={aiResultsCopy.headerStatus}
+          metaText={`${aiResultsCopy.headerMetaPrefix}${aiResult.metadata.model}${
+            usedTranslatedAnalysis ? aiResultsCopy.headerTranslatedMetaSuffix : ''
+          }`}
+          metaIcon={Cpu}
+        />
+        <AiMessageAnalysisResults result={aiResult} />
+      </div>
+    );
+  }
+
+  const profile = result ? resultProfiles[result.artifactMode] : null;
 
   return (
     <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8">
@@ -85,6 +140,32 @@ export default function InvestigationResultsPage() {
             <InvestigationMetadata result={result} profile={profile} />
           </div>
         </>
+      ) : isAiRoute ? (
+        <section
+          aria-label={aiResultsCopy.unavailableHeading}
+          className="flex flex-col items-center justify-center gap-gutter-sm rounded-md border border-outline px-6 py-14 text-center"
+        >
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-outline bg-surface-elevated text-on-surface">
+            <CircleAlert className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <h2 className="font-title text-title-md text-on-surface">
+            {aiResultsCopy.unavailableHeading}
+          </h2>
+          <p className="max-w-lg font-body text-body-sm leading-relaxed text-on-surface-variant">
+            {aiResultsCopy.unavailableBody}
+          </p>
+          <Link
+            to="/investigations/new"
+            className={buttonClassName({
+              variant: 'primary',
+              size: 'md',
+              className: 'mt-gutter-xs !px-gutter-md',
+            })}
+          >
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{aiResultsCopy.unavailableCta}</span>
+          </Link>
+        </section>
       ) : (
         <section
           aria-label={copy.missing.ariaLabel}

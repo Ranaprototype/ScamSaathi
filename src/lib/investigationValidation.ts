@@ -67,6 +67,9 @@ export function validateInvestigation(
 
   if (mode === 'message') {
     if (!values.message.trim()) errors.message = investigationCopy.message.errorRequired;
+    else if (values.message.length > investigationCopy.message.maxLength) {
+      errors.message = investigationCopy.message.errorTooLong;
+    }
     return errors;
   }
 

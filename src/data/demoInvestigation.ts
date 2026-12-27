@@ -1,10 +1,11 @@
 /**
- * Synthetic demonstration copy, mode definitions, and fixtures for the New Investigation screen.
+ * Copy, mode definitions, and fixtures for the New Investigation screen.
  *
- * The screen is a frontend-only demonstration: no network requests are made, no files are
- * uploaded or read, and submitting only opens a clearly labelled synthetic results placeholder.
- * Labels, identifiers, and copy mirror the approved Stitch New Investigation reference
- * (desktop / tablet / mobile).
+ * URL, Phone, and Email modes remain frontend-only demonstration previews: no network requests
+ * are made, no files are uploaded or read, and submitting opens a clearly labelled synthetic
+ * results preview. Message mode integrates with ScamSaathi's backend and Sarvam 105B after
+ * explicit user consent (Phase 19); raw message content is never placed in route state, URLs,
+ * localStorage, or sessionStorage.
  */
 
 import type { ArtifactModeId } from '@/data/demoOverview';
@@ -132,7 +133,7 @@ export function valuesFromIncoming(
   return values;
 }
 
-/** State handed to the existing `/investigations/results/:id` route. Always synthetic. */
+/** State handed to the results route for URL, Phone, and Email demonstration previews. */
 export interface InvestigationSubmissionState {
   investigationId: string;
   artifact: string;
@@ -158,15 +159,18 @@ export const investigationCopy = {
   page: {
     title: 'New Investigation',
     description:
-      'Analyze suspicious URLs, messages, emails, and phone numbers using evidence-based threat intelligence.',
+      'Inspect suspicious URLs, messages, emails, and phone numbers with demonstration previews, consented AI-assisted message analysis, and optional Sarvam Mayura translation.',
     workspaceChip: 'Personal Workspace',
     demoChip: 'Demonstration Mode',
     demoChipDescription:
-      'Demonstration preview only. Nothing is sent to a server and no real analysis is performed.',
+      'URL, phone, and email modes are demonstration previews only: nothing is sent to a server and no real analysis is performed.',
+    aiChip: 'Sarvam AI Analysis',
+    aiChipDescription:
+      'Message mode analyzes your message with Sarvam 105B after explicit consent and offers optional Sarvam Mayura translation with its own consent. Both send text through the ScamSaathi backend only; output is unverified analytical assistance and does not assign a final risk classification.',
   },
   demoContext: {
-    title: 'Demonstration context.',
-    body: 'Opened from Overview Quick Actions with synthetic demonstration data. Submitting runs a simulated frontend preview only — no external lookup, upload, or real analysis is performed.',
+    title: 'Prefilled context.',
+    body: 'Opened from Overview Quick Actions with prefilled content. Message analysis sends the message to Sarvam AI through the ScamSaathi backend only after explicit consent; URL, phone, and email modes remain synthetic demonstration previews and are not uploaded or analyzed.',
   },
   selector: {
     heading: '1. Select Artifact Type',
@@ -193,6 +197,7 @@ export const investigationCopy = {
     maxLength: 2000,
     counterSuffix: ' / 2,000 characters',
     errorRequired: 'Enter or paste the suspicious message content.',
+    errorTooLong: 'Message must be 2,000 characters or fewer.',
   },
   phone: {
     label: 'Phone Number',
@@ -242,15 +247,62 @@ export const investigationCopy = {
     ],
     modalDemoNote:
       'Demonstration preview: this screen does not send, store, or analyze anything you enter. Submitting only opens a synthetic, clearly labelled demonstration results screen.',
+    modalAiNote:
+      'Message mode is different: after you tick the consent checkbox and click Analyze Message with Sarvam AI, the message text is sent from your browser to the ScamSaathi backend and forwarded to Sarvam AI (an external service) for analysis. No automatic redaction is applied before sending; remove sensitive details first. ScamSaathi does not store the message or AI result; they stay in this browser tab memory and are cleared when you leave the results or reload. Optionally, after ticking the separate translation consent checkbox and clicking Translate Message, the message text is sent to the ScamSaathi backend and forwarded to Sarvam Mayura (an external service) for translation; no automatic redaction is applied and translation is not an anonymisation guarantee. Translation results stay in browser tab memory only and are cleared when you change the message, clear the form, or leave the page. URL, phone, and email modes remain synthetic demonstration previews.',
     understoodLabel: 'Understood',
+  },
+  aiConsent: {
+    heading: 'AI Analysis Consent',
+    tag: 'Sarvam 105B',
+    paragraphs: [
+      'Analyzing a message sends real data to an external AI service. When you click Analyze Message with Sarvam AI, the message text shown above is sent from your browser to the ScamSaathi backend and then forwarded to Sarvam AI (an external service) using the sarvam-105b model. Sarvam AI processes it under its own terms and data-retention settings.',
+      'No automatic redaction is applied before sending. This is not an anonymisation guarantee. Remove OTPs, passwords, PINs, card or account numbers, and other personal details you do not want processed; the analysis uses the message exactly as submitted.',
+      'The result is AI-generated analytical assistance. It may be wrong or incomplete, is not verified intelligence or proof of fraud, and does not assign a final risk classification.',
+      'ScamSaathi does not store your message or the AI result. They stay in this browser tab memory only and are cleared when you leave the results or reload. Attachments are metadata only and are not sent for AI analysis.',
+    ],
+    processedPrefix: 'Message to be processed: ',
+    processedSuffix:
+      ' from the field above (language auto-detect). Only the message text is sent; attachments are not sent.',
+    checkboxLabel:
+      'I understand and consent to sending this message to Sarvam AI for analysis',
+    requiredError: 'Confirm your consent before sending the message for AI analysis.',
+    translatedCallout:
+      'Analysis input: translated text (Sarvam Mayura). Sarvam 105B will analyze the translated text in the Translation Result section above, not your original message. Your original message stays preserved as Observed Facts and is not silently replaced.',
+    translatedParagraphs: [
+      'Analyzing translated text sends that text to an external AI service. When you click Analyze Message with Sarvam AI, the translated text shown in the Translation Result section is sent from your browser to the ScamSaathi backend and then forwarded to Sarvam AI (an external service) using the sarvam-105b model. Sarvam AI processes it under its own terms and data-retention settings.',
+      'No automatic redaction is applied before sending. This is not an anonymisation guarantee. Remove OTPs, passwords, PINs, card or account numbers, and other personal details you do not want processed; the analysis uses the translated text exactly as returned by Sarvam Mayura.',
+      'The result is AI-generated analytical assistance. It may be wrong or incomplete, is not verified intelligence or proof of fraud, and does not assign a final risk classification. Automated translation may also contain errors.',
+      'ScamSaathi does not store your original message, translation, or AI result. They stay in this browser tab memory only and are cleared when you leave the results or reload. Your original message remains preserved as Observed Facts; attachments are not sent for AI analysis.',
+    ],
+    translatedProcessedPrefix: 'Translated text to be processed: ',
+    translatedProcessedSuffix:
+      ' from the Sarvam Mayura translation above. Only the translated text is sent for AI analysis; your original message is preserved as Observed Facts. Attachments are not sent.',
+    translatedCheckboxLabel:
+      'I understand and consent to sending the translated text to Sarvam AI for analysis',
+    translatedRequiredError:
+      'Confirm your consent before sending the translated text for AI analysis.',
+  },
+  aiError: {
+    heading: 'AI analysis could not be completed',
+    referencePrefix: 'Reference: ',
+    noFallbackNote:
+      'Your message was not submitted and no demo result was substituted. You can edit the message or retry manually.',
+    retryLabel: 'Try Again',
+    retryingLabel: 'Retrying...',
   },
   actions: {
     disclaimer:
       'Investigation results are evidence-based assessments, not guarantees of safety or fraud.',
+    aiDisclaimer:
+      'AI-generated observations are analytical assistance only, not verified intelligence or a final risk classification.',
     clearLabel: 'Clear Form',
     submitLabel: 'Investigate Artifact',
     loadingLabel: 'Analyzing artifact...',
     loadingAnnouncement: 'Analyzing artifact. Preparing a demonstration investigation preview.',
+    aiSubmitLabel: 'Analyze Message with Sarvam AI',
+    aiLoadingLabel: 'Analyzing message with Sarvam AI...',
+    aiLoadingAnnouncement:
+      'Sending your message for AI analysis. Results are AI-generated and unverified.',
   },
   guidelines: {
     sectionLabel: 'Investigation guidelines and supported formats',

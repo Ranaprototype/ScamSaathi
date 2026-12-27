@@ -3,11 +3,16 @@ import { Lock } from 'lucide-react';
 import { Button, Modal } from '@/components/ui';
 import { investigationCopy } from '@/data/demoInvestigation';
 
+export interface PrivacyNoticeProps {
+  /** Message mode sends data to Sarvam AI after consent; other modes remain demo previews. */
+  isAiMessage?: boolean;
+}
+
 /**
  * Privacy & Data Handling card and its details dialog from the approved Stitch reference.
- * The dialog keeps the Stitch paragraphs and appends an explicit demonstration-preview note.
+ * The dialog keeps the Stitch paragraphs and appends an honest mode-specific note.
  */
-export function PrivacyNotice() {
+export function PrivacyNotice({ isAiMessage = false }: PrivacyNoticeProps) {
   const [open, setOpen] = useState(false);
   const { privacy } = investigationCopy;
 
@@ -60,7 +65,7 @@ export function PrivacyNotice() {
             <p key={paragraph}>{paragraph}</p>
           ))}
           <p className="rounded border border-outline bg-surface-elevated px-gutter-md py-gutter-sm text-on-surface">
-            {privacy.modalDemoNote}
+            {isAiMessage ? privacy.modalAiNote : privacy.modalDemoNote}
           </p>
         </div>
       </Modal>

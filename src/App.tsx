@@ -2,7 +2,6 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ToastProvider } from '@/components/ui';
 import ProtectedLayout from '@/routes/ProtectedLayout';
 import GuestOnlyRoute from '@/routes/GuestOnlyRoute';
-import PlaceholderPage from '@/routes/PlaceholderPage';
 import LoginPage from '@/pages/auth/LoginPage';
 import RegisterPage from '@/pages/auth/RegisterPage';
 import ForgotPasswordPage from '@/pages/auth/ForgotPasswordPage';
@@ -12,6 +11,15 @@ import OverviewPage from '@/pages/OverviewPage';
 import NewInvestigationPage from '@/pages/NewInvestigationPage';
 import InvestigationResultsPage from '@/pages/InvestigationResultsPage';
 import InvestigationDetailPage from '@/pages/InvestigationDetailPage';
+import ThreatIntelligencePage from '@/pages/ThreatIntelligencePage';
+import CommunityReportsPage from '@/pages/CommunityReportsPage';
+import CommunityReportDetailPage from '@/pages/CommunityReportDetailPage';
+import AdminModerationPage from '@/pages/AdminModerationPage';
+import ScamAlertsPage from '@/pages/ScamAlertsPage';
+import InvestigationHistoryPage from '@/pages/InvestigationHistoryPage';
+import NotificationsPage from '@/pages/NotificationsPage';
+import AnalyticsPage from '@/pages/AnalyticsPage';
+import SettingsPage from '@/pages/SettingsPage';
 
 export default function App() {
   return (
@@ -35,18 +43,15 @@ export default function App() {
             <Route path="investigations/new" element={<NewInvestigationPage />} />
             <Route path="investigations/results/:id" element={<InvestigationResultsPage />} />
             <Route path="investigations/:id" element={<InvestigationDetailPage />} />
-            <Route path="investigation-history" element={<PlaceholderPage title="Investigation History" />} />
-            <Route path="threat-intelligence" element={<PlaceholderPage title="Threat Intelligence" />} />
-            <Route path="community-reports" element={<PlaceholderPage title="Community Reports" />} />
-            <Route
-              path="community-reports/:id"
-              element={<PlaceholderPage title="Community Report Detail" />}
-            />
-            <Route path="scam-alerts" element={<PlaceholderPage title="Scam Alerts" />} />
-            <Route path="notifications" element={<PlaceholderPage title="Notifications" />} />
-            <Route path="analytics" element={<PlaceholderPage title="Analytics" />} />
-            <Route path="settings" element={<PlaceholderPage title="Settings" />} />
-            <Route path="admin/moderation" element={<PlaceholderPage title="Admin Moderation" />} />
+            <Route path="investigation-history" element={<InvestigationHistoryPage />} />
+            <Route path="threat-intelligence" element={<ThreatIntelligencePage />} />
+            <Route path="community-reports" element={<CommunityReportsPage />} />
+            <Route path="community-reports/:id" element={<CommunityReportDetailPage />} />
+            <Route path="scam-alerts" element={<ScamAlertsPage />} />
+            <Route path="notifications" element={<NotificationsPage />} />
+            <Route path="analytics" element={<AnalyticsPage />} />
+            <Route path="settings" element={<SettingsPage />} />
+            <Route path="admin/moderation" element={<AdminModerationPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/overview" replace />} />

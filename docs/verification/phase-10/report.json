@@ -1,0 +1,3949 @@
+{
+  "phase": "10",
+  "startedAt": "2026-12-25T18:09:52.848Z",
+  "checks": {
+    "unauthenticated /community-reports redirects to /login (remembering the path) and does not render reports": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "hasSession": false,
+        "from": "/community-reports",
+        "hasTable": false
+      }
+    },
+    "demo login returns to /community-reports inside the shell with the Community Reports sidebar item active": {
+      "pass": true,
+      "detail": {
+        "pathname": "/community-reports",
+        "h1": "Community Reports",
+        "hasSidebar": true,
+        "hasTopbar": true,
+        "activeNav": "Community Reports",
+        "title": "Community Reports — ScamSaathi"
+      }
+    },
+    "header: Overview / Community Reports breadcrumb, h1 + Demonstration Data chip, Stitch description, 8 community submissions (Demo), demo snapshot time, Submit a Report button": {
+      "pass": true,
+      "detail": {
+        "h1": [
+          "Community Reports"
+        ],
+        "crumbs": [
+          {
+            "text": "Overview",
+            "href": "/overview",
+            "current": false
+          },
+          {
+            "text": "Community Reports",
+            "href": null,
+            "current": true
+          }
+        ],
+        "demoChip": "Demonstration Data",
+        "description": "Explore anonymously shared suspicious activities and help identify emerging scam patterns.",
+        "headerCount": "8 community submissions (Demo)",
+        "snapshot": "Demo snapshot: Dec 24, 2026 · 14:40 UTC",
+        "submitLabel": "Submit a Report"
+      }
+    },
+    "demonstration notice: role=note banner states every report/status/cluster/count is synthetic, no real submissions/moderators, not verified threat intelligence or proof of fraud": {
+      "pass": true,
+      "detail": {
+        "role": "note",
+        "text": "Demonstration preview. Every report, moderation status, pattern cluster, and count on this screen is a synthetic frontend fixture. No real user submissions exist, no moderator reviewed anything, and nothing here is verified threat intelligence or proof of fraud."
+      }
+    },
+    "community overview: computed stats match fixture (8 total, 3 Unverified awaiting, 2 Under Review, 3 reviewed = 2 Corroborated · 1 Rejected)": {
+      "pass": true,
+      "detail": [
+        {
+          "id": "total",
+          "title": "Total Reports",
+          "tag": "Demo",
+          "value": "8",
+          "caption": "Anonymized community records"
+        },
+        {
+          "id": "awaiting-review",
+          "title": "Awaiting Review",
+          "tag": "Unverified",
+          "value": "3",
+          "caption": "Not yet evaluated by moderators"
+        },
+        {
+          "id": "under-verification",
+          "title": "Under Verification",
+          "tag": "In Review",
+          "value": "2",
+          "caption": "Being checked for corroboration"
+        },
+        {
+          "id": "reviewed",
+          "title": "Reviewed Reports",
+          "tag": "Demo",
+          "value": "3",
+          "caption": "2 Corroborated · 1 Rejected"
+        }
+      ]
+    },
+    "search, filters & sort controls: labelled search input, six labelled selects with Stitch options, honest separation notice, live count, Sort select (newest first default), no Clear filters initially": {
+      "pass": true,
+      "detail": {
+        "searchField": {
+          "value": "",
+          "ariaLabel": "Search community reports",
+          "placeholder": "Search report ID, pattern title, category, or redacted indicator...",
+          "h": 36
+        },
+        "selects": [
+          {
+            "id": "filter-category",
+            "value": "all",
+            "ariaLabel": "Report Category",
+            "options": [
+              "all",
+              "Financial Fraud",
+              "Job Scams",
+              "Delivery Scams",
+              "Phishing",
+              "Impersonation",
+              "Investment Scams",
+              "Other"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-submission",
+            "value": "all",
+            "ariaLabel": "Submission Type",
+            "options": [
+              "all",
+              "SMS",
+              "WhatsApp",
+              "Email",
+              "Phone Call",
+              "Website / URL",
+              "Other"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-status",
+            "value": "all",
+            "ariaLabel": "Review Status",
+            "options": [
+              "all",
+              "Unverified",
+              "Under Review",
+              "Corroborated",
+              "Rejected"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-date",
+            "value": "all",
+            "ariaLabel": "Date Range",
+            "options": [
+              "all",
+              "7d",
+              "30d",
+              "90d"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-language",
+            "value": "all",
+            "ariaLabel": "Language",
+            "options": [
+              "all",
+              "English",
+              "Hindi",
+              "Bilingual"
+            ],
+            "h": 36,
+            "w": 199
+          },
+          {
+            "id": "filter-region",
+            "value": "all",
+            "ariaLabel": "Region",
+            "options": [
+              "all",
+              "National",
+              "Maharashtra",
+              "Karnataka",
+              "Delhi NCR",
+              "Tamil Nadu"
+            ],
+            "h": 36,
+            "w": 199
+          }
+        ],
+        "sort": {
+          "value": "newest",
+          "ariaLabel": "Sort community reports",
+          "options": [
+            "newest",
+            "oldest"
+          ],
+          "label": "Sort:"
+        },
+        "countLabel": "Showing 8 of 8 reports",
+        "clearExists": false
+      }
+    },
+    "reports table (desktop): 8 synthetic rows in Stitch default order with 8 labelled headers, caption, sortable Reported Date header, masked phone, honest moderation statuses and View Report controls": {
+      "pass": true,
+      "detail": {
+        "tableVisible": true,
+        "headers": [
+          {
+            "text": "Report ID",
+            "ariaSort": null,
+            "hasButton": false,
+            "buttonLabel": null
+          },
+          {
+            "text": "Report Title / Pattern",
+            "ariaSort": null,
+            "hasButton": false,
+            "buttonLabel": null
+          },
+          {
+            "text": "Category",
+            "ariaSort": null,
+            "hasButton": false,
+            "buttonLabel": null
+          },
+          {
+            "text": "Submission Type",
+            "ariaSort": null,
+            "hasButton": false,
+            "buttonLabel": null
+          },
+          {
+            "text": "Reported Date",
+            "ariaSort": "descending",
+            "hasButton": true,
+            "buttonLabel": "Sort reported date ascending (oldest first)"
+          },
+          {
+            "text": "Review Status",
+            "ariaSort": null,
+            "hasButton": false,
+            "buttonLabel": null
+          },
+          {
+            "text": "Similar",
+            "ariaSort": null,
+            "hasButton": false,
+            "buttonLabel": null
+          },
+          {
+            "text": "Action",
+            "ariaSort": null,
+            "hasButton": false,
+            "buttonLabel": null
+          }
+        ],
+        "rows": [
+          {
+            "id": "CR-2026-0842",
+            "title": "Fake remote data-entry registration fee request",
+            "category": "Job Scams",
+            "type": "WhatsApp",
+            "date": "Dec 24, 2026",
+            "status": "Unverified",
+            "similar": "14",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0842",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "CR-2026-0835",
+            "title": "Parcel held for small customs clearance fee",
+            "category": "Delivery Scams",
+            "type": "SMS",
+            "date": "Dec 23, 2026",
+            "status": "Corroborated",
+            "similar": "11",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0835",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "CR-2026-0829",
+            "title": "Urgent bank KYC expiry suspension alert",
+            "category": "Impersonation",
+            "type": "SMS",
+            "date": "Dec 22, 2026",
+            "status": "Under Review",
+            "similar": "9",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0829",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "CR-2026-0821",
+            "title": "Marketplace buyer QR-code refund lure",
+            "category": "Financial Fraud",
+            "type": "Phone Call",
+            "date": "Dec 21, 2026",
+            "status": "Unverified",
+            "similar": "6",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0821",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "CR-2026-0814",
+            "title": "Lookalike utility disconnection payment portal",
+            "category": "Phishing",
+            "type": "Website / URL",
+            "date": "Dec 20, 2026",
+            "status": "Corroborated",
+            "similar": "8",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0814",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "CR-2026-0802",
+            "title": "Guaranteed weekly crypto yield group invite",
+            "category": "Investment Scams",
+            "type": "Email",
+            "date": "Dec 17, 2026",
+            "status": "Under Review",
+            "similar": "5",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0802",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "CR-2026-0791",
+            "title": "Promotional retail voucher survey link",
+            "category": "Other",
+            "type": "Website / URL",
+            "date": "Dec 12, 2026",
+            "status": "Rejected",
+            "similar": "1",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0791",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          },
+          {
+            "id": "CR-2026-0780",
+            "title": "Tech support invoice renewal call",
+            "category": "Impersonation",
+            "type": "Phone Call",
+            "date": "Dec 08, 2026",
+            "status": "Unverified",
+            "similar": "3",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0780",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "rowClass": "transition-colors duration-150 hover:bg-surface-elevated/60"
+          }
+        ],
+        "defaultIds": [
+          "CR-2026-0842",
+          "CR-2026-0835",
+          "CR-2026-0829",
+          "CR-2026-0821",
+          "CR-2026-0814",
+          "CR-2026-0802",
+          "CR-2026-0791",
+          "CR-2026-0780"
+        ]
+      }
+    },
+    "stacked cards mirror table data for all 8 reports (ID, date, title, category · type, status badge, similar count, View Report state) with masked phone indicator": {
+      "pass": true,
+      "detail": {
+        "cards": [
+          {
+            "id": "CR-2026-0842",
+            "date": "Dec 24, 2026",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0842",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "title": "Fake remote data-entry registration fee request",
+            "categoryType": "Job Scams · WhatsApp",
+            "status": "Unverified",
+            "similar": "14 similar",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "CR-2026-0835",
+            "date": "Dec 23, 2026",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0835",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "title": "Parcel held for small customs clearance fee",
+            "categoryType": "Delivery Scams · SMS",
+            "status": "Corroborated",
+            "similar": "11 similar",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "CR-2026-0829",
+            "date": "Dec 22, 2026",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0829",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "title": "Urgent bank KYC expiry suspension alert",
+            "categoryType": "Impersonation · SMS",
+            "status": "Under Review",
+            "similar": "9 similar",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "CR-2026-0821",
+            "date": "Dec 21, 2026",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0821",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "title": "Marketplace buyer QR-code refund lure",
+            "categoryType": "Financial Fraud · Phone Call",
+            "status": "Unverified",
+            "similar": "6 similar",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "CR-2026-0814",
+            "date": "Dec 20, 2026",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0814",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "title": "Lookalike utility disconnection payment portal",
+            "categoryType": "Phishing · Website / URL",
+            "status": "Corroborated",
+            "similar": "8 similar",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "CR-2026-0802",
+            "date": "Dec 17, 2026",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0802",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "title": "Guaranteed weekly crypto yield group invite",
+            "categoryType": "Investment Scams · Email",
+            "status": "Under Review",
+            "similar": "5 similar",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "CR-2026-0791",
+            "date": "Dec 12, 2026",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0791",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "title": "Promotional retail voucher survey link",
+            "categoryType": "Other · Website / URL",
+            "status": "Rejected",
+            "similar": "1 similar",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          },
+          {
+            "id": "CR-2026-0780",
+            "date": "Dec 08, 2026",
+            "actionText": "View Report",
+            "actionAria": "View community report CR-2026-0780",
+            "ariaExpanded": "false",
+            "ariaControls": "cr-detail-panel",
+            "title": "Tech support invoice renewal call",
+            "categoryType": "Impersonation · Phone Call",
+            "status": "Unverified",
+            "similar": "3 similar",
+            "cardClass": "flex flex-col gap-gutter-sm rounded-md border p-gutter-lg transition-colors duration-150 border-outline bg-surface"
+          }
+        ]
+      }
+    },
+    "emerging community patterns: four labelled pattern clusters with Stitch ids/statuses/counts, \"(Demo)\" submission counts, and \"report volume alone does not prove fraud\" subtitle": {
+      "pass": true,
+      "detail": [
+        {
+          "id": "PAT-C01",
+          "monoId": "PAT-C01",
+          "status": "Under Review",
+          "title": "Repeated fake recruitment fee requests",
+          "description": "Multiple synthetic submissions describe messaging outreach requesting refundable registration or equipment fees for remote roles.",
+          "countLine": "14 submissions (Demo) · Dec 02 – Dec 24, 2026",
+          "count": "14",
+          "viewLabel": "View Cluster",
+          "aria": "View cluster for Job Scams",
+          "clusterFilter": "Job Scams"
+        },
+        {
+          "id": "PAT-C02",
+          "monoId": "PAT-C02",
+          "status": "Corroborated",
+          "title": "Similar parcel delivery payment messages",
+          "description": "Synthetic SMS submissions claim a held package requires a small customs or redelivery fee via an external web link.",
+          "countLine": "11 submissions (Demo) · Dec 08 – Dec 24, 2026",
+          "count": "11",
+          "viewLabel": "View Cluster",
+          "aria": "View cluster for Delivery Scams",
+          "clusterFilter": "Delivery Scams"
+        },
+        {
+          "id": "PAT-C03",
+          "monoId": "PAT-C03",
+          "status": "Under Review",
+          "title": "Impersonation of financial institutions",
+          "description": "Synthetic call and SMS submissions claim urgent KYC expiry or card suspension unless verified externally.",
+          "countLine": "9 submissions (Demo) · Dec 05 – Dec 22, 2026",
+          "count": "9",
+          "viewLabel": "View Cluster",
+          "aria": "View cluster for Impersonation",
+          "clusterFilter": "Impersonation"
+        },
+        {
+          "id": "PAT-C04",
+          "monoId": "PAT-C04",
+          "status": "Unverified",
+          "title": "Suspicious QR-code refund requests",
+          "description": "Synthetic submissions describe buyers on peer-to-peer marketplaces asking sellers to scan a payment QR code and enter a PIN to receive a refund.",
+          "countLine": "6 submissions (Demo) · Dec 12 – Dec 23, 2026",
+          "count": "6",
+          "viewLabel": "View Cluster",
+          "aria": "View cluster for Financial Fraud",
+          "clusterFilter": "Financial Fraud"
+        }
+      ]
+    },
+    "privacy & community trust standards: Stitch heading + all five statements (5th spans both columns)": {
+      "pass": true,
+      "detail": {
+        "heading": "Privacy & Community Trust Standards",
+        "items": [
+          "Personal information is redacted before public display.",
+          "Reports remain Unverified until reviewed by moderators.",
+          "Community reports are not automatically treated as confirmed threats.",
+          "Corroborated reports do not automatically become verified external intelligence.",
+          "Users can report incorrect or abusive submissions from any report detail view."
+        ]
+      }
+    },
+    "trust and terminology scan (default screen): no forbidden risk labels, no fabricated verification claims, no invented sources/AI/sandbox claims, masked phone, synthetic + Unverified labels visible, dev switcher omitted": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "extraSafe": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true,
+        "hasMaskedPhone": false,
+        "hasUnverifiedLabel": true
+      }
+    },
+    "desktop 1440×900: no horizontal overflow, clipped text/controls, or overlapping interactive elements": {
+      "pass": true,
+      "detail": {
+        "vw": 1440,
+        "vh": 900,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainScrollWidth": 1360,
+        "mainClientWidth": 1360,
+        "wrapper": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 2042,
+          "width": 1280,
+          "height": 1962
+        },
+        "header": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 219,
+          "width": 1280,
+          "height": 139
+        },
+        "overview": {
+          "gridColumns": 4,
+          "cells": [
+            {
+              "left": 115,
+              "right": 435,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 435,
+              "right": 754,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 754,
+              "right": 1074,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 1074,
+              "right": 1393,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            }
+          ]
+        },
+        "filters": {
+          "searchBox": {
+            "left": 131,
+            "right": 1377,
+            "top": 520,
+            "bottom": 556,
+            "width": 1246,
+            "height": 36
+          },
+          "selectColumns": 6,
+          "selectBoxes": [
+            {
+              "left": 131,
+              "right": 330,
+              "top": 568,
+              "bottom": 604,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 340,
+              "right": 540,
+              "top": 568,
+              "bottom": 604,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 550,
+              "right": 749,
+              "top": 568,
+              "bottom": 604,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 759,
+              "right": 958,
+              "top": 568,
+              "bottom": 604,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 968,
+              "right": 1168,
+              "top": 568,
+              "bottom": 604,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 1178,
+              "right": 1377,
+              "top": 568,
+              "bottom": 604,
+              "width": 199,
+              "height": 36
+            }
+          ]
+        },
+        "records": {
+          "tableVisible": true,
+          "tableDisplay": "block",
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 114,
+            "right": 1394,
+            "top": 697,
+            "bottom": 1237,
+            "width": 1280,
+            "height": 540
+          },
+          "cardsVisible": false,
+          "cardsDisplay": "none",
+          "cards": [
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          ]
+        },
+        "patternsGridColumns": 2,
+        "panel": {
+          "visible": false,
+          "box": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "controlsOutsideWrapper": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "desktop 1440×900: trust and terminology scan clean (no forbidden labels, no fabricated verification claims, no invented sources/AI claims, masked phone, synthetic + Unverified labels visible)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "extraSafe": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true,
+        "hasMaskedPhone": false,
+        "hasUnverifiedLabel": true
+      }
+    },
+    "desktop 1440×900: accessibility structure (single h1, heading hierarchy, labelled sections, named form controls, table/card semantics, unique ids, no unnamed controls)": {
+      "pass": true,
+      "detail": {
+        "h1": "Community Reports",
+        "h1Count": 1,
+        "h2s": [
+          "Emerging Community Patterns",
+          "Privacy & Community Trust Standards"
+        ],
+        "h3Count": 4,
+        "h4Count": 0,
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "report-search",
+            "tag": "input",
+            "name": "Search community reports"
+          },
+          {
+            "id": "filter-category",
+            "tag": "select",
+            "name": "Report Category"
+          },
+          {
+            "id": "filter-submission",
+            "tag": "select",
+            "name": "Submission Type"
+          },
+          {
+            "id": "filter-status",
+            "tag": "select",
+            "name": "Review Status"
+          },
+          {
+            "id": "filter-date",
+            "tag": "select",
+            "name": "Date Range"
+          },
+          {
+            "id": "filter-language",
+            "tag": "select",
+            "name": "Language"
+          },
+          {
+            "id": "filter-region",
+            "tag": "select",
+            "name": "Region"
+          },
+          {
+            "id": "report-sort",
+            "tag": "select",
+            "name": "Sort community reports"
+          }
+        ],
+        "dupIds": [],
+        "tables": [
+          {
+            "id": "cr-table-wrap",
+            "caption": "Synthetic community report demonstration records",
+            "colCount": 8,
+            "thScopes": [
+              "col",
+              "col",
+              "col",
+              "col",
+              "col",
+              "col",
+              "col",
+              "col"
+            ],
+            "ariaSorts": [
+              null,
+              null,
+              null,
+              null,
+              "descending",
+              null,
+              null,
+              null
+            ]
+          }
+        ],
+        "viewCount": 8,
+        "sections": [
+          {
+            "ariaLabel": "Community overview"
+          },
+          {
+            "ariaLabel": "Search and filter community reports"
+          },
+          {
+            "ariaLabel": "Community reports list"
+          },
+          {
+            "ariaLabel": "Emerging community patterns"
+          },
+          {
+            "ariaLabel": "Privacy and trust notice"
+          }
+        ],
+        "live": [
+          {
+            "id": "cr-count-label",
+            "live": "polite",
+            "atomic": "true"
+          }
+        ],
+        "hiddenFocusable": 0,
+        "panelHidden": true
+      }
+    },
+    "desktop 1440×900: 1280px column; 4 stats in one row; 6 filters in one row; eight-column table visible without horizontal scroll (cards hidden); patterns in 2 columns": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 2042,
+          "width": 1280,
+          "height": 1962
+        },
+        "overview": {
+          "gridColumns": 4,
+          "cells": [
+            {
+              "left": 115,
+              "right": 435,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 435,
+              "right": 754,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 754,
+              "right": 1074,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            },
+            {
+              "left": 1074,
+              "right": 1393,
+              "top": 352,
+              "bottom": 470,
+              "width": 320,
+              "height": 118
+            }
+          ]
+        },
+        "filters": {
+          "searchBox": {
+            "left": 131,
+            "right": 1377,
+            "top": 520,
+            "bottom": 556,
+            "width": 1246,
+            "height": 36
+          },
+          "selectColumns": 6,
+          "selectBoxes": [
+            {
+              "left": 131,
+              "right": 330,
+              "top": 568,
+              "bottom": 604,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 340,
+              "right": 540,
+              "top": 568,
+              "bottom": 604,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 550,
+              "right": 749,
+              "top": 568,
+              "bottom": 604,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 759,
+              "right": 958,
+              "top": 568,
+              "bottom": 604,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 968,
+              "right": 1168,
+              "top": 568,
+              "bottom": 604,
+              "width": 199,
+              "height": 36
+            },
+            {
+              "left": 1178,
+              "right": 1377,
+              "top": 568,
+              "bottom": 604,
+              "width": 199,
+              "height": 36
+            }
+          ]
+        },
+        "records": {
+          "tableVisible": true,
+          "tableDisplay": "block",
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 114,
+            "right": 1394,
+            "top": 697,
+            "bottom": 1237,
+            "width": 1280,
+            "height": 540
+          },
+          "cardsVisible": false,
+          "cardsDisplay": "none",
+          "cards": [
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          ]
+        },
+        "patternsGridColumns": 2
+      }
+    },
+    "search: querying \"voucher\" filters to CR-2026-0791, updates live count to 1 of 8, reveals Clear filters, and mirrors q in the URL": {
+      "pass": true,
+      "detail": {
+        "search": "?q=voucher",
+        "ids": [
+          "CR-2026-0791"
+        ],
+        "count": "Showing 1 of 8 reports",
+        "clearExists": true
+      }
+    },
+    "search: masked phone fragment \"98***\" matches CR-2026-0842 and never exposes the unmasked number": {
+      "pass": true,
+      "detail": {
+        "ids": [
+          "CR-2026-0842"
+        ]
+      }
+    },
+    "empty state: unmatched search hides table/cards, shows \"No matching community reports\" with Reset filters, announces 0 of 8, and preserves the q param": {
+      "pass": true,
+      "detail": {
+        "emptyState": {
+          "visible": true,
+          "heading": "No matching community reports",
+          "body": "Try adjusting your search terms or clearing active filters.",
+          "resetLabel": "Reset filters"
+        },
+        "count": "Showing 0 of 8 reports",
+        "tableVisible": false,
+        "search": "?q=zzzz-no-such-report"
+      }
+    },
+    "empty state Reset filters restores all 8 reports, clears the search input and URL params, and hides Clear filters": {
+      "pass": true,
+      "detail": {
+        "ids": [
+          "CR-2026-0842",
+          "CR-2026-0835",
+          "CR-2026-0829",
+          "CR-2026-0821",
+          "CR-2026-0814",
+          "CR-2026-0802",
+          "CR-2026-0791",
+          "CR-2026-0780"
+        ],
+        "search": "",
+        "count": "Showing 8 of 8 reports",
+        "searchValue": ""
+      }
+    },
+    "filters: Category=Phishing → CR-2026-0814; adding Status=Corroborated keeps it; adding Type=SMS yields the empty state; Clear filters resets every select and the URL": {
+      "pass": true,
+      "detail": {
+        "catPhishing": [
+          "CR-2026-0814"
+        ],
+        "combined": {
+          "ids": [
+            "CR-2026-0814"
+          ],
+          "status": "Corroborated",
+          "search": "?category=Phishing&status=Corroborated"
+        },
+        "combinedEmpty": {
+          "count": "Showing 0 of 8 reports",
+          "empty": {
+            "visible": true,
+            "heading": "No matching community reports",
+            "body": "Try adjusting your search terms or clearing active filters.",
+            "resetLabel": "Reset filters"
+          },
+          "search": "?category=Phishing&status=Corroborated&type=SMS"
+        },
+        "afterCombinedReset": {
+          "ids": [
+            "CR-2026-0842",
+            "CR-2026-0835",
+            "CR-2026-0829",
+            "CR-2026-0821",
+            "CR-2026-0814",
+            "CR-2026-0802",
+            "CR-2026-0791",
+            "CR-2026-0780"
+          ],
+          "search": "",
+          "selects": [
+            "filter-category:all",
+            "filter-submission:all",
+            "filter-status:all",
+            "filter-date:all",
+            "filter-language:all",
+            "filter-region:all"
+          ]
+        }
+      }
+    },
+    "filter matrix: Date (7d=6, 30d=8, 90d=8), Status, Submission Type, Language, Region and all seven Categories return the exact expected IDs": {
+      "pass": true,
+      "detail": {
+        "filterCounts": {
+          "date7d": [
+            "CR-2026-0842",
+            "CR-2026-0835",
+            "CR-2026-0829",
+            "CR-2026-0821",
+            "CR-2026-0814",
+            "CR-2026-0802"
+          ],
+          "date30d": [
+            "CR-2026-0842",
+            "CR-2026-0835",
+            "CR-2026-0829",
+            "CR-2026-0821",
+            "CR-2026-0814",
+            "CR-2026-0802",
+            "CR-2026-0791",
+            "CR-2026-0780"
+          ],
+          "date90d": [
+            "CR-2026-0842",
+            "CR-2026-0835",
+            "CR-2026-0829",
+            "CR-2026-0821",
+            "CR-2026-0814",
+            "CR-2026-0802",
+            "CR-2026-0791",
+            "CR-2026-0780"
+          ],
+          "unverified": [
+            "CR-2026-0842",
+            "CR-2026-0821",
+            "CR-2026-0780"
+          ],
+          "underReview": [
+            "CR-2026-0829",
+            "CR-2026-0802"
+          ],
+          "corroborated": [
+            "CR-2026-0835",
+            "CR-2026-0814"
+          ],
+          "rejected": [
+            "CR-2026-0791"
+          ],
+          "typeSms": [
+            "CR-2026-0835",
+            "CR-2026-0829"
+          ],
+          "typeWhatsapp": [
+            "CR-2026-0842"
+          ],
+          "typeEmail": [
+            "CR-2026-0802"
+          ],
+          "typePhone": [
+            "CR-2026-0821",
+            "CR-2026-0780"
+          ],
+          "typeWeb": [
+            "CR-2026-0814",
+            "CR-2026-0791"
+          ],
+          "typeOther": [],
+          "hindi": [
+            "CR-2026-0821"
+          ],
+          "bilingual": [
+            "CR-2026-0829"
+          ],
+          "english": [
+            "CR-2026-0842",
+            "CR-2026-0835",
+            "CR-2026-0814",
+            "CR-2026-0802",
+            "CR-2026-0791",
+            "CR-2026-0780"
+          ],
+          "maharashtra": [
+            "CR-2026-0842",
+            "CR-2026-0814"
+          ],
+          "karnataka": [
+            "CR-2026-0821",
+            "CR-2026-0780"
+          ],
+          "delhi": [
+            "CR-2026-0829"
+          ],
+          "tamilNadu": [
+            "CR-2026-0802"
+          ],
+          "national": [
+            "CR-2026-0835",
+            "CR-2026-0791"
+          ]
+        },
+        "categoryMatrix": {
+          "Job Scams": [
+            "CR-2026-0842"
+          ],
+          "Delivery Scams": [
+            "CR-2026-0835"
+          ],
+          "Phishing": [
+            "CR-2026-0814"
+          ],
+          "Impersonation": [
+            "CR-2026-0829",
+            "CR-2026-0780"
+          ],
+          "Financial Fraud": [
+            "CR-2026-0821"
+          ],
+          "Investment Scams": [
+            "CR-2026-0802"
+          ],
+          "Other": [
+            "CR-2026-0791"
+          ]
+        }
+      }
+    },
+    "sorting: Sort select \"Oldest first\" reorders table and cards (0780 → 0842), updates URL sort=oldest and the Reported Date header to aria-sort=ascending": {
+      "pass": true,
+      "detail": {
+        "ids": [
+          "CR-2026-0780",
+          "CR-2026-0791",
+          "CR-2026-0802",
+          "CR-2026-0814",
+          "CR-2026-0821",
+          "CR-2026-0829",
+          "CR-2026-0835",
+          "CR-2026-0842"
+        ],
+        "search": "?sort=oldest",
+        "ariaSort": "ascending"
+      }
+    },
+    "sorting: clicking the sortable Reported Date header toggles back to newest-first (0842 → 0780), clears the sort param, and sets aria-sort=descending": {
+      "pass": true,
+      "detail": {
+        "ids": [
+          "CR-2026-0842",
+          "CR-2026-0835",
+          "CR-2026-0829",
+          "CR-2026-0821",
+          "CR-2026-0814",
+          "CR-2026-0802",
+          "CR-2026-0791",
+          "CR-2026-0780"
+        ],
+        "search": "",
+        "ariaSort": "descending"
+      }
+    },
+    "deep link: ?category=Impersonation&status=Under+Review&sort=oldest&report=CR-2026-0829 restores filters, oldest-first sort, the single filtered row, and the open detail panel": {
+      "pass": true,
+      "detail": {
+        "search": "?category=Impersonation&status=Under+Review&sort=oldest&report=CR-2026-0829",
+        "ids": [
+          "CR-2026-0829"
+        ],
+        "panelTitle": "Urgent bank KYC expiry suspension alert",
+        "sort": "oldest"
+      }
+    },
+    "invalid URL params: bogus advisory/report ID, category, status, date and sort fall back gracefully — panel hidden, all 8 rows in default order, selects show All, newest-first sort": {
+      "pass": true,
+      "detail": {
+        "panelVisible": false,
+        "ids": [
+          "CR-2026-0842",
+          "CR-2026-0835",
+          "CR-2026-0829",
+          "CR-2026-0821",
+          "CR-2026-0814",
+          "CR-2026-0802",
+          "CR-2026-0791",
+          "CR-2026-0780"
+        ],
+        "selects": [
+          "filter-category:all",
+          "filter-submission:all",
+          "filter-status:all",
+          "filter-date:all",
+          "filter-language:all",
+          "filter-region:all"
+        ],
+        "sort": "newest"
+      }
+    },
+    "View Report (CR-2026-0835): opens the detail panel, sets report param, marks the row Viewing (aria-expanded=true), and moves focus to the panel heading": {
+      "pass": true,
+      "detail": {
+        "search": "?report=CR-2026-0835",
+        "row": {
+          "id": "CR-2026-0835",
+          "title": "Parcel held for small customs clearance fee",
+          "category": "Delivery Scams",
+          "type": "SMS",
+          "date": "Dec 23, 2026",
+          "status": "Corroborated",
+          "similar": "11",
+          "actionText": "Viewing",
+          "actionAria": "View community report CR-2026-0835",
+          "ariaExpanded": "true",
+          "ariaControls": "cr-detail-panel",
+          "rowClass": "bg-surface-elevated"
+        },
+        "focusAfterOpen": {
+          "id": "detail-report-title",
+          "tag": "H2"
+        }
+      }
+    },
+    "detail panel header + metadata (0835): report ID chip, h2 title, status pill, Report Abuse + Close buttons, and four metadata fields with labelled similar-report count (Demo)": {
+      "pass": true,
+      "detail": {
+        "id": "CR-2026-0835",
+        "title": "Parcel held for small customs clearance fee",
+        "status": "Corroborated",
+        "meta": [
+          {
+            "label": "Scam Category",
+            "value": "Delivery Scams"
+          },
+          {
+            "label": "Submission Type",
+            "value": "SMS"
+          },
+          {
+            "label": "Reported Date",
+            "value": "Dec 23, 2026"
+          },
+          {
+            "label": "Similar Community Reports",
+            "value": "11 anonymized reports (Demo)"
+          }
+        ]
+      }
+    },
+    "detail panel body (0835): labelled claim description, anonymized evidence summary, masked indicators, synthetic moderation note, and four separate evidence lanes (h4)": {
+      "pass": true,
+      "detail": {
+        "advisoryIdText": "CR-2026-0835",
+        "title": "Parcel held for small customs clearance fee",
+        "titleTag": "H2",
+        "status": "Corroborated",
+        "statusDashed": false,
+        "abuseLabel": "Report Abuse",
+        "closeLabel": "Close",
+        "meta": [
+          {
+            "label": "Scam Category",
+            "value": "Delivery Scams"
+          },
+          {
+            "label": "Submission Type",
+            "value": "SMS"
+          },
+          {
+            "label": "Reported Date",
+            "value": "Dec 23, 2026"
+          },
+          {
+            "label": "Similar Community Reports",
+            "value": "11 anonymized reports (Demo)"
+          }
+        ],
+        "description": "Synthetic submission: an SMS claimed an undelivered parcel needed a small redelivery fee paid through an external tracking link.",
+        "evidence": "Synthetic evidence summary: a tracking reference and recipient number would be masked; the described page requested full card details. No page was visited.",
+        "indicators": [
+          "https://parcel-fee-redelivery[.]com/track"
+        ],
+        "moderation": "Demonstration moderation state: marked Corroborated in this synthetic dataset. No real moderator cross-check or pattern confirmation occurred.",
+        "h3s": [
+          "Report Description (User-Submitted Claim)",
+          "Anonymized Evidence Summary",
+          "Extracted Suspicious Indicators",
+          "Moderation Notes (Independent Review)",
+          "Evidence Lanes"
+        ],
+        "h4s": [
+          "Observed Facts",
+          "Analytical Observations (Synthetic)",
+          "External Verified Intelligence",
+          "Unverified Community Claims"
+        ],
+        "lanes": [
+          {
+            "heading": "Observed Facts",
+            "body": "No independently observed facts are attached to this synthetic community record. Only the submitter-entered, masked metadata shown above is present.",
+            "dashed": false
+          },
+          {
+            "heading": "Analytical Observations (Synthetic)",
+            "body": "Synthetic demonstration observation only. No automated or human analysis was performed on this record.",
+            "dashed": false
+          },
+          {
+            "heading": "External Verified Intelligence",
+            "body": "Not checked. Community reports are never treated as verified external intelligence, and no advisory, registry, or feed was queried.",
+            "dashed": false
+          },
+          {
+            "heading": "Unverified Community Claims",
+            "body": "Unverified community claim: \"an SMS asked for a small redelivery fee via an external tracking link\" Indicators supplied: https://parcel-fee-redelivery[.]com/track. Not confirmed and not proof of fraud.",
+            "dashed": true
+          }
+        ],
+        "body": "CR-2026-0835 Parcel held for small customs clearance fee Corroborated Report Abuse Close Scam Category Delivery Scams Submission Type SMS Reported Date Dec 23, 2026 Similar Community Reports 11 anonymized reports (Demo) Report Description (User-Submitted Claim) Synthetic submission: an SMS claimed an undelivered parcel needed a small redelivery fee paid through an external tracking link. Anonymized Evidence Summary Synthetic evidence summary: a tracking reference and recipient number would be masked; the described page requested full card details. No page was visited. Extracted Suspicious Indicators https://parcel-fee-redelivery[.]com/track Moderation Notes (Independent Review) Demonstration moderation state: marked Corroborated in this synthetic dataset. No real moderator cross-check or pattern confirmation occurred. Evidence Lanes Observed Facts No independently observed facts are attached to this synthetic community record. Only the submitter-entered, masked metadata shown above is present. Analytical Observations (Synthetic) Synthetic demonstration observation only. No automated or human analysis was performed on this record. External Verified Intelligence Not checked. Community reports are never treated as verified external intelligence, and no advisory, registry, or feed was queried. Unverified Community Claims Unverified community claim: \"an SMS asked for a small redelivery fee via an external tracking link\" Indicators supplied: https://parcel-fee-redelivery[.]com/track. Not confirmed and not proof of fraud."
+      }
+    },
+    "Report Abuse: honest toast confirms a local-only flag (nothing sent to moderators)": {
+      "pass": true,
+      "detail": [
+        "Demonstration preview: report flagged locally only — nothing was sent to moderators."
+      ]
+    },
+    "panel switching: View Report on CR-2026-0842 updates panel content, URL report param, selected row and heading focus; its masked phone indicator never exposes raw digits": {
+      "pass": true,
+      "detail": {
+        "search": "?report=CR-2026-0842",
+        "title": "Fake remote data-entry registration fee request",
+        "status": "Unverified",
+        "indicators": [
+          "+91-98***-**82",
+          "task-onboarding-pay[.]xyz"
+        ],
+        "focusAfterSwitch": "detail-report-title",
+        "rawLeak": false
+      }
+    },
+    "panel Close: hides the panel, removes the report param, restores all View Report labels and aria-expanded=false, and returns focus to the visible View Report trigger": {
+      "pass": true,
+      "detail": {
+        "search": "",
+        "panelVisible": false,
+        "focusAfterClose": {
+          "attr": "CR-2026-0842",
+          "id": ""
+        }
+      }
+    },
+    "keyboard: Enter on a focused View Report button opens the panel and focuses its heading; Escape inside the panel closes it and restores focus to the trigger": {
+      "pass": true,
+      "detail": {
+        "kbOpenFocus": {
+          "id": "detail-report-title",
+          "title": "CR-2026-0829"
+        },
+        "kbAfterEscape": {
+          "panelHidden": true,
+          "focusAttr": "CR-2026-0829",
+          "search": ""
+        }
+      }
+    },
+    "View Cluster (PAT-C02): applies the Delivery Scams category filter, shows only CR-2026-0835, mirrors category in the URL, and reveals Clear filters": {
+      "pass": true,
+      "detail": {
+        "search": "?category=Delivery+Scams",
+        "ids": [
+          "CR-2026-0835"
+        ],
+        "count": "Showing 1 of 8 reports",
+        "category": "Delivery Scams"
+      }
+    },
+    "navigation: Overview breadcrumb works; browser Back restores Community Reports with the report, filter and sort params intact; Forward/Back repeat cleanly": {
+      "pass": true,
+      "detail": {
+        "overviewPage": {
+          "pathname": "/overview",
+          "h1": "Overview"
+        },
+        "restoredBack": {
+          "search": "?report=CR-2026-0835",
+          "panelTitle": "Parcel held for small customs clearance fee"
+        },
+        "forwardPage": {
+          "pathname": "/overview",
+          "h1": "Overview"
+        },
+        "restoredAgain": {
+          "search": "?report=CR-2026-0835",
+          "panelTitle": "Parcel held for small customs clearance fee"
+        }
+      }
+    },
+    "route integration: Overview \"View Cluster\" link opens the real Community Reports screen (8 rows, no placeholder text) with the Community Reports nav active": {
+      "pass": true,
+      "detail": {
+        "pathname": "/community-reports",
+        "h1": "Community Reports",
+        "rows": 8,
+        "title": "Community Reports — ScamSaathi",
+        "bodyHasPlaceholder": false
+      }
+    },
+    "submit modal opens from \"Submit a Report\": Stitch title + fields (category, type, description, indicator, attachment, language, region, anonymous, consent) plus an explicit local-only notice; Submit is disabled until consent with an accessible hint": {
+      "pass": true,
+      "detail": {
+        "ariaModal": "true",
+        "title": "Submit a Community Report",
+        "localOnlyText": "Demonstration preview: this form is local-only. Submitting does not send, store, queue, or publish anything, and no moderator will see it.",
+        "fields": [
+          {
+            "id": "sub-category",
+            "tag": "select",
+            "name": "Report Category"
+          },
+          {
+            "id": "sub-type",
+            "tag": "select",
+            "name": "Incident Type"
+          },
+          {
+            "id": "sub-description",
+            "tag": "textarea",
+            "name": "Suspicious Message or Activity Description"
+          },
+          {
+            "id": "sub-indicator",
+            "tag": "input",
+            "name": "Optional URL / Phone / Email"
+          },
+          {
+            "id": "sub-attachment",
+            "tag": "input",
+            "name": "Optional Evidence Attachment"
+          },
+          {
+            "id": "sub-language",
+            "tag": "select",
+            "name": "Preferred Language"
+          },
+          {
+            "id": "sub-region",
+            "tag": "select",
+            "name": "Optional Region"
+          },
+          {
+            "id": "sub-anonymous",
+            "tag": "input",
+            "name": "Anonymous SubmissionYour name and workspace identity are never shown publicly."
+          },
+          {
+            "id": "sub-confirm-checkbox",
+            "tag": "input",
+            "name": "I confirm personal information has been removed and want to submit this report."
+          }
+        ],
+        "submitDisabled": true,
+        "submitHint": "Confirm the redaction statement to enable submission.",
+        "submitDescribedBy": "submit-report-hint",
+        "consentChecked": false,
+        "anonymousChecked": true,
+        "anonymousDisabled": true,
+        "previewTitle": "What will be shown publicly (redaction preview)",
+        "previewDescription": "Your description will appear here with phone numbers, emails, links and long numbers masked.",
+        "previewIndicator": "No indicator supplied.",
+        "publicItems": [
+          "Report category and incident type",
+          "Redacted description (phone numbers, emails, links and account-like numbers masked)",
+          "Defanged indicator (if provided)",
+          "Preferred language and region",
+          "Anonymous handle only — no reporter identity"
+        ],
+        "consentText": "I confirm personal information has been removed and want to submit this report.",
+        "fitsViewport": true,
+        "bodyOverflow": "hidden",
+        "focusInside": true,
+        "footerButtons": [
+          "Clear Form",
+          "Cancel",
+          "Submit Report"
+        ]
+      }
+    },
+    "PII redaction preview: phone, email, URL query token and long account number in the description and indicator are masked live before submission (raw values never appear in the preview)": {
+      "pass": true,
+      "detail": {
+        "preview": {
+          "description": "Call me on +91-98***-**82 or email r***@example[.]com. Pay at https://pay-verify-billing[.]net/login and account 12-34***-**12.",
+          "indicator": "https://pay-verify-billing[.]net/login",
+          "dialogText": "Submit a Community Report\n\nDemonstration preview: this form is local-only. Submitting does not send, store, queue, or publish anything, and no moderator will see it.\n\nReport Category\nPhishing\nFinancial Fraud\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nOther\nIncident Type\nSMS\nWhatsApp\nEmail\nPhone Call\nWebsite / URL\nOther\nSuspicious Message or Activity Description\nOptional URL / Phone / Email\nOptional Evidence Attachment\nEvidence file is listed by name only in this preview and is not uploaded.\nPreferred Language\nEnglish\nHindi\nBilingual\nOptional Region\nNational / Unspecified\nMaharashtra\nKarnataka\nDelhi NCR\nTamil Nadu\nAnonymous Submission\nYour name and workspace identity are never shown publicly.\nWhat will be shown publicly (redaction preview)\nRedacted description preview\n\nCall me on +91-98***-**82 or email r***@example[.]com. Pay at https://pay-verify-billing[.]net/login and account 12-34***-**12.\n\nRedacted indicator preview\n\nhttps://pay-verify-billing[.]net/login\n\nReport category and incident type\nRedacted description (phone numbers, emails, links and account-like numbers masked)\nDefanged indicator (if provided)\nPreferred language and region\nAnonymous handle only — no reporter identity\n\nPrivacy & Consent Notice: Only the anonymized scam pattern and redacted indicators are shared with the community. Submissions are marked Unverified until reviewed.\n\nI confirm personal information has been removed and want to submit this report.\nClear Form\nCancel\nSubmit Report\n\nConfirm the redaction statement to enable submission."
+        },
+        "leakHits": []
+      }
+    },
+    "consent safeguard: checking the explicit redaction/consent statement enables \"Submit Report\" (disabled state and hint removed)": {
+      "pass": true,
+      "detail": {
+        "checked": true,
+        "submitDisabled": false,
+        "describedBy": null,
+        "hint": false
+      }
+    },
+    "submit confirmation: clearly states the draft was NOT transmitted/stored/queued/shared, shows the redacted preview, and shows a success toast saying no report was sent — no fabricated submission claim": {
+      "pass": true,
+      "detail": {
+        "successState": {
+          "present": true,
+          "heading": "Report draft not transmitted",
+          "body": "This is a local demonstration only. Nothing was sent, stored, queued, or shared with any moderation team. In the full product a report would be marked Unverified until reviewed.",
+          "previewLabel": "Redacted preview that would be shown",
+          "category": "Job Scams",
+          "type": "WhatsApp",
+          "description": "Call me on +91-98***-**82 or email r***@example[.]com. Pay at https://pay-verify-billing[.]net/login and account 12-34***-**12.",
+          "indicator": "https://pay-verify-billing[.]net/login",
+          "dialogText": "Submit a Community Report\nReport draft not transmitted\n\nThis is a local demonstration only. Nothing was sent, stored, queued, or shared with any moderation team. In the full product a report would be marked Unverified until reviewed.\n\nREDACTED PREVIEW THAT WOULD BE SHOWN\nReport Category\nJob Scams\nIncident Type\nWhatsApp\nRedacted description preview\nCall me on +91-98***-**82 or email r***@example[.]com. Pay at https://pay-verify-billing[.]net/login and account 12-34***-**12.\nRedacted indicator preview\nhttps://pay-verify-billing[.]net/login\nClose",
+          "formPresent": false,
+          "buttons": [
+            "Close dialog",
+            "Close"
+          ]
+        },
+        "successToasts": [
+          "Demonstration preview only — no report was sent, stored, or submitted."
+        ],
+        "successLeakHits": []
+      }
+    },
+    "closing the confirmation returns focus to \"Submit a Report\" and releases the modal scroll lock": {
+      "pass": true,
+      "detail": {
+        "dialog": false,
+        "focusId": "open-submit-modal-btn",
+        "bodyOverflow": ""
+      }
+    },
+    "submit validation: reopening resets the draft; submitting with consent but an empty description is rejected with an accessible linked error and focus on the textarea (no confirmation shown)": {
+      "pass": true,
+      "detail": {
+        "reopened": {
+          "description": "",
+          "indicator": "",
+          "consentChecked": false,
+          "category": "Phishing",
+          "submitDisabled": true
+        },
+        "validation": {
+          "successPresent": false,
+          "formPresent": true,
+          "ariaInvalid": "true",
+          "describedby": "sub-description-error",
+          "errorText": "Enter a short description of the suspicious pattern.",
+          "errorResolves": true,
+          "focusId": "sub-description"
+        }
+      }
+    },
+    "submit form: typing clears the validation error; Clear Form resets every field and consent, re-disables Submit, and confirms with a toast": {
+      "pass": true,
+      "detail": {
+        "afterTyping": {
+          "ariaInvalid": null,
+          "errorExists": false
+        },
+        "afterClear": {
+          "description": "",
+          "indicator": "",
+          "consentChecked": false,
+          "submitDisabled": true,
+          "toasts": [
+            "Report form cleared locally."
+          ]
+        }
+      }
+    },
+    "modal close paths: Cancel button and Escape both close the dialog, restore focus to \"Submit a Report\", and release the body scroll lock": {
+      "pass": true,
+      "detail": {
+        "afterCancel": {
+          "dialog": false,
+          "focusId": "open-submit-modal-btn",
+          "bodyOverflow": ""
+        },
+        "afterEscape": {
+          "dialog": false,
+          "focusId": "open-submit-modal-btn",
+          "bodyOverflow": ""
+        }
+      }
+    },
+    "trust scan after modal interactions: no forbidden risk labels, no fabricated verification/submission claims, no raw PII leak, synthetic + Unverified labels intact": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "extraSafe": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true,
+        "hasMaskedPhone": false,
+        "hasUnverifiedLabel": true
+      }
+    },
+    "runtime: zero fetch/XHR/beacon calls, no new resource entries, and no download events across search, filters, sort, panel, cluster filter, modal, validation, and submission": {
+      "pass": true,
+      "detail": {
+        "runtimeSpy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 140,
+          "resourceAfter": 140
+        },
+        "downloadEvents": []
+      }
+    },
+    "tablet 768×1024: no horizontal overflow, clipped text/controls, or overlapping interactive elements": {
+      "pass": true,
+      "detail": {
+        "vw": 768,
+        "vh": 1024,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "mainScrollWidth": 768,
+        "mainClientWidth": 768,
+        "wrapper": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 3247,
+          "width": 720,
+          "height": 3167
+        },
+        "header": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 251,
+          "width": 720,
+          "height": 171
+        },
+        "overview": {
+          "gridColumns": 2,
+          "cells": [
+            {
+              "left": 25,
+              "right": 384,
+              "top": 405,
+              "bottom": 523,
+              "width": 359,
+              "height": 118
+            },
+            {
+              "left": 384,
+              "right": 743,
+              "top": 405,
+              "bottom": 523,
+              "width": 359,
+              "height": 118
+            },
+            {
+              "left": 25,
+              "right": 384,
+              "top": 523,
+              "bottom": 642,
+              "width": 359,
+              "height": 119
+            },
+            {
+              "left": 384,
+              "right": 743,
+              "top": 523,
+              "bottom": 642,
+              "width": 359,
+              "height": 119
+            }
+          ]
+        },
+        "filters": {
+          "searchBox": {
+            "left": 41,
+            "right": 727,
+            "top": 692,
+            "bottom": 728,
+            "width": 686,
+            "height": 36
+          },
+          "selectColumns": 3,
+          "selectBoxes": [
+            {
+              "left": 41,
+              "right": 263,
+              "top": 740,
+              "bottom": 776,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 273,
+              "right": 495,
+              "top": 740,
+              "bottom": 776,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 505,
+              "right": 727,
+              "top": 740,
+              "bottom": 776,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 41,
+              "right": 263,
+              "top": 786,
+              "bottom": 822,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 273,
+              "right": 495,
+              "top": 786,
+              "bottom": 822,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 505,
+              "right": 727,
+              "top": 786,
+              "bottom": 822,
+              "width": 222,
+              "height": 36
+            }
+          ]
+        },
+        "records": {
+          "tableVisible": false,
+          "tableDisplay": "none",
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cardsVisible": true,
+          "cardsDisplay": "flex",
+          "cards": [
+            {
+              "left": 24,
+              "right": 744,
+              "top": 919,
+              "bottom": 1076,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1088,
+              "bottom": 1244,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1256,
+              "bottom": 1412,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1424,
+              "bottom": 1580,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1592,
+              "bottom": 1749,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1761,
+              "bottom": 1917,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1929,
+              "bottom": 2085,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 2097,
+              "bottom": 2253,
+              "width": 720,
+              "height": 156
+            }
+          ]
+        },
+        "patternsGridColumns": 2,
+        "panel": {
+          "visible": false,
+          "box": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "controlsOutsideWrapper": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "tablet 768×1024: trust and terminology scan clean (no forbidden labels, no fabricated verification claims, no invented sources/AI claims, masked phone, synthetic + Unverified labels visible)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "extraSafe": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true,
+        "hasMaskedPhone": false,
+        "hasUnverifiedLabel": true
+      }
+    },
+    "tablet 768×1024: accessibility structure (single h1, heading hierarchy, labelled sections, named form controls, table/card semantics, unique ids, no unnamed controls)": {
+      "pass": true,
+      "detail": {
+        "h1": "Community Reports",
+        "h1Count": 1,
+        "h2s": [
+          "Emerging Community Patterns",
+          "Privacy & Community Trust Standards"
+        ],
+        "h3Count": 12,
+        "h4Count": 0,
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "report-search",
+            "tag": "input",
+            "name": "Search community reports"
+          },
+          {
+            "id": "filter-category",
+            "tag": "select",
+            "name": "Report Category"
+          },
+          {
+            "id": "filter-submission",
+            "tag": "select",
+            "name": "Submission Type"
+          },
+          {
+            "id": "filter-status",
+            "tag": "select",
+            "name": "Review Status"
+          },
+          {
+            "id": "filter-date",
+            "tag": "select",
+            "name": "Date Range"
+          },
+          {
+            "id": "filter-language",
+            "tag": "select",
+            "name": "Language"
+          },
+          {
+            "id": "filter-region",
+            "tag": "select",
+            "name": "Region"
+          },
+          {
+            "id": "report-sort",
+            "tag": "select",
+            "name": "Sort community reports"
+          }
+        ],
+        "dupIds": [],
+        "tables": [],
+        "viewCount": 8,
+        "sections": [
+          {
+            "ariaLabel": "Community overview"
+          },
+          {
+            "ariaLabel": "Search and filter community reports"
+          },
+          {
+            "ariaLabel": "Community reports list"
+          },
+          {
+            "ariaLabel": "Emerging community patterns"
+          },
+          {
+            "ariaLabel": "Privacy and trust notice"
+          }
+        ],
+        "live": [
+          {
+            "id": "cr-count-label",
+            "live": "polite",
+            "atomic": "true"
+          }
+        ],
+        "hiddenFocusable": 0,
+        "panelHidden": true
+      }
+    },
+    "tablet 768×1024: 720px column; 2×2 stat grid; 3-column filter grid; desktop table hidden and all 8 report cards stacked single column; pattern clusters 2 columns": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 3247,
+          "width": 720,
+          "height": 3167
+        },
+        "overview": {
+          "gridColumns": 2,
+          "cells": [
+            {
+              "left": 25,
+              "right": 384,
+              "top": 405,
+              "bottom": 523,
+              "width": 359,
+              "height": 118
+            },
+            {
+              "left": 384,
+              "right": 743,
+              "top": 405,
+              "bottom": 523,
+              "width": 359,
+              "height": 118
+            },
+            {
+              "left": 25,
+              "right": 384,
+              "top": 523,
+              "bottom": 642,
+              "width": 359,
+              "height": 119
+            },
+            {
+              "left": 384,
+              "right": 743,
+              "top": 523,
+              "bottom": 642,
+              "width": 359,
+              "height": 119
+            }
+          ]
+        },
+        "filters": {
+          "searchBox": {
+            "left": 41,
+            "right": 727,
+            "top": 692,
+            "bottom": 728,
+            "width": 686,
+            "height": 36
+          },
+          "selectColumns": 3,
+          "selectBoxes": [
+            {
+              "left": 41,
+              "right": 263,
+              "top": 740,
+              "bottom": 776,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 273,
+              "right": 495,
+              "top": 740,
+              "bottom": 776,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 505,
+              "right": 727,
+              "top": 740,
+              "bottom": 776,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 41,
+              "right": 263,
+              "top": 786,
+              "bottom": 822,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 273,
+              "right": 495,
+              "top": 786,
+              "bottom": 822,
+              "width": 222,
+              "height": 36
+            },
+            {
+              "left": 505,
+              "right": 727,
+              "top": 786,
+              "bottom": 822,
+              "width": 222,
+              "height": 36
+            }
+          ]
+        },
+        "records": {
+          "tableVisible": false,
+          "tableDisplay": "none",
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cardsVisible": true,
+          "cardsDisplay": "flex",
+          "cards": [
+            {
+              "left": 24,
+              "right": 744,
+              "top": 919,
+              "bottom": 1076,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1088,
+              "bottom": 1244,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1256,
+              "bottom": 1412,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1424,
+              "bottom": 1580,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1592,
+              "bottom": 1749,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1761,
+              "bottom": 1917,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 1929,
+              "bottom": 2085,
+              "width": 720,
+              "height": 156
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 2097,
+              "bottom": 2253,
+              "width": 720,
+              "height": 156
+            }
+          ]
+        },
+        "patternsGridColumns": 2,
+        "controls": [
+          {
+            "tag": "a",
+            "id": null,
+            "w": 58,
+            "h": 14
+          },
+          {
+            "tag": "button",
+            "id": "open-submit-modal-btn",
+            "w": 152,
+            "h": 36
+          },
+          {
+            "tag": "input",
+            "id": "report-search",
+            "w": 686,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-category",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-submission",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-status",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-date",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-language",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "filter-region",
+            "w": 222,
+            "h": 36
+          },
+          {
+            "tag": "select",
+            "id": "report-sort",
+            "w": 92,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 100,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 100,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 100,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 100,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 100,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 100,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 100,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 100,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 104,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 104,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 104,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "w": 104,
+            "h": 32
+          }
+        ]
+      }
+    },
+    "mobile 390×844: no horizontal overflow, clipped text/controls, or overlapping interactive elements": {
+      "pass": true,
+      "detail": {
+        "vw": 390,
+        "vh": 844,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "mainScrollWidth": 390,
+        "mainClientWidth": 390,
+        "wrapper": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 4539,
+          "width": 342,
+          "height": 4459
+        },
+        "header": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 405,
+          "width": 342,
+          "height": 325
+        },
+        "overview": {
+          "gridColumns": 2,
+          "cells": [
+            {
+              "left": 25,
+              "right": 195,
+              "top": 623,
+              "bottom": 781,
+              "width": 170,
+              "height": 158
+            },
+            {
+              "left": 195,
+              "right": 365,
+              "top": 623,
+              "bottom": 781,
+              "width": 170,
+              "height": 158
+            },
+            {
+              "left": 25,
+              "right": 195,
+              "top": 781,
+              "bottom": 940,
+              "width": 170,
+              "height": 159
+            },
+            {
+              "left": 195,
+              "right": 365,
+              "top": 781,
+              "bottom": 940,
+              "width": 170,
+              "height": 159
+            }
+          ]
+        },
+        "filters": {
+          "searchBox": {
+            "left": 41,
+            "right": 349,
+            "top": 990,
+            "bottom": 1034,
+            "width": 308,
+            "height": 44
+          },
+          "selectColumns": 2,
+          "selectBoxes": [
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1046,
+              "bottom": 1090,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1046,
+              "bottom": 1090,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1100,
+              "bottom": 1144,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1100,
+              "bottom": 1144,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1154,
+              "bottom": 1198,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1154,
+              "bottom": 1198,
+              "width": 149,
+              "height": 44
+            }
+          ]
+        },
+        "records": {
+          "tableVisible": false,
+          "tableDisplay": "none",
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cardsVisible": true,
+          "cardsDisplay": "flex",
+          "cards": [
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1365,
+              "bottom": 1548,
+              "width": 342,
+              "height": 184
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1560,
+              "bottom": 1725,
+              "width": 342,
+              "height": 164
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1737,
+              "bottom": 1901,
+              "width": 342,
+              "height": 164
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1913,
+              "bottom": 2077,
+              "width": 342,
+              "height": 164
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2089,
+              "bottom": 2253,
+              "width": 342,
+              "height": 164
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2265,
+              "bottom": 2430,
+              "width": 342,
+              "height": 164
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2442,
+              "bottom": 2606,
+              "width": 342,
+              "height": 164
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2618,
+              "bottom": 2782,
+              "width": 342,
+              "height": 164
+            }
+          ]
+        },
+        "patternsGridColumns": 1,
+        "panel": {
+          "visible": false,
+          "box": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "controlsOutsideWrapper": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "mobile 390×844: trust and terminology scan clean (no forbidden labels, no fabricated verification claims, no invented sources/AI claims, masked phone, synthetic + Unverified labels visible)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "extraSafe": [],
+        "aiHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true,
+        "hasMaskedPhone": false,
+        "hasUnverifiedLabel": true
+      }
+    },
+    "mobile 390×844: accessibility structure (single h1, heading hierarchy, labelled sections, named form controls, table/card semantics, unique ids, no unnamed controls)": {
+      "pass": true,
+      "detail": {
+        "h1": "Community Reports",
+        "h1Count": 1,
+        "h2s": [
+          "Emerging Community Patterns",
+          "Privacy & Community Trust Standards"
+        ],
+        "h3Count": 12,
+        "h4Count": 0,
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "report-search",
+            "tag": "input",
+            "name": "Search community reports"
+          },
+          {
+            "id": "filter-category",
+            "tag": "select",
+            "name": "Report Category"
+          },
+          {
+            "id": "filter-submission",
+            "tag": "select",
+            "name": "Submission Type"
+          },
+          {
+            "id": "filter-status",
+            "tag": "select",
+            "name": "Review Status"
+          },
+          {
+            "id": "filter-date",
+            "tag": "select",
+            "name": "Date Range"
+          },
+          {
+            "id": "filter-language",
+            "tag": "select",
+            "name": "Language"
+          },
+          {
+            "id": "filter-region",
+            "tag": "select",
+            "name": "Region"
+          },
+          {
+            "id": "report-sort",
+            "tag": "select",
+            "name": "Sort community reports"
+          }
+        ],
+        "dupIds": [],
+        "tables": [],
+        "viewCount": 8,
+        "sections": [
+          {
+            "ariaLabel": "Community overview"
+          },
+          {
+            "ariaLabel": "Search and filter community reports"
+          },
+          {
+            "ariaLabel": "Community reports list"
+          },
+          {
+            "ariaLabel": "Emerging community patterns"
+          },
+          {
+            "ariaLabel": "Privacy and trust notice"
+          }
+        ],
+        "live": [
+          {
+            "id": "cr-count-label",
+            "live": "polite",
+            "atomic": "true"
+          }
+        ],
+        "hiddenFocusable": 0,
+        "panelHidden": true
+      }
+    },
+    "mobile 390×844: 342px column; 2×2 stat grid; 2-column filter grid with 44px search/selects; all 8 reports as stacked cards (no table); pattern clusters stack": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 4539,
+          "width": 342,
+          "height": 4459
+        },
+        "overview": {
+          "gridColumns": 2,
+          "cells": [
+            {
+              "left": 25,
+              "right": 195,
+              "top": 623,
+              "bottom": 781,
+              "width": 170,
+              "height": 158
+            },
+            {
+              "left": 195,
+              "right": 365,
+              "top": 623,
+              "bottom": 781,
+              "width": 170,
+              "height": 158
+            },
+            {
+              "left": 25,
+              "right": 195,
+              "top": 781,
+              "bottom": 940,
+              "width": 170,
+              "height": 159
+            },
+            {
+              "left": 195,
+              "right": 365,
+              "top": 781,
+              "bottom": 940,
+              "width": 170,
+              "height": 159
+            }
+          ]
+        },
+        "filters": {
+          "searchBox": {
+            "left": 41,
+            "right": 349,
+            "top": 990,
+            "bottom": 1034,
+            "width": 308,
+            "height": 44
+          },
+          "selectColumns": 2,
+          "selectBoxes": [
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1046,
+              "bottom": 1090,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1046,
+              "bottom": 1090,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1100,
+              "bottom": 1144,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1100,
+              "bottom": 1144,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 41,
+              "right": 190,
+              "top": 1154,
+              "bottom": 1198,
+              "width": 149,
+              "height": 44
+            },
+            {
+              "left": 200,
+              "right": 349,
+              "top": 1154,
+              "bottom": 1198,
+              "width": 149,
+              "height": 44
+            }
+          ]
+        },
+        "records": {
+          "tableVisible": false,
+          "tableDisplay": "none",
+          "tableScrollOk": true,
+          "tableBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cardsVisible": true,
+          "cardsDisplay": "flex",
+          "cards": [
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1365,
+              "bottom": 1548,
+              "width": 342,
+              "height": 184
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1560,
+              "bottom": 1725,
+              "width": 342,
+              "height": 164
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1737,
+              "bottom": 1901,
+              "width": 342,
+              "height": 164
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 1913,
+              "bottom": 2077,
+              "width": 342,
+              "height": 164
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2089,
+              "bottom": 2253,
+              "width": 342,
+              "height": 164
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2265,
+              "bottom": 2430,
+              "width": 342,
+              "height": 164
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2442,
+              "bottom": 2606,
+              "width": 342,
+              "height": 164
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 2618,
+              "bottom": 2782,
+              "width": 342,
+              "height": 164
+            }
+          ]
+        },
+        "patternsGridColumns": 1,
+        "controls": [
+          {
+            "tag": "a",
+            "id": null,
+            "label": "Overview",
+            "w": 58,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": "open-submit-modal-btn",
+            "label": "Submit a Report",
+            "w": 152,
+            "h": 44
+          },
+          {
+            "tag": "input",
+            "id": "report-search",
+            "label": "Search community reports",
+            "w": 308,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-category",
+            "label": "Report Category",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-submission",
+            "label": "Submission Type",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-status",
+            "label": "Review Status",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-date",
+            "label": "Date Range",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-language",
+            "label": "Language",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "filter-region",
+            "label": "Region",
+            "w": 149,
+            "h": 44
+          },
+          {
+            "tag": "select",
+            "id": "report-sort",
+            "label": "Sort community reports",
+            "w": 92,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0842",
+            "w": 100,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0835",
+            "w": 100,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0829",
+            "w": 100,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0821",
+            "w": 100,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0814",
+            "w": 100,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0802",
+            "w": 100,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0791",
+            "w": 100,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0780",
+            "w": 100,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View cluster for Job Scams",
+            "w": 104,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View cluster for Delivery Scams",
+            "w": 104,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View cluster for Impersonation",
+            "w": 104,
+            "h": 44
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View cluster for Financial Fraud",
+            "w": 104,
+            "h": 44
+          }
+        ]
+      }
+    },
+    "mobile 390×844: every visible interactive control in the main column meets the 44×44px minimum touch target (breadcrumb, Submit, search, filters, sort, 8 View Report buttons, 4 View Cluster buttons)": {
+      "pass": true,
+      "detail": {
+        "count": 22,
+        "smallTargets": [],
+        "controls": [
+          {
+            "tag": "a",
+            "id": null,
+            "label": "Overview",
+            "w": 58,
+            "h": 44,
+            "left": 24,
+            "right": 82,
+            "top": 80,
+            "bottom": 124,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": "open-submit-modal-btn",
+            "label": "Submit a Report",
+            "w": 152,
+            "h": 44,
+            "left": 24,
+            "right": 176,
+            "top": 336,
+            "bottom": 380,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "input",
+            "id": "report-search",
+            "label": "Search community reports",
+            "w": 308,
+            "h": 44,
+            "left": 41,
+            "right": 349,
+            "top": 990,
+            "bottom": 1034,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-category",
+            "label": "Report Category",
+            "w": 149,
+            "h": 44,
+            "left": 41,
+            "right": 190,
+            "top": 1046,
+            "bottom": 1090,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-submission",
+            "label": "Submission Type",
+            "w": 149,
+            "h": 44,
+            "left": 200,
+            "right": 349,
+            "top": 1046,
+            "bottom": 1090,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-status",
+            "label": "Review Status",
+            "w": 149,
+            "h": 44,
+            "left": 41,
+            "right": 190,
+            "top": 1100,
+            "bottom": 1144,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-date",
+            "label": "Date Range",
+            "w": 149,
+            "h": 44,
+            "left": 200,
+            "right": 349,
+            "top": 1100,
+            "bottom": 1144,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-language",
+            "label": "Language",
+            "w": 149,
+            "h": 44,
+            "left": 41,
+            "right": 190,
+            "top": 1154,
+            "bottom": 1198,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "filter-region",
+            "label": "Region",
+            "w": 149,
+            "h": 44,
+            "left": 200,
+            "right": 349,
+            "top": 1154,
+            "bottom": 1198,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "report-sort",
+            "label": "Sort community reports",
+            "w": 92,
+            "h": 44,
+            "left": 64,
+            "right": 156,
+            "top": 1289,
+            "bottom": 1333,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0842",
+            "w": 100,
+            "h": 44,
+            "left": 249,
+            "right": 349,
+            "top": 1382,
+            "bottom": 1426,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0835",
+            "w": 100,
+            "h": 44,
+            "left": 249,
+            "right": 349,
+            "top": 1577,
+            "bottom": 1621,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0829",
+            "w": 100,
+            "h": 44,
+            "left": 249,
+            "right": 349,
+            "top": 1754,
+            "bottom": 1798,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0821",
+            "w": 100,
+            "h": 44,
+            "left": 249,
+            "right": 349,
+            "top": 1930,
+            "bottom": 1974,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0814",
+            "w": 100,
+            "h": 44,
+            "left": 249,
+            "right": 349,
+            "top": 2106,
+            "bottom": 2150,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0802",
+            "w": 100,
+            "h": 44,
+            "left": 249,
+            "right": 349,
+            "top": 2282,
+            "bottom": 2326,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0791",
+            "w": 100,
+            "h": 44,
+            "left": 249,
+            "right": 349,
+            "top": 2459,
+            "bottom": 2503,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View community report CR-2026-0780",
+            "w": 100,
+            "h": 44,
+            "left": 249,
+            "right": 349,
+            "top": 2635,
+            "bottom": 2679,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View cluster for Job Scams",
+            "w": 104,
+            "h": 44,
+            "left": 45,
+            "right": 149,
+            "top": 3166,
+            "bottom": 3210,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View cluster for Delivery Scams",
+            "w": 104,
+            "h": 44,
+            "left": 45,
+            "right": 149,
+            "top": 3461,
+            "bottom": 3505,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View cluster for Impersonation",
+            "w": 104,
+            "h": 44,
+            "left": 45,
+            "right": 149,
+            "top": 3737,
+            "bottom": 3781,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": null,
+            "label": "View cluster for Financial Fraud",
+            "w": 104,
+            "h": 44,
+            "left": 45,
+            "right": 149,
+            "top": 4035,
+            "bottom": 4079,
+            "insideWrapperX": true
+          }
+        ]
+      }
+    },
+    "mobile 390×844 panel: fits the 342px column without overflow; lanes stack; Report Abuse and Close meet 44×44px; heading focused; no small targets introduced": {
+      "pass": true,
+      "detail": {
+        "panelVisible": true,
+        "panelRect": {
+          "left": 24,
+          "right": 366,
+          "width": 342
+        },
+        "insideWrapper": true,
+        "scrollOk": true,
+        "laneColumns": 1,
+        "laneHeads": [
+          "Observed Facts",
+          "Analytical Observations (Synthetic)",
+          "External Verified Intelligence",
+          "Unverified Community Claims"
+        ],
+        "close": {
+          "w": 83,
+          "h": 44
+        },
+        "abuse": {
+          "w": 131,
+          "h": 44
+        },
+        "focusId": "detail-report-title",
+        "smallTargets": [],
+        "offenders": 0,
+        "docScrollWidth": 390,
+        "vw": 390,
+        "search": "?report=CR-2026-0835"
+      }
+    },
+    "mobile 390×844: closing the panel returns focus to the card View Report trigger and clears the report param": {
+      "pass": true,
+      "detail": {
+        "hidden": true,
+        "focusAttr": "CR-2026-0835",
+        "search": ""
+      }
+    },
+    "mobile 390×844 submit modal: fits the viewport without horizontal overflow; Submit stays disabled until consent; visible dialog controls meet 44×44px": {
+      "pass": true,
+      "detail": {
+        "fits": true,
+        "dialogWidth": 358,
+        "overflowX": true,
+        "submitDisabled": true,
+        "buttons": [
+          {
+            "text": "Close dialog",
+            "w": 44,
+            "h": 44,
+            "visible": true
+          },
+          {
+            "text": "Clear Form",
+            "w": 101,
+            "h": 44,
+            "visible": true
+          },
+          {
+            "text": "Cancel",
+            "w": 76,
+            "h": 44,
+            "visible": true
+          },
+          {
+            "text": "Submit Report",
+            "w": 121,
+            "h": 44,
+            "visible": true
+          }
+        ],
+        "fields": [
+          {
+            "id": "sub-category",
+            "type": "select",
+            "w": 308,
+            "h": 44
+          },
+          {
+            "id": "sub-type",
+            "type": "select",
+            "w": 308,
+            "h": 44
+          },
+          {
+            "id": "sub-description",
+            "type": "textarea",
+            "w": 308,
+            "h": 80
+          },
+          {
+            "id": "sub-indicator",
+            "type": "text",
+            "w": 308,
+            "h": 44
+          },
+          {
+            "id": "sub-language",
+            "type": "select",
+            "w": 308,
+            "h": 44
+          },
+          {
+            "id": "sub-region",
+            "type": "select",
+            "w": 308,
+            "h": 44
+          },
+          {
+            "id": "sub-anonymous",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "id": "sub-confirm-checkbox",
+            "type": "checkbox",
+            "w": 16,
+            "h": 16
+          }
+        ],
+        "labelTargets": [
+          {
+            "id": "sub-confirm-checkbox",
+            "w": 278,
+            "h": 44
+          },
+          {
+            "id": "sub-anonymous",
+            "w": 308,
+            "h": 76
+          }
+        ],
+        "bodyOverflow": "hidden"
+      }
+    },
+    "mobile 390×844 empty state: Reset filters and Clear filters are visible, fit the viewport without overflow, and meet 44×44px; the Sort select keeps its URL value": {
+      "pass": true,
+      "detail": {
+        "emptyVisible": true,
+        "reset": {
+          "w": 104,
+          "h": 44,
+          "text": "Reset filters"
+        },
+        "clear": {
+          "w": 81,
+          "h": 44,
+          "text": "Clear filters"
+        },
+        "sortValue": "oldest",
+        "offenders": 0,
+        "docScrollWidth": 390,
+        "vw": 390
+      }
+    },
+    "mobile 390×844: sorting applies to the stacked card layout (sort=oldest orders the 8 cards 0780 → 0842)": {
+      "pass": true,
+      "detail": {
+        "cards": [
+          "CR-2026-0780",
+          "CR-2026-0791",
+          "CR-2026-0802",
+          "CR-2026-0814",
+          "CR-2026-0821",
+          "CR-2026-0829",
+          "CR-2026-0835",
+          "CR-2026-0842"
+        ]
+      }
+    },
+    "mobile 390×844: off-canvas navigation still opens from the top bar (Community Reports active, 44px links, scroll lock), closes on navigate, and history Back restores the screen": {
+      "pass": true,
+      "detail": {
+        "mobileDrawer": {
+          "open": true,
+          "expanded": "true",
+          "active": "Community Reports",
+          "links": [
+            {
+              "label": "ScamSaathi Overview",
+              "h": 44,
+              "left": 16,
+              "right": 135,
+              "visible": true
+            },
+            {
+              "label": "Overview",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "New Investigation",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Threat Intelligence",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Community Reports",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Scam Alerts",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Investigation History",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Analytics",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Notifications",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Settings",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            }
+          ],
+          "bodyOverflow": "hidden"
+        },
+        "mobileNavAfter": {
+          "pathname": "/overview",
+          "h1": "Overview",
+          "drawerClosed": true,
+          "bodyOverflow": ""
+        },
+        "restoredMobile": {
+          "pathname": "/community-reports",
+          "h1": "Community Reports",
+          "cards": 8
+        }
+      }
+    },
+    "production build: unauthenticated /community-reports redirects to /login remembering the path": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "from": "/community-reports"
+      }
+    },
+    "production build: demo login opens the built Community Reports screen with 4 stats, 8 rows, 4 pattern clusters, privacy notice, synthetic labels, masked phone, clean trust scan, and no overflow": {
+      "pass": true,
+      "detail": {
+        "pathname": "/community-reports",
+        "title": "Community Reports — ScamSaathi",
+        "stats": [
+          "total:8",
+          "awaiting-review:3",
+          "under-verification:2",
+          "reviewed:3"
+        ],
+        "rows": 8,
+        "patterns": 4,
+        "riskScan": {
+          "forbiddenHits": [],
+          "badHits": [],
+          "extraSafe": [],
+          "aiHits": [],
+          "fullPhoneLeak": false,
+          "devSwitcher": false,
+          "hasDemoChip": true,
+          "hasDemoNotice": true,
+          "hasSyntheticWord": true,
+          "hasMaskedPhone": false,
+          "hasUnverifiedLabel": true
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "mainScrollWidth": 1360,
+          "mainClientWidth": 1360,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "wrapper": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 2042,
+          "width": 1280,
+          "height": 1962
+        }
+      }
+    },
+    "production build: filter + View Report + Report Abuse + submit modal redaction/consent/confirmation all work in the built bundle, mask PII, make zero network requests, and never claim submission": {
+      "pass": true,
+      "detail": {
+        "ids": [
+          "CR-2026-0842",
+          "CR-2026-0821",
+          "CR-2026-0780"
+        ],
+        "prodPanel": {
+          "title": "Fake remote data-entry registration fee request",
+          "lanes": [
+            "Observed Facts",
+            "Analytical Observations (Synthetic)",
+            "External Verified Intelligence",
+            "Unverified Community Claims"
+          ],
+          "rawLeak": false
+        },
+        "prodAbuse": [
+          "Demonstration preview: report flagged locally only — nothing was sent to moderators."
+        ],
+        "prodPreview": {
+          "description": "Synthetic test report from +91-90***-**22 about https://scam-check[.]example/path",
+          "indicator": "No indicator supplied.",
+          "dialogText": "Submit a Community Report\n\nDemonstration preview: this form is local-only. Submitting does not send, store, queue, or publish anything, and no moderator will see it.\n\nReport Category\nPhishing\nFinancial Fraud\nJob Scams\nDelivery Scams\nImpersonation\nInvestment Scams\nOther\nIncident Type\nSMS\nWhatsApp\nEmail\nPhone Call\nWebsite / URL\nOther\nSuspicious Message or Activity Description\nOptional URL / Phone / Email\nOptional Evidence Attachment\nEvidence file is listed by name only in this preview and is not uploaded.\nPreferred Language\nEnglish\nHindi\nBilingual\nOptional Region\nNational / Unspecified\nMaharashtra\nKarnataka\nDelhi NCR\nTamil Nadu\nAnonymous Submission\nYour name and workspace identity are never shown publicly.\nWhat will be shown publicly (redaction preview)\nRedacted description preview\n\nSynthetic test report from +91-90***-**22 about https://scam-check[.]example/path\n\nRedacted indicator preview\n\nNo indicator supplied.\n\nReport category and incident type\nRedacted description (phone numbers, emails, links and account-like numbers masked)\nDefanged indicator (if provided)\nPreferred language and region\nAnonymous handle only — no reporter identity\n\nPrivacy & Consent Notice: Only the anonymized scam pattern and redacted indicators are shared with the community. Submissions are marked Unverified until reviewed.\n\nI confirm personal information has been removed and want to submit this report.\nClear Form\nCancel\nSubmit Report\n\nConfirm the redaction statement to enable submission."
+        },
+        "prodSuccess": {
+          "heading": "Report draft not transmitted",
+          "body": "This is a local demonstration only. Nothing was sent, stored, queued, or shared with any moderation team. In the full product a report would be marked Unverified until reviewed.",
+          "rawLeak": false
+        },
+        "prodSpy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 5,
+          "resourceAfter": 5
+        },
+        "downloadEvents": []
+      }
+    },
+    "runtime: no uncaught exceptions or console errors during verification": {
+      "pass": true,
+      "detail": []
+    }
+  },
+  "screenshots": [
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-reports-desktop-1440.png",
+      "name": "community-reports-desktop-1440.png",
+      "width": 1440,
+      "height": 2066
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-reports-desktop-1440-viewport.png",
+      "name": "community-reports-desktop-1440-viewport.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-reports-full-page.png",
+      "name": "community-reports-full-page.png",
+      "width": 1440,
+      "height": 2066
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-overview-stats.png",
+      "name": "community-overview-stats.png",
+      "width": 1280,
+      "height": 120
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-search-filters.png",
+      "name": "community-search-filters.png",
+      "width": 1280,
+      "height": 162
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-reports-table.png",
+      "name": "community-reports-table.png",
+      "width": 1280,
+      "height": 540
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-pattern-clusters.png",
+      "name": "community-pattern-clusters.png",
+      "width": 1280,
+      "height": 502
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-privacy-notice.png",
+      "name": "community-privacy-notice.png",
+      "width": 1280,
+      "height": 191
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-empty-state.png",
+      "name": "community-empty-state.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-detail-panel.png",
+      "name": "community-detail-panel.png",
+      "width": 1280,
+      "height": 603
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-reports-desktop-panel-open.png",
+      "name": "community-reports-desktop-panel-open.png",
+      "width": 1440,
+      "height": 2701
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-submit-modal.png",
+      "name": "community-submit-modal.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-submit-redaction-preview.png",
+      "name": "community-submit-redaction-preview.png",
+      "width": 672,
+      "height": 868
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-submit-confirmation.png",
+      "name": "community-submit-confirmation.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-reports-tablet-768.png",
+      "name": "community-reports-tablet-768.png",
+      "width": 768,
+      "height": 3271
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-reports-tablet-768-viewport.png",
+      "name": "community-reports-tablet-768-viewport.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-reports-mobile-390.png",
+      "name": "community-reports-mobile-390.png",
+      "width": 390,
+      "height": 4563
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-reports-mobile-390-viewport.png",
+      "name": "community-reports-mobile-390-viewport.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-detail-panel-mobile.png",
+      "name": "community-detail-panel-mobile.png",
+      "width": 342,
+      "height": 1602
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-reports-mobile-390-panel.png",
+      "name": "community-reports-mobile-390-panel.png",
+      "width": 390,
+      "height": 6196
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-submit-modal-mobile.png",
+      "name": "community-submit-modal-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-empty-state-mobile.png",
+      "name": "community-empty-state-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-10\\screenshots\\community-reports-production-preview.png",
+      "name": "community-reports-production-preview.png",
+      "width": 1440,
+      "height": 2066
+    }
+  ],
+  "consoleErrors": [],
+  "finishedAt": "2026-12-25T18:11:04.808Z",
+  "summary": {
+    "total": 64,
+    "passed": 64,
+    "failed": 0
+  }
+}

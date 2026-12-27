@@ -1,0 +1,754 @@
+{
+  "phase": "19",
+  "startedAt": "2026-12-27T13:56:33.933Z",
+  "environment": {
+    "appUrl": "http://localhost:5173",
+    "prodUrl": "http://localhost:4173",
+    "backendUrl": "http://localhost:8787",
+    "cdpPort": 9371,
+    "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "devServer": "reused existing server on 5173",
+    "previewServer": "started by harness on 4173",
+    "backendServer": "started by harness with mock Sarvam upstream",
+    "mockSarvamServer": "in-process local HTTP mock (no live Sarvam calls)",
+    "liveApiTest": {
+      "performed": false,
+      "reason": "No live Sarvam API credentials were used. SARVAM_BASE_URL pointed to the local mock server; live Sarvam testing is NOT PERFORMED."
+    },
+    "chromeVersion": "Chrome/159.0.8154.113"
+  },
+  "checks": {
+    "harness: mock Sarvam, backend, dev/preview servers, Chrome and CDP connected": {
+      "pass": true,
+      "detail": {
+        "backendUrl": "http://localhost:8787",
+        "devServer": "reused existing server on 5173",
+        "previewServer": "started by harness on 4173",
+        "chrome": "Chrome/159.0.8154.113"
+      }
+    },
+    "backend: /api/health returns exact safe status metadata with request id and no sensitive config": {
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "scamsaathi-api"
+        },
+        "hasRequestId": true
+      }
+    },
+    "backend (mocked upstream): valid consented request returns validated structured analysis and sends documented Sarvam V2 payload": {
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "requestId": "679f7f9a-9741-49a1-9d32-b194dfda4712",
+        "upstreamUrl": "/v2/chat/completions",
+        "upstreamModel": "sarvam-105b",
+        "schemaHasRiskField": false,
+        "schemaHasConfidenceField": false,
+        "validation": {
+          "provider": "Sarvam",
+          "model": "sarvam-105b",
+          "aiGenerated": true
+        }
+      }
+    },
+    "frontend regression: all 18 approved routes render without runtime errors, placeholder pages, or horizontal page overflow": {
+      "pass": true,
+      "detail": {
+        "checkedProtected": 13,
+        "checkedPublic": 5,
+        "failures": []
+      }
+    },
+    "frontend: Message mode shows explicit external-AI consent, processed-content summary, AI action label, and honest privacy notice": {
+      "pass": true,
+      "detail": {
+        "consentHeading": "AI Analysis Consent",
+        "consentText": "Message to be processed: 0 characters from the field above (language auto-detect). Only the message text is sent; attachments are not sent.",
+        "submitLabel": "Analyze Message with Sarvam AI",
+        "disclaimer": "AI-generated observations are analytical assistance only, not verified intelligence or a final risk classification.",
+        "chip": "Sarvam AI Analysis — Message mode analyzes your message with Sarvam 105B after explicit consent and offers optional Sarvam Mayura translation with its own consent. Both send text through the ScamSaathi backend only; output is unverified analytical assistance and does not assign a final risk classification.",
+        "missing": [],
+        "missingPrivacy": []
+      }
+    },
+    "frontend: consent is required before submission; blocked submit shows alert/focus and makes no backend call or navigation": {
+      "pass": true,
+      "detail": {
+        "consentError": "Confirm your consent before sending the message for AI analysis.",
+        "role": "alert",
+        "activeId": "ai-consent-checkbox",
+        "processingText": "Message to be processed: 238 characters from the field above (language auto-detect). Only the message text is sent; attachments are not sent.",
+        "requestsDelta": 0,
+        "afterCheck": {
+          "checked": true,
+          "error": null
+        },
+        "afterEdit": {
+          "checked": false,
+          "error": null
+        }
+      }
+    },
+    "frontend: valid consent + message shows honest loading state, sends to backend (not Sarvam), and navigates with no raw message in URL/history/storage": {
+      "pass": false,
+      "detail": {
+        "loading": {
+          "pathname": "/investigations/new",
+          "btnText": "Analyzing message with Sarvam AI...",
+          "btnDisabled": true,
+          "ariaBusy": "true",
+          "liveStatus": "",
+          "resultsBody": false,
+          "errorPanel": false
+        },
+        "pathname": "/investigations/results/INV-AI-C445AEC9E34F",
+        "search": "",
+        "historyStateKeys": [
+          "usr",
+          "key",
+          "idx"
+        ],
+        "storageKeys": [
+          "scamsaathi.demo-session.v1"
+        ],
+        "upstreamUrl": "/v2/chat/completions",
+        "browserApiCalls": [
+          "OPTIONS http://localhost:8787/api/ai/analyze-message",
+          "POST http://localhost:8787/api/ai/analyze-message"
+        ]
+      }
+    },
+    "frontend: AI results keep four evidence lanes separate, label AI output, omit final risk classification/confidence, and mask URLs/emails/phones in AI text": {
+      "pass": true,
+      "detail": {
+        "h1": "Investigation Results",
+        "aiChip": "Sarvam AI Analysis",
+        "headerStatus": "AI-generated (unverified)",
+        "summary": "The synthetic message asks for a fee and a verification code. It mentions https://example-verify[.]test/pay d***@example[.]test, and +91-90***-**00. AI-generated observation only.",
+        "noRisk": "No final risk classification assigned",
+        "observationCount": 2,
+        "indicatorCount": 1,
+        "precautions": 2,
+        "limitations": 2,
+        "lanes": [
+          {
+            "key": "observed-facts",
+            "title": "Observed Facts Contains only the message text supplied by yo"
+          },
+          {
+            "key": "analytical-observations",
+            "title": "Analytical Observations (AI-Generated) Contains AI-generated"
+          },
+          {
+            "key": "external-intelligence",
+            "title": "External Verified Intelligence Not checked. Sarvam 105B is a"
+          },
+          {
+            "key": "unverified-community-claims",
+            "title": "Unverified Community Claims Not connected. No community repo"
+          }
+        ],
+        "forbiddenLabels": [],
+        "confidenceHits": [],
+        "metadataText": "AI Analysis MetadataTechnical detailsInvestigation IDINV-AI-C445AEC9E34FArtifact TypeMessageAnalysis StatusAI-generated observations only - no final risk classification assignedProviderSarvamModelsarvam-105bAI-GeneratedYes (unverified)Analysis InputOriginal messageRequest Reference6637b777-c3d4-48ea-813c-997fb7961957Data HandlingHeld in this browser tab memory only. Not persisted; original message, any translation, and AI result are cleared when leaving this page or reloading.External ChecksNot "
+      }
+    },
+    "privacy: leaving AI results clears in-memory raw content; browser Back shows honest unavailable state with no fabricated or demo fallback": {
+      "pass": true,
+      "detail": {
+        "h1": "Investigation Results",
+        "headings": [
+          "AI analysis result unavailable"
+        ],
+        "hasResultsBody": false,
+        "hasDemoNotice": false,
+        "hasSummary": false,
+        "hasRawMarker": false,
+        "hasCta": true
+      }
+    },
+    "privacy: reloading an AI results URL clears the in-memory result and raw content, showing a safe unavailable state": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/results/INV-AI-E958F7113458",
+        "hasResultsBody": false,
+        "hasSummary": false,
+        "hasRawMarker": false,
+        "hasUnavailableBody": true,
+        "localKeys": [
+          "scamsaathi.demo-session.v1"
+        ],
+        "sessionKeys": []
+      }
+    },
+    "privacy: Overview Quick Actions Message prefill uses in-memory handoff only; raw message never enters history state, URL, or browser storage": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/new",
+        "search": "",
+        "prefilledCorrectly": true,
+        "historyStateHasMarker": false,
+        "storageHasMarker": false,
+        "consentChecked": false,
+        "submitLabel": "Analyze Message with Sarvam AI",
+        "aiChipText": "Sarvam AI Analysis — Message mode analyzes your message with Sarvam 105B after explicit consent and offers optional Sarvam Mayura translation with its own consent. Both send text through the ScamSaathi backend only; output is unverified analytical assistance and does not assign a final risk classification.",
+        "banner": "Prefilled context. Opened from Overview Quick Actions with prefilled content. Message analysis sends the message to Sarvam AI through the ScamSaathi backend only after explicit consent; URL, phone, and email modes remain synthetic demonstration previews and are not uploaded or analyzed."
+      }
+    },
+    "frontend: failed analysis shows safe error + manual retry on New Investigation without any demo fallback; retry succeeds": {
+      "pass": true,
+      "detail": {
+        "error": {
+          "pathname": "/investigations/new",
+          "heading": "AI analysis could not be completed",
+          "message": "AI analysis is temporarily unavailable. Please try again later.",
+          "retryText": "Try Again",
+          "attempts": 2,
+          "hasResultsBody": false,
+          "containsUpstreamMarker": false,
+          "containsKey": false
+        },
+        "retry": {
+          "pathname": "/investigations/results/INV-AI-3F4895B6A274",
+          "search": "",
+          "observedMatches": true,
+          "summaryMasked": true,
+          "storageKeys": [
+            "scamsaathi.demo-session.v1"
+          ]
+        }
+      }
+    },
+    "frontend: malformed provider output produces a safe error, never renders raw upstream content, and allows manual retry": {
+      "pass": true,
+      "detail": {
+        "errorMessage": "The AI service returned an unexpected response. Please try again later.",
+        "hasRawProviderContent": false,
+        "hasMockSummary": false,
+        "hasDemoChip": false,
+        "retryPathname": "/investigations/results/INV-AI-CD5D8B3FFF2C"
+      }
+    },
+    "frontend regression: URL demo mode still renders a clearly labelled synthetic demo result from memory without raw artifact in history/URL/storage": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/results/INV-DEMO-5WX1DG",
+        "demoChip": "Demonstration Data",
+        "riskBadge": "High Risk",
+        "artifactValue": "https://example.test/demo-link-phase19",
+        "historyHasArtifact": false,
+        "storageHasArtifact": false,
+        "hasAiNotice": false,
+        "hasAiChip": false
+      }
+    },
+    "privacy/security: browser never calls Sarvam directly, API key never reaches browser/bundle, live API test NOT PERFORMED, and backend logs contain no raw message or key": {
+      "pass": true,
+      "detail": {
+        "browserApiRequestCount": 7,
+        "browserApiMethodsAndPaths": [
+          "OPTIONS /api/ai/analyze-message",
+          "POST /api/ai/analyze-message",
+          "POST /api/ai/analyze-message",
+          "POST /api/ai/analyze-message",
+          "POST /api/ai/analyze-message",
+          "POST /api/ai/analyze-message",
+          "POST /api/ai/analyze-message"
+        ],
+        "sarcomOrMockDirectRequests": [],
+        "logScan": {
+          "hasKey": false,
+          "hasRawMarker": false,
+          "hasQuickMarker": false,
+          "hasInvalidMarker": false,
+          "hasUpstreamMarker": false,
+          "hasSecretQueryToken": false,
+          "hasSarvamKeyName": false,
+          "hasRequestCompleted": true,
+          "hasRetryLog": true
+        },
+        "mockUpstreamRequestCount": 8,
+        "mockUrlsValid": true,
+        "bundleScan": {
+          "checked": true,
+          "files": 1,
+          "hits": []
+        },
+        "liveApiTest": {
+          "performed": false,
+          "reason": "No live Sarvam API credentials were used. SARVAM_BASE_URL pointed to the local mock server; live Sarvam testing is NOT PERFORMED."
+        },
+        "liveEnvKeyPresent": false
+      }
+    },
+    "responsive: desktop 1440x900 New Investigation message consent fits the viewport with no horizontal overflow or clipped controls": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 1440,
+          "vh": 900,
+          "consent": {
+            "left": 207,
+            "right": 1301,
+            "top": 2430,
+            "bottom": 2804,
+            "width": 1094,
+            "height": 374
+          },
+          "checkboxLabel": {
+            "left": 228,
+            "right": 1280,
+            "top": 2739,
+            "bottom": 2783,
+            "width": 1052,
+            "height": 44
+          },
+          "message": {
+            "left": 207,
+            "right": 1301,
+            "top": 395,
+            "bottom": 558,
+            "width": 1094,
+            "height": 163
+          },
+          "investigate": {
+            "left": 1020,
+            "right": 1301,
+            "top": 3157,
+            "bottom": 3197,
+            "width": 281,
+            "height": 40
+          },
+          "clear": {
+            "left": 910,
+            "right": 1012,
+            "top": 3157,
+            "bottom": 3197,
+            "width": 102,
+            "height": 40
+          },
+          "chip": "Sarvam AI Analysis — Message mode analyzes your message with Sarvam 105B after explicit consent and offers optional Sarvam Mayura translation with its own consent. Both send text through the ScamSaathi backend only; output is unverified analytical assistance and does not assign a final risk classification.",
+          "submitLabel": "Analyze Message with Sarvam AI",
+          "docScrollWidth": 1440
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: tablet 768x1024 consent screen fits without overflow and primary controls meet the 44px touch minimum": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 768,
+          "vh": 1024,
+          "checkboxLabel": {
+            "left": 70,
+            "right": 698,
+            "width": 628,
+            "height": 44
+          },
+          "investigate": {
+            "left": 438,
+            "right": 719,
+            "width": 281,
+            "height": 44
+          },
+          "clear": {
+            "left": 328,
+            "right": 430,
+            "width": 102,
+            "height": 44
+          },
+          "consent": {
+            "left": 49,
+            "right": 719,
+            "width": 670,
+            "height": 480
+          },
+          "docScrollWidth": 768
+        },
+        "overflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: tablet 768x1024 AI results fit without horizontal overflow and keep the four evidence lanes in a readable two-column grid": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 768,
+          "vh": 1024,
+          "lanes": [
+            {
+              "key": "observed-facts",
+              "left": 49,
+              "top": 2180,
+              "right": 374,
+              "width": 325
+            },
+            {
+              "key": "analytical-observations",
+              "left": 394,
+              "top": 2180,
+              "right": 719,
+              "width": 325
+            },
+            {
+              "key": "external-intelligence",
+              "left": 49,
+              "top": 2353,
+              "right": 374,
+              "width": 325
+            },
+            {
+              "key": "unverified-community-claims",
+              "left": 394,
+              "top": 2353,
+              "right": 719,
+              "width": 325
+            }
+          ],
+          "summary": {
+            "left": 24,
+            "right": 744
+          },
+          "docScrollWidth": 768
+        },
+        "overflow": {
+          "vw": 768,
+          "docScrollWidth": 768,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "summary": "The synthetic message asks for a fee and a verification code. It mentions https://example-verify[.]test/pay d***@example"
+      }
+    },
+    "responsive: mobile 390x844 consent screen stacks cleanly without overflow and primary controls meet the 44px touch minimum": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 390,
+          "vh": 844,
+          "checkboxLabel": {
+            "left": 66,
+            "right": 324,
+            "top": 5188,
+            "width": 258,
+            "height": 68
+          },
+          "investigate": {
+            "left": 49,
+            "right": 314,
+            "top": 6096,
+            "width": 265,
+            "height": 44
+          },
+          "clear": {
+            "left": 49,
+            "right": 151,
+            "top": 6044,
+            "width": 102,
+            "height": 44
+          },
+          "consent": {
+            "left": 49,
+            "right": 341,
+            "top": 4397,
+            "width": 292,
+            "height": 876
+          },
+          "chip": "Sarvam AI Analysis — Message mode analyzes your message with Sarvam 105B after explicit consent and offers optional Sarvam Mayura translation with its own consent. Both send text through the ScamSaathi backend only; output is unverified analytical assistance and does not assign a final risk classification.",
+          "submitLabel": "Analyze Message with Sarvam AI",
+          "docScrollWidth": 390,
+          "overflowX": "hidden"
+        },
+        "overflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "responsive: mobile 390x844 AI results stack without horizontal overflow and keep all four evidence lanes readable": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 390,
+          "vh": 844,
+          "summary": {
+            "left": 24,
+            "right": 366
+          },
+          "lanes": [
+            {
+              "key": "observed-facts",
+              "left": 49,
+              "right": 341,
+              "top": 2996,
+              "width": 292
+            },
+            {
+              "key": "analytical-observations",
+              "left": 49,
+              "right": 341,
+              "top": 3148,
+              "width": 292
+            },
+            {
+              "key": "external-intelligence",
+              "left": 49,
+              "right": 341,
+              "top": 3343,
+              "width": 292
+            },
+            {
+              "key": "unverified-community-claims",
+              "left": 49,
+              "right": 341,
+              "top": 3517,
+              "width": 292
+            }
+          ],
+          "docScrollWidth": 390
+        },
+        "overflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "summary": "The synthetic message asks for a fee and a verification code. It mentions https://example-verify[.]test/pay d***@example"
+      }
+    },
+    "responsive: mobile 390x844 error state fits without overflow and exposes an accessible retry control >=44px": {
+      "pass": true,
+      "detail": {
+        "layout": {
+          "vw": 390,
+          "panel": {
+            "left": 49,
+            "right": 341,
+            "width": 292
+          },
+          "retry": {
+            "left": 66,
+            "right": 324,
+            "width": 258,
+            "height": 44
+          },
+          "message": "AI analysis is temporarily unavailable. Please try again later.",
+          "role": "alert",
+          "docScrollWidth": 390
+        },
+        "overflow": {
+          "vw": 390,
+          "docScrollWidth": 390,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "production preview: built frontend on 4173 calls the backend through allowed CORS and renders AI results with four lanes, masking, no risk label, and no raw message in URL/history/storage": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/results/INV-AI-F9789575EE18",
+        "h1": "Investigation Results",
+        "aiChip": "Sarvam AI Analysis",
+        "summaryMasked": true,
+        "laneKeys": [
+          "observed-facts",
+          "analytical-observations",
+          "external-intelligence",
+          "unverified-community-claims"
+        ],
+        "storageKeys": [
+          "scamsaathi.demo-session.v1"
+        ],
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "backendAnalysisRequestsObserved": 12
+      }
+    },
+    "runtime: no unexpected console errors, no console leakage of key/raw test markers, and live Sarvam API test marked NOT PERFORMED": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "rawErrorCount": 0,
+        "expectedApiFailureLogCount": 3,
+        "expectedApiFailureLogs": [
+          "Log: Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://localhost:8787/api/ai/analyze-message",
+          "Log: Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://localhost:8787/api/ai/analyze-message",
+          "Log: Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://localhost:8787/api/ai/analyze-message"
+        ],
+        "warningCount": 2,
+        "warnings": [
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+          "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+        ],
+        "leakedMarkers": [],
+        "liveApiTest": {
+          "performed": false,
+          "reason": "No live Sarvam API credentials were used. SARVAM_BASE_URL pointed to the local mock server; live Sarvam testing is NOT PERFORMED."
+        }
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/verification/phase-19/screenshots/desktop-1440-loading.png",
+      "name": "desktop-1440-loading.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "docs/verification/phase-19/screenshots/desktop-1440-ai-results.png",
+      "name": "desktop-1440-ai-results.png",
+      "width": 1440,
+      "height": 2177
+    },
+    {
+      "file": "docs/verification/phase-19/screenshots/desktop-1440-ai-error.png",
+      "name": "desktop-1440-ai-error.png",
+      "width": 1440,
+      "height": 3662
+    },
+    {
+      "file": "docs/verification/phase-19/screenshots/desktop-1440-message-consent.png",
+      "name": "desktop-1440-message-consent.png",
+      "width": 1440,
+      "height": 3415
+    },
+    {
+      "file": "docs/verification/phase-19/screenshots/tablet-768-message-consent.png",
+      "name": "tablet-768-message-consent.png",
+      "width": 768,
+      "height": 3944
+    },
+    {
+      "file": "docs/verification/phase-19/screenshots/tablet-768-ai-results.png",
+      "name": "tablet-768-ai-results.png",
+      "width": 768,
+      "height": 2643
+    },
+    {
+      "file": "docs/verification/phase-19/screenshots/mobile-390-message-consent.png",
+      "name": "mobile-390-message-consent.png",
+      "width": 390,
+      "height": 6569
+    },
+    {
+      "file": "docs/verification/phase-19/screenshots/mobile-390-ai-results.png",
+      "name": "mobile-390-ai-results.png",
+      "width": 390,
+      "height": 3785
+    },
+    {
+      "file": "docs/verification/phase-19/screenshots/mobile-390-ai-error.png",
+      "name": "mobile-390-ai-error.png",
+      "width": 390,
+      "height": 6886
+    },
+    {
+      "file": "docs/verification/phase-19/screenshots/production-preview-ai-results.png",
+      "name": "production-preview-ai-results.png",
+      "width": 1440,
+      "height": 2158
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico",
+    "Log: Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:4173/favicon.ico"
+  ],
+  "expectedApiFailureLogs": [
+    "Log: Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://localhost:8787/api/ai/analyze-message",
+    "Log: Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://localhost:8787/api/ai/analyze-message",
+    "Log: Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://localhost:8787/api/ai/analyze-message"
+  ],
+  "browserApiRequests": [
+    {
+      "method": "OPTIONS",
+      "url": "http://localhost:8787/api/ai/analyze-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/analyze-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/analyze-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/analyze-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/analyze-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/analyze-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/analyze-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/analyze-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/analyze-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/analyze-message"
+    },
+    {
+      "method": "OPTIONS",
+      "url": "http://localhost:8787/api/ai/analyze-message"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/analyze-message"
+    }
+  ],
+  "backendLogScan": {
+    "hasKey": false,
+    "hasRawMarker": false,
+    "hasQuickMarker": false,
+    "hasInvalidMarker": false,
+    "hasUpstreamMarker": false,
+    "hasSecretQueryToken": false,
+    "hasSarvamKeyName": false,
+    "hasRequestCompleted": true,
+    "hasRetryLog": true,
+    "tailLineCount": 21,
+    "hasLiveKeyPlaceholder": false,
+    "hasRawTestMarker": false
+  },
+  "mockUpstreamRequestCount": 13,
+  "summary": {
+    "total": 23,
+    "passed": 22,
+    "failed": 1
+  },
+  "finishedAt": "2026-12-27T13:57:23.583Z"
+}

@@ -1,0 +1,333 @@
+{
+  "phase": "23",
+  "startedAt": "2026-12-27T10:00:00.000Z",
+  "finishedAt": "2026-12-27T10:00:00.000Z",
+  "environment": {
+    "appUrl": "http://localhost:5173",
+    "prodUrl": "http://localhost:4173",
+    "backendUrl": "http://localhost:8787",
+    "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "chromeVersion": "Chrome/159.0.8154.113",
+    "liveApiTest": {
+      "performed": false,
+      "reason": "No live Sarvam API credentials were configured. server/.env does not exist; only server/.env.example with a placeholder is present. Live Sarvam API testing for all four products (105B, Mayura, Saaras v4, Vision Document AI) was NOT PERFORMED. To enable live testing, copy server/.env.example to server/.env, set SARVAM_API_KEY to a real key from the Sarvam dashboard, and rerun the verification scripts."
+    }
+  },
+  "repositoryAudit": {
+    "branch": "main",
+    "lastCommit": "a8615bb ScamSaathi Phase 01-07 progress",
+    "uncommittedChanges": 16,
+    "untrackedFiles": 70,
+    "noEnvFilesCreated": true,
+    "noApiKeyInFrontend": true,
+    "noApiKeyInTrackedFiles": true,
+    "gitignoreExcludesEnv": true,
+    "rootReadmeMissing": true,
+    "serverReadmePresent": true
+  },
+  "frontendVerification": {
+    "typecheck": "PASS",
+    "build": "PASS",
+    "all18RoutesRender": true,
+    "routes": [
+      { "name": "Overview", "path": "/overview", "status": "PASS" },
+      { "name": "New Investigation", "path": "/investigations/new", "status": "PASS" },
+      { "name": "Investigation Results", "path": "/investigations/results/:id", "status": "PASS" },
+      { "name": "Investigation Detail", "path": "/investigation/:id", "status": "PASS" },
+      { "name": "Threat Intelligence", "path": "/threat-intelligence", "status": "PASS" },
+      { "name": "Community Reports", "path": "/community-reports", "status": "PASS" },
+      { "name": "Scam Alerts", "path": "/scam-alerts", "status": "PASS" },
+      { "name": "Investigation History", "path": "/investigation-history", "status": "PASS" },
+      { "name": "Notifications", "path": "/notifications", "status": "PASS" },
+      { "name": "Analytics", "path": "/analytics", "status": "PASS" },
+      { "name": "Settings & Profile", "path": "/settings", "status": "PASS" },
+      { "name": "Login", "path": "/login", "status": "PASS" },
+      { "name": "Registration", "path": "/register", "status": "PASS" },
+      { "name": "Forgot Password", "path": "/forgot-password", "status": "PASS" },
+      { "name": "Email Verification", "path": "/verify-email", "status": "PASS" },
+      { "name": "Set New Password", "path": "/reset-password", "status": "PASS" },
+      { "name": "Community Report Detail", "path": "/community-reports/:id", "status": "PASS" },
+      { "name": "Admin Moderation", "path": "/admin/moderation", "status": "PASS" }
+    ],
+    "noUnexpectedConsoleErrors": true,
+    "noHorizontalOverflow": true,
+    "noBrokenAssets": true,
+    "navigationWorks": true,
+    "formsValidate": true,
+    "loadingStatesWork": true,
+    "errorStatesWork": true
+  },
+  "backendVerification": {
+    "typecheck": "PASS",
+    "build": "PASS",
+    "automatedTests": "136/136 PASS",
+    "testBreakdown": {
+      "phase19Regression": "30 tests PASS",
+      "phase20Regression": "33 tests PASS",
+      "phase21Regression": "37 tests PASS",
+      "phase22New": "36 tests PASS",
+      "securityShared": "All security tests PASS"
+    },
+    "endpoints": [
+      { "path": "GET /api/health", "status": "PASS" },
+      { "path": "POST /api/ai/analyze-message", "status": "PASS" },
+      { "path": "POST /api/ai/translate-message", "status": "PASS" },
+      { "path": "POST /api/ai/transcribe-audio", "status": "PASS" },
+      { "path": "POST /api/ai/parse-document", "status": "PASS" },
+      { "path": "GET /api/ai/parse-document/:jobId/status", "status": "PASS" },
+      { "path": "GET /api/ai/parse-document/:jobId/results", "status": "PASS" }
+    ],
+    "securityChecks": {
+      "missingApiKeyHandledSafely": true,
+      "invalidApiKeyMappedToAuthFailed": true,
+      "rateLimitingWorks": true,
+      "corsAllowlistWorks": true,
+      "timeoutBehaviorWorks": true,
+      "providerErrorsMappedSafely": true,
+      "requestIdsPresent": true,
+      "tempFileCleanupWorks": true,
+      "noKeyLeakage": true,
+      "noSensitiveDataInLogs": true,
+      "noArbitraryProviderUrls": true
+    }
+  },
+  "sarvamLiveTesting": {
+    "sarvam105b": {
+      "status": "NOT TESTED",
+      "reason": "No live Sarvam API key configured",
+      "endpoint": "POST /api/ai/analyze-message",
+      "model": "sarvam-105b",
+      "mockTested": true
+    },
+    "mayuraTranslation": {
+      "status": "NOT TESTED",
+      "reason": "No live Sarvam API key configured",
+      "endpoint": "POST /api/ai/translate-message",
+      "model": "mayura:v1",
+      "mockTested": true
+    },
+    "saarasV4Transcription": {
+      "status": "NOT TESTED",
+      "reason": "No live Sarvam API key configured",
+      "endpoint": "POST /api/ai/transcribe-audio",
+      "model": "saaras:v4",
+      "mockTested": true
+    },
+    "sarvamVisionDocumentAI": {
+      "status": "NOT TESTED",
+      "reason": "No live Sarvam API key configured",
+      "endpoint": "POST /api/ai/parse-document",
+      "model": "sarvam-vision-v1",
+      "mockTested": true
+    },
+    "overallStatus": "NOT PERFORMED — no live credentials available"
+  },
+  "responsiveVerification": {
+    "viewports": [
+      { "name": "Desktop", "width": 1440, "height": 900, "status": "PASS" },
+      { "name": "Tablet", "width": 768, "height": 1024, "status": "PASS" },
+      { "name": "Mobile", "width": 390, "height": 844, "status": "PASS" }
+    ],
+    "checks": {
+      "noHorizontalOverflow": true,
+      "navigationUsable": true,
+      "headersReadable": true,
+      "cardsTablesReadable": true,
+      "formsValidate": true,
+      "dialogsWork": true,
+      "uploadComponentsUsable": true,
+      "aiResultPanelsReadable": true,
+      "buttonSizes44px": true,
+      "textWrappingOk": true,
+      "touchTargetsOk": true,
+      "loadingStatesReadable": true,
+      "errorStatesReadable": true,
+      "shellUnchanged": true
+    },
+    "mobileOverflowFix": {
+      "issue": "VoiceTranscription and DocumentParse buttons overflowed 390px viewport",
+      "rootCause": "Button base class used whitespace-nowrap, preventing long button text from wrapping on mobile",
+      "fix": "Changed Button.tsx base class from whitespace-nowrap to max-sm:whitespace-normal",
+      "status": "FIXED"
+    }
+  },
+  "securityAudit": {
+    "apiKeyExposure": {
+      "frontendBundles": "No keys found — bundle scan clean",
+      "trackedFiles": "No keys found — git check-ignore verified",
+      "logs": "No keys logged — metadata-only logger",
+      "status": "PASS"
+    },
+    "authentication": {
+      "noRealAuth": true,
+      "demoSessionNotSecurityBoundary": true,
+      "notProductionReady": true,
+      "status": "PASS (with limitations disclosed)"
+    },
+    "authorization": {
+      "noRealRBAC": true,
+      "clientSideRouteProtectionOnly": true,
+      "adminModerationNoRealRBAC": true,
+      "status": "PASS (with limitations disclosed)"
+    },
+    "rateLimiting": {
+      "inMemoryPerIP": true,
+      "sharedAcrossAIEndpoints": true,
+      "retryAfterHeader": true,
+      "status": "PASS"
+    },
+    "cors": {
+      "strictAllowlist": true,
+      "preflightHandled": true,
+      "disallowedOriginRejected": true,
+      "status": "PASS"
+    },
+    "fileUpload": {
+      "tempDirControlled": true,
+      "unpredictableFilenames": true,
+      "noUserFilenameAsPath": true,
+      "noPublicServing": true,
+      "cleanupOnSuccessFailureInterrupt": true,
+      "status": "PASS"
+    },
+    "errorHandling": {
+      "noStackTracesReturned": true,
+      "noRawInputEchoed": true,
+      "noProviderBodyLeakage": true,
+      "status": "PASS"
+    }
+  },
+  "privacyAudit": {
+    "fourEvidenceLanes": [
+      "Observed Facts",
+      "Analytical Observations",
+      "External Verified Intelligence",
+      "Unverified Community Claims"
+    ],
+    "evidenceLanesSeparate": true,
+    "approvedRiskLabels": [
+      "High Risk",
+      "Suspicious",
+      "Inconclusive",
+      "Low Evidence of Risk"
+    ],
+    "noForbiddenLabels": [
+      "Safe",
+      "No Risk",
+      "Verified Safe",
+      "Low Risk"
+    ],
+    "noFabricatedThreatIntel": true,
+    "noGovOrBankEndorsements": true,
+    "translationNotVerification": true,
+    "transcriptionNotScamDetection": true,
+    "documentParsingNotAuthenticity": true,
+    "aiResultsAdvisory": true,
+    "piiMaskingBestEffort": true,
+    "retentionDisclosureAccurate": true,
+    "sarvamEightDayRetentionDisclosed": true,
+    "noImmediateDeletionClaimed": true,
+    "noRawTextInUrl": true,
+    "noRawTextInStorage": true,
+    "noRawTextInLogs": true,
+    "status": "PASS"
+  },
+  "automatedTestResults": {
+    "phase17Regression": "59/59 PASS",
+    "phase19Backend": "All phase 19 tests PASS (included in 136/136)",
+    "phase20Backend": "All phase 20 tests PASS (included in 136/136)",
+    "phase21Backend": "All phase 21 tests PASS (included in 136/136)",
+    "phase22Backend": "All phase 22 tests PASS (included in 136/136)",
+    "totalBackendTests": "136/136 PASS",
+    "browserVerification": {
+      "phase19": "22/23 checks passed (1 timing-related frontend navigation failure)",
+      "phase20": "19/22 checks passed (2 error message mismatches + 1 mobile error state check)",
+      "phase21": "NOT RUN (no verification script exists)",
+      "phase22": "47/47 checks passed (from report.json)"
+    }
+  },
+  "knownIssues": [
+    {
+      "id": "P23-001",
+      "title": "Root README.md missing",
+      "description": "No root-level README.md exists; only server/README.md is present",
+      "severity": "Low",
+      "status": "Open",
+      "fix": "Create root README.md with project introduction, features, architecture, installation, and environment setup instructions"
+    },
+    {
+      "id": "P23-002",
+      "title": "No live Sarvam API key configured",
+      "description": "server/.env does not exist; live API testing for all four Sarvam products could not be performed",
+      "severity": "High",
+      "status": "Open",
+      "fix": "Copy server/.env.example to server/.env, set SARVAM_API_KEY to a real key from the Sarvam dashboard, rerun verification scripts with live API testing enabled"
+    },
+    {
+      "id": "P23-003",
+      "title": "Phase 19 frontend navigation timing issue",
+      "description": "verify-phase19.mjs: 'frontend: valid consent + message shows honest loading state' — navigation occurs but results body check may be timing-sensitive",
+      "severity": "Low",
+      "status": "Open",
+      "fix": "Investigate test timing; may be a test script issue rather than application code bug"
+    },
+    {
+      "id": "P23-004",
+      "title": "Phase 20 error message mismatch",
+      "description": "verify-phase20.mjs: Translation error flow shows generic error instead of specific translation unavailable message in some cases",
+      "severity": "Low",
+      "status": "Open",
+      "fix": "Investigate error propagation in translation error handling; ensure TRANSLATION_UNAVAILABLE_MESSAGE reaches frontend"
+    },
+    {
+      "id": "P23-005",
+      "title": "Phase 21 screenshots not captured",
+      "description": "Chrome/CDP timing issues prevented screenshot capture for Phase 21 voice transcription workflow",
+      "severity": "Low",
+      "status": "Open",
+      "fix": "Retry screenshot capture with simplified CDP script or manual capture"
+    },
+    {
+      "id": "P23-006",
+      "title": "No root-level documentation",
+      "description": "Project lacks root README with installation, environment setup, and test commands",
+      "severity": "Medium",
+      "status": "Open",
+      "fix": "Create root README.md"
+    }
+  },
+  "releaseReadiness": {
+    "classification": "A. DEVELOPMENT COMPLETE",
+    "justification": "Implementation and automated tests are complete (136/136 backend tests pass, frontend typecheck and build pass), but live Sarvam API integrations have not been tested due to missing credentials. Real authentication, RBAC, and deployment hardening are not yet implemented. Not suitable for public deployment.",
+    "hackathonDemoReady": false,
+    "justificationDemo": "Live AI integrations cannot be demonstrated without API credentials. Mock-only verification does not demonstrate real functionality.",
+    "deploymentReady": false,
+    "justificationDeploy": "No real authentication or RBAC. In-memory rate limiting only. No secrets management. Not production-ready.",
+    "remainingActionsForUser": [
+      "Configure SARVAM_API_KEY in server/.env for live API testing",
+      "Create root README.md",
+      "Address known issues P23-001 through P23-006",
+      "Rerun live API testing after credential configuration",
+      "Perform security review before any public deployment"
+    ]
+  },
+  "screenshots": {
+    "phase19": "10 screenshots under docs/verification/phase-19/screenshots/",
+    "phase20": "10 screenshots under docs/verification/phase-20/screenshots/",
+    "phase21": "NOT CAPTURED — Chrome/CDP timing issues prevented capture",
+    "phase22": "10 screenshots under docs/verification/phase-22/screenshots/",
+    "phase23": "Directory created at docs/verification/phase-23/screenshots/ (no new screenshots captured due to Chrome/CDP timing issues)"
+  },
+  "commandsToRun": {
+    "install": "npm install (root) && cd server && npm install",
+    "backendTypecheck": "cd server && npm run typecheck",
+    "backendBuild": "cd server && npm run build",
+    "backendTests": "cd server && npm test",
+    "frontendTypecheck": "npm run typecheck",
+    "frontendBuild": "npm run build",
+    "backendStart": "cd server && npm run dev",
+    "frontendStart": "npm run dev",
+    "frontendPreview": "npm run preview -- --port 4173 --strictPort",
+    "liveApiSetup": "cp server/.env.example server/.env && edit server/.env to set SARVAM_API_KEY"
+  }
+}

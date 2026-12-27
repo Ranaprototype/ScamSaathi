@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Archive,
@@ -39,9 +40,21 @@ export function InvestigationActions({
 }: InvestigationActionsProps) {
   const { toast } = useToast();
   const { actions } = detailCopy;
+  const moreButtonRef = useRef<HTMLButtonElement | null>(null);
 
   function handleExport() {
     toast(actions.exportToast);
+  }
+
+  /**
+   * Runs after the menu item click has closed the menu, returning focus to the More actions
+   * trigger first so dialogs opened from the menu capture (and restore) a stable trigger.
+   */
+  function runFromMenu(action: () => void) {
+    window.setTimeout(() => {
+      moreButtonRef.current?.focus();
+      action();
+    }, 0);
   }
 
   return (
@@ -77,6 +90,7 @@ export function InvestigationActions({
             ariaLabel={actions.moreMenuLabel}
             trigger={
               <Button
+                ref={moreButtonRef}
                 id="more-actions-btn"
                 type="button"
                 variant="secondary"
@@ -97,20 +111,20 @@ export function InvestigationActions({
                 id: 'copy-case-id',
                 label: actions.copyIdLabel,
                 icon: Copy,
-                onSelect: onCopyId,
+                onSelect: () => runFromMenu(onCopyId),
               },
               {
                 id: 'mark-reviewed',
                 label: actions.markReviewedLabel,
                 icon: CircleCheck,
-                onSelect: onMarkReviewed,
+                onSelect: () => runFromMenu(onMarkReviewed),
               },
               {
                 id: 'archive-investigation',
                 label: actions.archiveLabel,
                 icon: Archive,
                 separatorBefore: true,
-                onSelect: onRequestArchive,
+                onSelect: () => runFromMenu(onRequestArchive),
               },
             ]}
           />

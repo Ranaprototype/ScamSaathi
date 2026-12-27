@@ -1,0 +1,1145 @@
+{
+  "phase": "18",
+  "title": "Full Project Audit & Sarvam AI Integration Readiness",
+  "mode": "audit-and-planning-only",
+  "auditDate": "2026-12-26",
+  "completedAt": "2026-12-26T18:39:50.816Z",
+  "environment": {
+    "projectDirectory": "R:\\SCAMSAATHI",
+    "platform": "win32",
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "gitBranch": "main",
+    "gitRemoteOrigin": "https://github.com/Ranaprototype/ScamSaathi.git",
+    "gitHead": "a8615bb",
+    "gitHeadMessage": "ScamSaathi Phase 01-07 progress",
+    "workingTreeEntries": 62,
+    "workingTreeModified": 8,
+    "workingTreeUntracked": 54,
+    "commitOrPushPerformed": false
+  },
+  "boundariesHonored": {
+    "noSarvamApiIntegration": true,
+    "noBackend": true,
+    "noDatabase": true,
+    "noApprovedFrontendScreenChanges": true,
+    "noRiskClassificationChanges": true,
+    "noSyntheticDatasetReplacement": true,
+    "noNewUiFeatures": true,
+    "noDependenciesAdded": true,
+    "noApiKeysAdded": true,
+    "noEnvFileCreated": true,
+    "noCommitOrPush": true,
+    "productionReadyClaim": false,
+    "deliverablesOnly": true
+  },
+  "projectStats": {
+    "srcFiles": 206,
+    "tsTsxFiles": 196,
+    "tsTsxLines": 29314,
+    "pageComponents": 18,
+    "authPages": 5,
+    "dashboardPages": 13,
+    "protectedRouteEntries": 13,
+    "publicRouteEntries": 6,
+    "featureFolders": 13,
+    "featureTsxFiles": 99,
+    "dataModules": 13,
+    "dataBytes": 249286,
+    "uiComponents": 26,
+    "formComponents": 3,
+    "layoutAndShellComponents": 9,
+    "hooks": 4,
+    "libModules": 8,
+    "zustandStores": 3,
+    "scriptsInScriptsDir": 17,
+    "typesDirectorySourceFiles": 0,
+    "errorBoundaries": 0,
+    "npmTestScript": false,
+    "npmLintScript": false,
+    "npmTypecheckScript": true,
+    "githubWorkflowPresent": false,
+    "readmePresent": false,
+    "dotEnvExamplePresent": false,
+    "dotEnvPresent": false
+  },
+  "routes": [
+    {
+      "path": "/",
+      "guard": "none",
+      "screen": "Redirect to /overview"
+    },
+    {
+      "path": "/login",
+      "guard": "GuestOnlyRoute",
+      "screen": "LoginPage"
+    },
+    {
+      "path": "/register",
+      "guard": "GuestOnlyRoute",
+      "screen": "RegisterPage"
+    },
+    {
+      "path": "/forgot-password",
+      "guard": "public",
+      "screen": "ForgotPasswordPage"
+    },
+    {
+      "path": "/reset-password",
+      "guard": "public",
+      "screen": "ResetPasswordPage"
+    },
+    {
+      "path": "/verify-email",
+      "guard": "public",
+      "screen": "VerifyEmailPage"
+    },
+    {
+      "path": "/overview",
+      "guard": "ProtectedLayout",
+      "screen": "OverviewPage"
+    },
+    {
+      "path": "/investigations/new",
+      "guard": "ProtectedLayout",
+      "screen": "NewInvestigationPage"
+    },
+    {
+      "path": "/investigations/results/:id",
+      "guard": "ProtectedLayout",
+      "screen": "InvestigationResultsPage"
+    },
+    {
+      "path": "/investigations/:id",
+      "guard": "ProtectedLayout",
+      "screen": "InvestigationDetailPage"
+    },
+    {
+      "path": "/investigation-history",
+      "guard": "ProtectedLayout",
+      "screen": "InvestigationHistoryPage"
+    },
+    {
+      "path": "/threat-intelligence",
+      "guard": "ProtectedLayout",
+      "screen": "ThreatIntelligencePage"
+    },
+    {
+      "path": "/community-reports",
+      "guard": "ProtectedLayout",
+      "screen": "CommunityReportsPage"
+    },
+    {
+      "path": "/community-reports/:id",
+      "guard": "ProtectedLayout",
+      "screen": "CommunityReportDetailPage"
+    },
+    {
+      "path": "/scam-alerts",
+      "guard": "ProtectedLayout",
+      "screen": "ScamAlertsPage"
+    },
+    {
+      "path": "/notifications",
+      "guard": "ProtectedLayout",
+      "screen": "NotificationsPage"
+    },
+    {
+      "path": "/analytics",
+      "guard": "ProtectedLayout",
+      "screen": "AnalyticsPage"
+    },
+    {
+      "path": "/settings",
+      "guard": "ProtectedLayout",
+      "screen": "SettingsPage"
+    },
+    {
+      "path": "/admin/moderation",
+      "guard": "ProtectedLayout",
+      "screen": "AdminModerationPage"
+    },
+    {
+      "path": "*",
+      "guard": "none",
+      "screen": "Redirect to /overview"
+    }
+  ],
+  "stack": {
+    "runtimeDependencies": [
+      "@hookform/resolvers",
+      "lucide-react",
+      "react",
+      "react-dom",
+      "react-hook-form",
+      "react-router-dom",
+      "recharts",
+      "zod",
+      "zustand"
+    ],
+    "devDependencies": [
+      "@tailwindcss/container-queries",
+      "@tailwindcss/forms",
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "autoprefixer",
+      "postcss",
+      "tailwindcss",
+      "typescript",
+      "vite"
+    ],
+    "unusedOrUnreferenced": [
+      "@tailwindcss/container-queries is configured in tailwind.config.js but no container-query classes/@container usage exists in src"
+    ],
+    "duplicatedOrDivergent": [
+      "RiskClassification/RISK_CLASSIFICATIONS declared in both demoOverview.ts and demoAnalytics.ts",
+      "Evidence-lane types repeated across demoOverview.ts, demoAnalytics.ts, demoCommunityReports.ts, demoInvestigationDetail.ts",
+      "demoSession.maskEmailAddress overlaps concept with redaction.redactEmail",
+      "Password policy differs: lib/password.ts requires special character; lib/settingsSchemas.ts requires lowercase and no special character"
+    ],
+    "auditProd": {
+      "exitCode": 0,
+      "vulnerabilities": 0,
+      "prodDependencies": 52,
+      "devDependencies": 183
+    },
+    "auditAll": {
+      "exitCode": 0,
+      "vulnerabilities": 0,
+      "totalDependencies": 235
+    }
+  },
+  "fixtureInventory": {
+    "overviewInvestigations": 4,
+    "overviewRecentActivity": 4,
+    "artifactInputModes": 3,
+    "threatAdvisories": 8,
+    "threatSources": 4,
+    "scamAlerts": 6,
+    "notifications": 8,
+    "investigationHistoryRecords": 10,
+    "investigationDetailRecords": 7,
+    "communityReports": 8,
+    "communityPatternClusters": 4,
+    "analyticsRecords": 48,
+    "connectedServices": 2,
+    "settingsSections": 6,
+    "demoSettingsSessions": 2,
+    "resultProfiles": 4,
+    "recommendedNextSteps": 5,
+    "threatIntelRows": 3
+  },
+  "implementedFrontend": [
+    "18 routed screens with responsive shell/sidebar/topbar",
+    "Local search/filter/sort/URL-state behaviour across Overview-adjacent lists, Threat Intelligence, Community Reports, Admin Moderation, Scam Alerts, Notifications, Analytics, Investigation History",
+    "Validated forms (Zod + React Hook Form for auth/settings; local validators for New Investigation)",
+    "Accessible Modal/ConfirmDialog focus management and toast notifications",
+    "Masked PII rendering on Community Report Detail and Admin Moderation via redaction.ts",
+    "Clipboard utility with async Clipboard API and execCommand fallback",
+    "Honest missing/unavailable states for invalid Investigation/Community IDs and Results without route state",
+    "Demo session persistence via localStorage when 'Remember me' is selected",
+    "Dev-only auth preview state switcher via ?state= (import.meta.env.DEV)"
+  ],
+  "demonstrationOnly": [
+    "All authentication, registration, password recovery, and email verification flows",
+    "All 13 synthetic data modules and every fixture-derived card, table, chart, alert, notification, advisory, report, moderation row, and settings value",
+    "New Investigation submit → synthetic ID and simulated 1s loading; results are fixed per-mode profiles, not content analysis",
+    "Investigation Detail case management (status/notes/review/archive) and Investigation History delete/reopen/export",
+    "Community Report submission modal (preview only; no record added/persisted)",
+    "Admin Moderation decisions/notes/audit (local React state only; resets on reload/unmount)",
+    "Scam Alerts read/saved/dismiss/preferences; Notifications read state; Settings profile/preferences/2FA/session/data-export/delete/connected-services",
+    "Analytics CSV/PDF export buttons only show a toast after 900ms",
+    "Clipboard actions operate on synthetic fixture values or raw user artifact shown on Results"
+  ],
+  "actualBackendFunctionality": [],
+  "externalIntegrations": [],
+  "implementedBackend": false,
+  "implementedSarvamIntegration": false,
+  "sarvamReferencesInApp": [
+    "src/data/demoSettings.ts CONNECTED_SERVICES entry: name 'Sarvam AI Integration', status 'Not Connected (Demo State)', actionLabel 'Configure', dialog says placeholder/no external account/API key/service connected/no data leaves browser",
+    "src/features/settings/ConnectedServicesSection.tsx renders that placeholder and opens an explanatory Modal only"
+  ],
+  "privacyUtilities": {
+    "file": "src/lib/redaction.ts",
+    "functions": [
+      "redactPii",
+      "redactIndicator",
+      "defangDomain"
+    ],
+    "capabilities": [
+      "URL host defanging and query/fragment stripping",
+      "Email masking (first local char + *** + defanged domain)",
+      "Phone/long-digit masking",
+      "Bare domain defanging",
+      "Idempotent for already-defanged inputs"
+    ],
+    "usedIn": [
+      "Community Report submission preview",
+      "Community Report Detail description/evidence/indicators",
+      "Admin Moderation review panel/audit/local notes"
+    ],
+    "notAppliedTo": [
+      "New Investigation artifact on Investigation Results (displayed/copied raw and kept in React Router history state)"
+    ],
+    "limitations": [
+      "Regex-based best-effort only; not a guarantee of complete anonymisation",
+      "No name/address/Indic-script semantic detection",
+      "Client-side only today"
+    ]
+  },
+  "stateManagement": {
+    "zustand": {
+      "useAuthStore": "Demo session; optional localStorage key scamsaathi.demo-session.v1; client-only guard, not a security boundary",
+      "useNotificationsStore": "3 synthetic shell popover notifications, memory only; separate from NotificationsPage 8-record local state",
+      "useSettingsStore": "Profile/account/privacy/notification prefs, 2FA/session flags in memory only; survives SPA navigation, resets on reload"
+    },
+    "other": [
+      "Page-local React state for forms, filters, selection, local workflows",
+      "URLSearchParams for filters/sort/page/report/advisory/alert state",
+      "React Router location.state for Overview quick-action prefill and New Investigation → Results submission",
+      "No server cache/query library, no persistence layer, no database"
+    ]
+  },
+  "clipboard": {
+    "implementation": "src/lib/clipboard.ts (navigator.clipboard.writeText with hidden textarea + document.execCommand('copy') fallback; returns boolean)",
+    "usedBy": [
+      "Investigation Results artifact/ID copy",
+      "Investigation Detail ID copy",
+      "Community Report Detail masked indicator copy",
+      "Threat Intelligence masked indicator copy",
+      "Investigation History ID copy (ignores boolean result and always toasts success)"
+    ]
+  },
+  "errorHandling": {
+    "validation": [
+      "React Hook Form + Zod for auth and settings",
+      "Pure validators in src/lib/investigationValidation.ts",
+      "Defensive route-state parsers in demoInvestigation.ts / demoResults.ts",
+      "URL filter coercion in list pages"
+    ],
+    "honestStates": [
+      "Investigation Results missing/unavailable state",
+      "Investigation Detail sanitized missing state",
+      "Community Report Detail missing state",
+      "Empty states for filters/lists",
+      "Alert/status roles for form errors and blocked actions"
+    ],
+    "gaps": [
+      "No global or route-level React error boundary",
+      "No real network timeout/retry/error UI (no network exists yet)",
+      "No 404 route screen; unknown routes redirect to /overview"
+    ]
+  },
+  "technicalHealth": {
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "errors": 0
+    },
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "warnings": [
+        "Rollup annotation comments in node_modules/zod/v4/core/regexes.js and util.js (pre-existing dependency warnings)",
+        "Vite chunk-size warning: JS bundle > 500 kB (pre-existing; no code splitting)"
+      ],
+      "outputs": {
+        "indexHtml": {
+          "size": "0.80 kB",
+          "gzip": "0.39 kB"
+        },
+        "css": {
+          "file": "dist/assets/index-B4GK3lZk.css",
+          "size": "45.87 kB",
+          "gzip": "8.91 kB"
+        },
+        "js": {
+          "file": "dist/assets/index-BeNjKz-L.js",
+          "size": "1466.24 kB",
+          "gzip": "392.90 kB"
+        }
+      }
+    },
+    "npmAudit": {
+      "command": "npm audit (and npm audit --omit=dev)",
+      "exitCode": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      }
+    },
+    "historicalHarnessesRerun": false,
+    "historicalHarnessesReason": "Slow Chrome/CDP runs; phase-03 contains a known stale assertion after Phase 17; stored reports inspected instead",
+    "currentSourceNetworkCalls": 0,
+    "currentSourceFetchOrXhrOrBeaconOrWebSocket": 0,
+    "currentSourceConsoleCalls": 0,
+    "currentSourceDangerousHtmlOrEval": 0,
+    "currentSourceEnvAccess": [
+      "import.meta.env.DEV in src/hooks/useAuthPreviewState.ts"
+    ],
+    "currentSourceLocalStorageUsage": [
+      "src/lib/demoSession.ts (demo session only)"
+    ],
+    "currentSourceDateOrRandomUsage": [
+      "src/data/demoInvestigation.ts Date.now for synthetic ID",
+      "src/pages/NewInvestigationPage.tsx Date.now + Math.random for local attachment row IDs",
+      "src/lib/analyticsCalculations.ts Date math",
+      "src/lib/demoSession.ts signedInAt timestamp"
+    ]
+  },
+  "analyticsVerification": {
+    "datasetRecords": 48,
+    "defaultFilteredRecords": 48,
+    "keyMetrics": {
+      "totalInvestigations": 48,
+      "highRiskAssessments": 11,
+      "communityReports": 8,
+      "threatIndicatorsReviewed": 25
+    },
+    "riskDistribution": {
+      "High Risk": 11,
+      "Suspicious": 16,
+      "Inconclusive": 13,
+      "Low Evidence of Risk": 8
+    },
+    "statusDistribution": {
+      "Completed": 44,
+      "Processing": 3,
+      "Failed": 1
+    },
+    "categoryDistribution": {
+      "Financial Fraud": 10,
+      "Phishing": 10,
+      "Job Scams": 8,
+      "Delivery Scams": 6,
+      "Impersonation": 5,
+      "Investment Scams": 3,
+      "Uncategorized": 6
+    },
+    "typeDistribution": {
+      "URL": 15,
+      "Phone / SMS": 12,
+      "Email / Message": 11,
+      "Payment / QR": 10
+    },
+    "timeSeriesDefectConfirmed": {
+      "function": "src/lib/analyticsCalculations.ts computeTimeSeries",
+      "seriesLength": 20811,
+      "firstPointDate": "1970-01-01",
+      "lastPointDate": "2026-12-23",
+      "nonZeroDays": 22,
+      "totalInSeries": 47,
+      "expectedTotal": 48,
+      "cause": "rangeStart('all', filtered) returns new Date(0) (1970-01-01) instead of earliest record date; toISOString().slice(0,10) shifts local-midnight dates in positive-offset timezones, dropping the 2026-12-24 record",
+      "impact": "InvestigationTrendChart renders 20,811 points and Average reference ~0.002; 1 of 48 records missing from series",
+      "fixedInThisPhase": false
+    }
+  },
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "high",
+      "category": "correctness",
+      "status": "open-not-fixed",
+      "title": "Analytics Investigation Activity time series spans 1970–2026 (20,811 points) and drops one record",
+      "location": "src/lib/analyticsCalculations.ts (computeTimeSeries); src/features/analytics/InvestigationTrendChart.tsx",
+      "evidence": "Read-only audit bundle returned seriesLength 20811, first 1970-01-01, last 2026-12-23, nonZeroDays 22, totalInSeries 47 vs 48 records.",
+      "recommendation": "Fix date-range start logic and use timezone-safe date keys; add unit tests. Outside Phase 18 boundaries."
+    },
+    {
+      "id": "F-02",
+      "severity": "high",
+      "category": "security/auth",
+      "status": "open-not-fixed",
+      "title": "Authentication and authorization are client-side demo state only; no real security boundary or RBAC",
+      "location": "src/lib/demoSession.ts; src/store/useAuthStore.ts; src/routes/ProtectedLayout.tsx; src/App.tsx",
+      "evidence": "Session is fixed synthetic profile in localStorage; any non-empty password signs in except reserved wrong-password; Admin Moderation has no role check; localStorage JSON can be forged.",
+      "recommendation": "Implement real server-verified auth/session and authorization before exposing paid AI endpoints or handling real data; keep demo state clearly labelled until then."
+    },
+    {
+      "id": "F-03",
+      "severity": "medium",
+      "category": "privacy",
+      "status": "open-not-fixed",
+      "title": "Raw investigation artifact rendered/copied unredacted and retained in React Router history state",
+      "location": "src/pages/NewInvestigationPage.tsx; src/data/demoResults.ts; src/features/investigation-results/EvidenceSummary.tsx",
+      "evidence": "Results displays result.artifact verbatim and copies it; submission state with raw artifact is passed through location.state (history.state).",
+      "recommendation": "For real AI processing, avoid sensitive content in URLs/localStorage/history, offer minimization/redaction, disclose processing, and design consent."
+    },
+    {
+      "id": "F-04",
+      "severity": "medium",
+      "category": "privacy",
+      "status": "open-not-fixed",
+      "title": "PII redaction is regex-based best-effort and client-only",
+      "location": "src/lib/redaction.ts",
+      "evidence": "Masks emails/phones/long digit runs/domains/queries; no names/addresses/Indic identifiers; self-labelled not a guarantee of complete anonymisation.",
+      "recommendation": "Layer server-side minimization/redaction, explicit user consent, and honest caveats; never rely on it as complete anonymisation."
+    },
+    {
+      "id": "F-05",
+      "severity": "medium",
+      "category": "functionality",
+      "status": "open-not-fixed",
+      "title": "Global search community-report links point to non-existent fixture IDs",
+      "location": "src/lib/demoSearch.ts vs src/data/demoCommunityReports.ts",
+      "evidence": "Search hrefs are /community-reports/demo-1042 and /community-reports/demo-1039; fixture IDs are CR-2026-0842…0780, so links open missing state.",
+      "recommendation": "Align links with real fixture IDs or make search results route to valid records. Outside Phase 18 boundaries."
+    },
+    {
+      "id": "F-06",
+      "severity": "medium",
+      "category": "state-consistency",
+      "status": "open-not-fixed",
+      "title": "Shell notifications and Notifications page use separate unsynchronized state",
+      "location": "src/store/useNotificationsStore.ts; src/features/layout/NotificationsPopover.tsx; src/pages/NotificationsPage.tsx",
+      "evidence": "Shell store has 3 demo notifications; Notifications page creates its own 8-item state; read state/unread counts diverge.",
+      "recommendation": "Unify notification state if real notification service is ever added."
+    },
+    {
+      "id": "F-07",
+      "severity": "low",
+      "category": "functionality",
+      "status": "open-not-fixed",
+      "title": "Investigation History has non-functional controls",
+      "location": "src/pages/InvestigationHistoryPage.tsx",
+      "evidence": "Rows-per-page select has no-op handler (fixed at 7); reopen only toasts; CSV/JSON export only toasts; copy-ID ignores clipboard failure and always shows success.",
+      "recommendation": "Label/remove non-functional controls or implement them in a later approved phase."
+    },
+    {
+      "id": "F-08",
+      "severity": "low",
+      "category": "correctness",
+      "status": "open-not-fixed",
+      "title": "Duplicate page-title suffix on Investigation History and Notifications",
+      "location": "src/pages/InvestigationHistoryPage.tsx; src/pages/NotificationsPage.tsx; src/hooks/usePageTitle.ts",
+      "evidence": "Pages pass `${title} — ScamSaathi` while usePageTitle appends ` — ScamSaathi` again, producing duplicate suffix in document.title.",
+      "recommendation": "Pass plain title to usePageTitle; add title assertions to harnesses."
+    },
+    {
+      "id": "F-09",
+      "severity": "low",
+      "category": "maintainability",
+      "status": "open-not-fixed",
+      "title": "Duplicated/divergent domain types and password policies; unused container-queries plugin",
+      "location": "src/data/demoOverview.ts; src/data/demoAnalytics.ts; src/lib/password.ts; src/lib/settingsSchemas.ts; tailwind.config.js",
+      "evidence": "RiskClassification and evidence-lane types duplicated; password special-character requirement differs between auth and settings; @tailwindcss/container-queries configured but unused.",
+      "recommendation": "Consolidate shared domain types/validators in a future maintenance phase and remove unused plugin if confirmed."
+    },
+    {
+      "id": "F-10",
+      "severity": "medium",
+      "category": "privacy/security",
+      "status": "open-not-fixed",
+      "title": "External Google Fonts requests; no CSP/security header config; mobile overflow-x hidden; favicon 404",
+      "location": "index.html; src/styles/global.css; verification warnings",
+      "evidence": "index.html links fonts.googleapis.com/fonts.gstatic.com; no CSP or header config in repo; phase 15–17 reports show favicon 404 warnings; global.css hides horizontal overflow below 640px.",
+      "recommendation": "Self-host fonts, define CSP/security headers at deployment, fix favicon, avoid hiding layout overflow."
+    },
+    {
+      "id": "F-11",
+      "severity": "low",
+      "category": "honesty/demo",
+      "status": "open-not-fixed",
+      "title": "Analytics CSV/PDF export buttons do not generate files",
+      "location": "src/pages/AnalyticsPage.tsx",
+      "evidence": "Buttons wait 900ms then show 'exported/ready (demonstration data)' toast; no file or download is created.",
+      "recommendation": "Keep demo label; implement real export only if approved. Also correct 'Threat Indicators Reviewed' description mismatch (URL + Payment/QR counted, description says Domains, URLs & hashes)."
+    },
+    {
+      "id": "F-12",
+      "severity": "low",
+      "category": "verification-hygiene",
+      "status": "open-not-fixed",
+      "title": "Verification asset gaps and stale/duplicate harness",
+      "location": "docs/verification/phase-12; scripts/verify-phase03.mjs; scripts/verify-phase12-copy.mjs; docs/verification/phase-11,phase-13",
+      "evidence": "phase-12 has screenshots only (no report.json); phase-03 asserts !sidebarAdmin which now fails after Phase 17; verify-phase12-copy.mjs is byte-identical to verify-phase11.mjs (same SHA-256); phase-11 stored failure: preview server unreachable; phase-13 stored failure: notifications timeout; no npm test/lint/CI.",
+      "recommendation": "Repair verification docs/harnesses in a future maintenance phase; add CI-capable script."
+    },
+    {
+      "id": "F-13",
+      "severity": "info",
+      "category": "integration-readiness",
+      "status": "expected",
+      "title": "All 18 screens are frontend demonstration only; no backend/external integrations exist",
+      "location": "src/data/*; src/store/*; src/pages/*; docs/verification/*",
+      "evidence": "No server/API code; no fetch/XHR/WebSocket/beacon in src; Settings Connected Services rows explicitly say Not Connected (Demo State); Sarvam appears only as placeholder.",
+      "recommendation": "Proceed with approved backend foundation and integration roadmap; never claim Sarvam is integrated until implemented and verified."
+    },
+    {
+      "id": "F-14",
+      "severity": "low",
+      "category": "repo-hygiene",
+      "status": "open",
+      "title": "Repository has one commit and 62 uncommitted working-tree entries; no README/env/architecture/deployment docs; temp scripts",
+      "location": "git status; root; docs/",
+      "evidence": "Only commit a8615bb (Phase 01-07 progress); phases 08-17 plus verification artifacts uncommitted locally; no README.md, .env.example, docs/ARCHITECTURE.md/API/DEPLOYMENT; root check-braces.mjs/test-localstorage.mjs/preview.html/src/dev/ComponentShowcase.tsx remain.",
+      "recommendation": "Add missing documentation and clean dev artifacts only when approved; commit/push only when explicitly instructed."
+    }
+  ],
+  "findingsSummary": {
+    "high": 2,
+    "medium": 5,
+    "low": 6,
+    "info": 1,
+    "total": 14
+  },
+  "verificationReports": [
+    {
+      "phase": "02",
+      "hasReport": true,
+      "total": 24,
+      "passed": 24,
+      "failed": 0,
+      "note": "Report has no summary key"
+    },
+    {
+      "phase": "03",
+      "hasReport": true,
+      "total": 43,
+      "passed": 43,
+      "failed": 0,
+      "note": "Contains stale !sidebarAdmin assertion for /admin/moderation that would fail after Phase 17"
+    },
+    {
+      "phase": "04",
+      "hasReport": true,
+      "total": 105,
+      "passed": 105,
+      "failed": 0
+    },
+    {
+      "phase": "05",
+      "hasReport": true,
+      "total": 55,
+      "passed": 55,
+      "failed": 0
+    },
+    {
+      "phase": "06",
+      "hasReport": true,
+      "total": 55,
+      "passed": 55,
+      "failed": 0
+    },
+    {
+      "phase": "07",
+      "hasReport": true,
+      "total": 46,
+      "passed": 46,
+      "failed": 0
+    },
+    {
+      "phase": "08",
+      "hasReport": true,
+      "total": 54,
+      "passed": 54,
+      "failed": 0
+    },
+    {
+      "phase": "09",
+      "hasReport": true,
+      "total": 57,
+      "passed": 57,
+      "failed": 0
+    },
+    {
+      "phase": "10",
+      "hasReport": true,
+      "total": 64,
+      "passed": 64,
+      "failed": 0
+    },
+    {
+      "phase": "11",
+      "hasReport": true,
+      "total": 60,
+      "passed": 59,
+      "failed": 1,
+      "note": "production preview server reachable at http://localhost:4173"
+    },
+    {
+      "phase": "12",
+      "hasReport": false,
+      "total": null,
+      "passed": null,
+      "failed": null,
+      "note": "Only 4 screenshots under docs/verification/phase-12/screenshots; no report.json"
+    },
+    {
+      "phase": "13",
+      "hasReport": true,
+      "total": 25,
+      "passed": 24,
+      "failed": 1,
+      "note": "production build: search + mark read work with zero network requests — Timeout waiting for notifications page"
+    },
+    {
+      "phase": "14",
+      "hasReport": true,
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "note": "Stored report records 45 consoleErrors entries (not re-investigated)"
+    },
+    {
+      "phase": "15",
+      "hasReport": true,
+      "total": 37,
+      "passed": 37,
+      "failed": 0,
+      "note": "0 errors, 2 favicon warnings"
+    },
+    {
+      "phase": "16",
+      "hasReport": true,
+      "total": 30,
+      "passed": 30,
+      "failed": 0,
+      "note": "0 errors, 2 favicon warnings"
+    },
+    {
+      "phase": "17",
+      "hasReport": true,
+      "total": 59,
+      "passed": 59,
+      "failed": 0,
+      "note": "0 errors, 2 favicon warnings, 0 downloads; typecheck/build clean"
+    }
+  ],
+  "sarvamApiResearch": {
+    "researchedAt": "2026-12-26",
+    "method": "Direct HTTPS fetches of official docs.sarvam.ai markdown pages and sarvam.ai pages; no live API calls; no credentials used",
+    "sourcesConsulted": [
+      "https://docs.sarvam.ai/",
+      "https://docs.sarvam.ai/api-reference",
+      "https://docs.sarvam.ai/api/developer-tools/build-with-ai.md",
+      "https://docs.sarvam.ai/api/getting-started/models.md",
+      "https://docs.sarvam.ai/api/token-factory/models/sarvam-105b.md",
+      "https://docs.sarvam.ai/api/token-factory/chat-completions.md",
+      "https://docs.sarvam.ai/api/api-guides-tutorials/models/mayura.md",
+      "https://docs.sarvam.ai/api/api-guides-tutorials/models/sarvam-translate.md",
+      "https://docs.sarvam.ai/api-reference/text/translate-text.md",
+      "https://docs.sarvam.ai/api/api-guides-tutorials/models/saaras.md",
+      "https://docs.sarvam.ai/api-reference/speech-to-text/transcribe.md",
+      "https://docs.sarvam.ai/doc-ai/getting-started/overview.md",
+      "https://docs.sarvam.ai/doc-ai/getting-started/concepts.md",
+      "https://docs.sarvam.ai/doc-ai/api/document-intelligence/languages-formats-limits.md",
+      "https://docs.sarvam.ai/api-reference/doc-ai/job/parse.md",
+      "https://docs.sarvam.ai/api-reference/authentication.md",
+      "https://docs.sarvam.ai/api/getting-started/rate-limits.md",
+      "https://docs.sarvam.ai/api/getting-started/errors-troubleshooting.md",
+      "https://docs.sarvam.ai/api/getting-started/sdks.md",
+      "https://docs.sarvam.ai/api/getting-started/pricing.md",
+      "https://docs.sarvam.ai/api/platform/data-retention.md",
+      "https://docs.sarvam.ai/api/token-factory/models/sarvam-prism.md",
+      "https://www.sarvam.ai/terms-of-service",
+      "https://www.sarvam.ai/trust-center"
+    ],
+    "verifiedProducts": {
+      "sarvam105b": {
+        "modelIds": [
+          "sarvam-105b",
+          "sarvam-105b-conversations"
+        ],
+        "currentWeights": "Sarvam-105B-1711",
+        "endpoints": [
+          "POST https://api.sarvam.ai/v2/chat/completions (recommended)",
+          "POST https://api.sarvam.ai/v1/chat/completions (legacy)",
+          "POST https://api.sarvam.ai/v2/responses"
+        ],
+        "context": "128K tokens (sarvam-105b) / 32K (sarvam-105b-conversations)",
+        "languages": "11 (10 Indian + English)",
+        "structuredOutput": "response_format json_schema strict / json_object documented; content is JSON string requiring validation",
+        "confidence": "No calibrated confidence field in Chat Completions response",
+        "rateLimitPayg": "60 req/min",
+        "pricing": "₹10 input / ₹0.25 cached input / ₹25 output per 1M tokens (introductory through end 2026, excl GST)",
+        "notes": "Reasoning on by default (low) on sarvam-105b; reasoning tokens count toward max_tokens/billing; n=1 only; set max_tokens explicitly on V2"
+      },
+      "mayuraSarvamTranslate": {
+        "modelIds": [
+          "mayura:v1",
+          "sarvam-translate:v1"
+        ],
+        "endpoint": "POST https://api.sarvam.ai/translate (JSON)",
+        "mayura": {
+          "languages": 11,
+          "maxChars": 1000,
+          "modes": [
+            "formal",
+            "modern-colloquial",
+            "classic-colloquial",
+            "code-mixed"
+          ],
+          "sourceAuto": true,
+          "outputScript": true
+        },
+        "sarvamTranslate": {
+          "languages": 23,
+          "maxChars": 2000,
+          "modes": [
+            "formal"
+          ],
+          "sourceAuto": "not documented",
+          "outputScript": false
+        },
+        "response": [
+          "request_id",
+          "translated_text",
+          "source_language_code"
+        ],
+        "rateLimitPayg": "60 req/min",
+        "pricing": "₹2.00 per 1,000 characters PAYG",
+        "discrepancy": "One API-reference note says mayura:v1 supports 12 languages while model page/table say 11; verify live"
+      },
+      "saaras": {
+        "modelIds": [
+          "saaras:v4 (current/default/recommended)",
+          "saaras:v3 (legacy)",
+          "saaras:v2.5/saarika:v2.5 (deprecated)"
+        ],
+        "endpoint": "POST https://api.sarvam.ai/speech-to-text (multipart/form-data)",
+        "modes": [
+          "transcribe",
+          "translate",
+          "verbatim",
+          "translit",
+          "codemix"
+        ],
+        "languages": "23 (22 Indian + English); optional auto detection via omitted/unknown language_code",
+        "response": [
+          "request_id",
+          "transcript",
+          "language_code",
+          "language_probability (auto-detect only)",
+          "optional words/segments/timestamps"
+        ],
+        "limits": "REST max 30 seconds; formats WAV, MP3, AAC, M4A, AIFF, OGG, OPUS, FLAC, MP4, AMR, WMA, WebM; PCM pcm_s16le 16kHz mono; Batch API up to 2 hours/file; diarization Batch only; keyterms up to 50 terms x 64 chars (saaras:v4 only); no explicit REST MB cap found in docs",
+        "rateLimitPayg": "REST 150 req/min; Batch 20 req/min",
+        "pricing": "₹0.49/min PAYG (billed per second); diarization ₹0.59/min"
+      },
+      "documentAi": {
+        "product": "Sarvam Document AI / Sarvam Vision",
+        "model": "sarvam-vision-v1 (only accepted value)",
+        "operations": [
+          "Parse",
+          "Extract",
+          "Split",
+          "Classify",
+          "Document Translation (separate API)"
+        ],
+        "asyncEndpoints": [
+          "POST /doc-ai/v1/job/parse",
+          "POST /doc-ai/v1/job/extract",
+          "POST /doc-ai/v1/job/split",
+          "POST /doc-ai/v1/job/classify",
+          "POST /doc-ai/v1/job/upload",
+          "GET /doc-ai/v1/job/{job_id}/status",
+          "GET /doc-ai/v1/job/{job_id}/results",
+          "GET /doc-ai/v1/job/{job_id}/download-url",
+          "GET /doc-ai/v1/capabilities"
+        ],
+        "parseFormatsApi": [
+          "PDF",
+          "PNG",
+          "JPEG",
+          "TIFF",
+          "DOCX",
+          "ZIP (flat JPG/PNG pages; Parse/Extract only)"
+        ],
+        "otherOffice": "Appear only if enabled for account via capabilities; do not assume",
+        "parseLimits": "20 pages/request; 100 MiB per file (direct file field ~100 MiB cap); Split/Classify 512 MiB via upload flow; rate 200 req/min PAYG Parse",
+        "languages": "22 Indian + English",
+        "retention": "capabilities reports 8 days (691200s); no Document AI product override on Data policy page; workspace default indefinite until Owner configures",
+        "pricing": "Parse ₹0.50/page PAYG",
+        "authNote": "401 bad key with title/status/code body (different from 403 error body used by chat/speech/translation)"
+      },
+      "prismOptional": {
+        "model": "sarvam-prism",
+        "endpoint": "POST /v2/systemone",
+        "note": "Separate calibrated decision model built on 105B; returns probabilities for typed noul/choice/score questions; not one of the 4 selected products; no images/streaming; pricing ₹4/1M input tokens"
+      }
+    },
+    "auth": {
+      "header": "api-subscription-key",
+      "baseUrl": "https://api.sarvam.ai",
+      "bearerAlternative": "Accepted only by speech-to-text, TTS, translation, chat; not Document AI/Dubbing/Document Translation/voice library",
+      "badKeyStatus": "403 for speech/text/translation/chat; 401 for Document AI (/doc-ai/v1) and others listed in docs",
+      "creditsEmpty": "402 insufficient_quota_error — not a rate limit; never retry",
+      "keyGuidance": "Generate manually in dashboard; value shown once; store in environment variables, never client-side or public repos"
+    },
+    "officialSdks": {
+      "python": "sarvamai (PyPI)",
+      "javascript": "sarvamai (npm)",
+      "latestVersionsChecked": false,
+      "notes": "Both first-class; other language snippets auto-generated; env convention SARVAM_API_KEY; JS Document AI uses docAi.parse/getStatus/getDownloadUrl, file list, positional job_id, wire names"
+    },
+    "dataRetention": {
+      "workspaceDefault": "Retained indefinitely until Owner configures Settings -> Workspace -> Data policy",
+      "modelApisZeroRetention": true,
+      "documentAiOverride": false,
+      "documentAiCapabilitiesRetentionDays": 8,
+      "changesNotRetroactive": true
+    },
+    "pricingAndPlans": {
+      "freeCredits": "₹100 worth on verified signup (per pricing page)",
+      "plans": [
+        "Pay as you go",
+        "Pro ₹9,999/mo",
+        "Growth ₹49,999/mo",
+        "Business ₹1,99,999/mo",
+        "Enterprise custom"
+      ],
+      "pricesExcludeGst": true
+    },
+    "termsAndRestrictions": {
+      "termsVersion": "2.0",
+      "effectiveDate": "2026-07-29",
+      "keyPoints": [
+        "User retains ownership of content/inputs; limited licence to Sarvam to operate/provide services",
+        "Users must have rights/consents for inputs including third-party personal data and voice",
+        "AI outputs are generative, may be inaccurate/non-unique; must be independently verified and used with human oversight; not professional advice/high-risk use without review",
+        "Prohibited: resale/sub-licensing/hosted-service access to APIs, using outputs to train competing models, reverse engineering, exceeding/circumventing rate limits/credits, scraping, deceptive AI representation",
+        "DPDP Act 2023 referenced; DPA/EULA/Privacy Policy incorporated"
+      ],
+      "commercialLicensing": "Generated audio products (Bulbul/Content Studio/cloned voices) subject to commercial licensing page; not relevant to text analysis/translation/STT/doc parse",
+      "fullLegalReviewDone": false,
+      "trustCenterVendorClaims": [
+        "ISO 27001:2022 certified",
+        "SOC 2 Type II attested",
+        "ISO 42001 in progress",
+        "DPDP in progress",
+        "India-only residency for Indian deployments",
+        "AES-256 at rest, TLS 1.2+ in transit",
+        "2-hour incident notification commitment"
+      ],
+      "trustCenterVerifiedIndependently": false
+    },
+    "unverifiedOrNeedsLiveTest": [
+      "Exact Mayura language count discrepancy (11 vs one 12 note)",
+      "Sarvam-Translate auto source detection not documented",
+      "Saaras REST maximum file-size MB not documented (only 30s duration/formats)",
+      "Saaras Batch API complete request/response schema not fully reviewed",
+      "Document AI Parse full JSON block/download schema and per-account capabilities",
+      "Sarvam 105B live structured output reliability/thinking-mode max_tokens behavior",
+      "Latest official sarvamai npm/PyPI versions",
+      "Workspace data-retention configuration and full DPA/EULA/privacy legal review"
+    ]
+  },
+  "integrationMapping": [
+    {
+      "sarvamProduct": "Sarvam 105B",
+      "proposedFeature": "Scam message analysis",
+      "existingFrontendLocation": "src/pages/NewInvestigationPage.tsx (Message tab #message-input, 2,000 char); src/data/demoInvestigation.ts; src/pages/InvestigationResultsPage.tsx; src/features/investigation-results/*; src/data/demoResults.ts",
+      "backendRequired": true,
+      "implementationStatus": "Not integrated"
+    },
+    {
+      "sarvamProduct": "Mayura / Sarvam Translate",
+      "proposedFeature": "Multilingual translation",
+      "existingFrontendLocation": "New/updated investigation message/result surface near src/pages/NewInvestigationPage.tsx and src/features/investigation-results/*; Settings placeholder src/features/settings/ConnectedServicesSection.tsx + src/data/demoSettings.ts; no translation UI exists",
+      "backendRequired": true,
+      "implementationStatus": "Not integrated"
+    },
+    {
+      "sarvamProduct": "Saaras",
+      "proposedFeature": "Voice reporting",
+      "existingFrontendLocation": "New workflow needed; only audio attachment metadata in src/features/investigation/EvidenceAttachments.tsx (#file-input) and src/data/demoInvestigation.ts (MP3/WAV/M4A, 25MB metadata); results surface would receive reviewed text",
+      "backendRequired": true,
+      "implementationStatus": "Not integrated"
+    },
+    {
+      "sarvamProduct": "Document AI (Parse)",
+      "proposedFeature": "Suspicious document extraction",
+      "existingFrontendLocation": "New workflow needed; only document attachment metadata in src/features/investigation/EvidenceAttachments.tsx and src/features/community-reports/CommunityReportSubmission.tsx (filename only); optional handoff to reviewed-text analysis",
+      "backendRequired": true,
+      "implementationStatus": "Not integrated"
+    }
+  ],
+  "recommendedIntegrationOrder": [
+    {
+      "rank": 1,
+      "item": "Backend foundation + Sarvam 105B message analysis",
+      "complexity": "medium",
+      "rationale": "Highest user/hackathon value; text JSON API; establishes full security/validation/error/structured-output pipeline; no upload/async complexity"
+    },
+    {
+      "rank": 2,
+      "item": "Mayura / Sarvam-Translate",
+      "complexity": "low-medium",
+      "rationale": "Simple JSON endpoint reusing backend patterns; high value for Indian-language scam messages; char/language limits and no calibrated confidence"
+    },
+    {
+      "rank": 3,
+      "item": "Saaras speech transcription",
+      "complexity": "medium-high",
+      "rationale": "High demo impact/accessibility but adds audio recording/upload, duration/format validation, 30s REST limit or Batch, transcript review and sensitive-audio privacy"
+    },
+    {
+      "rank": 4,
+      "item": "Document AI Parse",
+      "complexity": "high",
+      "rationale": "Async job submit/poll/results/download, OCR review UX, page/file limits, account capabilities, retention sensitivity; defer until async infrastructure/review UX stable"
+    }
+  ],
+  "recommendedBackendArchitecture": {
+    "implementationInThisPhase": false,
+    "recommendedRuntime": "Dedicated Node.js + TypeScript API service (official sarvamai JS SDK or direct HTTPS); Python/FastAPI with official Python SDK acceptable alternative",
+    "secret": "SARVAM_API_KEY server env/secret manager only; never VITE_* or frontend",
+    "endpointsPlanned": [
+      "POST /api/ai/analyze-message",
+      "POST /api/ai/translate",
+      "POST /api/ai/transcribe",
+      "POST /api/ai/documents",
+      "GET /api/ai/documents/:jobId",
+      "GET /api/health"
+    ],
+    "keyControls": [
+      "Server-side Zod validation and allowlists",
+      "Server-side file/audio validation (magic bytes/MIME/extension/size/duration/pages)",
+      "Per-route body/upload limits and timeouts",
+      "Retry only 429/500/502/503 with backoff; never 400/402/403/422",
+      "CORS allowlist + HTTPS + security headers/CSP",
+      "Rate limiting per client; real auth/session before public exposure",
+      "No raw content logging; metadata/request_id only",
+      "No upload storage by default; discard buffers; Document AI async polling with bounded timeout + Idempotency-Key",
+      "Structured output validation (Zod) and no confidence fabrication",
+      "Four-lane separation and no automatic final risk classification changes"
+    ]
+  },
+  "missingCredentialsAndConfiguration": [
+    {
+      "name": "SARVAM_API_KEY",
+      "scope": "backend only",
+      "secret": true,
+      "status": "missing (must be generated manually in Sarvam dashboard; never in frontend)"
+    },
+    {
+      "name": "SARVAM_BASE_URL",
+      "scope": "backend",
+      "secret": false,
+      "status": "not configured; default https://api.sarvam.ai"
+    },
+    {
+      "name": "Dashboard billing/credits",
+      "scope": "Sarvam account",
+      "secret": false,
+      "status": "requires account (₹100 free credits documented; paid plans available)"
+    },
+    {
+      "name": "Workspace data retention policy",
+      "scope": "Sarvam workspace Owner",
+      "secret": false,
+      "status": "default indefinite until Owner configures; Model APIs 0-day; Document AI no override"
+    },
+    {
+      "name": "Server env (PORT, CORS_ORIGIN, timeouts, limits, polling, rate limits, LOG_LEVEL)",
+      "scope": "backend",
+      "secret": false,
+      "status": "missing (no backend yet)"
+    },
+    {
+      "name": "VITE_API_BASE_URL",
+      "scope": "frontend (non-secret)",
+      "secret": false,
+      "status": "missing (proposed once backend exists; never put key in VITE_*)"
+    },
+    {
+      "name": "Real auth/session configuration",
+      "scope": "backend/frontend",
+      "secret": true,
+      "status": "missing; current demo localStorage session is not a security boundary"
+    },
+    {
+      "name": "Latest official sarvamai SDK version",
+      "scope": "backend dependency",
+      "secret": false,
+      "status": "not checked in this audit; look up and pin at implementation"
+    },
+    {
+      "name": "Live API capability/model checks",
+      "scope": "Sarvam APIs",
+      "secret": false,
+      "status": "not performed (no key); GET /v2/models and GET /doc-ai/v1/capabilities"
+    }
+  ],
+  "documentationStatus": {
+    "readme": {
+      "exists": false,
+      "path": "README.md"
+    },
+    "envExample": {
+      "exists": false,
+      "path": ".env.example"
+    },
+    "architectureDocs": {
+      "exists": false
+    },
+    "apiIntegrationDocs": {
+      "exists": false
+    },
+    "deploymentDocs": {
+      "exists": false
+    },
+    "verificationDocs": {
+      "exists": true,
+      "path": "docs/verification/phase-02..17",
+      "gaps": [
+        "phase-12 missing report.json",
+        "phase-03 stale assertion",
+        "phase-12-copy duplicate of phase-11"
+      ]
+    },
+    "recommendedUpdates": [
+      "Create README.md: description, features, stack, installation, commands, env overview, security notes, demonstration-data limits, explicit 'Sarvam not integrated' status, deployment/SPA rewrite notes, no invented live URL",
+      "Create .env.example in implementation phase with backend-only placeholders and warnings never to use VITE_* for secrets",
+      "Add docs/ARCHITECTURE.md (current SPA + planned backend diagram/data flow)",
+      "Add docs/API_INTEGRATION.md (official Sarvam facts with source/version date, internal API contracts, privacy/human-review rules)",
+      "Add docs/DEPLOYMENT.md (static frontend hosting/rewrite, HTTPS/CSP/security headers, backend secret manager, CORS, health/monitoring, rollback)",
+      "Repair verification docs/harness gaps in a later maintenance task; never claim Sarvam integrated or production-ready in docs"
+    ]
+  },
+  "deliverables": [
+    "docs/verification/phase-18/project-audit.md",
+    "docs/verification/phase-18/sarvam-api-research.md",
+    "docs/verification/phase-18/integration-roadmap.md",
+    "docs/verification/phase-18/security-architecture.md",
+    "docs/verification/phase-18/report.json"
+  ],
+  "filesCreated": [
+    "docs/verification/phase-18/project-audit.md",
+    "docs/verification/phase-18/sarvam-api-research.md",
+    "docs/verification/phase-18/integration-roadmap.md",
+    "docs/verification/phase-18/security-architecture.md",
+    "docs/verification/phase-18/report.json"
+  ],
+  "filesModified": [],
+  "applicationFilesModified": [],
+  "dependenciesModified": false,
+  "apiKeysAdded": false,
+  "summary": {
+    "auditCompleted": true,
+    "planningCompleted": true,
+    "applicationCodeChanged": false,
+    "sarvamIntegrated": false,
+    "typecheck": "pass",
+    "build": "pass",
+    "npmAuditVulnerabilities": 0,
+    "findings": {
+      "high": 2,
+      "medium": 5,
+      "low": 6,
+      "info": 1,
+      "total": 14
+    },
+    "deliverablesCreated": 5,
+    "awaitingApproval": true,
+    "productionReady": false
+  }
+}

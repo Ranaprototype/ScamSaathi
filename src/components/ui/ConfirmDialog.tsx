@@ -42,10 +42,23 @@ export function ConfirmDialog({
       closeOnBackdrop={closeOnBackdrop}
       footer={
         <>
-          <Button variant="secondary" size="md" onClick={onClose} disabled={loading} autoFocus>
+          <Button
+            variant="secondary"
+            size="md"
+            onClick={onClose}
+            disabled={loading}
+            autoFocus
+            className="max-lg:min-h-11"
+          >
             {cancelLabel}
           </Button>
-          <Button variant="primary" size="md" onClick={onConfirm} loading={loading}>
+          <Button
+            variant="primary"
+            size="md"
+            onClick={onConfirm}
+            loading={loading}
+            className="max-lg:min-h-11"
+          >
             {confirmLabel}
           </Button>
         </>

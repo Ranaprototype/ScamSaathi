@@ -1,0 +1,4083 @@
+{
+  "phase": "08",
+  "startedAt": "2026-12-25T15:25:59.427Z",
+  "checks": {
+    "unauthenticated /investigations/:id redirects to /login (remembering the requested path) and does not render a detail record": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "hasSession": false,
+        "from": "/investigations/INV-2026-0394",
+        "hasDetail": false
+      }
+    },
+    "demo login returns to the requested /investigations/:id URL and renders the Investigation Detail screen inside the authenticated shell": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/INV-2026-0394",
+        "h1": "Investigation Detail",
+        "idChip": "INV-2026-0394",
+        "hasSidebar": true,
+        "hasTopbar": true
+      }
+    },
+    "header: Stitch breadcrumb (Overview / Investigation History / Investigation Detail), h1, ID chip, status pill, Demonstration Data chip, description, created timestamp, Back link + Export + More actions": {
+      "pass": true,
+      "detail": {
+        "h1": [
+          "Investigation Detail"
+        ],
+        "title": "Investigation Detail — ScamSaathi",
+        "crumbs": [
+          {
+            "text": "Overview",
+            "href": "/overview",
+            "current": false
+          },
+          {
+            "text": "Investigation History",
+            "href": "/investigation-history",
+            "current": false
+          },
+          {
+            "text": "Investigation Detail",
+            "href": null,
+            "current": true
+          }
+        ],
+        "idChip": "INV-2026-0394",
+        "statusPill": "Completed (Demo)",
+        "demoChip": "Demonstration Data",
+        "description": "Review the complete evidence, assessment history, and activity associated with this investigation.",
+        "createdText": "Created Dec 22, 2026 · 09:14 UTC (Demo)",
+        "backLink": {
+          "text": "Back to Investigation History",
+          "href": "/investigation-history"
+        },
+        "toolbarButtons": [
+          {
+            "id": "export-case-btn",
+            "text": "Export Investigation",
+            "ariaHaspopup": null,
+            "ariaExpanded": null,
+            "hasIcon": true,
+            "h": 36
+          },
+          {
+            "id": "more-actions-btn",
+            "text": "More actions",
+            "ariaHaspopup": "menu",
+            "ariaExpanded": "false",
+            "hasIcon": true,
+            "h": 36
+          }
+        ]
+      }
+    },
+    "demonstration notice: role=note banner states synthetic fixture, no investigation/evidence inspection, and no external or community queries": {
+      "pass": true,
+      "detail": {
+        "role": "note",
+        "text": "Demonstration preview. This record is a synthetic frontend fixture created for interface preview. No investigation was performed, no evidence was collected or inspected, and no external intelligence or community source was queried. Findings, statuses, notes, and links are illustrative demonstration content."
+      }
+    },
+    "investigation summary: approved High Risk badge, synthetic evidence strength, demo assessment time, 4 metadata fields, and synthetic-classification footer": {
+      "pass": true,
+      "detail": {
+        "present": true,
+        "badge": "High Risk",
+        "strength": "Evidence strength: Synthetic illustration · 3 demo indicators",
+        "timestamp": "Demo assessment time: Dec 24, 2026 · 14:05 UTC (Demo)",
+        "artifact": "https://parcel-fee-redelivery[.]com/track?ref=pkg_****41",
+        "type": "URL",
+        "risk": "High Risk",
+        "status": "Completed (Demo)",
+        "footer": "Synthetic demonstration classification only: it is not a real risk assessment, does not reflect inspected evidence or verified intelligence, and does not guarantee safety or establish fraud.",
+        "labels": [
+          "Investigated Artifact",
+          "Artifact Type",
+          "Risk Assessment",
+          "Investigation Status"
+        ]
+      }
+    },
+    "submitted evidence: masked artifact, PII note, Copy/Expand controls, submission metadata, collapsed synthetic preview, and extracted-artifacts table + mobile cards": {
+      "pass": true,
+      "detail": {
+        "present": true,
+        "heading": "Submitted Evidence",
+        "privacyNote": "PII Masked · Recipient & account identifiers redacted in these synthetic fixtures",
+        "eyebrow": "Original Submitted Artifact",
+        "artifactText": "https://parcel-fee-redelivery[.]com/track?ref=pkg_****41",
+        "copyLabel": "Copy",
+        "toggleLabel": "Expand attachment",
+        "toggleExpanded": "false",
+        "rawHidden": true,
+        "rawLabel": "Synthetic Redacted Attachment Preview — courier-sms-capture.txt",
+        "rawText": "\"Parcel #PKG-****41 is held at customs. Confirm redelivery fee ($2.95) within 12 hours at https://parcel-fee-redelivery[.]com/track?ref=pkg_****41 or item will be returned.\" (synthetic sample)",
+        "meta": [
+          {
+            "label": "Submission Method",
+            "value": "Manual URL & SMS Capture (Demo)"
+          },
+          {
+            "label": "Submission Timestamp",
+            "value": "Dec 22, 2026 · 09:14:22 UTC (Demo)"
+          },
+          {
+            "label": "Attached File",
+            "value": "courier-sms-capture.txt (1.4 KB · Demo)"
+          },
+          {
+            "label": "Privacy & Redaction",
+            "value": "Recipient phone & tracking token masked"
+          }
+        ],
+        "extractedHeaders": [
+          "Extracted Type",
+          "Indicator Value",
+          "Redaction Status"
+        ],
+        "extractedRows": [
+          [
+            "URL",
+            "https://parcel-fee-redelivery[.]com/track?ref=pkg_****41",
+            "Query token masked"
+          ],
+          [
+            "Domain",
+            "parcel-fee-redelivery[.]com",
+            "Public host"
+          ],
+          [
+            "Phone Number",
+            "+91-98200-****2",
+            "Sender SMS origin masked"
+          ]
+        ],
+        "extractedCards": [
+          {
+            "type": "URL",
+            "value": "https://parcel-fee-redelivery[.]com/track?ref=pkg_****41",
+            "redaction": "Query token masked"
+          },
+          {
+            "type": "Domain",
+            "value": "parcel-fee-redelivery[.]com",
+            "redaction": "Public host"
+          },
+          {
+            "type": "Phone Number",
+            "value": "+91-98200-****2",
+            "redaction": "Sender SMS origin masked"
+          }
+        ],
+        "tableVisible": true,
+        "mobileVisible": false,
+        "caption": "Synthetic extracted artifacts — demonstration preview",
+        "mobileLabel": "Extracted artifacts (synthetic demonstration)"
+      }
+    },
+    "investigation findings: Stitch 5-column table has 3 synthetic rows matching the mobile cards, synthetic count label, caption, and hidden-icon semantics": {
+      "pass": true,
+      "detail": {
+        "present": true,
+        "heading": "Investigation Findings",
+        "count": "Synthetic demonstration · 3 indicators",
+        "tableVisible": true,
+        "mobileVisible": false,
+        "headers": [
+          "Warning Indicator",
+          "Supporting Evidence",
+          "Severity",
+          "Confidence",
+          "Explanation"
+        ],
+        "rows": [
+          {
+            "indicator": "Impersonated courier domain",
+            "evidence": "Host uses a parcel-fee-redelivery pattern with billing keywords (synthetic sample)",
+            "severity": "Elevated",
+            "confidence": "High",
+            "explanation": "Illustrates a lookalike courier domain pattern. No registration record or ownership lookup was performed."
+          },
+          {
+            "indicator": "Low-fee credential lure",
+            "evidence": "\"Confirm redelivery fee ($2.95)\" requests card and CVV (synthetic sample)",
+            "severity": "Elevated",
+            "confidence": "High",
+            "explanation": "Illustrates how a small fee can lower skepticism while collecting payment details. Demonstration content only."
+          },
+          {
+            "indicator": "Sender origin pattern",
+            "evidence": "Originating sender number masked as +91-98200-****2 (synthetic sample)",
+            "severity": "Moderate",
+            "confidence": "Moderate",
+            "explanation": "Illustrates how a sender number can be correlated across lures. No telecom or advisory lookup was performed."
+          }
+        ],
+        "cards": [
+          {
+            "indicator": "Impersonated courier domain",
+            "severity": "Elevated",
+            "confidenceLine": "Confidence: High",
+            "evidence": "Host uses a parcel-fee-redelivery pattern with billing keywords (synthetic sample)",
+            "explanation": "Illustrates a lookalike courier domain pattern. No registration record or ownership lookup was performed.",
+            "labels": [
+              "Supporting Evidence",
+              "Explanation"
+            ]
+          },
+          {
+            "indicator": "Low-fee credential lure",
+            "severity": "Elevated",
+            "confidenceLine": "Confidence: High",
+            "evidence": "\"Confirm redelivery fee ($2.95)\" requests card and CVV (synthetic sample)",
+            "explanation": "Illustrates how a small fee can lower skepticism while collecting payment details. Demonstration content only.",
+            "labels": [
+              "Supporting Evidence",
+              "Explanation"
+            ]
+          },
+          {
+            "indicator": "Sender origin pattern",
+            "severity": "Moderate",
+            "confidenceLine": "Confidence: Moderate",
+            "evidence": "Originating sender number masked as +91-98200-****2 (synthetic sample)",
+            "explanation": "Illustrates how a sender number can be correlated across lures. No telecom or advisory lookup was performed.",
+            "labels": [
+              "Supporting Evidence",
+              "Explanation"
+            ]
+          }
+        ],
+        "caption": "Synthetic demonstration findings — not real analysis",
+        "mobileLabel": "Investigation findings (synthetic demonstration)",
+        "lanes": [
+          {
+            "heading": "Observed Facts",
+            "body": "Submitted artifact: a masked courier-redelivery URL with synthetic attachment courier-sms-capture.txt. Only the entered artifact, masked identifiers, and local attachment reference are observed facts.",
+            "dashed": false
+          },
+          {
+            "heading": "Analytical Observations (Synthetic)",
+            "body": "Synthetic demonstration only: 3 illustrative indicators paired with the High Risk layout state. No automated or human analysis was performed.",
+            "dashed": false
+          },
+          {
+            "heading": "External Verified Intelligence",
+            "body": "Not queried. No external registry, feed, or advisory source was contacted or matched for this synthetic record.",
+            "dashed": false
+          },
+          {
+            "heading": "Unverified Community Claims",
+            "body": "None connected. No community reports were retrieved, and unverified community claims are never treated as confirmed or as proof of fraud.",
+            "dashed": true
+          }
+        ]
+      }
+    },
+    "evidence separation: Observed Facts, Analytical Observations (Synthetic), External Verified Intelligence, and Unverified Community Claims render as four distinct cards with honest lane copy": {
+      "pass": true,
+      "detail": [
+        {
+          "heading": "Observed Facts",
+          "body": "Submitted artifact: a masked courier-redelivery URL with synthetic attachment courier-sms-capture.txt. Only the entered artifact, masked identifiers, and local attachment reference are observed facts.",
+          "dashed": false
+        },
+        {
+          "heading": "Analytical Observations (Synthetic)",
+          "body": "Synthetic demonstration only: 3 illustrative indicators paired with the High Risk layout state. No automated or human analysis was performed.",
+          "dashed": false
+        },
+        {
+          "heading": "External Verified Intelligence",
+          "body": "Not queried. No external registry, feed, or advisory source was contacted or matched for this synthetic record.",
+          "dashed": false
+        },
+        {
+          "heading": "Unverified Community Claims",
+          "body": "None connected. No community reports were retrieved, and unverified community claims are never treated as confirmed or as proof of fraud.",
+          "dashed": true
+        }
+      ]
+    },
+    "threat intelligence references: single external lane row admits no lookup was performed, cites no invented advisory/source/verification, and links to the existing Threat Intelligence route": {
+      "pass": true,
+      "detail": {
+        "present": true,
+        "heading": "Threat Intelligence References",
+        "helper": "External verified intelligence lane · unverified community claims excluded",
+        "badge": "External Verified Intelligence",
+        "title": "No external advisory linked in this demonstration",
+        "status": "Not checked",
+        "body": "No external registry, feed, or advisory lookup was performed for this synthetic record, and no real advisory identifier or source is cited.",
+        "footer": "Lane status: Not queried · Unverified community submissions are never included here.",
+        "actionText": "View Advisory",
+        "actionHref": "/threat-intelligence"
+      }
+    },
+    "activity timeline: Demo Audit Log with 5 honest fixture entries, latest dot highlighted, timestamps marked (Demo)": {
+      "pass": true,
+      "detail": {
+        "present": true,
+        "heading": "Activity Timeline",
+        "badge": "Demo Audit Log",
+        "items": [
+          {
+            "title": "Demo review state set",
+            "description": "Reference status Completed (Demo) recorded in fixture data. No real triage or analyst review occurred.",
+            "timestamp": "Dec 24, 2026 · 14:05 UTC (Demo)",
+            "dotPrimary": true
+          },
+          {
+            "title": "Synthetic assessment prepared",
+            "description": "High Risk layout state paired with 3 illustrative indicators; no real analysis was performed.",
+            "timestamp": "Dec 22, 2026 · 09:15 UTC (Demo)",
+            "dotPrimary": false
+          },
+          {
+            "title": "Evidence lanes separated",
+            "description": "Observed artifact facts, synthetic findings, external lane, and community lane kept distinct in this fixture.",
+            "timestamp": "Dec 22, 2026 · 09:14 UTC (Demo)",
+            "dotPrimary": false
+          },
+          {
+            "title": "Submitted artifact recorded",
+            "description": "Masked artifact and local attachment reference added to the synthetic fixture.",
+            "timestamp": "Dec 22, 2026 · 09:14 UTC (Demo)",
+            "dotPrimary": false
+          },
+          {
+            "title": "Demo record created",
+            "description": "Synthetic investigation record INV-2026-0394 prepared for the interface preview.",
+            "timestamp": "Dec 22, 2026 · 09:14 UTC (Demo)",
+            "dotPrimary": false
+          }
+        ]
+      }
+    },
+    "analyst notes & case management: status select (4 demo-suffixed options), Update/Mark/Archive controls, labelled note form, and one synthetic existing note": {
+      "pass": true,
+      "detail": {
+        "present": true,
+        "heading": "Analyst Notes & Case Management",
+        "statusLabel": "Investigation Status",
+        "statusValue": "Completed (Demo)",
+        "statusOptions": [
+          {
+            "value": "Completed (Demo)",
+            "label": "Completed (Demo)"
+          },
+          {
+            "value": "Requires Review (Demo)",
+            "label": "Requires Review (Demo)"
+          },
+          {
+            "value": "Processing (Demo)",
+            "label": "Processing (Demo)"
+          },
+          {
+            "value": "Failed (Demo)",
+            "label": "Failed (Demo)"
+          }
+        ],
+        "updateLabel": "Update Status",
+        "markLabel": "Mark as Reviewed",
+        "archivePrompt": "Need to close or remove this case from active history?",
+        "archiveLabel": "Archive Investigation",
+        "noteLabel": "Add Internal Note or Follow-Up Information",
+        "notePlaceholder": "Document analyst observations, follow-up verification, or case context...",
+        "noteValue": "",
+        "addNoteLabel": "Add Note",
+        "existingLabel": "Existing Notes",
+        "notes": [
+          {
+            "author": "Ananya Kulkarni (Demo)",
+            "timestamp": "Dec 23, 2026 · 11:40 UTC (Demo)",
+            "text": "Synthetic note: example follow-up reminder for this demonstration record. No real analyst review, verification, or advisory link occurred."
+          }
+        ]
+      }
+    },
+    "related investigations: two synthetic linked records with approved classifications, masked shared indicators, demo dates, and working /investigations/:id actions": {
+      "pass": true,
+      "detail": {
+        "present": true,
+        "heading": "Related Investigations",
+        "helper": "Linked by shared indicators in this synthetic dataset",
+        "tableVisible": true,
+        "mobileVisible": false,
+        "headers": [
+          "Case ID",
+          "Shared Indicator",
+          "Why Related",
+          "Risk Assessment",
+          "Date",
+          "Action"
+        ],
+        "rows": [
+          {
+            "id": "INV-2026-0361",
+            "shared": "parcel-fee-redelivery[.]com",
+            "why": "Shares the same masked lookalike courier domain in this synthetic dataset.",
+            "risk": "High Risk",
+            "date": "Dec 16, 2026 (Demo)",
+            "actionText": "View Investigation",
+            "actionHref": "/investigations/INV-2026-0361",
+            "actionAria": "View investigation INV-2026-0361"
+          },
+          {
+            "id": "INV-2026-0318",
+            "shared": "+91-98200-****2",
+            "why": "Shares the same masked sender number in this synthetic dataset.",
+            "risk": "Suspicious",
+            "date": "Dec 09, 2026 (Demo)",
+            "actionText": "View Investigation",
+            "actionHref": "/investigations/INV-2026-0318",
+            "actionAria": "View investigation INV-2026-0318"
+          }
+        ],
+        "cards": [
+          {
+            "id": "INV-2026-0361",
+            "risk": "High Risk",
+            "shared": "parcel-fee-redelivery[.]com",
+            "why": "Shares the same masked lookalike courier domain in this synthetic dataset.",
+            "dateLine": "Date: Dec 16, 2026 (Demo)",
+            "actionText": "View Investigation",
+            "actionHref": "/investigations/INV-2026-0361",
+            "actionAria": "View investigation INV-2026-0361",
+            "actionHeight": 0
+          },
+          {
+            "id": "INV-2026-0318",
+            "risk": "Suspicious",
+            "shared": "+91-98200-****2",
+            "why": "Shares the same masked sender number in this synthetic dataset.",
+            "dateLine": "Date: Dec 09, 2026 (Demo)",
+            "actionText": "View Investigation",
+            "actionHref": "/investigations/INV-2026-0318",
+            "actionAria": "View investigation INV-2026-0318",
+            "actionHeight": 0
+          }
+        ],
+        "empty": "",
+        "caption": "Related synthetic demonstration investigations",
+        "mobileLabel": "Related synthetic demonstration investigations"
+      }
+    },
+    "trust and terminology scan (canonical record): approved classification only, no forbidden labels, no invented advisory/source IDs, no sandbox/AI/corroboration claims, no bare \"Completed\", no unmasked phone, synthetic labels present": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "advisoryIdHits": [],
+        "bareCompletedHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true
+      }
+    },
+    "desktop 1440×900: no horizontal overflow, clipped text/controls, or overlapping badges/controls": {
+      "pass": true,
+      "detail": {
+        "vw": 1440,
+        "vh": 900,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainScrollWidth": 1360,
+        "mainClientWidth": 1360,
+        "wrapper": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 2736,
+          "width": 1280,
+          "height": 2656
+        },
+        "header": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 255,
+          "width": 1280,
+          "height": 175
+        },
+        "headerParts": {
+          "back": {
+            "left": 114,
+            "right": 344,
+            "top": 194,
+            "bottom": 230,
+            "width": 230,
+            "height": 36
+          },
+          "export": {
+            "left": 1080,
+            "right": 1257,
+            "top": 194,
+            "bottom": 230,
+            "width": 176,
+            "height": 36
+          },
+          "more": {
+            "left": 1265,
+            "right": 1394,
+            "top": 194,
+            "bottom": 230,
+            "width": 129,
+            "height": 36
+          },
+          "idChip": {
+            "left": 390,
+            "right": 505,
+            "top": 118,
+            "bottom": 140,
+            "width": 116,
+            "height": 22
+          },
+          "statusPill": {
+            "left": 515,
+            "right": 653,
+            "top": 119,
+            "bottom": 139,
+            "width": 138,
+            "height": 20
+          },
+          "demoChip": {
+            "left": 663,
+            "right": 807,
+            "top": 119,
+            "bottom": 139,
+            "width": 145,
+            "height": 20
+          }
+        },
+        "summary": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 395,
+            "bottom": 602,
+            "width": 1280,
+            "height": 207
+          },
+          "padding": "24px",
+          "gridColumns": 5,
+          "riskParts": [
+            {
+              "id": "summary-risk-badge",
+              "left": 139,
+              "right": 242,
+              "top": 420,
+              "bottom": 446,
+              "width": 103,
+              "height": 26
+            },
+            {
+              "id": "summary-evidence-strength",
+              "left": 252,
+              "right": 649,
+              "top": 421,
+              "bottom": 445,
+              "width": 396,
+              "height": 24
+            },
+            {
+              "id": "summary-timestamp",
+              "left": 1005,
+              "right": 1369,
+              "top": 424,
+              "bottom": 442,
+              "width": 364,
+              "height": 18
+            }
+          ],
+          "riskOverlaps": [],
+          "riskInside": true
+        },
+        "artifact": {
+          "evidence": {
+            "left": 135,
+            "right": 1103,
+            "top": 748,
+            "bottom": 770,
+            "width": 968,
+            "height": 21,
+            "scrollWidth": 968,
+            "clientWidth": 968
+          },
+          "summary": {
+            "left": 139,
+            "right": 619,
+            "top": 503,
+            "bottom": 519,
+            "width": 480,
+            "height": 16,
+            "scrollWidth": 480,
+            "clientWidth": 480
+          }
+        },
+        "evidence": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 638,
+            "bottom": 1043,
+            "width": 1280,
+            "height": 404
+          },
+          "metaColumns": 4,
+          "table": {
+            "visible": true,
+            "display": "block",
+            "scrollOk": true,
+            "box": {
+              "left": 114,
+              "right": 1394,
+              "top": 874,
+              "bottom": 1043,
+              "width": 1280,
+              "height": 169
+            },
+            "tableBox": {
+              "left": 115,
+              "right": 1393,
+              "top": 875,
+              "bottom": 1042,
+              "width": 1278,
+              "height": 167
+            }
+          },
+          "mobileListVisible": false,
+          "mobileListBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "findings": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 1079,
+            "bottom": 1601,
+            "width": 1280,
+            "height": 522
+          },
+          "table": {
+            "visible": true,
+            "display": "block",
+            "scrollOk": true,
+            "box": {
+              "left": 114,
+              "right": 1394,
+              "top": 1150,
+              "bottom": 1415,
+              "width": 1280,
+              "height": 266
+            },
+            "tableBox": {
+              "left": 115,
+              "right": 1393,
+              "top": 1151,
+              "bottom": 1414,
+              "width": 1278,
+              "height": 264
+            }
+          },
+          "mobileListVisible": false,
+          "mobileListBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "lanesColumns": 4,
+          "laneBoxes": [
+            {
+              "left": 114,
+              "right": 422,
+              "top": 1431,
+              "bottom": 1601,
+              "width": 308,
+              "height": 170
+            },
+            {
+              "left": 438,
+              "right": 746,
+              "top": 1431,
+              "bottom": 1601,
+              "width": 308,
+              "height": 170
+            },
+            {
+              "left": 762,
+              "right": 1070,
+              "top": 1431,
+              "bottom": 1601,
+              "width": 308,
+              "height": 170
+            },
+            {
+              "left": 1086,
+              "right": 1394,
+              "top": 1431,
+              "bottom": 1601,
+              "width": 308,
+              "height": 170
+            }
+          ]
+        },
+        "timelineGrid": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 1857,
+            "bottom": 2415,
+            "width": 1280,
+            "height": 558
+          },
+          "display": "grid",
+          "columns": 12,
+          "timeline": {
+            "left": 114,
+            "right": 629,
+            "top": 1890,
+            "bottom": 2415,
+            "width": 515,
+            "height": 525
+          },
+          "caseMgmt": {
+            "left": 661,
+            "right": 1394,
+            "top": 1890,
+            "bottom": 2415,
+            "width": 733,
+            "height": 525
+          }
+        },
+        "related": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 2451,
+            "bottom": 2688,
+            "width": 1280,
+            "height": 237
+          },
+          "table": {
+            "visible": true,
+            "display": "block",
+            "scrollOk": true,
+            "box": {
+              "left": 114,
+              "right": 1394,
+              "top": 2522,
+              "bottom": 2688,
+              "width": 1280,
+              "height": 166
+            },
+            "tableBox": {
+              "left": 115,
+              "right": 1393,
+              "top": 2523,
+              "bottom": 2687,
+              "width": 1278,
+              "height": 164
+            }
+          },
+          "mobileListVisible": false,
+          "mobileCardCount": 2,
+          "mobileCards": [
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          ]
+        },
+        "controlsOutsideWrapper": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "desktop 1440×900: risk, terminology, and honesty scan clean (approved classification only, synthetic labels visible, all timestamps/statuses marked Demo, no invented sources or real-analysis claims, no unmasked phone)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "advisoryIdHits": [],
+        "bareCompletedHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true
+      }
+    },
+    "desktop 1440×900: accessibility structure (single h1, heading hierarchy, 7 labelled sections, named form controls, table/card semantics, unique ids, no hidden focusables)": {
+      "pass": true,
+      "detail": {
+        "h1": "Investigation Detail",
+        "h1Count": 1,
+        "h2s": [
+          "Submitted Evidence",
+          "Investigation Findings",
+          "Threat Intelligence References",
+          "Activity Timeline",
+          "Analyst Notes & Case Management",
+          "Related Investigations"
+        ],
+        "h3s": [
+          "Observed Facts",
+          "Analytical Observations (Synthetic)",
+          "External Verified Intelligence",
+          "Unverified Community Claims"
+        ],
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "case-status-select",
+            "tag": "select",
+            "name": "Investigation Status"
+          },
+          {
+            "id": "new-note-input",
+            "tag": "textarea",
+            "name": "Add Internal Note or Follow-Up Information"
+          }
+        ],
+        "dupIds": [],
+        "tables": [
+          {
+            "id": "extracted-table-wrap",
+            "caption": "Synthetic extracted artifacts — demonstration preview",
+            "colCount": 3,
+            "thScopes": [
+              "col",
+              "col",
+              "col"
+            ]
+          },
+          {
+            "id": "findings-table-wrap",
+            "caption": "Synthetic demonstration findings — not real analysis",
+            "colCount": 5,
+            "thScopes": [
+              "col",
+              "col",
+              "col",
+              "col",
+              "col"
+            ]
+          },
+          {
+            "id": "related-table-wrap",
+            "caption": "Related synthetic demonstration investigations",
+            "colCount": 6,
+            "thScopes": [
+              "col",
+              "col",
+              "col",
+              "col",
+              "col",
+              "col"
+            ]
+          }
+        ],
+        "mobileLists": [
+          {
+            "id": "extracted-mobile-list",
+            "exists": true,
+            "visible": false,
+            "label": "Extracted artifacts (synthetic demonstration)"
+          },
+          {
+            "id": "findings-mobile-list",
+            "exists": true,
+            "visible": false,
+            "label": "Investigation findings (synthetic demonstration)"
+          },
+          {
+            "id": "related-mobile-list",
+            "exists": true,
+            "visible": false,
+            "label": "Related synthetic demonstration investigations"
+          }
+        ],
+        "sections": [
+          {
+            "ariaLabel": "Investigation summary",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Submitted evidence",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Investigation findings",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Threat intelligence references",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Investigation activity timeline",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Analyst notes and case management",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Related investigations",
+            "labelledby": null
+          }
+        ],
+        "demoNoticeRole": "note",
+        "riskBadgeInside": true,
+        "hiddenFocusable": 0
+      }
+    },
+    "desktop 1440×900: 1280px column, summary 5-column grid, Stitch tables visible (mobile cards hidden), 4 evidence-lane cards side by side, timeline + case management share a 12-column row, related table visible": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 2736,
+          "width": 1280,
+          "height": 2656
+        },
+        "summary": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 395,
+            "bottom": 602,
+            "width": 1280,
+            "height": 207
+          },
+          "padding": "24px",
+          "gridColumns": 5,
+          "riskParts": [
+            {
+              "id": "summary-risk-badge",
+              "left": 139,
+              "right": 242,
+              "top": 420,
+              "bottom": 446,
+              "width": 103,
+              "height": 26
+            },
+            {
+              "id": "summary-evidence-strength",
+              "left": 252,
+              "right": 649,
+              "top": 421,
+              "bottom": 445,
+              "width": 396,
+              "height": 24
+            },
+            {
+              "id": "summary-timestamp",
+              "left": 1005,
+              "right": 1369,
+              "top": 424,
+              "bottom": 442,
+              "width": 364,
+              "height": 18
+            }
+          ],
+          "riskOverlaps": [],
+          "riskInside": true
+        },
+        "evidence": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 638,
+            "bottom": 1043,
+            "width": 1280,
+            "height": 404
+          },
+          "metaColumns": 4,
+          "table": {
+            "visible": true,
+            "display": "block",
+            "scrollOk": true,
+            "box": {
+              "left": 114,
+              "right": 1394,
+              "top": 874,
+              "bottom": 1043,
+              "width": 1280,
+              "height": 169
+            },
+            "tableBox": {
+              "left": 115,
+              "right": 1393,
+              "top": 875,
+              "bottom": 1042,
+              "width": 1278,
+              "height": 167
+            }
+          },
+          "mobileListVisible": false,
+          "mobileListBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "findings": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 1079,
+            "bottom": 1601,
+            "width": 1280,
+            "height": 522
+          },
+          "table": {
+            "visible": true,
+            "display": "block",
+            "scrollOk": true,
+            "box": {
+              "left": 114,
+              "right": 1394,
+              "top": 1150,
+              "bottom": 1415,
+              "width": 1280,
+              "height": 266
+            },
+            "tableBox": {
+              "left": 115,
+              "right": 1393,
+              "top": 1151,
+              "bottom": 1414,
+              "width": 1278,
+              "height": 264
+            }
+          },
+          "mobileListVisible": false,
+          "mobileListBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "lanesColumns": 4,
+          "laneBoxes": [
+            {
+              "left": 114,
+              "right": 422,
+              "top": 1431,
+              "bottom": 1601,
+              "width": 308,
+              "height": 170
+            },
+            {
+              "left": 438,
+              "right": 746,
+              "top": 1431,
+              "bottom": 1601,
+              "width": 308,
+              "height": 170
+            },
+            {
+              "left": 762,
+              "right": 1070,
+              "top": 1431,
+              "bottom": 1601,
+              "width": 308,
+              "height": 170
+            },
+            {
+              "left": 1086,
+              "right": 1394,
+              "top": 1431,
+              "bottom": 1601,
+              "width": 308,
+              "height": 170
+            }
+          ]
+        },
+        "timelineGrid": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 1857,
+            "bottom": 2415,
+            "width": 1280,
+            "height": 558
+          },
+          "display": "grid",
+          "columns": 12,
+          "timeline": {
+            "left": 114,
+            "right": 629,
+            "top": 1890,
+            "bottom": 2415,
+            "width": 515,
+            "height": 525
+          },
+          "caseMgmt": {
+            "left": 661,
+            "right": 1394,
+            "top": 1890,
+            "bottom": 2415,
+            "width": 733,
+            "height": 525
+          }
+        },
+        "related": {
+          "box": {
+            "left": 114,
+            "right": 1394,
+            "top": 2451,
+            "bottom": 2688,
+            "width": 1280,
+            "height": 237
+          },
+          "table": {
+            "visible": true,
+            "display": "block",
+            "scrollOk": true,
+            "box": {
+              "left": 114,
+              "right": 1394,
+              "top": 2522,
+              "bottom": 2688,
+              "width": 1280,
+              "height": 166
+            },
+            "tableBox": {
+              "left": 115,
+              "right": 1393,
+              "top": 2523,
+              "bottom": 2687,
+              "width": 1278,
+              "height": 164
+            }
+          },
+          "mobileListVisible": false,
+          "mobileCardCount": 2,
+          "mobileCards": [
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          ]
+        },
+        "headerParts": {
+          "back": {
+            "left": 114,
+            "right": 344,
+            "top": 194,
+            "bottom": 230,
+            "width": 230,
+            "height": 36
+          },
+          "export": {
+            "left": 1080,
+            "right": 1257,
+            "top": 194,
+            "bottom": 230,
+            "width": 176,
+            "height": 36
+          },
+          "more": {
+            "left": 1265,
+            "right": 1394,
+            "top": 194,
+            "bottom": 230,
+            "width": 129,
+            "height": 36
+          },
+          "idChip": {
+            "left": 390,
+            "right": 505,
+            "top": 118,
+            "bottom": 140,
+            "width": 116,
+            "height": 22
+          },
+          "statusPill": {
+            "left": 515,
+            "right": 653,
+            "top": 119,
+            "bottom": 139,
+            "width": 138,
+            "height": 20
+          },
+          "demoChip": {
+            "left": 663,
+            "right": 807,
+            "top": 119,
+            "bottom": 139,
+            "width": 145,
+            "height": 20
+          }
+        },
+        "statusSelect": {
+          "left": 682,
+          "right": 1096,
+          "top": 1969,
+          "bottom": 2005,
+          "width": 414,
+          "height": 36
+        },
+        "noteInput": {
+          "left": 682,
+          "right": 1373,
+          "top": 2144,
+          "bottom": 2206,
+          "width": 691,
+          "height": 62
+        }
+      }
+    },
+    "More actions menu: labelled menu with Copy Case ID / Mark as Reviewed / Archive Investigation (separator before Archive), first item auto-focused, fits viewport, Escape closes and restores focus to trigger": {
+      "pass": true,
+      "detail": {
+        "menuOpen": {
+          "label": "More actions",
+          "items": [
+            {
+              "text": "Copy Case ID",
+              "h": 34,
+              "focused": true
+            },
+            {
+              "text": "Mark as Reviewed",
+              "h": 34,
+              "focused": false
+            },
+            {
+              "text": "Archive Investigation",
+              "h": 34,
+              "focused": false
+            }
+          ],
+          "fitViewport": true,
+          "separatorCount": 1,
+          "triggerExpanded": "true"
+        },
+        "menuAfterEscape": {
+          "menu": false,
+          "expanded": "false",
+          "focusOnTrigger": true
+        }
+      }
+    },
+    "Archive confirmation dialog: Stitch title/copy with honest local-only body, Cancel + Confirm Archive actions, focus trap, Escape closes, focus returns to trigger, body scroll lock released": {
+      "pass": true,
+      "detail": {
+        "archiveModalOpen": {
+          "ariaModal": "true",
+          "title": "Archive Investigation?",
+          "paragraphs": [
+            "Archiving INV-2026-0394 in this demonstration preview would only affect local preview state. Nothing is deleted, archived, or stored, and no audit records exist."
+          ],
+          "buttons": [
+            "Close dialog",
+            "Cancel",
+            "Confirm Archive"
+          ],
+          "fitsViewport": true,
+          "bodyOverflow": "hidden",
+          "focusInside": true
+        },
+        "archiveTrapOk": true,
+        "archiveAfterEscape": {
+          "dialog": false,
+          "focusOnTrigger": true,
+          "bodyOverflow": ""
+        }
+      }
+    },
+    "submitted evidence attachment preview: Expand attachment reveals the labelled synthetic redacted transcript and Hide attachment collapses it; click and keyboard Enter toggle aria-expanded/hidden state": {
+      "pass": true,
+      "detail": {
+        "rawOpen": {
+          "expanded": "true",
+          "label": "Hide attachment",
+          "hidden": false,
+          "visible": true,
+          "previewLabel": "Synthetic Redacted Attachment Preview — courier-sms-capture.txt",
+          "previewText": "\"Parcel #PKG-****41 is held at customs. Confirm redelivery fee ($2.95) within 12 hours at https://parcel-fee-redelivery[.]com/track?ref=pkg_****41 or item will be returned.\" (synthetic sample)"
+        },
+        "rawKbCollapsed": {
+          "expanded": "false",
+          "hidden": true,
+          "label": "Expand attachment"
+        },
+        "rawKbExpanded": {
+          "expanded": "true",
+          "hidden": false
+        }
+      }
+    },
+    "results actions: Copy artifact, Export (honest unavailable toast, no download), and More actions Copy Case ID work with exact values, return focus to the trigger, and make no network calls": {
+      "pass": true,
+      "detail": {
+        "copyArtifact": {
+          "copied": [
+            "https://parcel-fee-redelivery[.]com/track?ref=pkg_****41"
+          ],
+          "toasts": [
+            "Submitted artifact copied to clipboard."
+          ]
+        },
+        "exportState": {
+          "toasts": [
+            "Submitted artifact copied to clipboard.",
+            "Demonstration preview: export is unavailable, so no file was generated."
+          ],
+          "downloadCount": 0
+        },
+        "menuCopy": {
+          "copied": [
+            "https://parcel-fee-redelivery[.]com/track?ref=pkg_****41",
+            "INV-2026-0394"
+          ],
+          "menu": false,
+          "focusOnTrigger": true,
+          "toasts": [
+            "Submitted artifact copied to clipboard.",
+            "Demonstration preview: export is unavailable, so no file was generated.",
+            "Case ID copied to clipboard."
+          ]
+        },
+        "downloadEvents": []
+      }
+    },
+    "Mark as Reviewed (menu + button) appends one local \"Marked as reviewed\" timeline entry (Just now (Demo)) with honest toast, ignores repeated clicks, and never persists": {
+      "pass": true,
+      "detail": {
+        "timelineAfterMenuMark": [
+          {
+            "title": "Marked as reviewed",
+            "description": "Case marked as reviewed in this local demonstration preview. Nothing was saved.",
+            "timestamp": "Just now (Demo)",
+            "dotPrimary": true
+          },
+          {
+            "title": "Demo review state set",
+            "description": "Reference status Completed (Demo) recorded in fixture data. No real triage or analyst review occurred.",
+            "timestamp": "Dec 24, 2026 · 14:05 UTC (Demo)",
+            "dotPrimary": false
+          }
+        ],
+        "markToasts": [
+          "Demonstration preview: export is unavailable, so no file was generated.",
+          "Case ID copied to clipboard.",
+          "Marked as reviewed in this preview only — nothing is stored."
+        ],
+        "countAfterRepeatedClick": 6,
+        "markAgainToasts": [
+          "Case ID copied to clipboard.",
+          "Marked as reviewed in this preview only — nothing is stored.",
+          "Already marked as reviewed in this preview."
+        ]
+      }
+    },
+    "Update Status: changing the select and pressing Update Status updates header pill + summary status locally, prepends timeline entry and shows honest local-only toast": {
+      "pass": true,
+      "detail": {
+        "statusPill": "Requires Review (Demo)",
+        "summaryStatus": "Requires Review (Demo)",
+        "firstTimeline": {
+          "title": "Investigation status updated",
+          "description": "Status changed to Requires Review (Demo) in this local demonstration preview.",
+          "timestamp": "Just now (Demo)",
+          "dotPrimary": true
+        },
+        "timelineCount": 7,
+        "statusToasts": [
+          "Marked as reviewed in this preview only — nothing is stored.",
+          "Already marked as reviewed in this preview.",
+          "Status set to Requires Review (Demo) in this preview only — nothing is stored."
+        ]
+      }
+    },
+    "Add Internal Note: blank input is ignored; a real note prepends a local note (Clear textarea, demo author/timestamp) and timeline entry with honest toast": {
+      "pass": true,
+      "detail": {
+        "blankNotesCount": 1,
+        "blankTimelineCount": 7,
+        "notes": [
+          {
+            "author": "Ananya Kulkarni (Demo)",
+            "timestamp": "Just now (Demo)",
+            "text": "Synthetic follow-up note for preview."
+          },
+          {
+            "author": "Ananya Kulkarni (Demo)",
+            "timestamp": "Dec 23, 2026 · 11:40 UTC (Demo)",
+            "text": "Synthetic note: example follow-up reminder for this demonstration record. No real analyst review, verification, or advisory link occurred."
+          }
+        ],
+        "noteValueAfter": "",
+        "firstTimeline": {
+          "title": "Internal note added",
+          "description": "Follow-up note recorded in this local demonstration preview. Nothing was saved.",
+          "timestamp": "Just now (Demo)",
+          "dotPrimary": true
+        },
+        "noteToasts": [
+          "Already marked as reviewed in this preview.",
+          "Status set to Requires Review (Demo) in this preview only — nothing is stored.",
+          "Internal note added to this preview only — nothing is stored."
+        ]
+      }
+    },
+    "Archive from More actions: menu closes before dialog opens, Cancel restores focus to More actions trigger; Confirm Archive closes dialog, restores focus to the Case Management trigger, shows honest local-only toast, and leaves status/timeline untouched": {
+      "pass": true,
+      "detail": {
+        "archiveFromMenu": {
+          "menu": false,
+          "dialog": true,
+          "focusInside": true
+        },
+        "archiveAfterCancel": {
+          "dialog": false,
+          "focusOnTrigger": true,
+          "bodyOverflow": ""
+        },
+        "archiveFocus": {
+          "dialog": false,
+          "focusOnTrigger": true,
+          "bodyOverflow": ""
+        },
+        "archiveToasts": [
+          "Demonstration preview: archive state is local only — nothing was removed or stored."
+        ],
+        "timelineCount": 8,
+        "status": "Requires Review (Demo)"
+      }
+    },
+    "local-only interactions runtime: zero fetch/XHR/beacon calls, no new resource entries, and no download events across menu, modal, status, note, archive, and copy actions": {
+      "pass": true,
+      "detail": {
+        "interactionSpy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 118,
+          "resourceAfter": 118
+        },
+        "downloadEvents": []
+      }
+    },
+    "no backend persistence: reloading the detail route restores fixture defaults — status Completed (Demo), 5 timeline entries, 1 note, empty note textarea": {
+      "pass": true,
+      "detail": {
+        "statusPill": "Completed (Demo)",
+        "summaryStatus": "Completed (Demo)",
+        "select": "Completed (Demo)",
+        "timelineCount": 5,
+        "timelineFirst": "Demo review state set",
+        "notesCount": 1
+      }
+    },
+    "tablet 768×1024: no horizontal overflow, clipped text/controls, or overlapping badges/controls": {
+      "pass": true,
+      "detail": {
+        "vw": 768,
+        "vh": 1024,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "mainScrollWidth": 768,
+        "mainClientWidth": 768,
+        "wrapper": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 4169,
+          "width": 720,
+          "height": 4089
+        },
+        "header": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 289,
+          "width": 720,
+          "height": 209
+        },
+        "headerParts": {
+          "back": {
+            "left": 24,
+            "right": 254,
+            "top": 228,
+            "bottom": 264,
+            "width": 230,
+            "height": 36
+          },
+          "export": {
+            "left": 430,
+            "right": 607,
+            "top": 228,
+            "bottom": 264,
+            "width": 176,
+            "height": 36
+          },
+          "more": {
+            "left": 615,
+            "right": 744,
+            "top": 228,
+            "bottom": 264,
+            "width": 129,
+            "height": 36
+          },
+          "idChip": {
+            "left": 300,
+            "right": 415,
+            "top": 118,
+            "bottom": 140,
+            "width": 116,
+            "height": 22
+          },
+          "statusPill": {
+            "left": 425,
+            "right": 563,
+            "top": 119,
+            "bottom": 139,
+            "width": 138,
+            "height": 20
+          },
+          "demoChip": {
+            "left": 573,
+            "right": 717,
+            "top": 119,
+            "bottom": 139,
+            "width": 145,
+            "height": 20
+          }
+        },
+        "summary": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 450,
+            "bottom": 807,
+            "width": 720,
+            "height": 356
+          },
+          "padding": "24px",
+          "gridColumns": 2,
+          "riskParts": [
+            {
+              "id": "summary-risk-badge",
+              "left": 49,
+              "right": 152,
+              "top": 475,
+              "bottom": 501,
+              "width": 103,
+              "height": 26
+            },
+            {
+              "id": "summary-evidence-strength",
+              "left": 49,
+              "right": 433,
+              "top": 511,
+              "bottom": 549,
+              "width": 384,
+              "height": 38
+            },
+            {
+              "id": "summary-timestamp",
+              "left": 445,
+              "right": 719,
+              "top": 494,
+              "bottom": 530,
+              "width": 274,
+              "height": 36
+            }
+          ],
+          "riskOverlaps": [],
+          "riskInside": true
+        },
+        "artifact": {
+          "evidence": {
+            "left": 45,
+            "right": 453,
+            "top": 953,
+            "bottom": 995,
+            "width": 408,
+            "height": 42,
+            "scrollWidth": 408,
+            "clientWidth": 408
+          },
+          "summary": {
+            "left": 49,
+            "right": 374,
+            "top": 606,
+            "bottom": 638,
+            "width": 325,
+            "height": 32,
+            "scrollWidth": 325,
+            "clientWidth": 325
+          }
+        },
+        "evidence": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 843,
+            "bottom": 1336,
+            "width": 720,
+            "height": 493
+          },
+          "metaColumns": 2,
+          "table": {
+            "visible": true,
+            "display": "block",
+            "scrollOk": true,
+            "box": {
+              "left": 24,
+              "right": 744,
+              "top": 1153,
+              "bottom": 1336,
+              "width": 720,
+              "height": 183
+            },
+            "tableBox": {
+              "left": 25,
+              "right": 743,
+              "top": 1154,
+              "bottom": 1335,
+              "width": 718,
+              "height": 181
+            }
+          },
+          "mobileListVisible": false,
+          "mobileListBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "findings": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 1372,
+            "bottom": 2242,
+            "width": 720,
+            "height": 870
+          },
+          "table": {
+            "visible": true,
+            "display": "block",
+            "scrollOk": true,
+            "box": {
+              "left": 24,
+              "right": 744,
+              "top": 1443,
+              "bottom": 1913,
+              "width": 720,
+              "height": 470
+            },
+            "tableBox": {
+              "left": 25,
+              "right": 743,
+              "top": 1444,
+              "bottom": 1912,
+              "width": 718,
+              "height": 468
+            }
+          },
+          "mobileListVisible": false,
+          "mobileListBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "lanesColumns": 2,
+          "laneBoxes": [
+            {
+              "left": 24,
+              "right": 376,
+              "top": 1929,
+              "bottom": 2098,
+              "width": 352,
+              "height": 170
+            },
+            {
+              "left": 392,
+              "right": 744,
+              "top": 1929,
+              "bottom": 2098,
+              "width": 352,
+              "height": 170
+            },
+            {
+              "left": 24,
+              "right": 376,
+              "top": 2114,
+              "bottom": 2242,
+              "width": 352,
+              "height": 127
+            },
+            {
+              "left": 392,
+              "right": 744,
+              "top": 2114,
+              "bottom": 2242,
+              "width": 352,
+              "height": 127
+            }
+          ]
+        },
+        "timelineGrid": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 2567,
+            "bottom": 3576,
+            "width": 720,
+            "height": 1009
+          },
+          "display": "grid",
+          "columns": 1,
+          "timeline": {
+            "left": 24,
+            "right": 744,
+            "top": 2600,
+            "bottom": 3020,
+            "width": 720,
+            "height": 420
+          },
+          "caseMgmt": {
+            "left": 24,
+            "right": 744,
+            "top": 3052,
+            "bottom": 3576,
+            "width": 720,
+            "height": 524
+          }
+        },
+        "related": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 3612,
+            "bottom": 4121,
+            "width": 720,
+            "height": 509
+          },
+          "table": {
+            "visible": false,
+            "display": "none",
+            "scrollOk": true,
+            "box": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tableBox": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          },
+          "mobileListVisible": true,
+          "mobileCardCount": 2,
+          "mobileCards": [
+            {
+              "left": 24,
+              "right": 744,
+              "top": 3683,
+              "bottom": 3894,
+              "width": 720,
+              "height": 211
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 3910,
+              "bottom": 4121,
+              "width": 720,
+              "height": 211
+            }
+          ]
+        },
+        "controlsOutsideWrapper": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "tablet 768×1024: risk, terminology, and honesty scan clean (approved classification only, synthetic labels visible, all timestamps/statuses marked Demo, no invented sources or real-analysis claims, no unmasked phone)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "advisoryIdHits": [],
+        "bareCompletedHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true
+      }
+    },
+    "tablet 768×1024: accessibility structure (single h1, heading hierarchy, 7 labelled sections, named form controls, table/card semantics, unique ids, no hidden focusables)": {
+      "pass": true,
+      "detail": {
+        "h1": "Investigation Detail",
+        "h1Count": 1,
+        "h2s": [
+          "Submitted Evidence",
+          "Investigation Findings",
+          "Threat Intelligence References",
+          "Activity Timeline",
+          "Analyst Notes & Case Management",
+          "Related Investigations"
+        ],
+        "h3s": [
+          "Observed Facts",
+          "Analytical Observations (Synthetic)",
+          "External Verified Intelligence",
+          "Unverified Community Claims"
+        ],
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "case-status-select",
+            "tag": "select",
+            "name": "Investigation Status"
+          },
+          {
+            "id": "new-note-input",
+            "tag": "textarea",
+            "name": "Add Internal Note or Follow-Up Information"
+          }
+        ],
+        "dupIds": [],
+        "tables": [
+          {
+            "id": "extracted-table-wrap",
+            "caption": "Synthetic extracted artifacts — demonstration preview",
+            "colCount": 3,
+            "thScopes": [
+              "col",
+              "col",
+              "col"
+            ]
+          },
+          {
+            "id": "findings-table-wrap",
+            "caption": "Synthetic demonstration findings — not real analysis",
+            "colCount": 5,
+            "thScopes": [
+              "col",
+              "col",
+              "col",
+              "col",
+              "col"
+            ]
+          }
+        ],
+        "mobileLists": [
+          {
+            "id": "extracted-mobile-list",
+            "exists": true,
+            "visible": false,
+            "label": "Extracted artifacts (synthetic demonstration)"
+          },
+          {
+            "id": "findings-mobile-list",
+            "exists": true,
+            "visible": false,
+            "label": "Investigation findings (synthetic demonstration)"
+          },
+          {
+            "id": "related-mobile-list",
+            "exists": true,
+            "visible": true,
+            "label": "Related synthetic demonstration investigations"
+          }
+        ],
+        "sections": [
+          {
+            "ariaLabel": "Investigation summary",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Submitted evidence",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Investigation findings",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Threat intelligence references",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Investigation activity timeline",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Analyst notes and case management",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Related investigations",
+            "labelledby": null
+          }
+        ],
+        "demoNoticeRole": "note",
+        "riskBadgeInside": true,
+        "hiddenFocusable": 0
+      }
+    },
+    "tablet 768×1024: 720px column; summary 2-column grid; extracted + findings tables fit without horizontal scroll; lanes 2×2; timeline/case stack; Related Investigations uses stacked cards": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 24,
+          "right": 744,
+          "top": 80,
+          "bottom": 4169,
+          "width": 720,
+          "height": 4089
+        },
+        "summary": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 450,
+            "bottom": 807,
+            "width": 720,
+            "height": 356
+          },
+          "padding": "24px",
+          "gridColumns": 2,
+          "riskParts": [
+            {
+              "id": "summary-risk-badge",
+              "left": 49,
+              "right": 152,
+              "top": 475,
+              "bottom": 501,
+              "width": 103,
+              "height": 26
+            },
+            {
+              "id": "summary-evidence-strength",
+              "left": 49,
+              "right": 433,
+              "top": 511,
+              "bottom": 549,
+              "width": 384,
+              "height": 38
+            },
+            {
+              "id": "summary-timestamp",
+              "left": 445,
+              "right": 719,
+              "top": 494,
+              "bottom": 530,
+              "width": 274,
+              "height": 36
+            }
+          ],
+          "riskOverlaps": [],
+          "riskInside": true
+        },
+        "evidence": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 843,
+            "bottom": 1336,
+            "width": 720,
+            "height": 493
+          },
+          "metaColumns": 2,
+          "table": {
+            "visible": true,
+            "display": "block",
+            "scrollOk": true,
+            "box": {
+              "left": 24,
+              "right": 744,
+              "top": 1153,
+              "bottom": 1336,
+              "width": 720,
+              "height": 183
+            },
+            "tableBox": {
+              "left": 25,
+              "right": 743,
+              "top": 1154,
+              "bottom": 1335,
+              "width": 718,
+              "height": 181
+            }
+          },
+          "mobileListVisible": false,
+          "mobileListBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "findings": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 1372,
+            "bottom": 2242,
+            "width": 720,
+            "height": 870
+          },
+          "table": {
+            "visible": true,
+            "display": "block",
+            "scrollOk": true,
+            "box": {
+              "left": 24,
+              "right": 744,
+              "top": 1443,
+              "bottom": 1913,
+              "width": 720,
+              "height": 470
+            },
+            "tableBox": {
+              "left": 25,
+              "right": 743,
+              "top": 1444,
+              "bottom": 1912,
+              "width": 718,
+              "height": 468
+            }
+          },
+          "mobileListVisible": false,
+          "mobileListBox": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "lanesColumns": 2,
+          "laneBoxes": [
+            {
+              "left": 24,
+              "right": 376,
+              "top": 1929,
+              "bottom": 2098,
+              "width": 352,
+              "height": 170
+            },
+            {
+              "left": 392,
+              "right": 744,
+              "top": 1929,
+              "bottom": 2098,
+              "width": 352,
+              "height": 170
+            },
+            {
+              "left": 24,
+              "right": 376,
+              "top": 2114,
+              "bottom": 2242,
+              "width": 352,
+              "height": 127
+            },
+            {
+              "left": 392,
+              "right": 744,
+              "top": 2114,
+              "bottom": 2242,
+              "width": 352,
+              "height": 127
+            }
+          ]
+        },
+        "timelineGrid": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 2567,
+            "bottom": 3576,
+            "width": 720,
+            "height": 1009
+          },
+          "display": "grid",
+          "columns": 1,
+          "timeline": {
+            "left": 24,
+            "right": 744,
+            "top": 2600,
+            "bottom": 3020,
+            "width": 720,
+            "height": 420
+          },
+          "caseMgmt": {
+            "left": 24,
+            "right": 744,
+            "top": 3052,
+            "bottom": 3576,
+            "width": 720,
+            "height": 524
+          }
+        },
+        "related": {
+          "box": {
+            "left": 24,
+            "right": 744,
+            "top": 3612,
+            "bottom": 4121,
+            "width": 720,
+            "height": 509
+          },
+          "table": {
+            "visible": false,
+            "display": "none",
+            "scrollOk": true,
+            "box": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tableBox": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          },
+          "mobileListVisible": true,
+          "mobileCardCount": 2,
+          "mobileCards": [
+            {
+              "left": 24,
+              "right": 744,
+              "top": 3683,
+              "bottom": 3894,
+              "width": 720,
+              "height": 211
+            },
+            {
+              "left": 24,
+              "right": 744,
+              "top": 3910,
+              "bottom": 4121,
+              "width": 720,
+              "height": 211
+            }
+          ]
+        },
+        "headerParts": {
+          "back": {
+            "left": 24,
+            "right": 254,
+            "top": 228,
+            "bottom": 264,
+            "width": 230,
+            "height": 36
+          },
+          "export": {
+            "left": 430,
+            "right": 607,
+            "top": 228,
+            "bottom": 264,
+            "width": 176,
+            "height": 36
+          },
+          "more": {
+            "left": 615,
+            "right": 744,
+            "top": 228,
+            "bottom": 264,
+            "width": 129,
+            "height": 36
+          },
+          "idChip": {
+            "left": 300,
+            "right": 415,
+            "top": 118,
+            "bottom": 140,
+            "width": 116,
+            "height": 22
+          },
+          "statusPill": {
+            "left": 425,
+            "right": 563,
+            "top": 119,
+            "bottom": 139,
+            "width": 138,
+            "height": 20
+          },
+          "demoChip": {
+            "left": 573,
+            "right": 717,
+            "top": 119,
+            "bottom": 139,
+            "width": 145,
+            "height": 20
+          }
+        },
+        "controls": [
+          {
+            "tag": "a",
+            "id": null,
+            "w": 58,
+            "h": 14
+          },
+          {
+            "tag": "a",
+            "id": null,
+            "w": 128,
+            "h": 14
+          },
+          {
+            "tag": "a",
+            "id": "back-to-history-btn",
+            "w": 230,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": "export-case-btn",
+            "w": 176,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": "more-actions-btn",
+            "w": 129,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": "copy-evidence-btn",
+            "w": 80,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "id": "toggle-raw-btn",
+            "w": 166,
+            "h": 32
+          },
+          {
+            "tag": "a",
+            "id": "view-advisory-link",
+            "w": 136,
+            "h": 32
+          },
+          {
+            "tag": "select",
+            "id": "case-status-select",
+            "w": 401,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": "update-status-btn",
+            "w": 116,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": "mark-reviewed-btn",
+            "w": 141,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "id": "archive-case-btn",
+            "w": 155,
+            "h": 32
+          },
+          {
+            "tag": "textarea",
+            "id": "new-note-input",
+            "w": 678,
+            "h": 62
+          },
+          {
+            "tag": "button",
+            "id": "add-note-btn",
+            "w": 87,
+            "h": 32
+          },
+          {
+            "tag": "a",
+            "id": null,
+            "w": 138,
+            "h": 32
+          },
+          {
+            "tag": "a",
+            "id": null,
+            "w": 138,
+            "h": 32
+          }
+        ]
+      }
+    },
+    "mobile 390×844: no horizontal overflow, clipped text/controls, or overlapping badges/controls": {
+      "pass": true,
+      "detail": {
+        "vw": 390,
+        "vh": 844,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "mainScrollWidth": 390,
+        "mainClientWidth": 390,
+        "wrapper": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 6356,
+          "width": 342,
+          "height": 6276
+        },
+        "header": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 465,
+          "width": 342,
+          "height": 385
+        },
+        "headerParts": {
+          "back": {
+            "left": 24,
+            "right": 254,
+            "top": 340,
+            "bottom": 384,
+            "width": 230,
+            "height": 44
+          },
+          "export": {
+            "left": 24,
+            "right": 200,
+            "top": 396,
+            "bottom": 440,
+            "width": 176,
+            "height": 44
+          },
+          "more": {
+            "left": 208,
+            "right": 338,
+            "top": 396,
+            "bottom": 440,
+            "width": 129,
+            "height": 44
+          },
+          "idChip": {
+            "left": 24,
+            "right": 140,
+            "top": 188,
+            "bottom": 210,
+            "width": 116,
+            "height": 22
+          },
+          "statusPill": {
+            "left": 150,
+            "right": 287,
+            "top": 189,
+            "bottom": 209,
+            "width": 138,
+            "height": 20
+          },
+          "demoChip": {
+            "left": 24,
+            "right": 169,
+            "top": 220,
+            "bottom": 240,
+            "width": 145,
+            "height": 20
+          }
+        },
+        "summary": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 732,
+            "bottom": 1311,
+            "width": 342,
+            "height": 579
+          },
+          "padding": "24px",
+          "gridColumns": 1,
+          "riskParts": [
+            {
+              "id": "summary-risk-badge",
+              "left": 49,
+              "right": 152,
+              "top": 757,
+              "bottom": 783,
+              "width": 103,
+              "height": 26
+            },
+            {
+              "id": "summary-evidence-strength",
+              "left": 49,
+              "right": 341,
+              "top": 793,
+              "bottom": 831,
+              "width": 292,
+              "height": 38
+            },
+            {
+              "id": "summary-timestamp",
+              "left": 49,
+              "right": 341,
+              "top": 843,
+              "bottom": 879,
+              "width": 292,
+              "height": 36
+            }
+          ],
+          "riskOverlaps": [],
+          "riskInside": true
+        },
+        "artifact": {
+          "evidence": {
+            "left": 45,
+            "right": 345,
+            "top": 1501,
+            "bottom": 1543,
+            "width": 300,
+            "height": 42,
+            "scrollWidth": 300,
+            "clientWidth": 300
+          },
+          "summary": {
+            "left": 49,
+            "right": 341,
+            "top": 936,
+            "bottom": 968,
+            "width": 292,
+            "height": 32,
+            "scrollWidth": 292,
+            "clientWidth": 292
+          }
+        },
+        "evidence": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 1347,
+            "bottom": 2163,
+            "width": 342,
+            "height": 816
+          },
+          "metaColumns": 1,
+          "table": {
+            "visible": false,
+            "display": "none",
+            "scrollOk": true,
+            "box": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tableBox": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          },
+          "mobileListVisible": true,
+          "mobileListBox": {
+            "left": 24,
+            "right": 366,
+            "top": 1867,
+            "bottom": 2163,
+            "width": 342,
+            "height": 296
+          }
+        },
+        "findings": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 2199,
+            "bottom": 3720,
+            "width": 342,
+            "height": 1521
+          },
+          "table": {
+            "visible": false,
+            "display": "none",
+            "scrollOk": true,
+            "box": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tableBox": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          },
+          "mobileListVisible": true,
+          "mobileListBox": {
+            "left": 24,
+            "right": 366,
+            "top": 2304,
+            "bottom": 3083,
+            "width": 342,
+            "height": 779
+          },
+          "lanesColumns": 1,
+          "laneBoxes": [
+            {
+              "left": 24,
+              "right": 366,
+              "top": 3099,
+              "bottom": 3269,
+              "width": 342,
+              "height": 170
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 3285,
+              "bottom": 3433,
+              "width": 342,
+              "height": 149
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 3449,
+              "bottom": 3576,
+              "width": 342,
+              "height": 127
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 3592,
+              "bottom": 3720,
+              "width": 342,
+              "height": 127
+            }
+          ]
+        },
+        "timelineGrid": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 4224,
+            "bottom": 5602,
+            "width": 342,
+            "height": 1378
+          },
+          "display": "grid",
+          "columns": 1,
+          "timeline": {
+            "left": 24,
+            "right": 366,
+            "top": 4257,
+            "bottom": 4846,
+            "width": 342,
+            "height": 589
+          },
+          "caseMgmt": {
+            "left": 24,
+            "right": 366,
+            "top": 4878,
+            "bottom": 5602,
+            "width": 342,
+            "height": 725
+          }
+        },
+        "related": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 5638,
+            "bottom": 6308,
+            "width": 342,
+            "height": 670
+          },
+          "table": {
+            "visible": false,
+            "display": "none",
+            "scrollOk": true,
+            "box": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tableBox": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          },
+          "mobileListVisible": true,
+          "mobileCardCount": 2,
+          "mobileCards": [
+            {
+              "left": 24,
+              "right": 366,
+              "top": 5743,
+              "bottom": 6018,
+              "width": 342,
+              "height": 274
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 6034,
+              "bottom": 6308,
+              "width": 342,
+              "height": 274
+            }
+          ]
+        },
+        "controlsOutsideWrapper": [],
+        "overlapPairs": [],
+        "clippedText": [],
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "mobile 390×844: risk, terminology, and honesty scan clean (approved classification only, synthetic labels visible, all timestamps/statuses marked Demo, no invented sources or real-analysis claims, no unmasked phone)": {
+      "pass": true,
+      "detail": {
+        "forbiddenHits": [],
+        "badHits": [],
+        "aiHits": [],
+        "advisoryIdHits": [],
+        "bareCompletedHits": [],
+        "fullPhoneLeak": false,
+        "devSwitcher": false,
+        "hasDemoChip": true,
+        "hasDemoNotice": true,
+        "hasSyntheticWord": true
+      }
+    },
+    "mobile 390×844: accessibility structure (single h1, heading hierarchy, 7 labelled sections, named form controls, table/card semantics, unique ids, no hidden focusables)": {
+      "pass": true,
+      "detail": {
+        "h1": "Investigation Detail",
+        "h1Count": 1,
+        "h2s": [
+          "Submitted Evidence",
+          "Investigation Findings",
+          "Threat Intelligence References",
+          "Activity Timeline",
+          "Analyst Notes & Case Management",
+          "Related Investigations"
+        ],
+        "h3s": [
+          "Impersonated courier domain",
+          "Low-fee credential lure",
+          "Sender origin pattern",
+          "Observed Facts",
+          "Analytical Observations (Synthetic)",
+          "External Verified Intelligence",
+          "Unverified Community Claims"
+        ],
+        "unnamed": [],
+        "formControls": [
+          {
+            "id": "case-status-select",
+            "tag": "select",
+            "name": "Investigation Status"
+          },
+          {
+            "id": "new-note-input",
+            "tag": "textarea",
+            "name": "Add Internal Note or Follow-Up Information"
+          }
+        ],
+        "dupIds": [],
+        "tables": [],
+        "mobileLists": [
+          {
+            "id": "extracted-mobile-list",
+            "exists": true,
+            "visible": true,
+            "label": "Extracted artifacts (synthetic demonstration)"
+          },
+          {
+            "id": "findings-mobile-list",
+            "exists": true,
+            "visible": true,
+            "label": "Investigation findings (synthetic demonstration)"
+          },
+          {
+            "id": "related-mobile-list",
+            "exists": true,
+            "visible": true,
+            "label": "Related synthetic demonstration investigations"
+          }
+        ],
+        "sections": [
+          {
+            "ariaLabel": "Investigation summary",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Submitted evidence",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Investigation findings",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Threat intelligence references",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Investigation activity timeline",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Analyst notes and case management",
+            "labelledby": null
+          },
+          {
+            "ariaLabel": "Related investigations",
+            "labelledby": null
+          }
+        ],
+        "demoNoticeRole": "note",
+        "riskBadgeInside": true,
+        "hiddenFocusable": 0
+      }
+    },
+    "mobile 390×844: 342px column; all three tables replaced by readable stacked cards; summary 1 column; lanes stack; timeline/case stack; long masked artifacts wrap inside cards": {
+      "pass": true,
+      "detail": {
+        "wrapper": {
+          "left": 24,
+          "right": 366,
+          "top": 80,
+          "bottom": 6356,
+          "width": 342,
+          "height": 6276
+        },
+        "summary": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 732,
+            "bottom": 1311,
+            "width": 342,
+            "height": 579
+          },
+          "padding": "24px",
+          "gridColumns": 1,
+          "riskParts": [
+            {
+              "id": "summary-risk-badge",
+              "left": 49,
+              "right": 152,
+              "top": 757,
+              "bottom": 783,
+              "width": 103,
+              "height": 26
+            },
+            {
+              "id": "summary-evidence-strength",
+              "left": 49,
+              "right": 341,
+              "top": 793,
+              "bottom": 831,
+              "width": 292,
+              "height": 38
+            },
+            {
+              "id": "summary-timestamp",
+              "left": 49,
+              "right": 341,
+              "top": 843,
+              "bottom": 879,
+              "width": 292,
+              "height": 36
+            }
+          ],
+          "riskOverlaps": [],
+          "riskInside": true
+        },
+        "evidence": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 1347,
+            "bottom": 2163,
+            "width": 342,
+            "height": 816
+          },
+          "metaColumns": 1,
+          "table": {
+            "visible": false,
+            "display": "none",
+            "scrollOk": true,
+            "box": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tableBox": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          },
+          "mobileListVisible": true,
+          "mobileListBox": {
+            "left": 24,
+            "right": 366,
+            "top": 1867,
+            "bottom": 2163,
+            "width": 342,
+            "height": 296
+          }
+        },
+        "findings": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 2199,
+            "bottom": 3720,
+            "width": 342,
+            "height": 1521
+          },
+          "table": {
+            "visible": false,
+            "display": "none",
+            "scrollOk": true,
+            "box": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tableBox": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          },
+          "mobileListVisible": true,
+          "mobileListBox": {
+            "left": 24,
+            "right": 366,
+            "top": 2304,
+            "bottom": 3083,
+            "width": 342,
+            "height": 779
+          },
+          "lanesColumns": 1,
+          "laneBoxes": [
+            {
+              "left": 24,
+              "right": 366,
+              "top": 3099,
+              "bottom": 3269,
+              "width": 342,
+              "height": 170
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 3285,
+              "bottom": 3433,
+              "width": 342,
+              "height": 149
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 3449,
+              "bottom": 3576,
+              "width": 342,
+              "height": 127
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 3592,
+              "bottom": 3720,
+              "width": 342,
+              "height": 127
+            }
+          ]
+        },
+        "timelineGrid": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 4224,
+            "bottom": 5602,
+            "width": 342,
+            "height": 1378
+          },
+          "display": "grid",
+          "columns": 1,
+          "timeline": {
+            "left": 24,
+            "right": 366,
+            "top": 4257,
+            "bottom": 4846,
+            "width": 342,
+            "height": 589
+          },
+          "caseMgmt": {
+            "left": 24,
+            "right": 366,
+            "top": 4878,
+            "bottom": 5602,
+            "width": 342,
+            "height": 725
+          }
+        },
+        "related": {
+          "box": {
+            "left": 24,
+            "right": 366,
+            "top": 5638,
+            "bottom": 6308,
+            "width": 342,
+            "height": 670
+          },
+          "table": {
+            "visible": false,
+            "display": "none",
+            "scrollOk": true,
+            "box": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tableBox": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            }
+          },
+          "mobileListVisible": true,
+          "mobileCardCount": 2,
+          "mobileCards": [
+            {
+              "left": 24,
+              "right": 366,
+              "top": 5743,
+              "bottom": 6018,
+              "width": 342,
+              "height": 274
+            },
+            {
+              "left": 24,
+              "right": 366,
+              "top": 6034,
+              "bottom": 6308,
+              "width": 342,
+              "height": 274
+            }
+          ]
+        },
+        "headerParts": {
+          "back": {
+            "left": 24,
+            "right": 254,
+            "top": 340,
+            "bottom": 384,
+            "width": 230,
+            "height": 44
+          },
+          "export": {
+            "left": 24,
+            "right": 200,
+            "top": 396,
+            "bottom": 440,
+            "width": 176,
+            "height": 44
+          },
+          "more": {
+            "left": 208,
+            "right": 338,
+            "top": 396,
+            "bottom": 440,
+            "width": 129,
+            "height": 44
+          },
+          "idChip": {
+            "left": 24,
+            "right": 140,
+            "top": 188,
+            "bottom": 210,
+            "width": 116,
+            "height": 22
+          },
+          "statusPill": {
+            "left": 150,
+            "right": 287,
+            "top": 189,
+            "bottom": 209,
+            "width": 138,
+            "height": 20
+          },
+          "demoChip": {
+            "left": 24,
+            "right": 169,
+            "top": 220,
+            "bottom": 240,
+            "width": 145,
+            "height": 20
+          }
+        },
+        "noteInput": {
+          "left": 45,
+          "right": 345,
+          "top": 5256,
+          "bottom": 5318,
+          "width": 300,
+          "height": 62
+        },
+        "statusSelect": {
+          "left": 45,
+          "right": 345,
+          "top": 4957,
+          "bottom": 5001,
+          "width": 300,
+          "height": 44
+        }
+      }
+    },
+    "mobile 390×844: every visible interactive control in the main column meets the 44×44px minimum touch target (breadcrumbs, header actions, Copy/Expand, View Advisory, status select, case controls, note textarea/Add Note, related View Investigation links)": {
+      "pass": true,
+      "detail": {
+        "count": 16,
+        "smallTargets": [],
+        "controls": [
+          {
+            "tag": "a",
+            "id": null,
+            "label": "Overview",
+            "w": 58,
+            "h": 44,
+            "left": 24,
+            "right": 82,
+            "top": 80,
+            "bottom": 124,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "a",
+            "id": null,
+            "label": "Investigation History",
+            "w": 128,
+            "h": 44,
+            "left": 99,
+            "right": 228,
+            "top": 80,
+            "bottom": 124,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "a",
+            "id": "back-to-history-btn",
+            "label": "Back to Investigation History",
+            "w": 230,
+            "h": 44,
+            "left": 24,
+            "right": 254,
+            "top": 340,
+            "bottom": 384,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": "export-case-btn",
+            "label": "Export Investigation",
+            "w": 176,
+            "h": 44,
+            "left": 24,
+            "right": 200,
+            "top": 396,
+            "bottom": 440,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": "more-actions-btn",
+            "label": "More actions",
+            "w": 129,
+            "h": 44,
+            "left": 208,
+            "right": 338,
+            "top": 396,
+            "bottom": 440,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": "copy-evidence-btn",
+            "label": "Copy",
+            "w": 80,
+            "h": 44,
+            "left": 45,
+            "right": 125,
+            "top": 1559,
+            "bottom": 1603,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": "toggle-raw-btn",
+            "label": "Expand attachment",
+            "w": 166,
+            "h": 44,
+            "left": 133,
+            "right": 299,
+            "top": 1559,
+            "bottom": 1603,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "a",
+            "id": "view-advisory-link",
+            "label": "View Advisory",
+            "w": 136,
+            "h": 44,
+            "left": 45,
+            "right": 181,
+            "top": 4123,
+            "bottom": 4167,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "select",
+            "id": "case-status-select",
+            "label": "Completed (Demo) Requires Review (De",
+            "w": 300,
+            "h": 44,
+            "left": 45,
+            "right": 345,
+            "top": 4957,
+            "bottom": 5001,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": "update-status-btn",
+            "label": "Update Status",
+            "w": 116,
+            "h": 44,
+            "left": 45,
+            "right": 161,
+            "top": 5013,
+            "bottom": 5057,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": "mark-reviewed-btn",
+            "label": "Mark as Reviewed",
+            "w": 141,
+            "h": 44,
+            "left": 169,
+            "right": 310,
+            "top": 5013,
+            "bottom": 5057,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": "archive-case-btn",
+            "label": "Archive Investigation",
+            "w": 155,
+            "h": 44,
+            "left": 45,
+            "right": 200,
+            "top": 5134,
+            "bottom": 5178,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "textarea",
+            "id": "new-note-input",
+            "label": "Document analyst observations, follo",
+            "w": 300,
+            "h": 62,
+            "left": 45,
+            "right": 345,
+            "top": 5256,
+            "bottom": 5318,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "button",
+            "id": "add-note-btn",
+            "label": "Add Note",
+            "w": 87,
+            "h": 44,
+            "left": 258,
+            "right": 345,
+            "top": 5326,
+            "bottom": 5370,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "a",
+            "id": null,
+            "label": "View investigation INV-2026-0361",
+            "w": 138,
+            "h": 44,
+            "left": 41,
+            "right": 179,
+            "top": 5957,
+            "bottom": 6001,
+            "insideWrapperX": true
+          },
+          {
+            "tag": "a",
+            "id": null,
+            "label": "View investigation INV-2026-0318",
+            "w": 138,
+            "h": 44,
+            "left": 41,
+            "right": 179,
+            "top": 6247,
+            "bottom": 6291,
+            "insideWrapperX": true
+          }
+        ]
+      }
+    },
+    "mobile 390×844: More actions menu fits inside the viewport with 44px menu items and closes with Escape back to its trigger": {
+      "pass": true,
+      "detail": {
+        "mobileMenu": {
+          "left": 114,
+          "right": 338,
+          "top": 448,
+          "bottom": 599,
+          "fits": true,
+          "items": [
+            {
+              "text": "Copy Case ID",
+              "h": 44
+            },
+            {
+              "text": "Mark as Reviewed",
+              "h": 44
+            },
+            {
+              "text": "Archive Investigation",
+              "h": 44
+            }
+          ]
+        },
+        "mobileMenuClosed": {
+          "menu": false,
+          "focusOnTrigger": true
+        }
+      }
+    },
+    "mobile 390×844: off-canvas navigation still works from Investigation Detail (44px links, scroll lock, closes on navigate) and history Back restores the record": {
+      "pass": true,
+      "detail": {
+        "mobileDrawer": {
+          "open": true,
+          "expanded": "true",
+          "links": [
+            {
+              "label": "ScamSaathi Overview",
+              "h": 44,
+              "left": 16,
+              "right": 135,
+              "visible": true
+            },
+            {
+              "label": "Overview",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "New Investigation",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Threat Intelligence",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Community Reports",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Scam Alerts",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Investigation History",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Analytics",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Notifications",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            },
+            {
+              "label": "Settings",
+              "h": 44,
+              "left": 12,
+              "right": 251,
+              "visible": true
+            }
+          ],
+          "bodyOverflow": "hidden"
+        },
+        "mobileNavAfter": {
+          "pathname": "/investigation-history",
+          "h1": "Investigation History",
+          "drawerClosed": true,
+          "bodyOverflow": ""
+        },
+        "restoredMobile": {
+          "pathname": "/investigations/INV-2026-0394",
+          "idChip": "INV-2026-0394",
+          "artifact": "https://parcel-fee-redelivery[.]com/track?ref=pkg_****41",
+          "h1": "Investigation Detail"
+        }
+      }
+    },
+    "navigation: Back to Investigation History and Overview breadcrumb work (existing labelled placeholders/Overview intact) and browser Back restores the detail record": {
+      "pass": true,
+      "detail": {
+        "historyPage": {
+          "pathname": "/investigation-history",
+          "h1": "Investigation History",
+          "body": "Investigation History Shell placeholder. Screen content will be implemented in a later phase. Application shell verification This temporary route confirms the sidebar, top bar, and content frame. All data in this build is synthetic demonstration data. No backend services are connected."
+        },
+        "overviewPage": {
+          "pathname": "/overview",
+          "h1": "Overview"
+        }
+      }
+    },
+    "global search integration: shell search result for INV-2026-0418 opens its synthetic detail record (High Risk, pay-verify-billing[.]net, 3 findings, empty related state) and Back returns to INV-2026-0394": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/INV-2026-0418",
+        "idChip": "INV-2026-0418",
+        "badge": "High Risk",
+        "artifact": "pay-verify-billing[.]net",
+        "findings": 3,
+        "relatedEmpty": "No related synthetic demonstration records are linked to this case."
+      }
+    },
+    "related investigations navigation: View Investigation opens INV-2026-0361 with its own record (artifact pkg_****09) and its related link returns to INV-2026-0394 with fresh default local state": {
+      "pass": true,
+      "detail": {
+        "related0361": {
+          "pathname": "/investigations/INV-2026-0361",
+          "idChip": "INV-2026-0361",
+          "artifact": "https://parcel-fee-redelivery[.]com/track?ref=pkg_****09",
+          "relatedRows": [
+            {
+              "id": "INV-2026-0394",
+              "shared": "parcel-fee-redelivery[.]com",
+              "why": "Shares the same masked lookalike courier domain in this synthetic dataset.",
+              "risk": "High Risk",
+              "date": "Dec 22, 2026 (Demo)",
+              "actionText": "View Investigation",
+              "actionHref": "/investigations/INV-2026-0394",
+              "actionAria": "View investigation INV-2026-0394"
+            }
+          ]
+        },
+        "relatedBack": {
+          "pathname": "/investigations/INV-2026-0394",
+          "idChip": "INV-2026-0394",
+          "statusPill": "Completed (Demo)"
+        }
+      }
+    },
+    "Threat Intelligence References: View Advisory navigates to the existing /threat-intelligence placeholder and Back returns to the detail screen": {
+      "pass": true,
+      "detail": {
+        "pathname": "/threat-intelligence",
+        "h1": "Threat Intelligence",
+        "body": "Threat Intelligence Shell placeholder. Screen content will be implemented in a later phase. Application shell verification This temporary route confirms the sidebar, top bar, and content frame. All data in this build is synthetic demonstration data. No backend services are connected."
+      }
+    },
+    "synthetic record matrix: all six other records (0418, 0417, 0415, 0412, 0361, 0318) render approved classifications, expected artifacts/status/finding counts, separated lanes, honest empty/related states, and clean trust scans": {
+      "pass": true,
+      "detail": [
+        {
+          "id": "INV-2026-0418",
+          "ok": true,
+          "risk": "High Risk",
+          "status": "Completed (Demo)",
+          "artifact": "pay-verify-billing[.]net",
+          "findings": 3,
+          "related": 0,
+          "scan": {
+            "forbidden": 0,
+            "bad": 0,
+            "bareCompleted": 0,
+            "phoneLeak": false
+          }
+        },
+        {
+          "id": "INV-2026-0417",
+          "ok": true,
+          "risk": "Suspicious",
+          "status": "Requires Review (Demo)",
+          "artifact": "+1-800-555-0194",
+          "findings": 2,
+          "related": 0,
+          "scan": {
+            "forbidden": 0,
+            "bad": 0,
+            "bareCompleted": 0,
+            "phoneLeak": false
+          }
+        },
+        {
+          "id": "INV-2026-0415",
+          "ok": true,
+          "risk": "High Risk",
+          "status": "Completed (Demo)",
+          "artifact": "support@parcel-fee-track[.]com",
+          "findings": 3,
+          "related": 0,
+          "scan": {
+            "forbidden": 0,
+            "bad": 0,
+            "bareCompleted": 0,
+            "phoneLeak": false
+          }
+        },
+        {
+          "id": "INV-2026-0412",
+          "ok": true,
+          "risk": "Low Evidence of Risk",
+          "status": "Completed (Demo)",
+          "artifact": "accounts.legit-bank[.]in",
+          "findings": 1,
+          "related": 0,
+          "scan": {
+            "forbidden": 0,
+            "bad": 0,
+            "bareCompleted": 0,
+            "phoneLeak": false
+          }
+        },
+        {
+          "id": "INV-2026-0361",
+          "ok": true,
+          "risk": "High Risk",
+          "status": "Completed (Demo)",
+          "artifact": "https://parcel-fee-redelivery[.]com/track?ref=pkg_****09",
+          "findings": 3,
+          "related": 1,
+          "scan": {
+            "forbidden": 0,
+            "bad": 0,
+            "bareCompleted": 0,
+            "phoneLeak": false
+          }
+        },
+        {
+          "id": "INV-2026-0318",
+          "ok": true,
+          "risk": "Suspicious",
+          "status": "Completed (Demo)",
+          "artifact": "+91-98200-****2",
+          "findings": 2,
+          "related": 1,
+          "scan": {
+            "forbidden": 0,
+            "bad": 0,
+            "bareCompleted": 0,
+            "phoneLeak": false
+          }
+        }
+      ]
+    },
+    "unverified community provenance (INV-2026-0417): Requires Review (Demo) status, Suspicious classification, unverified community lane + timeline entry, never presented as confirmed or as proof of fraud": {
+      "pass": true,
+      "detail": {
+        "status": "Requires Review (Demo)",
+        "risk": "Suspicious",
+        "communityLane": {
+          "heading": "Unverified Community Claims",
+          "body": "One unverified synthetic community claim is referenced in the Overview demonstration. It is not confirmed, and report volume is never treated as proof of fraud.",
+          "dashed": true
+        },
+        "timeline": [
+          "Demo review state set",
+          "Synthetic assessment prepared",
+          "Unverified community claim recorded",
+          "Evidence lanes separated",
+          "Submitted artifact recorded",
+          "Demo record created"
+        ]
+      }
+    },
+    "Low Evidence of Risk (INV-2026-0412): single limited indicator and explicit \"not a verdict of safety\" wording; forbidden \"Low Risk\" label absent": {
+      "pass": true,
+      "detail": {
+        "risk": "Low Evidence of Risk",
+        "finding": {
+          "indicator": "Brand-like domain keyword",
+          "evidence": "Host combines \"accounts\" and \"bank\" keywords (synthetic sample)",
+          "severity": "Moderate",
+          "confidence": "Moderate",
+          "explanation": "Illustrates a brand-keyword pattern only. This single observation is limited evidence and is not a verdict of safety."
+        },
+        "community": "None connected. No community reports were retrieved; limited synthetic evidence is never presented as a safety verdict."
+      }
+    },
+    "missing investigation ID: header shows requested ID + No record pill + Demonstration Data chip, no created timestamp/toolbar, and the unavailable card has honest copy + two working navigation CTAs": {
+      "pass": true,
+      "detail": {
+        "missing": {
+          "pathname": "/investigations/INV-UNKNOWN-9999",
+          "title": "Investigation Detail — ScamSaathi",
+          "h1s": [
+            "Investigation Detail"
+          ],
+          "description": "Review the complete evidence, assessment history, and activity associated with this investigation.",
+          "crumbs": [
+            {
+              "text": "Overview",
+              "href": "/overview",
+              "current": false
+            },
+            {
+              "text": "Investigation History",
+              "href": "/investigation-history",
+              "current": false
+            },
+            {
+              "text": "Investigation Detail",
+              "href": null,
+              "current": true
+            }
+          ],
+          "idChip": "INV-UNKNOWN-9999",
+          "statusPill": "No record",
+          "statusPillDashed": true,
+          "demoChip": "Demonstration Data",
+          "createdText": "",
+          "backLink": null,
+          "exportExists": false,
+          "toolbarButtons": [],
+          "demoNotice": {
+            "role": null,
+            "text": ""
+          },
+          "overview": {
+            "present": false
+          },
+          "evidence": {
+            "present": false
+          },
+          "findings": {
+            "present": false
+          },
+          "intel": {
+            "present": false
+          },
+          "timeline": {
+            "present": false
+          },
+          "caseMgmt": {
+            "present": false
+          },
+          "related": {
+            "present": false
+          },
+          "missing": {
+            "heading": "Investigation record unavailable",
+            "body": "No synthetic demonstration record exists for this ID. Demonstration records exist for a fixed set of synthetic case IDs; new investigation submissions are not stored and do not create detail records. No real investigation data was queried.",
+            "links": [
+              {
+                "id": "missing-back-btn",
+                "text": "Back to Investigation History",
+                "href": "/investigation-history",
+                "h": 36,
+                "w": 226
+              },
+              {
+                "id": "missing-overview-btn",
+                "text": "Go to Overview",
+                "href": "/overview",
+                "h": 36,
+                "w": 144
+              }
+            ]
+          },
+          "statusBanner": "missing",
+          "sectionLabels": [
+            "Investigation record unavailable"
+          ],
+          "bodyText": "⌘K\nNew Investigation\nAK\nAnanya Kulkarni\nPersonal Workspace\nOverview\n/\nInvestigation History\n/\nInvestigation Detail\nInvestigation Detail\nINV-UNKNOWN-9999\nNo record\nDemonstration Data\n\nReview the complete evidence, assessment history, and activity associated with this investigation.\n\nInvestigation record unavailable\n\nNo synthetic demonstration record exists for this ID. Demonstration records exist for a fixed set of synthetic case IDs; new investigation submissions are not stored and do not create detail records. No real investigation data was queried.\n\nBack to Investigation History\nGo to Overview"
+        },
+        "missingScan": {
+          "forbiddenHits": [],
+          "badHits": [],
+          "aiHits": [],
+          "advisoryIdHits": [],
+          "bareCompletedHits": [],
+          "fullPhoneLeak": false,
+          "devSwitcher": false,
+          "hasDemoChip": true,
+          "hasDemoNotice": false,
+          "hasSyntheticWord": true
+        },
+        "missingOverflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "mainScrollWidth": 1360,
+          "mainClientWidth": 1360,
+          "offenderCount": 0,
+          "offenders": []
+        }
+      }
+    },
+    "missing investigation state (mobile 390×844): fits the viewport with no overflow and both navigation actions meet 44×44px": {
+      "pass": true,
+      "detail": {
+        "wrapperWidth": 342,
+        "docScrollWidth": 390,
+        "vw": 390,
+        "offenders": 0,
+        "links": [
+          {
+            "id": "missing-back-btn",
+            "w": 226,
+            "h": 44,
+            "text": "Back to Investigation History",
+            "inside": true
+          },
+          {
+            "id": "missing-overview-btn",
+            "w": 144,
+            "h": 44,
+            "text": "Go to Overview",
+            "inside": true
+          }
+        ]
+      }
+    },
+    "missing investigation CTAs: Back to Investigation History and Go to Overview navigate to their existing routes": {
+      "pass": true,
+      "detail": {
+        "missingBackNav": {
+          "pathname": "/investigation-history",
+          "h1": "Investigation History"
+        },
+        "missingOverviewNav": {
+          "pathname": "/overview",
+          "h1": "Overview"
+        }
+      }
+    },
+    "invalid/malformed investigation IDs (arbitrary slug, runtime-style INV-DEMO id, 120-character ID): all open the unavailable state with No record pill, truncated safe ID chip for oversized input, and no overflow": {
+      "pass": true,
+      "detail": [
+        {
+          "label": "not-a-real-id",
+          "idChip": "not-a-real-id",
+          "statusBanner": "missing",
+          "heading": "Investigation record unavailable",
+          "statusPill": "No record",
+          "overflowOk": true,
+          "truncated": true
+        },
+        {
+          "label": "INV-DEMO-ABC123",
+          "idChip": "INV-DEMO-ABC123",
+          "statusBanner": "missing",
+          "heading": "Investigation record unavailable",
+          "statusPill": "No record",
+          "overflowOk": true,
+          "truncated": true
+        },
+        {
+          "label": "long-id",
+          "idChip": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX…",
+          "statusBanner": "missing",
+          "heading": "Investigation record unavailable",
+          "statusPill": "No record",
+          "overflowOk": true,
+          "truncated": true
+        }
+      ]
+    },
+    "/investigations/ with no ID follows the existing catch-all redirect to Overview": {
+      "pass": true,
+      "detail": {
+        "pathname": "/overview",
+        "h1": "Overview"
+      }
+    },
+    "production build: unauthenticated detail URL redirects to /login remembering the path": {
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "h2": "Welcome back",
+        "from": "/investigations/INV-2026-0394"
+      }
+    },
+    "production build: demo login returns to the built Investigation Detail screen with canonical record data, Stitch sections/tables, synthetic labels, clean trust scan, and no overflow": {
+      "pass": true,
+      "detail": {
+        "pathname": "/investigations/INV-2026-0394",
+        "title": "Investigation Detail — ScamSaathi",
+        "idChip": "INV-2026-0394",
+        "statusPill": "Completed (Demo)",
+        "risk": "High Risk",
+        "findings": 3,
+        "related": 2,
+        "riskScan": {
+          "forbiddenHits": [],
+          "badHits": [],
+          "aiHits": [],
+          "advisoryIdHits": [],
+          "bareCompletedHits": [],
+          "fullPhoneLeak": false,
+          "devSwitcher": false,
+          "hasDemoChip": true,
+          "hasDemoNotice": true,
+          "hasSyntheticWord": true
+        },
+        "overflow": {
+          "vw": 1440,
+          "docScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "mainScrollWidth": 1360,
+          "mainClientWidth": 1360,
+          "offenderCount": 0,
+          "offenders": []
+        },
+        "wrapper": {
+          "left": 114,
+          "right": 1394,
+          "top": 80,
+          "bottom": 2736,
+          "width": 1280,
+          "height": 2656
+        }
+      }
+    },
+    "production build: More actions menu and Export Investigation work in the built bundle with honest unavailability toast, zero network requests, and no downloads": {
+      "pass": true,
+      "detail": {
+        "prodMenu": {
+          "items": [
+            "Copy Case ID",
+            "Mark as Reviewed",
+            "Archive Investigation"
+          ],
+          "expanded": "true"
+        },
+        "prodMenuClosed": {
+          "menu": false,
+          "focusOnTrigger": true
+        },
+        "prodActions": {
+          "menu": false,
+          "toasts": [
+            "Demonstration preview: export is unavailable, so no file was generated."
+          ]
+        },
+        "prodSpy": {
+          "fetch": 0,
+          "xhr": 0,
+          "beacon": 0,
+          "resourceBefore": 5,
+          "resourceAfter": 5
+        },
+        "downloadEvents": []
+      }
+    },
+    "runtime: no uncaught exceptions or console errors during verification": {
+      "pass": true,
+      "detail": []
+    }
+  },
+  "screenshots": [
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-desktop-1440.png",
+      "name": "detail-desktop-1440.png",
+      "width": 1440,
+      "height": 2760
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-full-page.png",
+      "name": "detail-full-page.png",
+      "width": 1440,
+      "height": 2760
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-desktop-1440-viewport.png",
+      "name": "detail-desktop-1440-viewport.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-summary-section.png",
+      "name": "detail-summary-section.png",
+      "width": 1280,
+      "height": 208
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-submitted-evidence.png",
+      "name": "detail-submitted-evidence.png",
+      "width": 1280,
+      "height": 405
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-findings-section.png",
+      "name": "detail-findings-section.png",
+      "width": 1280,
+      "height": 523
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-threat-intel-section.png",
+      "name": "detail-threat-intel-section.png",
+      "width": 1280,
+      "height": 185
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-timeline-case-management.png",
+      "name": "detail-timeline-case-management.png",
+      "width": 1280,
+      "height": 559
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-related-section.png",
+      "name": "detail-related-section.png",
+      "width": 1280,
+      "height": 237
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-more-actions-menu.png",
+      "name": "detail-more-actions-menu.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-archive-modal.png",
+      "name": "detail-archive-modal.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-evidence-expanded.png",
+      "name": "detail-evidence-expanded.png",
+      "width": 1280,
+      "height": 514
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-case-management-updated.png",
+      "name": "detail-case-management-updated.png",
+      "width": 1280,
+      "height": 835
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-tablet-768.png",
+      "name": "detail-tablet-768.png",
+      "width": 768,
+      "height": 4193
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-tablet-768-viewport.png",
+      "name": "detail-tablet-768-viewport.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-mobile-390.png",
+      "name": "detail-mobile-390.png",
+      "width": 390,
+      "height": 6380
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-mobile-390-viewport.png",
+      "name": "detail-mobile-390-viewport.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-record-0417.png",
+      "name": "detail-record-0417.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-missing-state.png",
+      "name": "detail-missing-state.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-missing-state-mobile.png",
+      "name": "detail-missing-state-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "R:\\SCAMSAATHI\\docs\\verification\\phase-08\\detail-production-preview.png",
+      "name": "detail-production-preview.png",
+      "width": 1440,
+      "height": 2760
+    }
+  ],
+  "consoleErrors": [],
+  "finishedAt": "2026-12-25T15:27:04.168Z",
+  "summary": {
+    "total": 54,
+    "passed": 54,
+    "failed": 0
+  }
+}
